@@ -690,7 +690,17 @@ RENKLER.push(
   tret(11, { gok: ['#5a6a9a', '#e8ecf8'] }), // 97 Hırsız Saksağan
   tret(4, { gok: ['#f8d060', '#fffbe8'] }), // 98 Patlamış Mısır
   tret(0, { gok: ['#7ab0f0', '#f0f8ff'] }), // 99 Kelime Bahçesi
-  tret(29, { gok: ['#ff6a4a', '#fff0e0'] }) // 100 Bin Meyve Şenliği
+  tret(29, { gok: ['#ff6a4a', '#fff0e0'] }), // 100 Bin Meyve Şenliği
+  tret(18, { gok: ['#f8b0d0', '#fff4f8'] }), // 101 Dondurma Kulesi
+  tret(12, { gok: ['#8ac0f0', '#f4faff'] }), // 102 Tek Yön Okları
+  tret(11, { gok: ['#e8786a', '#fff0e8'] }), // 103 Yasak Renk
+  tret(4, { gok: ['#a8c0d8', '#f4f8fc'] }), // 104 Robot Bahçıvan
+  tret(6, { gok: ['#f0a8c8', '#fff4fa'] }), // 105 Yün Yumağı
+  tret(7, { gok: ['#c86a3a', '#ffe0c8'] }), // 106 Saatli Bombalar
+  tret(0, { gok: ['#8ad0a0', '#f0fff4'] }), // 107 Yapboz Parçaları
+  tret(24, { gok: ['#140a30', '#4a2a7a'] }), // 108 Göktaşı Yağmuru
+  tret(8, { gok: ['#1a1430', '#5a3a2a'] }), // 109 Mum Gecesi
+  tret(29, { gok: ['#ff8ad0', '#fff0f8'] }) // 110 Bin Yüz Şenliği
 );
 
 // Bölümün gök renkleri (harita bantları için)

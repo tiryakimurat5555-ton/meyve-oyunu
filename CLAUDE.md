@@ -199,6 +199,16 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   özel meyveyi çalar, vurulunca n özel geri saçar), MISIR 81 (düzen ',', 'ms<ısı>', 3. vuruşta 3x3 alan → komşu mısırlar zincirleme). Engel 'kpk' köpük (düzen ';', serbest; patlayınca
   komşu köpüklüler alan). Zemin BATAK 89 (düzen '[', seviye.batak; BATAK_ARALIK 2'de sade meyve çamur olur; üstünde ya da yanında eşleşme kurutur, hedef bataklik), HARF 100+i
   (seviye.kelime + harfler [[r,c]], nota gibi yalnız sıradaki; M.etkinKelime, ZeminRozet harf, sıradaki kırmızı). Seviyeler /tmp/sv/uret91.py, bot %70-100 (922, 927 elle +2/+3). Telefonda denenmedi.
+- 101-110. BÖLÜMLER (1001-1100; 28 Kasım 2026, Murat "Onay veriyorum"; yeni ses yok; PNG'ler en sonda topluca, Murat onayladı): 101 Dondurma Kulesi, 102 Tek Yön Okları,
+  103 Yasak Renk, 104 Robot Bahçıvan, 105 Yün Yumağı (önerilen "Falcı Bahçesi" yerine: önceden görünen meyve akışı bot benzetimini bozuyordu), 106 Saatli Bombalar, 107 Yapboz Parçaları,
+  108 Göktaşı Yağmuru, 109 Mum Gecesi, 110 Bin Yüz Şenliği. mantik.js "101-109. bölümler": t DONDURMA 82 ('dd<renk rakamları>', seviye.dondurmalar [[r,c,'012']]; komşu grup en üst renkte ya da
+  özel parça alanı → üst top gider), ROBOT 83 ('rb<yön>', seviye.robotlar; vurulunca 3 kare yürür, geçtiği kareler alan, engelde durup ona vurur, kenarda döner), YUMAK 84 ('ym', seviye.yumaklar;
+  her hamle yuvarlanır, bıraktığı meyveye 'ip' örtüsü), SAATBOMBA 85 ('sb<n>', seviye.bombalar [[r,c,n]]; sıfırda 3x3 meyve 'tas' olur; olay her hamle bombaSay/bombaUyari),
+  YAPBOZ 86 (INEN; 'yp<sütun>' serbest, seviye.yapbozlar [[r,c,sütun]]; yalnız kendi sütununun dibinde toplanır, yanlış dipte kendi sütununa kayar), MUM 87 ('mm0/mm1', seviye.mumlar;
+  MUM_ARALIK 3'te biri söner; hepsi yanınca sayac mum = hedef mum: 1). Zemin OKZ 120+yön (seviye.oklar [[r,c,yön]]; takasEngelli = çit + ok; kırılır, hedef ok), GOKTAS 124
+  (seviye.goktasi = aynı anda kaç; GOKTAS_ARALIK 4: 2 hamle önce işaret, düşünce 'tas'). Yasak renk seviye.yasaklar, YASAK_ARALIK 4 (modül yasakSira, seviyeKur sıfırlar; sayac yasak →
+  hamle cezası: Oyun hamleSonrasi başı, seviye-testi). DÜZELTME: Oyun ekKurallar sonrası zemin.current = y.zemin (yankılar Oyun'da hiç patlamıyordu). Seviyeler /tmp/sv/uret101.py, bot %67-100
+  (1019, 1066 elle +2/+4; dondurma ve yapboz seviyelerinde bot zayıf, hamleler uzun 24-55). Telefonda denenmedi.
 - 26 Kasım Murat onayı ("Yap"): 19 Balon, 20 Hasat Pazarı (sırayla sipariş), 21 Bal Kovanı (bal lekesi yayılır), 22 Kış Dönüşü (karışık),
   23 Kurbağa Gölü, 24 Fener Bahçesi (yalnız özel parça yakar), 25 Uzay Bahçesi (yerçekimi yönü), 26 Kovan Arıları (yardımcı arılar),
   27 Yaz Dönüşü (karışık), 28 Domino, 29 Ayna Gölü (hamle aynalanır), 30 Büyük Hasat (karışık, 300. seviye).

@@ -142,6 +142,7 @@ for (const sv of DENENECEK) {
       M.sayacEkle(top, en.s.sayac);
       hamle--;
       hamle += (en.s.sayac.kumsaati || 0) * M.KUM_HAMLE;
+      if (en.s.sayac.yasak) hamle--;
       yapilan++;
       // Hamle sonrası kurallar (sarmaşık/mantar yayılır, bant kayar, bukalemun renk değiştirir, saatler azalır)
       const k = M.hamleSonrasiKurallar({ t, oz, engel, zemin }, sv, { yapilan, kesilen: en.s.sayac, top, puan, hedefTamam, sonHamle: en.h }, rnd);

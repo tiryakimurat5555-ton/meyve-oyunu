@@ -100,6 +100,16 @@ export const BOLUMLER = [
   { ad: 'Patlamış Mısır', ilk: 971, son: 980, renk: '#e8b020' },
   { ad: 'Kelime Bahçesi', ilk: 981, son: 990, renk: '#3a6ac8' },
   { ad: 'Bin Meyve Şenliği', ilk: 991, son: 1000, renk: '#e0402a' },
+  { ad: 'Dondurma Kulesi', ilk: 1001, son: 1010, renk: '#e88ab0' },
+  { ad: 'Tek Yön Okları', ilk: 1011, son: 1020, renk: '#3a8ad8' },
+  { ad: 'Yasak Renk', ilk: 1021, son: 1030, renk: '#c83a3a' },
+  { ad: 'Robot Bahçıvan', ilk: 1031, son: 1040, renk: '#6a7a8a' },
+  { ad: 'Yün Yumağı', ilk: 1041, son: 1050, renk: '#d86a9a' },
+  { ad: 'Saatli Bombalar', ilk: 1051, son: 1060, renk: '#3a3a4a' },
+  { ad: 'Yapboz Parçaları', ilk: 1061, son: 1070, renk: '#4ab06a' },
+  { ad: 'Göktaşı Yağmuru', ilk: 1071, son: 1080, renk: '#4a3a7a' },
+  { ad: 'Mum Gecesi', ilk: 1081, son: 1090, renk: '#e0a030' },
+  { ad: 'Bin Yüz Şenliği', ilk: 1091, son: 1100, renk: '#e05ab0' },
 ];
 
 export const bolumBul = (no) => BOLUMLER.find((b) => no >= b.ilk && no <= b.son) || BOLUMLER[BOLUMLER.length - 1];

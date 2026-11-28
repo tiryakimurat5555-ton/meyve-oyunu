@@ -88,7 +88,7 @@ export function enAltSatir(t, c) {
 // Mantar (Mantar Ormanı): engel 'mantar', sarmaşık gibi (takas yok; eşleşme / komşu eşleşme / özel parça / çekiç keser, meyve kalır)
 // ama yayılma kuralı farklı: kesilse de kesilmese de her 3 hamlede bir yanındaki bir meyveye yayılır. Düzende 'm'.
 export const MANTAR_ARALIK = 3;
-export const ortuMu = (e) => e === 'buz' || e === 'sarmasik' || e === 'sis' || e === 'mantar' || e === 'lav' || e === 'tas' || e === 'su' || e === 'ag' || e === 'kos' || e === 'blk';
+export const ortuMu = (e) => e === 'buz' || e === 'sarmasik' || e === 'sis' || e === 'mantar' || e === 'lav' || e === 'tas' || e === 'su' || e === 'ag' || e === 'kos' || e === 'blk' || e === 'ip';
 // Botun ve ipucunun gördüğü tahta: sisli hücrelerin türü bilinmez (birbirleriyle de eşleşmeyen benzersiz değerler)
 export function gorunurTahta(t, engel) {
   if (!engel) return t;
@@ -580,7 +580,7 @@ export function cozumAdimi(t, oz, { hamle = null, ek = [], izinli = null, engel 
   const tohumlar = [];
   for (const z of akisZincirleri(t)) {
     const [r, c] = z[0];
-    if (inenMi(t[r][c])) tohumlar.push([r, c]);
+    if (inenMi(t[r][c]) && !(t[r][c] === 86 && engel && Number(String(engel[r][c]).slice(2)) !== c)) tohumlar.push([r, c]);
   }
   const fenerler = g.hucreler.filter(([r, c]) => t[r][c] === FENER);
   // Dominolar: özel parça alanındakiler ve eşleşmeye komşu olanlar; bitişik aynı yöndekilerle birlikte devrilir
@@ -695,6 +695,7 @@ export function adimUygula(t, oz, engel, adim, rnd = Math.random, zemin = null) 
       anahtarGeldi = true;
     } else if (t[r][c] === FINDIK) sayac.findik = (sayac.findik || 0) + 1;
     else if (t[r][c] === KAVANOZ) sayac.kavanoz = (sayac.kavanoz || 0) + 1;
+    else if (t[r][c] === 86) { sayac.yapboz = (sayac.yapboz || 0) + 1; engel[r][c] = null; }
     else sayac.tohum++;
     t[r][c] = -1;
     oz[r][c] = null;
@@ -914,13 +915,13 @@ export function sarmasikYay(t, oz, engel, rnd = Math.random, tip = 'sarmasik') {
 // Bütün geçerli hamleler (kilitli hücreler ve kasalar hariç)
 export function tumHamleler(t, oz, engel, zemin = null) {
   const l = [];
-  const cit = zemin && etkinSeviye && etkinSeviye.citler;
+  const cit = zemin && etkinSeviye && (etkinSeviye.citler || etkinSeviye.oklar);
   const kilitli = (r, c) => kasaMi(t[r][c]) || gecilmez(t[r][c]) || t[r][c] === FENER || (engel && !serbestMi(engel[r][c]));
   for (let r = 0; r < SATIR; r++)
     for (let c = 0; c < SUTUN; c++)
       for (const b of [[r, c + 1], [r + 1, c]]) {
         if (b[0] >= SATIR || b[1] >= SUTUN || kilitli(r, c) || kilitli(b[0], b[1])) continue;
-        if (cit && citArasi(zemin, [r, c], b)) continue;
+        if (cit && takasEngelli(zemin, [r, c], b)) continue;
         if (birlesim(t, oz, [r, c], b) || eslesmeleriBul(pistTakasla(t, [r, c], b, t)).length) l.push([[r, c], b]);
         else if (pistHucre.size && eslesmeleriBul(pistTakasla(t, b, [r, c], t)).length) l.push([b, [r, c]]);
       }
@@ -1168,10 +1169,10 @@ export function bantKaydir(t, oz, engel, bantlar) {
 // Tohumların toplam derinliği (bot için: tohumu aşağı indiren hamle iyidir)
 // ---------------- Ortak kurallar (oyun, bot ve simülasyon aynı fonksiyonları kullanır) ----------------
 // İnen parçalar: en alta inince toplanır (tohum; ileride civciv ve anahtar)
-export const INEN = [TOHUM, CIVCIV, ANAHTAR, KARTOPU, 44, 46];
+export const INEN = [TOHUM, CIVCIV, ANAHTAR, KARTOPU, 44, 46, 86];
 export const INEN_DUZEN = 'tane';
 export const inenMi = (v) => INEN.includes(v);
-const INEN_SAYAC = ['tohum', 'civciv', 'anahtar', 'kartopu', 'findik', 'kavanoz'];
+const INEN_SAYAC = ['tohum', 'civciv', 'anahtar', 'kartopu', 'findik', 'kavanoz', 'yapboz'];
 export const inenHedefMi = (hedef) => INEN_SAYAC.some((k) => hedef[k]) || !!hedef.kafes;
 export const inenToplandi = (sayac) => INEN_SAYAC.some((k) => sayac[k]);
 export function inenDerinligi(t) {
@@ -1182,7 +1183,7 @@ export function inenDerinligi(t) {
 export const inenDegeri = (s, d0) => INEN_SAYAC.reduce((a, k) => a + (s.sayac[k] || 0) * 400, 0) + (inenDerinligi(s.t) - d0) * 60;
 
 // Bot: hamle sonucunun hedefe katkısı
-export const HEDEF_AGIRLIK = { buz: 150, kasa: 150, kar: 150, sarmasik: 170, fici: 200, sis: 160, cicek: 180, saat: 220, mantar: 180, kafes: 300, bukalemun: 200, balon: 400, bal: 170, fener: 500, ari: 120, domino: 220, istiridye: 380, un: 140, sandik: 160, dev: 600, can: 400, toprak: 150, salyangoz: 500, kazan: 300, vagon: 500, lav: 170, hayalet: 220, boya: 400, toz: 150, sol: 40, sag: 40, kurdele: 150, kristal: 200, pompa: 260, kelebek: 450, kapi: 500, mozaik: 200, miknatis: 500, kaya: 160, karinca: 500, komur: 200, kavanoz: 0, ag: 170, orumcek: 450, nota: 300, hazine: 700, kostebek: 500, boru: 700, agac: 500, firildak: 260, gunes: 200, ay: 200, kart: 600, hayvan: 500, recel: 120, fisek: 450, balik: 450, labut: 400, yilan: 700, karadelik: 700, matruska: 500, devre: 800, sihir: 300, cit: 260, prizma: 800, bilardo: 600, kopuk: 160, renkkapi: 700, bataklik: 220, tavuk: 600, zincir: 700, saksagan: 600, misir: 500, kelime: 400 };
+export const HEDEF_AGIRLIK = { buz: 150, kasa: 150, kar: 150, sarmasik: 170, fici: 200, sis: 160, cicek: 180, saat: 220, mantar: 180, kafes: 300, bukalemun: 200, balon: 400, bal: 170, fener: 500, ari: 120, domino: 220, istiridye: 380, un: 140, sandik: 160, dev: 600, can: 400, toprak: 150, salyangoz: 500, kazan: 300, vagon: 500, lav: 170, hayalet: 220, boya: 400, toz: 150, sol: 40, sag: 40, kurdele: 150, kristal: 200, pompa: 260, kelebek: 450, kapi: 500, mozaik: 200, miknatis: 500, kaya: 160, karinca: 500, komur: 200, kavanoz: 0, ag: 170, orumcek: 450, nota: 300, hazine: 700, kostebek: 500, boru: 700, agac: 500, firildak: 260, gunes: 200, ay: 200, kart: 600, hayvan: 500, recel: 120, fisek: 450, balik: 450, labut: 400, yilan: 700, karadelik: 700, matruska: 500, devre: 800, sihir: 300, cit: 260, prizma: 800, bilardo: 600, kopuk: 160, renkkapi: 700, bataklik: 220, tavuk: 600, zincir: 700, saksagan: 600, misir: 500, kelime: 400, dondurma: 700, ok: 220, yumak: 500, ip: 170, saatbomba: 600, goktasi: 500, mum: 1500 };
 export function hamleDegeri(s, hedef, derin0 = 0) {
   if (hedef.puan) return s.puan;
   let d = s.puan / 100;
@@ -1216,6 +1217,9 @@ export function hamleDegeri(s, hedef, derin0 = 0) {
   d += (s.sayac.kumsaati || 0) * 260;
   if (hedef.renkkapi) d += (s.sayac.rkSay || 0) * 40;
   if (hedef.misir) d += (s.sayac.msIsin || 0) * 200;
+  if (hedef.dondurma) d += (s.sayac.ddTop || 0) * 400;
+  if (hedef.mum) d += (s.sayac.mumYak || 0) * 300;
+  d += (s.sayac.robot || 0) * 120 - (s.sayac.yasak ? 700 : 0);
   if (hedef.bataklik) d -= (s.sayac.camur ? 0 : 0);
   if (hedef.komur) d += (s.sayac.vurus || 0) * 70;
   if (hedef.su || hedef.pompa) d += (s.sayac.su || 0) * 70;
@@ -1259,7 +1263,7 @@ export function duzenSayilari(duzen) {
 }
 
 // Tahtada kalanla ölçülen hedefler (yayılabildikleri için): sarmaşık
-const KALAN_ENGEL = { sarmasik: 'sarmasik', mantar: 'mantar', ag: 'ag' };
+const KALAN_ENGEL = { sarmasik: 'sarmasik', mantar: 'mantar', ag: 'ag', ip: 'ip' };
 export function kalanlariYaz(toplanan, engel, zemin = null) {
   if (zemin) {
     let n = 0;
@@ -1296,7 +1300,7 @@ export const saatMi = (e) => typeof e === 'string' && e.startsWith('saat');
 export const saatDeger = (e) => Number(e.slice(4));
 // Bukalemun (Bukalemun Bahçesi): engel 'buk'. Meyve takas edilir ve eşleşir; her hamleden sonra bir sonraki renge geçer
 // (çilek → limon → ... ). Temizlenince hedef.bukalemun sayılır. Düzende 'u'.
-export const serbestMi = (e) => e == null || saatMi(e) || e === 'buk' || kurbMi(e) || ktMi(e) || kdMi(e) || e === 'hy1' || e === 'ab' || e === 'kpk';
+export const serbestMi = (e) => e == null || saatMi(e) || e === 'buk' || kurbMi(e) || ktMi(e) || kdMi(e) || e === 'hy1' || e === 'ab' || e === 'kpk' || (typeof e === 'string' && e.startsWith('yp'));
 
 // Seviyeye özel ayarlar (ileride: kapılar)
 let etkinSeviye = null;
@@ -1337,6 +1341,7 @@ export function seviyeKur(seviye) {
   kapilar = (seviye && seviye.kapilar) || [];
   gunduz = true;
   pistHucre = new Set();
+  yasakSira = 0;
   if (seviye && seviye.duzen) for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) if (seviye.duzen[r][c] === '_') pistHucre.add(r * 100 + c);
 }
 export const kapiGirisMi = (r, c) => kapilar.some((k) => k.giris[0] === r && k.giris[1] === c);
@@ -1595,6 +1600,36 @@ export const BATAK_ARALIK = 2;
 export const SAKSAGAN_ARALIK = 3;
 export const MISIR_PATLA = 3;
 export const rkBilgi = ikili2;
+// 101-109. bölümler: t DONDURMA 82 ('dd<renk dizisi>', en üstteki top ilk rakam), ROBOT 83 ('rb<yön>'), YUMAK 84 ('ym'; arkasında 'ip' örtüsü bırakır),
+// SAATBOMBA 85 ('sb<kalan>'), YAPBOZ 86 (INEN; 'yp<hedef sütun>'), MUM 87 ('mm<0 sönük|1 yanık>'). Zemin OK 120 + yön (FR_YON sırası), GOKTAS 124 (düşecek göktaşı).
+// Yasak renk: seviye.yasaklar sırası, her YASAK_ARALIK hamlede bir sonraki (modül durumu yasak).
+export const DONDURMA = 82;
+export const ROBOT = 83;
+export const YUMAK = 84;
+export const SAATBOMBA = 85;
+export const YAPBOZ = 86;
+export const MUM = 87;
+export const OKZ = 120;
+export const okMu = (z) => z >= OKZ && z < OKZ + 4;
+export const GOKTAS = 124;
+export const YASAK_ARALIK = 4;
+export const MUM_ARALIK = 3;
+export const GOKTAS_ARALIK = 4;
+let yasakSira = 0;
+export const yasakRenk = () => (etkinSeviye && etkinSeviye.yasaklar ? etkinSeviye.yasaklar[yasakSira % etkinSeviye.yasaklar.length] : -1);
+export const yasakSifirla = () => { yasakSira = 0; };
+// Oklu kareler yalnız okun gösterdiği komşuyla yer değiştirir
+function okEngel(zemin, a, b) {
+  for (const [x, y] of [[a, b], [b, a]]) {
+    const z = zemin[x[0]][x[1]];
+    if (okMu(z)) {
+      const [dr, dc] = FR_YON[z - OKZ];
+      if (x[0] + dr !== y[0] || x[1] + dc !== y[1]) return true;
+    }
+  }
+  return false;
+}
+export const takasEngelli = (zemin, a, b) => !!zemin && (citArasi(zemin, a, b) || okEngel(zemin, a, b));
 export const etkinKelime = () => (etkinSeviye && etkinSeviye.kelime) || '';
 export function enKucukHarf(zemin) {
   let m = 999;
@@ -1704,7 +1739,7 @@ export const LAV_ARALIK = 4;
 export const SINCAP_ARALIK = 3;
 export const PANAYIR_ARALIK = 5;
 export const YILDIZ_ARALIK = 5;
-const NESNE = [DEV, CAN, SALYANGOZ, KAZAN, BOYA, AYNA_T, SINCAP, POMPA, TIRTIL, BASINC, MIKNATIS, KARINCA, PARATONER, AYI, ORUMCEK, BORU, FIDAN, FIRILDAK, EJDERHA, KART, HAYVAN, FISEK, LABUT, TOP, YILAN, KARADELIK, MATRUSKA, AMPUL, SAPKA, PRIZMA, BILARDO, RKAPI, TAVUK, KILIT, SAKSAGAN, MISIR];
+const NESNE = [DEV, CAN, SALYANGOZ, KAZAN, BOYA, AYNA_T, SINCAP, POMPA, TIRTIL, BASINC, MIKNATIS, KARINCA, PARATONER, AYI, ORUMCEK, BORU, FIDAN, FIRILDAK, EJDERHA, KART, HAYVAN, FISEK, LABUT, TOP, YILAN, KARADELIK, MATRUSKA, AMPUL, SAPKA, PRIZMA, BILARDO, RKAPI, TAVUK, KILIT, SAKSAGAN, MISIR, DONDURMA, ROBOT, YUMAK, SAATBOMBA, MUM];
 export const nesneMi = (v) => NESNE.includes(v);
 const str = (e) => typeof e === 'string';
 export const dvMi = (e) => str(e) && e.startsWith('dv');
@@ -1787,6 +1822,13 @@ function yeniDuzen(t, oz, engel, zemin, duzen) {
     for (const [r, c] of z.hucreler) { engel[r][c] = 'zn' + id; oz[r][c] = null; }
   });
   (sv.harfler || []).forEach(([r, c], i) => { zemin[r][c] = HARF + i; });
+  for (const [r, c, d] of sv.dondurmalar || []) { t[r][c] = DONDURMA; oz[r][c] = null; engel[r][c] = 'dd' + d; }
+  for (const [r, c, y] of sv.robotlar || []) { t[r][c] = ROBOT; oz[r][c] = null; engel[r][c] = 'rb' + y; }
+  for (const [r, c] of sv.yumaklar || []) { t[r][c] = YUMAK; oz[r][c] = null; engel[r][c] = 'ym'; }
+  for (const [r, c, n] of sv.bombalar || []) { t[r][c] = SAATBOMBA; oz[r][c] = null; engel[r][c] = 'sb' + n; }
+  for (const [r, c, h] of sv.yapbozlar || []) { t[r][c] = YAPBOZ; oz[r][c] = null; engel[r][c] = 'yp' + h; }
+  for (const [r, c] of sv.mumlar || []) { t[r][c] = MUM; oz[r][c] = null; engel[r][c] = 'mm0'; }
+  for (const [r, c, y] of sv.oklar || []) zemin[r][c] = OKZ + y;
   for (const [r, c, y] of sv.citler || []) zemin[r][c] = CIT + ((citMi(zemin[r][c]) ? zemin[r][c] - CIT : 0) | (y === 's' ? 1 : 2));
   for (const [r, c, tur] of sv.miknatislar || []) engel[r][c] = 'mk' + tur + '_0';
   for (const [r, c, k] of sv.notalar || []) zemin[r][c] = NOTA + k - 1;
@@ -1856,6 +1898,7 @@ export function ekAdim(t, oz, engel, zemin, adim, rnd = Math.random) {
   const notaSira = enKucukNota(zemin);
   const harfSira = enKucukHarf(zemin);
   const batakKuru = new Set();
+  const okKirik = new Set();
   for (const [r, c] of adim.hucreler) {
     const e = engel[r][c];
     if (krMi(e)) { kalan.add(anahtar(r, c)); yaz(r, c, { engel: null }); ekle('kristal'); efekt.push({ tip: 'kristal', r, c }); continue; }
@@ -1869,6 +1912,9 @@ export function ekAdim(t, oz, engel, zemin, adim, rnd = Math.random) {
       continue;
     }
     if (e === 'kos') { kalan.add(anahtar(r, c)); yaz(r, c, { engel: null }); ekle('kostebek'); efekt.push({ tip: 'kostebek', r, c }); continue; }
+    if (e === 'ip') { kalan.add(anahtar(r, c)); yaz(r, c, { engel: null }); ekle('ip'); efekt.push({ tip: 'ip', r, c }); continue; }
+    if (zemin && zemin[r][c] === GOKTAS) { zem.push({ r, c, v: 0 }); ekle('goktasi'); efekt.push({ tip: 'goktasi', r, c }); }
+    if (zemin && okMu(zemin[r][c]) && !okKirik.has(anahtar(r, c))) { okKirik.add(anahtar(r, c)); zem.push({ r, c, v: 0 }); ekle('ok'); }
     if (e === 'kpk') {
       ekle('kopuk');
       efekt.push({ tip: 'kopuk', r, c });
@@ -1980,6 +2026,7 @@ export function ekAdim(t, oz, engel, zemin, adim, rnd = Math.random) {
   const boruSatir = new Set();
   const yilanVurulan = new Set();
   let devreDegisti = false;
+  let mumDegisti = false;
   // Pompa: suyu boşaltır (satırındaki ve sütunundaki bütün su)
   const suSil = (i, j) => { if (engel[i][j] === 'su' && !degis.has(anahtar(i, j))) { yaz(i, j, { engel: null }); ekle('su'); } };
   for (const [r, c] of adim.nesneler || []) {
@@ -2029,6 +2076,38 @@ export function ekAdim(t, oz, engel, zemin, adim, rnd = Math.random) {
       sil(r, c);
       ekle('labut');
       efekt.push({ tip: 'labut', r, c });
+    } else if (v === ROBOT) {
+      let y = Number(String(engel[r][c]).slice(2)) || 0;
+      let i = r;
+      let j = c;
+      for (let k = 0; k < 3; k++) {
+        let [dr, dc] = FR_YON[y];
+        if (i + dr < 0 || j + dc < 0 || i + dr >= SATIR || j + dc >= SUTUN) { y = (y + 2) % 4; [dr, dc] = FR_YON[y]; }
+        const a = i + dr;
+        const b = j + dc;
+        if (!(renkli(t[a][b]) && engel[a][b] == null && !silK.has(anahtar(a, b)) && !degis.has(anahtar(a, b)))) { alan.push([a, b]); break; }
+        alan.push([i, j]);
+        i = a;
+        j = b;
+      }
+      ekle('robot');
+      efekt.push({ tip: 'robot', r, c });
+      if (i !== r || j !== c) {
+        sil(r, c);
+        yaz(i, j, { tur: ROBOT, oz: null, engel: 'rb' + y });
+        const x = alan.findIndex(([a, b]) => a === r && b === c);
+        if (x >= 0) alan.splice(x, 1);
+      } else yaz(r, c, { engel: 'rb' + y });
+    } else if (v === YUMAK) {
+      sil(r, c);
+      ekle('yumak');
+      efekt.push({ tip: 'yumak', r, c });
+    } else if (v === SAATBOMBA) {
+      sil(r, c);
+      ekle('saatbomba');
+      efekt.push({ tip: 'saatbomba', r, c });
+    } else if (v === MUM) {
+      if (String(engel[r][c]) === 'mm0') { yaz(r, c, { engel: 'mm1' }); ekle('mumYak'); efekt.push({ tip: 'mumYak', r, c }); mumDegisti = true; }
     } else if (v === BILARDO) {
       sil(r, c);
       ekle('bilardo');
@@ -2171,6 +2250,51 @@ export function ekAdim(t, oz, engel, zemin, adim, rnd = Math.random) {
       c = son;
     }
   }
+  // Dondurma: yanındaki eşleşme en üstteki topun rengindeyse top gider
+  {
+    const yeniD = new Map();
+    for (const g of adim.gruplar || []) {
+      const renk = t[g.hucreler[0][0]][g.hucreler[0][1]];
+      if (!renkli(renk)) continue;
+      const gor = new Set();
+      for (const [r, c] of g.hucreler)
+        for (const [i, j] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
+          if (i < 0 || j < 0 || i >= SATIR || j >= SUTUN || t[i][j] !== DONDURMA || gor.has(anahtar(i, j))) continue;
+          gor.add(anahtar(i, j));
+          const d = yeniD.has(anahtar(i, j)) ? yeniD.get(anahtar(i, j))[2] : String(engel[i][j]).slice(2);
+          if (d && Number(d[0]) === renk) { yeniD.set(anahtar(i, j), [i, j, d.slice(1)]); ekle('ddTop'); efekt.push({ tip: 'ddTop', r: i, c: j, kalan: d.slice(1) }); }
+        }
+    }
+    // Özel parça alanına giren dondurmanın en üstteki topu her renkte gider
+    for (const x of adim.tetiklenen || [])
+      for (const [i, j] of x.alan || []) {
+        if (t[i][j] !== DONDURMA) continue;
+        const d = yeniD.has(anahtar(i, j)) ? yeniD.get(anahtar(i, j))[2] : String(engel[i][j]).slice(2);
+        if (d) { yeniD.set(anahtar(i, j), [i, j, d.slice(1)]); ekle('ddTop'); efekt.push({ tip: 'ddTop', r: i, c: j, kalan: d.slice(1) }); }
+      }
+    for (const [i, j, d] of yeniD.values()) {
+      if (d) yaz(i, j, { engel: 'dd' + d });
+      else { sil(i, j); ekle('dondurma'); efekt.push({ tip: 'dondurma', r: i, c: j }); }
+    }
+  }
+  // Mumlar: hepsi aynı anda yanınca hedef
+  if (mumDegisti) {
+    let hepsi = true;
+    let var_ = false;
+    for (let i = 0; i < SATIR; i++)
+      for (let j = 0; j < SUTUN; j++)
+        if (t[i][j] === MUM) { var_ = true; if (((degis.get(anahtar(i, j)) || {}).engel || engel[i][j]) !== 'mm1') hepsi = false; }
+    if (var_ && hepsi) { ekle('mum'); efekt.push({ tip: 'mumTamam', r: 0, c: 0 }); }
+  }
+  // Oklar: eşleşmenin yanındaki oklar da kırılır
+  if (zemin && sv.oklar)
+    for (const g of adim.gruplar || [])
+      for (const [r, c] of g.hucreler)
+        for (const [i, j] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]])
+          if (i >= 0 && j >= 0 && i < SATIR && j < SUTUN && okMu(zemin[i][j]) && !okKirik.has(anahtar(i, j))) { okKirik.add(anahtar(i, j)); zem.push({ r: i, c: j, v: 0 }); ekle('ok'); }
+  if (okKirik.size) efekt.push({ tip: 'ok', r: 0, c: 0 });
+  // Yasak renk: o renkten eşleşme hamle cezası
+  if (sv.yasaklar) { const y = yasakRenk(); if ((adim.gruplar || []).some((g) => t[g.hucreler[0][0]][g.hucreler[0][1]] === y)) ekle('yasak'); }
   // Bataklık: eşleşmenin yanındaki bataklık kareleri de kurur
   if (zemin && sv.batak)
     for (const g of adim.gruplar || [])
@@ -2707,6 +2831,72 @@ export function ekKurallar(durum, seviye, ctx, rnd = Math.random) {
     for (const [r, c] of rastgeleBos(Math.max(0, (seviye.atesbocegi || 3) - l.length))) engel[r][c] = 'ab';
     olaylar.push({ tip: 'atesbocegi' });
   }
+  // Yün yumağı: yanındaki bir meyveye yuvarlanır, bıraktığı yere ip sarar
+  {
+    const gitti = new Set();
+    for (let r = 0; r < SATIR; r++)
+      for (let c = 0; c < SUTUN; c++) {
+        if (t[r][c] !== YUMAK || gitti.has(anahtar(r, c))) continue;
+        const k = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([i, j]) => icinde(i, j) && bosMeyve(i, j));
+        if (!k.length) continue;
+        const h = k[Math.floor(rnd() * k.length)];
+        yerDegis([r, c], h);
+        engel[r][c] = 'ip';
+        gitti.add(anahtar(h[0], h[1]));
+        if (!olaylar.some((o) => o.tip === 'yumak')) olaylar.push({ tip: 'yumak' });
+      }
+  }
+  // Yapboz: yanlış sütunun dibine inen parça dipte kendi sütununa doğru bir kare kayar
+  {
+    const gitti = new Set();
+    for (let c = 0; c < SUTUN; c++) {
+      const r = enAltSatir(t, c);
+      if (r < 0 || t[r][c] !== YAPBOZ || gitti.has(anahtar(r, c))) continue;
+      const h = Number(String(engel[r][c]).slice(2));
+      if (h === c) continue;
+      const j = c + (h > c ? 1 : -1);
+      if (!icinde(r, j) || !bosMeyve(r, j)) continue;
+      yerDegis([r, c], [r, j]);
+      gitti.add(anahtar(r, j));
+      if (!olaylar.some((o) => o.tip === 'yapboz')) olaylar.push({ tip: 'yapboz' });
+    }
+  }
+  // Saatli bombalar geri sayar; sıfırda patlar, çevresindeki meyveleri taşa çevirir
+  for (let r = 0; r < SATIR; r++)
+    for (let c = 0; c < SUTUN; c++) {
+      if (t[r][c] !== SAATBOMBA) continue;
+      const k = (Number(String(engel[r][c]).slice(2)) || 1) - 1;
+      if (k > 0) { engel[r][c] = 'sb' + k; olaylar.push(k <= 2 ? { tip: 'bombaUyari', hucre: [r, c], n: k } : { tip: 'bombaSay' }); continue; }
+      t[r][c] = -1;
+      oz[r][c] = null;
+      engel[r][c] = null;
+      for (let i = r - 1; i <= r + 1; i++) for (let j = c - 1; j <= c + 1; j++) if (icinde(i, j) && bosMeyve(i, j)) engel[i][j] = 'tas';
+      olaylar.push({ tip: 'bombaPatladi', hucre: [r, c] });
+    }
+  // Göktaşı: işaretli kareye düşer (taşa çevirir); yenisi iki hamle önceden işaretlenir
+  if (zemin && seviye.goktasi) {
+    if (n % GOKTAS_ARALIK === 0)
+      for (let r = 0; r < SATIR; r++)
+        for (let c = 0; c < SUTUN; c++)
+          if (zemin[r][c] === GOKTAS) { zemin[r][c] = 0; if (renkli(t[r][c]) && engel[r][c] == null) { engel[r][c] = 'tas'; oz[r][c] = null; } olaylar.push({ tip: 'goktasiDustu', hucre: [r, c] }); }
+    if (n % GOKTAS_ARALIK === GOKTAS_ARALIK - 2) {
+      const a = [];
+      for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) if (bosMeyve(r, c) && zemin[r][c] === 0) a.push([r, c]);
+      for (let k = 0; k < (seviye.goktasi || 1) && a.length; k++) {
+        const [r, c] = a.splice(Math.floor(rnd() * a.length), 1)[0];
+        zemin[r][c] = GOKTAS;
+        olaylar.push({ tip: 'goktasiIsaret', hucre: [r, c] });
+      }
+    }
+  }
+  // Rüzgâr her MUM_ARALIK hamlede yanan bir mumu söndürür
+  if (n % MUM_ARALIK === 0) {
+    const a = [];
+    for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) if (t[r][c] === MUM && engel[r][c] === 'mm1') a.push([r, c]);
+    if (a.length) { const [r, c] = a[Math.floor(rnd() * a.length)]; engel[r][c] = 'mm0'; olaylar.push({ tip: 'mumSondu', hucre: [r, c] }); }
+  }
+  // Yasak renk her YASAK_ARALIK hamlede değişir
+  if (seviye.yasaklar && n % YASAK_ARALIK === 0) { yasakSira++; olaylar.push({ tip: 'yasak', tur: yasakRenk() }); }
   // Tavuklar: son takastan uzaklaşan komşu kareye kaçar (daha uzak kare yoksa kalır)
   if (ctx.sonHamle) {
     const [hr, hc] = ctx.sonHamle[0];
@@ -2799,5 +2989,5 @@ export function ekKurallar(durum, seviye, ctx, rnd = Math.random) {
   return { t, oz, engel, zemin, olaylar, ek, tasimalar, sayac, puan, ceza, kaybet };
 }
 // Oyun ekranı için: parçada ham olarak tutulan yeni engeller (p.ek)
-export const yeniEngelMi = (e) => str(e) && (dvMi(e) || kdMi(e) || krMi(e) || e.startsWith('kz') || e.startsWith('by') || e === 'ayA' || e === 'ayB' || e === 'lav' || e === 'tas' || e === 'hy1' || hy0Mi(e) || e === 'can' || e === 'sly' || e === 'sn' || e === 'vg' || e === 'su' || e === 'pmp' || e === 'bs' || e === 'krn' || e === 'ayi' || e.startsWith('tr') || e.startsWith('mk') || e.startsWith('pt') || e === 'ag' || e === 'kos' || e === 'org' || e === 'bry' || e === 'brd' || e === 'ejd' || e.startsWith('fd') || e.startsWith('fr') || e.startsWith('hk') || e.startsWith('cf') || e === 'fsk' || e === 'lbt' || e === 'top' || e === 'blk' || e === 'ab' || e === 'spk' || e.startsWith('yl') || e.startsWith('kb') || e.startsWith('mt') || e.startsWith('el') || e.startsWith('pz') || e === 'bil' || e === 'tvk' || e === 'kpk' || e.startsWith('rk') || e.startsWith('zn') || e.startsWith('kl') || e.startsWith('ssk') || e.startsWith('ms'));
-export const yeniTurMi = (v) => (v >= DEV && v <= HAYALET) || (v >= KAVANOZ && v <= MISIR && v !== 50 && v !== 51 && v !== 60);
+export const yeniEngelMi = (e) => str(e) && (dvMi(e) || kdMi(e) || krMi(e) || e.startsWith('kz') || e.startsWith('by') || e === 'ayA' || e === 'ayB' || e === 'lav' || e === 'tas' || e === 'hy1' || hy0Mi(e) || e === 'can' || e === 'sly' || e === 'sn' || e === 'vg' || e === 'su' || e === 'pmp' || e === 'bs' || e === 'krn' || e === 'ayi' || e.startsWith('tr') || e.startsWith('mk') || e.startsWith('pt') || e === 'ag' || e === 'kos' || e === 'org' || e === 'bry' || e === 'brd' || e === 'ejd' || e.startsWith('fd') || e.startsWith('fr') || e.startsWith('hk') || e.startsWith('cf') || e === 'fsk' || e === 'lbt' || e === 'top' || e === 'blk' || e === 'ab' || e === 'spk' || e.startsWith('yl') || e.startsWith('kb') || e.startsWith('mt') || e.startsWith('el') || e.startsWith('pz') || e === 'bil' || e === 'tvk' || e === 'kpk' || e.startsWith('rk') || e.startsWith('zn') || e.startsWith('kl') || e.startsWith('ssk') || e.startsWith('ms') || e.startsWith('dd') || e.startsWith('rb') || e === 'ym' || e === 'ip' || e.startsWith('sb') || e.startsWith('yp') || e.startsWith('mm'));
+export const yeniTurMi = (v) => (v >= DEV && v <= HAYALET) || (v >= KAVANOZ && v <= MUM && v !== 50 && v !== 51 && v !== 60);

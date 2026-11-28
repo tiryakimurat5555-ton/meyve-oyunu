@@ -5,8 +5,8 @@ import { Image, Text, View } from 'react-native';
 
 const TAM2 = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
 // mantik.js ile aynı sayılar
-export const YENI_TUR = { DEV: 35, CAN: 36, SALYANGOZ: 37, KAZAN: 38, VAGON: 39, BOYA: 41, AYNA_T: 42, SINCAP: 43, FINDIK: 44, HAYALET: 45, KAVANOZ: 46, KAPALI: 47, BASINC: 48, POMPA: 49, TIRTIL: 52, MIKNATIS: 53, KARINCA: 54, KOMUR: 55, PARATONER: 56, AYI: 57, ORUMCEK: 58, BORU: 59, FIDAN: 61, FIRILDAK: 62, EJDERHA: 63, KART: 64, HAYVAN: 65, FISEK: 66, LABUT: 67, TOP: 68, YILAN: 69, KARADELIK: 70, MATRUSKA: 71, AMPUL: 72, SAPKA: 73, PRIZMA: 74, BILARDO: 75, RKAPI: 76, CAMUR: 77, TAVUK: 78, KILIT: 79, SAKSAGAN: 80, MISIR: 81 };
-export const yeniParcaMi = (v) => (v >= 35 && v <= 49) || (v >= 52 && v <= 59) || (v >= 61 && v <= 81);
+export const YENI_TUR = { DEV: 35, CAN: 36, SALYANGOZ: 37, KAZAN: 38, VAGON: 39, BOYA: 41, AYNA_T: 42, SINCAP: 43, FINDIK: 44, HAYALET: 45, KAVANOZ: 46, KAPALI: 47, BASINC: 48, POMPA: 49, TIRTIL: 52, MIKNATIS: 53, KARINCA: 54, KOMUR: 55, PARATONER: 56, AYI: 57, ORUMCEK: 58, BORU: 59, FIDAN: 61, FIRILDAK: 62, EJDERHA: 63, KART: 64, HAYVAN: 65, FISEK: 66, LABUT: 67, TOP: 68, YILAN: 69, KARADELIK: 70, MATRUSKA: 71, AMPUL: 72, SAPKA: 73, PRIZMA: 74, BILARDO: 75, RKAPI: 76, CAMUR: 77, TAVUK: 78, KILIT: 79, SAKSAGAN: 80, MISIR: 81, DONDURMA: 82, ROBOT: 83, YUMAK: 84, SAATBOMBA: 85, YAPBOZ: 86, MUM: 87 };
+export const yeniParcaMi = (v) => (v >= 35 && v <= 49) || (v >= 52 && v <= 59) || (v >= 61 && v <= 87);
 const KART_E = ['⭐', '❤️', '🌙', '☀️', '🌸', '🍀'];
 const HAYVAN_E = ['🦔', '🐒', '🦊', '🐰', '🐴', '🐻'];
 export const RENK = ['#e8323c', '#f5c400', '#8b3fc8', '#ff8a1f', '#5cbf2a', '#2d3f9e'];
@@ -86,6 +86,46 @@ export function YeniParca({ p, H }) {
       </View>
     );
   }
+  if (p.tur === T.DONDURMA) {
+    const d = e.slice(2);
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'flex-end' }}>
+        {d.split('').reverse().map((x, i) => (
+          <View key={i} style={{ position: 'absolute', bottom: H * (0.34 + i * 0.17), width: H * 0.44, height: H * 0.3, borderRadius: H, backgroundColor: RENK[Number(x)], borderWidth: 1.5, borderColor: '#fff' }} />
+        ))}
+        <View style={{ width: 0, height: 0, borderLeftWidth: H * 0.2, borderRightWidth: H * 0.2, borderTopWidth: H * 0.38, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: '#d8a05a', marginBottom: H * 0.02 }} />
+      </View>
+    );
+  }
+  if (p.tur === T.ROBOT) {
+    const y = Number(e.slice(2)) || 0;
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <Emoji H={H} e="🤖" zemin="#dde6ee" kenar="#5a6a7a" />
+        <Text style={{ position: 'absolute', right: 0, bottom: -2, fontWeight: '900', fontSize: H * 0.3, color: '#2a6ad8' }}>{['↑', '→', '↓', '←'][y]}</Text>
+      </View>
+    );
+  }
+  if (p.tur === T.YUMAK) return <Emoji H={H} e="🧶" zemin="#fde4f0" kenar="#c84a8a" />;
+  if (p.tur === T.SAATBOMBA) {
+    const n = Number(e.slice(2)) || 0;
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <Emoji H={H} e="💣" zemin={n <= 2 ? '#ffd0c8' : '#e8e8ee'} kenar={n <= 2 ? '#e0402a' : '#3a3a4a'} />
+        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.28, color: n <= 2 ? '#e0402a' : '#222', textShadowColor: '#fff', textShadowRadius: 3 }}>{n}</Text>
+      </View>
+    );
+  }
+  if (p.tur === T.YAPBOZ) {
+    const h = Number(e.slice(2)) || 0;
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <Emoji H={H} e="🧩" boy={0.56} />
+        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.26, color: '#2a8a4a', textShadowColor: '#fff', textShadowRadius: 3 }}>{h + 1}</Text>
+      </View>
+    );
+  }
+  if (p.tur === T.MUM) return <Emoji H={H} e={e === 'mm1' ? '🕯️' : '🕯'} zemin={e === 'mm1' ? '#fff0a0' : '#5a5a6a'} kenar={e === 'mm1' ? '#e0a030' : '#2a2a3a'} />;
   if (p.tur === T.BILARDO)
     return (
       <View style={{ width: H * 0.8, height: H * 0.8, borderRadius: H, backgroundColor: '#1a1a1a', borderWidth: 2, borderColor: '#000', alignItems: 'center', justifyContent: 'center' }}>
@@ -245,6 +285,13 @@ export function YeniParca({ p, H }) {
 // Meyvenin üstündeki yeni örtüler: kristal, kurdele, lav, taş, görünür hayalet
 export function EkKatman({ p, H }) {
   const e = p.ek || '';
+  if (e === 'ip')
+    return (
+      <View pointerEvents="none" style={{ ...TAM2, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ position: 'absolute', width: H * 0.95, height: 4, backgroundColor: '#d84a8a', transform: [{ rotate: '35deg' }] }} />
+        <View style={{ position: 'absolute', width: H * 0.95, height: 4, backgroundColor: '#d84a8a', transform: [{ rotate: '-35deg' }] }} />
+      </View>
+    );
   if (e === 'kpk')
     return (
       <View pointerEvents="none" style={{ ...TAM2 }}>
@@ -563,6 +610,15 @@ export function DevreKablo({ devreler, H, var: varMi }) {
   return <>{l}</>;
 }
 
+export function YapbozHedef({ sutunlar, H }) {
+  return (
+    <>
+      {sutunlar.map((c, i) => (
+        <Text key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.62, top: 7 * H + H * 0.6, fontSize: H * 0.3 }}>🧩</Text>
+      ))}
+    </>
+  );
+}
 export function BatakZemin({ H, r, c }) {
   const b = H - 3;
   return <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.24, backgroundColor: 'rgba(80,110,50,0.55)', borderWidth: 2, borderColor: '#4a6a2a' }} />;
@@ -629,3 +685,10 @@ export const ZincirIkon = ik('⛓️');
 export const SaksaganIkon = ik('🐦‍⬛');
 export const MisirIkon = ik('🌽');
 export const KelimeIkon = ik('🔤');
+export const DondurmaIkon = ik('🍦');
+export const OkIkon = ik('➡️');
+export const YumakIkon = ik('🧶');
+export const SaatBombaIkon = ik('💣');
+export const YapbozIkon = ik('🧩');
+export const GoktasiIkon = ik('☄️');
+export const MumIkon = ik('🕯️');
