@@ -3,6 +3,19 @@
 Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism Orchard" (26 Kasım, Murat). Paket adı com.murat5561.prismorchard (Android + iOS; imza com.murat5561 kalsın, Murat). Expo slug meyve-oyunu kalır
 (adaylar: Prism Orchard, Glimmer Grove, Glintberry; "Crystal …" adları dolu).
 
+## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
+1. SEVİYELER: yeni bölümler eklenmeye devam (şu an 110 bölüm, 1100 seviye). Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
+   (öneri: 8 yeni mekanikte 2 karışık), harita yenilemesi (10 bölümlük diyarlar, yalnız yakın bölümler çizilir, VO bölüm başlıkları,
+   "Diyar seç", kilitli bölümler tek öğe; HaritaEkrani.js şu an 1100 taşı tek ScrollView'da çiziyor). 501-1100 telefonda denenmedi.
+2. PNG VE SESLER (seviyeler bittikten sonra): bütün PNG'ler Higgsfield ile topluca (PNG PLANI aşağıda: ~90-100 taş + 20-30 ortak arka plan,
+   1000 kredi içinde), bütün eksik sesler ElevenLabs ile topluca (31. bölümden beri yeni mekaniklere ses üretilmedi, var olanlar kullanılıyor).
+3. REKLAM VE GİRİŞ (en son): ödüllü reklam (AdMob; Galaktik'teki gibi ödülü sunucu verir: +5 hamle, can vb.), sunucu (aynı Cloudflare
+   hesabında ayrı Worker), Apple ve Google ile giriş + bulut kaydı. Anahtarlar: Apple ASC anahtarı 2J7JQ64YXC (takım düzeyi) Apple ile girişi
+   açıp profilleri kurmakta kullanılır; hesap silme için Sign in with Apple anahtarı muhtemelen Galaktik'le aynı gruptan paylaşılır (kurarken
+   denetle). Google giriş kimlikleri pakete özel: AYRI Google Cloud projesinde yeni Android/iOS istemci kimliği (onay ekranında "Prism Orchard"
+   yazsın), Murat konsolda oluşturur, adım adım bağlantılarla anlat. ANAHTARLAR YALNIZ ÖZEL Deneme DEPOSUNDA, bu açık depoya ASLA girmez.
+   Mağaza formları (Veri güvenliği, gizlilik politikası, Uygulama erişimi, IARC reklam) o zaman güncellenir.
+
 ## Kararlar (Murat'ın)
 - React Native / Expo; Expo Go'da denenir. Ağırlıklı olarak GÖRENLERE hitap eder; ama tam erişilebilir olacak (VoiceOver).
 - Tema: meyve bahçesi, yüzlü sevimli meyveler. Hedef tarz: "kristal meyveler" (cam gibi parlak) + şıkır şıkır cam/çan sesleri.
