@@ -7,7 +7,8 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
 1. SEVİYELER: yeni bölümler eklenmeye devam (şu an 110 bölüm, 1100 seviye). Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
    (öneri: 8 yeni mekanikte 2 karışık), harita yenilemesi (10 bölümlük diyarlar, yalnız yakın bölümler çizilir, VO bölüm başlıkları,
    "Diyar seç", kilitli bölümler tek öğe; HaritaEkrani.js şu an 1100 taşı tek ScrollView'da çiziyor). 501-1100 telefonda denenmedi.
-2. PNG VE SESLER (seviyeler bittikten sonra): bütün PNG'ler Higgsfield ile topluca (PNG PLANI aşağıda: ~90-100 taş + 20-30 ortak arka plan,
+2. PNG VE SESLER (seviyeler bittikten sonra): bütün PNG'ler ELEVENLABS ile (2 Aralık 2026, Murat: model bytedance-seedream-5.5, şeffaf zemin;
+   taş başına ~98 kredi; Creator planı aylık ~196 bin kredi, ~12'sinde yenilenir; sesler de aynı krediden; Higgsfield yedek) topluca (PNG PLANI aşağıda: ~90-100 taş + 20-30 ortak arka plan,
    1000 kredi içinde), bütün eksik sesler ElevenLabs ile topluca (31. bölümden beri yeni mekaniklere ses üretilmedi, var olanlar kullanılıyor).
 3. REKLAM VE GİRİŞ (en son): ödüllü reklam (AdMob; Galaktik'teki gibi ödülü sunucu verir: +5 hamle, can vb.), sunucu (aynı Cloudflare
    hesabında ayrı Worker), Apple ve Google ile giriş + bulut kaydı. Anahtarlar: Apple ASC anahtarı 2J7JQ64YXC (takım düzeyi) Apple ile girişi
