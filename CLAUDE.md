@@ -17,7 +17,7 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
    yazsın), Murat konsolda oluşturur, adım adım bağlantılarla anlat. ANAHTARLAR YALNIZ ÖZEL Deneme DEPOSUNDA, bu açık depoya ASLA girmez.
    Mağaza formları (Veri güvenliği, gizlilik politikası, Uygulama erişimi, IARC reklam) o zaman güncellenir.
 
-## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar)
+## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ yapıldı)
 - Yayında 110 bölüm / 1100 seviye. Son seviye işi: 101-110. bölümler (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
   ÇİFT BÖLÜMLERİ: 111. bölümden itibaren her bölüm iki eski mekaniği birleştirir ("Yılan + Bataklık" gibi). ~100 mekanikten uyumlu 1.000-2.000 çift →
@@ -25,7 +25,21 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   (1) HARİTA: 10 bölümlük diyarlar, yalnız yakın bölümler çizilir, VO bölüm başlıkları, "Diyar seç", kilitli bölümler tek öğe (zorunlu);
   (2) ÇİFT ÜRETİCİSİ: iki mekanikten 10 seviye kuran, uymayan çiftleri eleyen, botla ayarlayan tek üretici (/tmp/sv betikleri oturumluktu, yeniden yazılacak);
   (3) TOHUM SİSTEMİ: seviyeler dosyada değil telefonda tohumdan kurulur (20.000 seviye seviyeler.js'te 6 MB'ı geçerdi; şu an 1100 seviye 316 KB);
-  (4) 111'den itibaren çift bölümleri, kolay çiftler önce. İlk iş: Murat'a bu sırayı sor, "başla" deyince haritayla başla.
+  (4) 111'den itibaren çift bölümleri, kolay çiftler önce.
+  15 Aralık 2026 Murat "2. yi yap": (2) ÇİFT ÜRETİCİSİ YAPILDI (haritadan önce, Murat'ın seçimi). Sırada: (1) harita, (3) tohum, (4) çift bölümleri — Murat seçer.
+  ÇİFT ÜRETİCİSİ: oyun/cift.js (saf, telefonda da çalışır) + araclar/cift-uretici.mjs + araclar/bot.mjs (bot döngüsü ve seviyeDenetle; seviye-testi de bunu kullanır,
+  çıktısı birebir aynı kaldı). MEKANİK = bir özelliği ('d:'düzen harfi, 'a:'alan, 'h:'hedef) ilk getiren bölüm; kimliği bölüm no (98 mekanik, 16'sı yardımcı: kendi hedefi yok).
+  + bölümün 10'da 9 seviyesindeki eski özellikler (57 karınca → buz, 93 renkli kapı → X). Yalnız eski hedefe yeni harf getiren bölüm sahibine katılır (3: 'K' → 2).
+  Çift seviyesi = A'nın bölümünden bir bağışçı seviye + B'nin bölümünden bir bağışçı seviye; her birinden yalnız kendi mekaniği kalır (ayikla), DOLGU (buz/kasa/kar
+  'bkKsS') iki mekaniğin kaplamadığı karelere konur (zorluğu çoğu bölümde dolgu veriyordu; dolgusuz hep 8 hamlede %99'du). Hücre/satır/sütun çakışması, UYUMSUZ listesi
+  (uzay+kapı/balon/su/şelale/yapboz, gündüz-gece+karanlık, delik+bant/ray/yol) ve seviyeDenetle eler. Hedef: iki mekaniğin hedefleri + düzenden yeniden sayılanlar.
+  TARİF (seviye başına): { a, b, hamle, yildiz, tur, oran } → C.ciftSeviyesi(tarif, SEVIYELER, katalog) seviyeyi kurar (3. adım tohum sistemi bunu kullanacak; 20.000 seviye birkaç yüz KB).
+  Bot ayarı: ortak tohumla ikili arama → HEDEF_ORAN eğrisi [.92 .88 .84 .80 .90 .80 .76 .72 .86 .70] tutan en az hamle (8-60), 80 oyunla doğrulama (≥ hedef-0,06, hiçbiri <%65);
+  en az hamlede bile çok kolay birleşim yedekte tutulur. Komutlar: `bun araclar/cift-uretici.mjs tara` (katalog.json: 4718 çift yapıca uygun, 35 elendi; BOT=1 ARALIK=a-b
+  kısa bot taraması), `uret A B` (→ araclar/cift/tarifler/A-B.json; uymazsa araclar/cift/uymayan.json), `dene A B` (tarifleri yeniden kurup doğrular).
+  Örnek tarifler: 23-81 Kurbağa+Yılan (8-31 hamle, %69-95), 5-25 Tohum+Uzay (17-47, %69-98; 6 dk sürdü: inen parça botu iki hamle ileri bakıyor), 21-104 Bal+Robot (12-52, %73-96).
+  Çift başı 1-6 dk: 1000+ çift için üretim GitHub Actions'ta parça parça (açık depo, ücretsiz) yapılabilir. ÇİFT SEVİYELERİ OYUN EKRANINDA (Oyun.js) HİÇ DENENMEDİ:
+  4. adımda web-deneme ile her çiftin bir seviyesini aç, sahne/tanıtım/bölüm adı ("Kurbağa Gölü + Yılan Bahçesi") ekle.
 - TEST KULLANICISI: Play kapalı testi galaktik-imparatorluk@googlegroups.com grubuna açık. Murat'ın gözlemi (Galaktik'te): test bağlantısında
   "Test kullanıcısı ol" diyen herkes (iPhone'dan da, indirmeden de) Play sayacına sayılır. Önerildi (onay yok): grup e-postası + Galaktik oyuncularına
   oyun içi duyuru (Deneme panel köprüsü, yalnız Murat isterse). Grup üye listesini göremiyorum (Gmail'de gruptan e-posta yok); Murat:

@@ -1,0 +1,243 @@
+// ÇİFT ÜRETİCİSİ: iki eski mekanikten 10 seviyelik bir çift bölümü kurar, uymayan çiftleri eler, zorluğu botla ayarlar.
+// Seviyeler oyun/cift.js ile iki "bağışçı" seviyeden birleştirilir (A'nın bölümünden bir seviye + B'nin bölümünden bir seviye,
+// her birinden yalnız kendi mekaniği kalır). Sonuç küçük tariflerdir: { a, b, hamle, yildiz, tur } — oyun bunlardan seviyeyi kurar.
+//
+// Kullanım:
+//   bun araclar/cift-uretici.mjs tara                 Bütün çiftleri yapıca tarar → araclar/cift/katalog.json
+//   BOT=1 bun araclar/cift-uretici.mjs tara           Yapıca uyanları botla da kısaca dener (uzun sürer; ARALIK=0-500 ile parça parça)
+//   bun araclar/cift-uretici.mjs uret 23 81           Kurbağa Gölü + Yılan Bahçesi: 10 seviye → araclar/cift/tarifler/23-81.json
+//   bun araclar/cift-uretici.mjs dene 23 81           Kaydedilmiş tarifleri yeniden kurar ve botla doğrular
+// Ayarlar: DENEME (ayar oyun sayısı, 40), SON_DENEME (doğrulama, 80), TOHUM.
+import fs from 'node:fs';
+import path from 'node:path';
+import * as M from '../oyun/mantik.js';
+import { SEVIYELER } from '../oyun/seviyeler.js';
+import { BOLUMLER } from '../oyun/bolumler.js';
+import * as C from '../oyun/cift.js';
+import { botOyna, seviyeDenetle, tohumAyarla, yildizEsikleri } from './bot.mjs';
+
+const KLASOR = path.join(path.dirname(new URL(import.meta.url).pathname), 'cift');
+const DENEME = Number(process.env.DENEME || 40);
+const SON_DENEME = Number(process.env.SON_DENEME || 80);
+const TOHUM = Number(process.env.TOHUM || 7);
+const EN_AZ_HAMLE = 8;
+const EN_COK_HAMLE = 60;
+const GECME_ALT = 0.65; // hiçbir seviye bunun altında olmaz
+// Bölüm içi zorluk eğrisi (Murat'ın ilkesi: zorluk yavaş artar, arada kolay seviyeler): seviye başına botun en az geçme oranı
+const HEDEF_ORAN = [0.92, 0.88, 0.84, 0.8, 0.9, 0.8, 0.76, 0.72, 0.86, 0.7];
+
+const katalog = C.mekanikKatalogu(SEVIYELER, BOLUMLER);
+const mekanikler = Object.values(katalog);
+
+// Bir seviyeyi aynı rastgele diziyle (ortak tohum: hamle sayıları adil karşılaştırılsın) oynatır
+function oran(sv, deneme) {
+  M.turSayisiAyarla(sv.tur);
+  tohumAyarla(TOHUM);
+  const s = botOyna(sv, deneme);
+  return { oran: s.gecen / deneme, puanlar: s.puanlar };
+}
+
+// Hamle sayısını ayarlar: hedef oranı tutturan en az hamle. Dönüş: { hamle, oran, yildiz } ya da { neden }
+function ayarla(sv, hedefOran) {
+  const dene = (h, d = DENEME) => oran({ ...sv, hamle: h }, d).oran;
+  if (dene(EN_COK_HAMLE, 20) < GECME_ALT) return { neden: `bot ${EN_COK_HAMLE} hamlede bile geçemiyor` };
+  let alt = EN_AZ_HAMLE;
+  let ust = EN_COK_HAMLE;
+  while (alt < ust) {
+    const orta = Math.floor((alt + ust) / 2);
+    if (dene(orta) >= hedefOran) ust = orta;
+    else alt = orta + 1;
+  }
+  // Doğrulama: daha çok oyunla; tutmazsa hamle artırılır
+  let hamle = alt;
+  for (let i = 0; i < 6; i++) {
+    const s = oran({ ...sv, hamle }, SON_DENEME);
+    if (s.oran >= Math.max(GECME_ALT, hedefOran - 0.06)) return { hamle, oran: s.oran, yildiz: yildizEsikleri(s.puanlar) };
+    hamle += 2;
+    if (hamle > EN_COK_HAMLE) break;
+  }
+  return { neden: 'doğrulamada oran tutmadı' };
+}
+
+// Tek birleşimi kurar ve denetler
+function kur(a, b, ma, mb) {
+  const r = C.birlestir(C.ayikla(SEVIYELER[a - 1], ma), C.ayikla(SEVIYELER[b - 1], mb));
+  if (!r.seviye) return r;
+  const sv = { no: 0, ...r.seviye };
+  try {
+    const h = seviyeDenetle(sv);
+    if (h.length) return { neden: h[0] };
+  } catch (e) {
+    return { neden: 'kurulamadı: ' + e.message };
+  }
+  return { seviye: sv };
+}
+
+function ciftUret(na, nb) {
+  const ma = katalog[na];
+  const mb = katalog[nb];
+  if (!ma || !mb) throw new Error(`Mekanik yok: ${!ma ? na : nb}. Mekanikler: ${mekanikler.map((m) => m.no).join(' ')}`);
+  const u = C.mekanikUyumsuzlugu(ma, mb);
+  if (u) return { uygun: false, neden: u };
+  const A = ma.bagiscilar;
+  const B = mb.bagiscilar;
+  const kullanilan = new Set();
+  const sayi = {};
+  const seviyeler = [];
+  const elenen = [];
+  for (let k = 0; k < 10; k++) {
+    // k. seviye için bağışçılar: iki bölümde de aşağı yukarı aynı sıradakiler (erken seviyeler kolay)
+    const pa = (k * (A.length - 1)) / 9;
+    const pb = (k * (B.length - 1)) / 9;
+    const adaylar = [];
+    for (let i = 0; i < A.length; i++) for (let j = 0; j < B.length; j++) adaylar.push({ a: A[i], b: B[j], uzak: Math.abs(i - pa) + Math.abs(j - pb) });
+    adaylar.sort((x, y) => x.uzak - y.uzak);
+    let bulundu = null;
+    let yedek = null; // en az hamlede bile çok kolay çıkan birleşim: daha iyisi bulunmazsa kullanılır
+    let denenen = 0;
+    for (const x of adaylar) {
+      const anahtar = x.a + '-' + x.b;
+      if (kullanilan.has(anahtar) || (sayi[x.a] || 0) >= 2 || (sayi[x.b] || 0) >= 2) continue;
+      if (++denenen > 8) break;
+      const r = kur(x.a, x.b, ma, mb);
+      if (!r.seviye) {
+        elenen.push(`${anahtar}: ${r.neden}`);
+        continue;
+      }
+      let s;
+      try {
+        s = ayarla(r.seviye, HEDEF_ORAN[k]);
+      } catch (e) {
+        s = { neden: 'oyun hatası: ' + e.message };
+      }
+      if (!s.hamle) {
+        elenen.push(`${anahtar}: ${s.neden}`);
+        continue;
+      }
+      const aday = { a: x.a, b: x.b, hamle: s.hamle, yildiz: s.yildiz, tur: r.seviye.tur, oran: Math.round(s.oran * 100), hedef: r.seviye.hedef };
+      if (s.hamle === EN_AZ_HAMLE && s.oran > HEDEF_ORAN[k] + 0.06) {
+        yedek = yedek || aday;
+        elenen.push(`${anahtar}: çok kolay (${EN_AZ_HAMLE} hamlede %${aday.oran})`);
+        continue;
+      }
+      bulundu = aday;
+      break;
+    }
+    bulundu = bulundu || yedek;
+    if (bulundu) {
+      kullanilan.add(bulundu.a + '-' + bulundu.b);
+      sayi[bulundu.a] = (sayi[bulundu.a] || 0) + 1;
+      sayi[bulundu.b] = (sayi[bulundu.b] || 0) + 1;
+    }
+    if (!bulundu) return { uygun: false, neden: `${k + 1}. seviye kurulamadı`, seviyeler, elenen };
+    seviyeler.push(bulundu);
+    console.log(`  ${k + 1}. seviye: ${bulundu.a} + ${bulundu.b}, ${bulundu.hamle} hamle, bot %${bulundu.oran}, yıldız ${bulundu.yildiz.join('/')}, hedef ${JSON.stringify(bulundu.hedef)}`);
+  }
+  const ortHamle = seviyeler.reduce((t, s) => t + s.hamle, 0) / 10;
+  return { uygun: true, cift: [na, nb], ad: `${ma.ad} + ${mb.ad}`, ortHamle, seviyeler, elenen };
+}
+
+function tara() {
+  const sonuc = { mekanikler: {}, uygun: [], uygunsuz: [] };
+  for (const m of mekanikler) sonuc.mekanikler[m.no] = { ad: m.ad, ozellik: [...m.ozellik], bagisci: m.bagiscilar.length, yardimci: ![...m.ozellik].some((f) => f.startsWith('h:')) };
+  const aralik = process.env.ARALIK ? process.env.ARALIK.split('-').map(Number) : [0, Infinity];
+  let sira = 0;
+  for (let i = 0; i < mekanikler.length; i++)
+    for (let j = i + 1; j < mekanikler.length; j++) {
+      const ma = mekanikler[i];
+      const mb = mekanikler[j];
+      const u = C.mekanikUyumsuzlugu(ma, mb);
+      if (u) {
+        sonuc.uygunsuz.push([ma.no, mb.no, u]);
+        continue;
+      }
+      let say = 0;
+      let ilkSv = null;
+      let neden = '';
+      for (const a of ma.bagiscilar)
+        for (const b of mb.bagiscilar) {
+          const r = kur(a, b, ma, mb);
+          if (r.seviye) {
+            say++;
+            ilkSv = ilkSv || r.seviye;
+          } else neden = neden || r.neden;
+        }
+      if (say < 10) {
+        sonuc.uygunsuz.push([ma.no, mb.no, `yalnız ${say} birleşim (${neden})`]);
+        continue;
+      }
+      if (process.env.BOT) {
+        sira++;
+        if (sira < aralik[0] || sira > aralik[1]) continue;
+        // Kısa bot denemesi: bol hamleyle bile geçilemiyorsa çift uymuyor
+        let o;
+        try {
+          o = oran({ ...ilkSv, hamle: 40 }, 12).oran;
+        } catch (e) {
+          sonuc.uygunsuz.push([ma.no, mb.no, 'oyun hatası: ' + e.message]);
+          continue;
+        }
+        if (o < 0.5) {
+          sonuc.uygunsuz.push([ma.no, mb.no, `bot 40 hamlede %${Math.round(o * 100)}`]);
+          continue;
+        }
+        sonuc.uygun.push([ma.no, mb.no, say, Math.round(o * 100)]);
+      } else sonuc.uygun.push([ma.no, mb.no, say]);
+    }
+  fs.mkdirSync(KLASOR, { recursive: true });
+  const dosya = path.join(KLASOR, process.env.BOT ? `katalog-bot-${aralik.join('-')}.json` : 'katalog.json');
+  fs.writeFileSync(dosya, JSON.stringify(sonuc, null, 1) + '\n');
+  const yardimci = Object.values(sonuc.mekanikler).filter((m) => m.yardimci).length;
+  console.log(`${mekanikler.length} mekanik (${yardimci} yardımcı: kendi hedefi yok). ${sonuc.uygun.length} çift uygun, ${sonuc.uygunsuz.length} çift elendi → ${path.relative(process.cwd(), dosya)}`);
+  const neden = {};
+  for (const [, , n] of sonuc.uygunsuz) {
+    const k = n.replace(/\(.*\)/, '').replace(/\d+/g, 'N').trim();
+    neden[k] = (neden[k] || 0) + 1;
+  }
+  for (const [k, n] of Object.entries(neden).sort((a, b) => b[1] - a[1])) console.log(`  ${n} × ${k}`);
+}
+
+function dene(na, nb) {
+  const dosya = path.join(KLASOR, 'tarifler', `${na}-${nb}.json`);
+  const t = JSON.parse(fs.readFileSync(dosya, 'utf8'));
+  let hata = 0;
+  t.seviyeler.forEach((x, i) => {
+    const sv = C.ciftSeviyesi({ no: 2000 + i, ...x }, SEVIYELER, katalog);
+    const h = seviyeDenetle(sv);
+    if (h.length) {
+      hata++;
+      console.log(`  HATA ${i + 1}. seviye: ${h.join('; ')}`);
+    }
+    const o = oran(sv, SON_DENEME);
+    console.log(`  ${i + 1}. seviye: ${x.hamle} hamle, bot %${Math.round(o.oran * 100)} (kayıtlı %${x.oran})`);
+    if (o.oran < GECME_ALT) hata++;
+  });
+  console.log(hata ? `${hata} SORUN` : 'ÇİFT TARİFLERİ SAĞLAM');
+}
+
+const [komut, x, y] = process.argv.slice(2);
+if (komut === 'tara') tara();
+else if (komut === 'uret' && x && y) {
+  const [na, nb] = [Number(x), Number(y)].sort((p, q) => p - q);
+  console.log(`Çift: ${katalog[na]?.ad} + ${katalog[nb]?.ad}`);
+  const bas = Date.now();
+  const s = ciftUret(na, nb);
+  console.log(s.uygun ? `UYGUN: ortalama ${s.ortHamle.toFixed(1)} hamle` : `UYMUYOR: ${s.neden}`);
+  if (s.elenen && s.elenen.length) console.log(`  elenen birleşimler: ${s.elenen.length} (${s.elenen.slice(0, 3).join(' | ')})`);
+  fs.mkdirSync(path.join(KLASOR, 'tarifler'), { recursive: true });
+  if (s.uygun) {
+    const { elenen, ...kayit } = s;
+    kayit.seviyeler = kayit.seviyeler.map(({ hedef, ...r }) => r);
+    fs.writeFileSync(path.join(KLASOR, 'tarifler', `${na}-${nb}.json`), JSON.stringify(kayit) + '\n');
+  } else {
+    const red = path.join(KLASOR, 'uymayan.json');
+    const l = fs.existsSync(red) ? JSON.parse(fs.readFileSync(red, 'utf8')) : {};
+    l[`${na}-${nb}`] = s.neden;
+    fs.writeFileSync(red, JSON.stringify(l, null, 1) + '\n');
+  }
+  console.log(`Süre ${Math.round((Date.now() - bas) / 1000)} sn`);
+} else if (komut === 'dene' && x && y) {
+  const [na, nb] = [Number(x), Number(y)].sort((p, q) => p - q);
+  dene(na, nb);
+} else console.log('Kullanım: tara | uret A B | dene A B (A, B mekanik = bölüm numarası)');
+M.seviyeKur(null);
