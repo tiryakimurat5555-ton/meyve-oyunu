@@ -17,6 +17,20 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
    yazsın), Murat konsolda oluşturur, adım adım bağlantılarla anlat. ANAHTARLAR YALNIZ ÖZEL Deneme DEPOSUNDA, bu açık depoya ASLA girmez.
    Mağaza formları (Veri güvenliği, gizlilik politikası, Uygulama erişimi, IARC reklam) o zaman güncellenir.
 
+## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar)
+- Yayında 110 bölüm / 1100 seviye. Son seviye işi: 101-110. bölümler (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
+- MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
+  ÇİFT BÖLÜMLERİ: 111. bölümden itibaren her bölüm iki eski mekaniği birleştirir ("Yılan + Bataklık" gibi). ~100 mekanikten uyumlu 1.000-2.000 çift →
+  10.000-20.000 seviye (Candy Crush ölçeği). Arada yeni mekanikli bölümler sürer; 10'un katları şenlik (karışık) kalır. Önerilen sıra:
+  (1) HARİTA: 10 bölümlük diyarlar, yalnız yakın bölümler çizilir, VO bölüm başlıkları, "Diyar seç", kilitli bölümler tek öğe (zorunlu);
+  (2) ÇİFT ÜRETİCİSİ: iki mekanikten 10 seviye kuran, uymayan çiftleri eleyen, botla ayarlayan tek üretici (/tmp/sv betikleri oturumluktu, yeniden yazılacak);
+  (3) TOHUM SİSTEMİ: seviyeler dosyada değil telefonda tohumdan kurulur (20.000 seviye seviyeler.js'te 6 MB'ı geçerdi; şu an 1100 seviye 316 KB);
+  (4) 111'den itibaren çift bölümleri, kolay çiftler önce. İlk iş: Murat'a bu sırayı sor, "başla" deyince haritayla başla.
+- TEST KULLANICISI: Play kapalı testi galaktik-imparatorluk@googlegroups.com grubuna açık. Murat'ın gözlemi (Galaktik'te): test bağlantısında
+  "Test kullanıcısı ol" diyen herkes (iPhone'dan da, indirmeden de) Play sayacına sayılır. Önerildi (onay yok): grup e-postası + Galaktik oyuncularına
+  oyun içi duyuru (Deneme panel köprüsü, yalnız Murat isterse). Grup üye listesini göremiyorum (Gmail'de gruptan e-posta yok); Murat:
+  https://groups.google.com/g/galaktik-imparatorluk/members . Katılım: https://play.google.com/apps/testing/com.murat5561.prismorchard
+
 ## Kararlar (Murat'ın)
 - React Native / Expo; Expo Go'da denenir. Ağırlıklı olarak GÖRENLERE hitap eder; ama tam erişilebilir olacak (VoiceOver).
 - Tema: meyve bahçesi, yüzlü sevimli meyveler. Hedef tarz: "kristal meyveler" (cam gibi parlak) + şıkır şıkır cam/çan sesleri.
