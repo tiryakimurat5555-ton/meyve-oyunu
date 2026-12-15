@@ -9,7 +9,7 @@ efekt, renk). Ekran okuyucuyla da tam oynanabilir olmalı, ama VoiceOver kolayl�
 sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). Örnek: haritada kilitli bölümler taşlarıyla tam çizilir, VO'da tek öğe.
 
 ## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
-1. SEVİYELER: yeni bölümler eklenmeye devam (şu an 210 bölüm, 2100 seviye; 111-210 çift/şenlik). Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
+1. SEVİYELER: yeni bölümler eklenmeye devam (şu an 310 bölüm, 3100 seviye; 111-310 çift/şenlik). Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
    (öneri: 8 yeni mekanikte 2 karışık); harita diyarlara bölündü (15 Aralık). 501-1100 telefonda denenmedi.
 2. PNG VE SESLER (seviyeler bittikten sonra): bütün PNG'ler ELEVENLABS ile (2 Aralık 2026, Murat: model bytedance-seedream-5.5, şeffaf zemin;
    taş başına ~98 kredi; Creator planı aylık ~196 bin kredi, ~12'sinde yenilenir; sesler de aynı krediden; Higgsfield yedek) topluca (PNG PLANI aşağıda: ~90-100 taş + 20-30 ortak arka plan,
@@ -22,7 +22,7 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
    Mağaza formları (Veri güvenliği, gizlilik politikası, Uygulama erişimi, IARC reklam) o zaman güncellenir.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
-- Yayında 210 bölüm / 2100 seviye (111-210 çift/şenlik bölümleri, 15 Aralık). Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
+- Yayında 310 bölüm / 3100 seviye (111-310 çift/şenlik bölümleri, 15 Aralık). Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
   ÇİFT BÖLÜMLERİ: 111. bölümden itibaren her bölüm iki eski mekaniği birleştirir ("Yılan + Bataklık" gibi). ~100 mekanikten uyumlu 1.000-2.000 çift →
   10.000-20.000 seviye (Candy Crush ölçeği). Arada yeni mekanikli bölümler sürer; 10'un katları şenlik (karışık) kalır. Önerilen sıra:
@@ -41,7 +41,11 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
   seviye.tanitim || TANITIM[seviye.yeni]. Çift seviyesine sv.bolumAd da konur.
   DENEME: kaynak-testi (1000 seviye kur+denetle+bot 8 oyun: ort %86, hata yok; AYRINTI=1 bölüm bölüm), cift-dene OYUN=1 BOLUMLER=111,120,… (20 bölümün 1. seviyesi oyun
   ekranında açıldı, tanıtım kartı göründü, bot hepsini bitirdi, sayfa hatası yok), harita acik=1195: 12. diyar 10 bölüm adıyla, Diyar seç 21 diyar. TELEFONDA DENENMEDİ.
-  Sonraki parti: `bolumle 100` (211-310); arada yeni mekanikli elle bölüm eklenecekse önce ona yer aç (seviyeKaynagi elle bölümleri araya alır).
+  İKİNCİ PARTİ (15 Aralık 18:15, Murat "Ekle" → "Sonraki 100 bölüm"): 211-310 (2101-3100); oyunda 3100 seviye / 310 bölüm / 31 diyar. kaynak-testi 2000 çift seviyesi
+  hatasız (yeni parti bot ort %85); cift-dene 10 bölüm oyun ekranında, sayfa hatası yok. ciftBolumleri.js 68 KB.
+  ŞENLİK ADI senlikAdi(bolum): yüzün katı "<N> Bin Meyve Şenliği" (200 İki Bin, 300 Üç Bin; sahne 109); ötekiler SENLIK listesinden (9 ad) sırayla, liste dönünce
+  sıra no ("Kristal Meyve Şenliği 2"). İlk partinin adları aynı kaldı.
+  Sonraki parti: `bolumle 100` (311-410); kalan ~3500 uygun çift. Arada yeni mekanikli elle bölüm eklenecekse önce ona yer aç (seviyeKaynagi elle bölümleri araya alır).
   ÜRETİM BİTTİ (15 Aralık 16:52, commit cbd3c30): 4718 yapıca uygun çiftten 4622 UYGUN (≈46.000 seviye), 96 uymayan (hepsi "N. seviye kurulamadı").
   araclar/cift/ozet.json kolaylık sırası (ortOran − ortHamle). DİKKAT: listenin başı ÇOK KOLAY (85+87 gibi: 8 hamle %100); 16 çiftte ≥5, 46 çiftte ≥3 seviye
   "8 hamlede ≥%97". Seçerken bunları at (önerim: en çok 2 çok kolay seviyeli 4576 çift; ort. 23,8 hamle, bot %84,6).

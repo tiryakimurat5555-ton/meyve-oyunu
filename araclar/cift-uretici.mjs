@@ -333,9 +333,20 @@ const SENLIK = [
   { ad: 'Fener Alayı', sahne: 79 },
   { ad: 'Kar Tanesi Şenliği', sahne: 89 },
   { ad: 'Yıldız Yağmuru Şenliği', sahne: 99 },
-  { ad: 'İki Bin Meyve Şenliği', sahne: 109 },
   { ad: 'Bahçe Şöleni', sahne: 29 },
 ];
+// Yüzün katı bölüm "<N> Bin Meyve Şenliği" (o bölüm N.000. seviyeyle biter); ötekiler listeden sırayla, liste dönünce sıra numarası eklenir
+// (120 Kristal Meyve Şenliği … 190 Yıldız Yağmuru, 200 İki Bin Meyve, 210 Bahçe Şöleni, 220 Kristal Meyve Şenliği 2 …).
+const SAYI = ['', 'Bin', 'İki Bin', 'Üç Bin', 'Dört Bin', 'Beş Bin', 'Altı Bin', 'Yedi Bin', 'Sekiz Bin', 'Dokuz Bin', 'On Bin', 'On Bir Bin', 'On İki Bin', 'On Üç Bin', 'On Dört Bin', 'On Beş Bin', 'On Altı Bin', 'On Yedi Bin', 'On Sekiz Bin', 'On Dokuz Bin', 'Yirmi Bin'];
+function senlikAdi(bolum) {
+  const k = bolum / 10;
+  if (k % 10 === 0) return { ad: `${SAYI[k / 10] || k * 100 + ' Seviye'} Meyve Şenliği`, sahne: 109 };
+  let j = 0;
+  for (let x = 12; x < k; x++) if (x % 10 !== 0) j++;
+  const sl = SENLIK[j % SENLIK.length];
+  const tur = Math.floor(j / SENLIK.length) + 1;
+  return { ad: tur > 1 ? `${sl.ad} ${tur}` : sl.ad, sahne: sl.sahne };
+}
 async function bolumle(n) {
   const dosya = path.join(path.dirname(KLASOR), '..', 'oyun', 'ciftBolumleri.js');
   const { CIFT_BOLUMLERI: eski } = await import(dosya + '?' + Date.now());
@@ -363,7 +374,7 @@ async function bolumle(n) {
   };
   for (let k = 0; k < n; k++, bolum++) {
     if (bolum % 10 === 0) {
-      const sl = SENLIK[(((bolum / 10 - 12) % SENLIK.length) + SENLIK.length) % SENLIK.length]; // 120 → ilki, 200 → İki Bin Meyve
+      const sl = senlikAdi(bolum);
       const ciftler = [];
       for (let i = 0; i < 10; i++) {
         const t = al((t) => !ciftler.some((c) => c.cift.some((m) => t.cift.includes(m)))) || al(() => true);
