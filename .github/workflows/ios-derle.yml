@@ -1,0 +1,58 @@
+# iPhone paketini (IPA) GitHub'ın macOS makinesinde derler (Expo derleme hakkı harcanmaz) ve TestFlight'a gönderir.
+# İmza kimlikleri ve App Store Connect anahtarı Expo'da durur (Deneme deposundaki prism-ios.yml "kimlik" kurdu);
+# bu açık depoya hiçbir anahtar girmez. Elle başlatılır.
+name: iOS derlemesi
+
+on:
+  workflow_dispatch:
+    inputs:
+      gonder:
+        description: TestFlight'a gonderilsin mi (evet/hayir)
+        required: true
+        default: evet
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: EAS kurulumu
+        run: npm install -g eas-cli@28.3.1 --no-audit --no-fund && eas --version
+
+      - name: Derle
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          CI: '1'
+        run: |
+          set -o pipefail
+          npm install --no-audit --no-fund
+          eas build --local --platform ios --profile production --non-interactive --output prism-orchard.ipa 2>&1 | tee derleme-kaydi.txt
+          ls -la prism-orchard.ipa
+
+      - name: TestFlight'a gonder
+        if: ${{ inputs.gonder == 'evet' }}
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          CI: '1'
+        run: |
+          set -o pipefail
+          eas submit --platform ios --profile production --path prism-orchard.ipa --non-interactive --wait 2>&1 | tee gonderim-kaydi.txt
+
+      - name: Paketi sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-derleme
+          path: |
+            derleme-kaydi.txt
+            gonderim-kaydi.txt
+          if-no-files-found: ignore

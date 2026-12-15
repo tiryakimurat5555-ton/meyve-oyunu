@@ -8,7 +8,10 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.murat5561.prismorchard"
+      "bundleIdentifier": "com.murat5561.prismorchard",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.murat5561.prismorchard",
