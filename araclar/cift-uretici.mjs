@@ -321,7 +321,7 @@ function yaz(n) {
 }
 
 // OYUNA BÖLÜM EKLER: oyun/ciftBolumleri.js'teki bölümlerin ardına N bölüm. Çiftler ozet.json sırasıyla (kolaydan zora);
-// çok kolay (2+ seviyesi en az hamlede ≥%97, ortalama oran >%90) ve kısa (ortalama < EN_AZ_ORT=14 hamle) çift atlanır; bir mekanik son 2 bölümde geçtiyse ve bu partide 3 kez kullanıldıysa sıradakine geçilir.
+// çok kolay (2+ seviyesi en az hamlede ≥%97, ortalama oran >%90), kısa (ortalama < EN_AZ_ORT=14 hamle) ve uzun (ortalama > 35 ya da bir seviyesi > 45 hamle) çift atlanır; bir mekanik son 2 bölümde geçtiyse seçilmez.
 // 10'un katı bölüm ŞENLİK: sıradaki 10 uygun çiftin her birinden bir seviye (k. seviye k. çiftin k. seviyesi; zorluk eğrisi korunur).
 // Kullanılan çiftler dosyada kalır (cift / ciftler), sonraki partide atlanır. Bölüm numarası son bölümden devam eder (ilk parti 111).
 const SENLIK = [
@@ -361,9 +361,22 @@ async function bolumle(n) {
     const cokKolay = t.seviyeler.filter((x) => x.hamle <= EN_AZ_HAMLE && x.oran >= 97).length;
     // Fazla kolay ya da fazla kısa çiftler atlanır (101-110. bölümler 11-24 hamleydi; 8 hamlelik bölüm üst üste gelince oyun geri gider)
     if (cokKolay > 1 || c.ortOran > 90 || c.ortHamle < Number(process.env.EN_AZ_ORT || 14)) continue;
+    // Fazla uzun çiftler de atlanır (15 Aralık): ortalama > EN_COK_ORT=35 hamle ya da bir seviyesi > EN_COK_SEVIYE=45 hamle
+    // (yayındaki çift seviyelerinin %95'i ≤28 hamle; 56-60 hamlelik seviyeler botun ancak bütün hamleleri harcayarak geçtiği, yorucu seviyeler)
+    if (c.ortHamle > Number(process.env.EN_COK_ORT || 35) || t.seviyeler.some((x) => x.hamle > Number(process.env.EN_COK_SEVIYE || 45))) continue;
     adaylar.push(t);
   }
   const satir = (x) => [x.a, x.b, x.hamle, x.yildiz[0], x.yildiz[1], x.tur];
+  const PENCERE = Number(process.env.PENCERE || 40);
+  // 100 bölümlük dilimde bir mekanik en çok DILIM_TAVAN (14) kez (çift + şenlik); tavana takılan çiftler kullanılmaz (sona yığılma olmasın)
+  const DILIM_TAVAN = Number(process.env.DILIM_TAVAN || 14);
+  const dilimSayac = {}; // `${dilim}:${m}` → sayı
+  const dilim = (b) => Math.floor((b - 11) / 100); // 111-210, 211-310, ...
+  for (const b of eski) for (const c of b.cift ? [b.cift] : b.ciftler || []) for (const m of c) dilimSayac[`${dilim(b.bolum)}:${m}`] = (dilimSayac[`${dilim(b.bolum)}:${m}`] || 0) + 1;
+  const dilimdeYer = (t, b, ek = []) => t.cift.every((m) => (dilimSayac[`${dilim(b)}:${m}`] || 0) + ek.filter((x) => x === m).length < DILIM_TAVAN);
+  const dilimEkle = (t, b) => t.cift.forEach((m) => (dilimSayac[`${dilim(b)}:${m}`] = (dilimSayac[`${dilim(b)}:${m}`] || 0) + 1));
+  const havuzSayisi = {};
+  for (const t of adaylar) for (const m of t.cift) havuzSayisi[m] = (havuzSayisi[m] || 0) + 1;
   let bolum = eski.length ? eski[eski.length - 1].bolum + 1 : 111;
   const yeni = [];
   const sayac = {};
@@ -372,22 +385,56 @@ async function bolumle(n) {
     const i = adaylar.findIndex(uygun);
     return i < 0 ? null : adaylar.splice(i, 1)[0];
   };
+  let bitti = false;
   for (let k = 0; k < n; k++, bolum++) {
+    // Havuz bitti: yarım şenlik ya da boş bölüm kurulmaz
+    if (!adaylar.length || (bolum % 10 === 0 && adaylar.length < 10)) {
+      bitti = true;
+      break;
+    }
     if (bolum % 10 === 0) {
       const sl = senlikAdi(bolum);
       const ciftler = [];
       for (let i = 0; i < 10; i++) {
-        const t = al((t) => !ciftler.some((c) => c.cift.some((m) => t.cift.includes(m)))) || al(() => true);
+        const ek = ciftler.flatMap((c) => c.cift);
+        const t = al((t) => !t.cift.some((m) => ek.includes(m)) && dilimdeYer(t, bolum));
+        if (!t) break;
+        dilimEkle(t, bolum);
         ciftler.push(t);
+        for (const m of t.cift) sayac[m] = (sayac[m] || 0) + 1;
+      }
+      if (ciftler.length < 10) {
+        // Kurallara uyan 10 çift yok: şenlik kurulamaz, seçilenler havuza geri döner ve bölüm ekleme biter
+        adaylar.unshift(...ciftler);
+        bitti = true;
+        break;
       }
       yeni.push({ bolum, senlik: true, ad: sl.ad, sahne: sl.sahne, renk: BOLUMLER[sl.sahne] && BOLUMLER[sl.sahne].renk, ciftler: ciftler.map((t) => t.cift), s: ciftler.map((t, i) => satir(t.seviyeler[i])), _ad: sl.ad });
       continue;
     }
     const yakin = new Set(son.slice(-2).flat());
-    const t =
-      al((t) => t.cift.every((m) => !yakin.has(m) && (sayac[m] || 0) < 3)) ||
-      al((t) => t.cift.every((m) => !yakin.has(m))) ||
-      al(() => true);
+    // Dengeli seçim: sıradaki PENCERE (40) aday içinde, son 2 bölümde geçmeyen mekaniklerden; mekaniklerinin kullanılma oranı
+    // (bu seçimde kullanılan / havuzdaki çifti) en düşük olan. Böylece çok çifti olan mekanikler (Prizma, Şelale) sona yığılmaz,
+    // zorluk sırası da pencere kadar korunur.
+    const oran = (t) => Math.max(...t.cift.map((m) => (sayac[m] || 0) / (havuzSayisi[m] || 1)));
+    let t = null;
+    {
+      let enIyi = -1;
+      for (let i = 0, bakilan = 0; i < adaylar.length && bakilan < PENCERE; i++) {
+        const a = adaylar[i];
+        if (a.cift.some((m) => yakin.has(m)) || !dilimdeYer(a, bolum)) continue;
+        bakilan++;
+        if (enIyi < 0 || oran(a) < oran(adaylar[enIyi]) - 1e-9) enIyi = i;
+      }
+      if (enIyi >= 0) t = adaylar.splice(enIyi, 1)[0];
+    }
+    if (!t) {
+      // Kurallara uyan çift kalmadı (yakın tekrar ya da dilim tavanı): bölüm ekleme biter
+      bitti = true;
+      break;
+    }
+    dilimEkle(t, bolum);
+
     for (const m of t.cift) sayac[m] = (sayac[m] || 0) + 1;
     son.push(t.cift);
     yeni.push({ bolum, cift: t.cift, s: t.seviyeler.map(satir), _ad: t.ad });
@@ -397,6 +444,10 @@ async function bolumle(n) {
     const ad = _ad || (b.cift ? `${BOLUMLER[b.cift[0] - 1].ad} + ${BOLUMLER[b.cift[1] - 1].ad}` : b.ad);
     return `  ${JSON.stringify(r)}, // ${ad}`;
   };
+  if (!yeni.length) {
+    console.log(`Eklenecek uygun çift kalmadı (son bölüm ${bolum - 1}).`);
+    return;
+  }
   const hepsi = [...eski, ...yeni];
   fs.writeFileSync(
     dosya,
@@ -408,10 +459,12 @@ async function bolumle(n) {
   const kullanim = Object.entries(sayac).sort((a, b) => b[1] - a[1]);
   console.log(`${yeni.length} bölüm eklendi (${yeni[0].bolum}-${yeni[yeni.length - 1].bolum}), toplam ${hepsi.length} çift/şenlik bölümü → ${path.relative(process.cwd(), dosya)}`);
   console.log(`  ${Object.keys(sayac).length} farklı mekanik; en çok kullanılan: ${kullanim.slice(0, 5).map(([m, s]) => `${BOLUMLER[m - 1].ad} ${s}`).join(', ')}`);
-  for (const b of yeni) {
-    const h = b.s.map((x) => x[2]);
-    console.log(`  ${b.bolum}. ${b._ad}: hamle ${Math.min(...h)}-${Math.max(...h)}`);
-  }
+  console.log(`  kullanılmayan uygun çift: ${adaylar.length}${bitti ? ' (kurallara uyan çift kalmadı)' : ''}`);
+  if (!process.env.SESSIZ)
+    for (const b of yeni) {
+      const h = b.s.map((x) => x[2]);
+      console.log(`  ${b.bolum}. ${b._ad}: hamle ${Math.min(...h)}-${Math.max(...h)}`);
+    }
 }
 
 const [komut, x, y] = process.argv.slice(2);

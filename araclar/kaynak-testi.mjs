@@ -26,6 +26,7 @@ console.log(`Oyunda ${n0} seviye, ${K.bolumListesi().length} bölüm.`);
 const elle = SEVIYELER.length;
 // BOT_ILK=4101: bot yalnız bu seviyeden sonrasını oynar (kur + denetle hepsine yapılır)
 const BOT_ILK = Number(process.env.BOT_ILK || 0);
+const BOT_SON = Number(process.env.BOT_SON || Infinity); // paralel çalıştırmak için üst sınır
 let say = 0;
 for (const b of K.bolumListesi().filter((b) => b.ilk > elle)) {
   const oranlar = [];
@@ -42,7 +43,7 @@ for (const b of K.bolumListesi().filter((b) => b.ilk > elle)) {
     if (sv.no !== no) sorun(`seviye ${no} numarası yanlış`);
     if (no === b.ilk && !sv.tanitim) sorun(`bölüm ${b.ad} ilk seviyesinde tanıtım yok`);
     for (const h of seviyeDenetle(sv)) sorun(`seviye ${no}: ${h}`);
-    if (DENEME && no >= BOT_ILK) {
+    if (DENEME && no >= BOT_ILK && no <= BOT_SON) {
       M.turSayisiAyarla(sv.tur);
       tohumAyarla(7);
       const g = botOyna(sv, DENEME).gecen;
