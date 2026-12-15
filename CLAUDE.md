@@ -5,8 +5,7 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
 
 ## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
 1. SEVİYELER: yeni bölümler eklenmeye devam (şu an 110 bölüm, 1100 seviye). Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
-   (öneri: 8 yeni mekanikte 2 karışık), harita yenilemesi (10 bölümlük diyarlar, yalnız yakın bölümler çizilir, VO bölüm başlıkları,
-   "Diyar seç", kilitli bölümler tek öğe; HaritaEkrani.js şu an 1100 taşı tek ScrollView'da çiziyor). 501-1100 telefonda denenmedi.
+   (öneri: 8 yeni mekanikte 2 karışık); harita diyarlara bölündü (15 Aralık). 501-1100 telefonda denenmedi.
 2. PNG VE SESLER (seviyeler bittikten sonra): bütün PNG'ler ELEVENLABS ile (2 Aralık 2026, Murat: model bytedance-seedream-5.5, şeffaf zemin;
    taş başına ~98 kredi; Creator planı aylık ~196 bin kredi, ~12'sinde yenilenir; sesler de aynı krediden; Higgsfield yedek) topluca (PNG PLANI aşağıda: ~90-100 taş + 20-30 ortak arka plan,
    1000 kredi içinde), bütün eksik sesler ElevenLabs ile topluca (31. bölümden beri yeni mekaniklere ses üretilmedi, var olanlar kullanılıyor).
@@ -17,7 +16,7 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
    yazsın), Murat konsolda oluşturur, adım adım bağlantılarla anlat. ANAHTARLAR YALNIZ ÖZEL Deneme DEPOSUNDA, bu açık depoya ASLA girmez.
    Mağaza formları (Veri güvenliği, gizlilik politikası, Uygulama erişimi, IARC reklam) o zaman güncellenir.
 
-## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ ve TOHUM SİSTEMİ yapıldı)
+## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ ve HARİTA (diyarlar) yapıldı)
 - Yayında 110 bölüm / 1100 seviye. Son seviye işi: 101-110. bölümler (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
   ÇİFT BÖLÜMLERİ: 111. bölümden itibaren her bölüm iki eski mekaniği birleştirir ("Yılan + Bataklık" gibi). ~100 mekanikten uyumlu 1.000-2.000 çift →
@@ -27,7 +26,15 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   (3) TOHUM SİSTEMİ: seviyeler dosyada değil telefonda tohumdan kurulur (20.000 seviye seviyeler.js'te 6 MB'ı geçerdi; şu an 1100 seviye 316 KB);
   (4) 111'den itibaren çift bölümleri, kolay çiftler önce.
   15 Aralık 2026 Murat "2. yi yap": (2) ÇİFT ÜRETİCİSİ YAPILDI (haritadan önce, Murat'ın seçimi). Aynı gün "Tohumu yap": (3) TOHUM SİSTEMİ YAPILDI.
-  Sırada: (1) harita, (4) çift bölümleri — Murat seçer.
+  Aynı gün "Başla": (1) HARİTA YAPILDI. Sırada: (4) çift bölümleri (üretim GitHub'da bitince; Murat "başla" demeli).
+  HARİTA (oyun/HaritaEkrani.js): DİYAR = 10 bölüm (diyarlariKur: seviyesi olan bölümler bolumListesi sırasıyla 10'arlı; DIYAR_BOLUM). Bir seferde YALNIZ BİR DİYAR çizilir
+  (DiyarGorunumu, key=diyar; en çok 100 taş); diyarın kilitli bölümleri (b.ilk > acik) taşsız tek öğe KilitliBant ("…, seviye a ile b arası, kilitli").
+  Üst çubuk 2 satır (onLayout ile ölçülür): Geri/Harita/can/yıldız + "N. Diyar / Seviye a–b" (VO başlık: "…, 12 diyardan 12.") + "Diyar seç" düğmesi →
+  DiyarSecici (GirisKart içinde bütün diyarlar: ✅ tamamlandı / ⭐ sıradaki burada / 🔒 kilitli (seçilemez), yıldız x/300, gösterilen vurgulu, açılınca ona kayar).
+  Bantların üstünde/altında "Önceki diyar" / "Sonraki diyar" (kilitliyse pasif); son diyarda "Yeni seviyeler yakında". Açılışta sıradaki seviyenin diyarı + ona kayar.
+  Taş numarası 4-5 haneli olunca küçülür. Deneme: araclar/web-deneme/harita-dene.cjs (yeni oyuncu; 5 çift bölümüyle seviye 1123: 12 diyar, diyar seç, geçişler,
+  taşa basınca seviye açılıyor; YÜK: 1890 çift bölümü ≈ 20.000 seviye, seviye 15000: 200 diyar, harita ~0,2-0,3 sn'de açılır, 100 taş, Diyar seç 200 satır). Sayfa hatası yok.
+  Harita + tohum sistemi 15 Aralık'ta Expo güncellemesiyle yayınlandı (oyunda hâlâ 1100 seviye, 11 diyar). TELEFONDA DENENMEDİ.
   TOHUM SİSTEMİ (seviye kaynağı): oyun/seviyeKaynagi.js tek kapı: seviyeAl(no) (elle seviye aynı nesne; çift seviyesi ciftBolumleri.js tarifinden ilk açılışta
   C.ciftSeviyesi ile kurulur, Map'te saklanır: Oyun hep aynı nesneyi alır), seviyeSayisi(), bolumListesi() (elle BOLUMLER + çift bölümleri, ad "A + B", renk/sahne
   A'nın bölümünden), bolumBul, seviyeNolari(b), seviyeVarMi, sahneSirasi(seviye, bolumNo) (seviye.sahne varsa o). App/AnaEkran/HaritaEkrani/Oyun artık SEVIYELER/BOLUMLER
@@ -38,7 +45,6 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   araclar/web-deneme/cift-dene.cjs (globalThis.__denemeCift ile deneme bölümleri; ana ekrandan "Oyna", Başla, oyunun kendi botu; SEVIYELER=1,10 SURE=40).
   15 Aralık sonuç: 5 çiftin 1., 6., 10. seviyeleri oyun ekranında açıldı, bot oynadı, sayfa hatası yok; harita 1150 taş + "A + B" başlıklarıyla açıldı.
   (araclar/web-deneme/seviye-dene.cjs eskiden beri "Seviyeler" düğmesini arayıp çöküyor: değişiklikten önce de aynı.) TELEFONDA DENENMEDİ.
-  YAYIMLANMADI: tohum commit'i "[skip ci]" ile gönderildi (oyunda görünür değişiklik yok, Expo'ya yük olmasın); bir sonraki Expo güncellemesiyle birlikte gider.
   ÇİFT ÜRETİCİSİ: oyun/cift.js (saf, telefonda da çalışır) + araclar/cift-uretici.mjs + araclar/bot.mjs (bot döngüsü ve seviyeDenetle; seviye-testi de bunu kullanır,
   çıktısı birebir aynı kaldı). MEKANİK = bir özelliği ('d:'düzen harfi, 'a:'alan, 'h:'hedef) ilk getiren bölüm; kimliği bölüm no (98 mekanik, 16'sı yardımcı: kendi hedefi yok).
   + bölümün 10'da 9 seviyesindeki eski özellikler (57 karınca → buz, 93 renkli kapı → X). Yalnız eski hedefe yeni harf getiren bölüm sahibine katılır (3: 'K' → 2).
@@ -343,8 +349,8 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   altta üç yuvarlak düğme: Harita, Günlük ödül (ortada, sepet; alınabilirse kırmızı "!" noktası; seviye 5'ten önce kilitli), Ayarlar.
   Günlük ödül ARTIK KENDİLİĞİNDEN AÇILMAZ (Murat). `oyun/GunlukEkrani.js`: rafta 7 sepet (7. gün sandık), bugünkü zıplar, "Aç" →
   ödül simgeleri sayaca uçar, "Yarın gel: ..." notu; VO her gün ayrı ("4. gün, bugün, açılmadı, 1 çekiç"). App.gunlukDurum/gunlukAl.
-  `oyun/HaritaEkrani.js`: bölüm bantları (gök renginden geçiş), Tabela, zikzak patika noktaları, taşlar (sıradaki parlar); açılınca
-  sıradakine kayar (kök absolute dolgu şart: web denemesinde ScrollView ancak öyle kayıyor). Eski ListeEkrani silindi.
+  `oyun/HaritaEkrani.js`: diyarlar (10 bölüm; ayrıntı SON DURUM'da), bölüm bantları (gök renginden geçiş), Tabela, zikzak patika noktaları, taşlar (sıradaki parlar);
+  açılınca sıradakine kayar (kök absolute dolgu şart: web denemesinde ScrollView ancak öyle kayıyor). Eski ListeEkrani silindi.
   `oyun/bolumler.js`: BOLUMLER (yeni bölüm eklenince BURAYA ekle), bolumBul. `oyun/arayuz.js`: kodla çizilen Sepet, Sandik, Raf,
   HaritaSimge, YuvarlakZemin, Tabela, GucSimge — PNG gelince yerlerine geçecek.
 - `oyun/Oyun.js`: bir seviye. Parçalar kimlikli nesneler (tur, ozel, poz ValueXY hücre biriminde, olcek, ez, don, zip);
