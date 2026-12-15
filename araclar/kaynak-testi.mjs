@@ -1,6 +1,6 @@
 // Seviye kaynağı (tohum sistemi) testi: elle seviyeler aynen gelir; çift bölümü tarifleri seviyeye kurulur, denetlenir ve botla oynanır.
 // Kullanım: bun araclar/kaynak-testi.mjs            (oyundaki çift/şenlik bölümleri: kur + denetle + bot 6 oyun)
-//           DENEME=0 (yalnız kur+denetle)  AYRINTI=1 (bölüm bölüm bot oranları)  TARIF_SAYISI=50 (tariflerden deneme bölümleri)
+//           BOT_ILK=4101 (bot yalnız yeni parti)  DENEME=0 (yalnız kur+denetle)  AYRINTI=1 (bölüm bölüm bot oranları)  TARIF_SAYISI=50 (tariflerden deneme bölümleri)
 import fs from 'node:fs';
 import path from 'node:path';
 import * as M from '../oyun/mantik.js';
@@ -24,6 +24,8 @@ console.log(`Oyunda ${n0} seviye, ${K.bolumListesi().length} bölüm.`);
 
 // 2) Oyundaki çift/şenlik bölümleri: her seviye kurulur, denetlenir, botla oynanır (DENEME kez)
 const elle = SEVIYELER.length;
+// BOT_ILK=4101: bot yalnız bu seviyeden sonrasını oynar (kur + denetle hepsine yapılır)
+const BOT_ILK = Number(process.env.BOT_ILK || 0);
 let say = 0;
 for (const b of K.bolumListesi().filter((b) => b.ilk > elle)) {
   const oranlar = [];
@@ -40,7 +42,7 @@ for (const b of K.bolumListesi().filter((b) => b.ilk > elle)) {
     if (sv.no !== no) sorun(`seviye ${no} numarası yanlış`);
     if (no === b.ilk && !sv.tanitim) sorun(`bölüm ${b.ad} ilk seviyesinde tanıtım yok`);
     for (const h of seviyeDenetle(sv)) sorun(`seviye ${no}: ${h}`);
-    if (DENEME) {
+    if (DENEME && no >= BOT_ILK) {
       M.turSayisiAyarla(sv.tur);
       tohumAyarla(7);
       const g = botOyna(sv, DENEME).gecen;
