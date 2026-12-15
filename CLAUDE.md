@@ -31,7 +31,10 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
   (3) TOHUM SİSTEMİ: seviyeler dosyada değil telefonda tohumdan kurulur (20.000 seviye seviyeler.js'te 6 MB'ı geçerdi; şu an 1100 seviye 316 KB);
   (4) 111'den itibaren çift bölümleri, kolay çiftler önce.
   15 Aralık 2026 Murat "2. yi yap": (2) ÇİFT ÜRETİCİSİ YAPILDI (haritadan önce, Murat'ın seçimi). Aynı gün "Tohumu yap": (3) TOHUM SİSTEMİ YAPILDI.
-  Aynı gün "Başla": (1) HARİTA YAPILDI. Sırada: (4) çift bölümleri (üretim GitHub'da bitince; Murat "başla" demeli).
+  Aynı gün "Başla": (1) HARİTA YAPILDI. Sırada: (4) çift bölümleri (Murat "başla" demeli; önerim ilk etapta 100 bölüm = 1000 seviye, Murat henüz seçmedi).
+  ÜRETİM BİTTİ (15 Aralık 16:52, commit cbd3c30): 4718 yapıca uygun çiftten 4622 UYGUN (≈46.000 seviye), 96 uymayan (hepsi "N. seviye kurulamadı").
+  araclar/cift/ozet.json kolaylık sırası (ortOran − ortHamle). DİKKAT: listenin başı ÇOK KOLAY (85+87 gibi: 8 hamle %100); 16 çiftte ≥5, 46 çiftte ≥3 seviye
+  "8 hamlede ≥%97". Seçerken bunları at (önerim: en çok 2 çok kolay seviyeli 4576 çift; ort. 23,8 hamle, bot %84,6).
   HARİTA (oyun/HaritaEkrani.js): DİYAR = 10 bölüm (diyarlariKur: seviyesi olan bölümler bolumListesi sırasıyla 10'arlı; DIYAR_BOLUM). Bir seferde YALNIZ BİR DİYAR çizilir
   (DiyarGorunumu, key=diyar; en çok 100 taş); kilitli bölümler (b.ilk > acik) GÖRENLER İÇİN taşlarıyla tam çizilir, VO'da bant tek öğe ("…, seviye a ile b arası, kilitli";
   iç kısım no-hide-descendants). (İlk sürümde taşsız kart yapmıştım; Murat: oyun görenler için, düzeltildi.)
