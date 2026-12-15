@@ -1,8 +1,9 @@
 // Harita: seviyeler kıvrılan bir patikanın üstünde taşlar halinde. Her bölüm kendi renginde bir bant; bölüm başında tabela.
-// DİYARLAR (15 Aralık 2026): 10 bölüm = 1 diyar (100 seviye). Harita bir seferde yalnız bir diyarı çizer (binlerce seviyede de hafif kalsın);
-// diyarın kilitli bölümleri taşsız tek kart. Üst çubukta diyar adı + "Diyar seç" (bütün diyarların listesi); listenin altında
+// DİYARLAR (15 Aralık 2026): 10 bölüm = 1 diyar (100 seviye). Harita bir seferde yalnız bir diyarı çizer (binlerce seviyede de hafif kalsın).
+// OYUN ÖNCELİKLE GÖRENLER İÇİN (Murat): kilitli bölümler de taşlarıyla tam yol olarak çizilir (oyuncu önündeki yolu görür);
+// VoiceOver için kilitli bölüm tek öğedir (taşlar ekran okuyucudan gizli). Üst çubukta diyar adı + "Diyar seç"; listenin altında
 // önceki / sonraki diyar düğmeleri. Açılınca sıradaki seviyenin diyarı gösterilir ve sıradaki seviyeye kayar.
-// VoiceOver: diyar adı ve bölüm adları başlık, seviyeler sırayla ("Seviye 47, sıradaki"), kilitli bölüm tek öğe.
+// VoiceOver: diyar adı ve bölüm adları başlık, seviyeler sırayla ("Seviye 47, sıradaki").
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,7 +15,6 @@ import { CanGostergesi } from './Paneller';
 
 const SATIR = 108; // iki taş arası dikey mesafe
 const UST_BOSLUK = 96; // bant başında tabelaya ayrılan yer
-const KILITLI_YUKSEKLIK = 118; // kilitli bölüm kartının bandı
 export const DIYAR_BOLUM = 10; // bir diyardaki bölüm sayısı
 
 // İki renk arasında karışım (bant renk geçişi)
@@ -139,8 +139,8 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
     () =>
       d.bolumler.map((x) => {
         const kilitli = x.b.ilk > ilerleme.acik;
-        const yerler = kilitli ? [] : x.nolar.map((no, i) => ({ no, x: genislik / 2 + genlik * Math.sin(((no - 1) * Math.PI) / 3), y: UST_BOSLUK + i * SATIR }));
-        return { ...x, kilitli, yerler, yukseklik: kilitli ? KILITLI_YUKSEKLIK : UST_BOSLUK + x.nolar.length * SATIR };
+        const yerler = x.nolar.map((no, i) => ({ no, x: genislik / 2 + genlik * Math.sin(((no - 1) * Math.PI) / 3), y: UST_BOSLUK + i * SATIR }));
+        return { ...x, kilitli, yerler, yukseklik: UST_BOSLUK + x.nolar.length * SATIR };
       }),
     [d, genislik, ilerleme.acik]
   );
@@ -172,13 +172,9 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
   return (
     <ScrollView ref={kayma} onContentSizeChange={() => setTimeout(siradakineKay, 30)} style={{ width: '100%', flex: 1 }} contentContainerStyle={{ paddingTop: ustBaslik, paddingBottom: altBosluk, alignItems: 'center' }}>
       {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={gokRenk(bantlar[0].bi)[0]} />}
-      {bantlar.map((bt) =>
-        bt.kilitli ? (
-          <KilitliBant key={bt.b.ilk} bt={bt} EG={EG} />
-        ) : (
-          <Bant key={bt.b.ilk} bt={bt} genislik={genislik} EG={EG} tas={tas} ilerleme={ilerleme} siradaki={siradaki} sec={sec} />
-        )
-      )}
+      {bantlar.map((bt) => (
+        <Bant key={bt.b.ilk} bt={bt} genislik={genislik} EG={EG} tas={tas} ilerleme={ilerleme} siradaki={siradaki} sec={sec} />
+      ))}
       {sonraki ? (
         <DiyarDugmesi d={sonraki} yon="sonraki" acik={sonraki.ilk <= ilerleme.acik} onPress={() => git(1)} EG={EG} renk={gokRenk(bantlar[bantlar.length - 1].bi)[1]} />
       ) : (
@@ -267,26 +263,6 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   );
 }
 
-// Kilitli bölüm: taşlar çizilmez, tek öğe (tabela + kilit)
-function KilitliBant({ bt, EG }) {
-  const [g1, g2] = gokRenk(bt.bi);
-  return (
-    <View
-      style={{ width: EG, height: bt.yukseklik, backgroundColor: renkKaristir(g1, g2, 0.5), alignItems: 'center', justifyContent: 'center' }}
-      accessible
-      accessibilityRole="header"
-      accessibilityLabel={`${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası, kilitli`}
-    >
-      <View style={{ opacity: 0.6 }}>
-        <Tabela ad={bt.b.ad} renk={bt.b.renk} />
-      </View>
-      <Text style={hst.kilitliYazi}>
-        🔒 Seviye {bt.b.ilk}–{bt.b.son}
-      </Text>
-    </View>
-  );
-}
-
 function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
   const [g1, g2] = gokRenk(bt.bi);
   const gece = geceMi(bt.bi);
@@ -297,13 +273,18 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
     const b = bt.yerler[i + 1];
     for (const t of [0.3, 0.5, 0.7]) noktalar.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, acik: b.no <= ilerleme.acik });
   }
+  // Kilitli bölüm VoiceOver'da tek öğe: "…, kilitli" (gören oyuncu taşları ve yolu yine görür)
+  const vo = bt.kilitli
+    ? { accessible: true, accessibilityRole: 'header', accessibilityLabel: `${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası, kilitli` }
+    : {};
+  const gizle = bt.kilitli ? { importantForAccessibility: 'no-hide-descendants', accessibilityElementsHidden: true } : {};
   return (
-    <View style={{ width: EG, height: bt.yukseklik, backgroundColor: g1, alignItems: 'center' }}>
+    <View style={{ width: EG, height: bt.yukseklik, backgroundColor: g1, alignItems: 'center' }} {...vo}>
       {Array.from({ length: 23 }, (_, k) => k + 1).map((i) => (
         <View key={i} style={{ position: 'absolute', left: 0, right: 0, top: (bt.yukseklik * i) / 24, height: bt.yukseklik / 24 + 1, backgroundColor: renkKaristir(g1, g2, i / 23) }} />
       ))}
-      <View style={{ width: genislik, height: bt.yukseklik }}>
-        <View style={{ position: 'absolute', top: 14, left: 0, right: 0, alignItems: 'center' }} accessible accessibilityRole="header" accessibilityLabel={`${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası`}>
+      <View style={{ width: genislik, height: bt.yukseklik }} {...gizle}>
+        <View style={{ position: 'absolute', top: 14, left: 0, right: 0, alignItems: 'center' }} accessible={!bt.kilitli} accessibilityRole="header" accessibilityLabel={`${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası`}>
           <Tabela ad={bt.b.ad} renk={bt.b.renk} />
         </View>
         {noktalar.map((n, i) => (
@@ -377,7 +358,6 @@ const hst = {
   diyarDugme: { backgroundColor: '#fff4dc', borderRadius: 22, paddingVertical: 12, paddingHorizontal: 20, borderWidth: 2, borderColor: '#e6c48a', borderBottomWidth: 4 },
   diyarDugmeKilitli: { backgroundColor: '#e8eef3', borderColor: '#c4d0da' },
   diyarDugmeYazi: { fontSize: 17, fontWeight: '900', color: '#24384a' },
-  kilitliYazi: { marginTop: 6, fontSize: 15, fontWeight: '800', color: '#3e5568' },
   satir: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, marginBottom: 6, borderRadius: 14, backgroundColor: '#f6f9fb', borderWidth: 2, borderColor: '#e3eaf0' },
   satirSecili: { borderColor: '#ffb000', backgroundColor: '#fff6dc' },
   satirAd: { fontSize: 18, fontWeight: '900', color: '#24384a' },

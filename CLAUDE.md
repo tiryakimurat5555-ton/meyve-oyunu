@@ -3,6 +3,11 @@
 Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism Orchard" (26 Kasım, Murat). Paket adı com.murat5561.prismorchard (Android + iOS; imza com.murat5561 kalsın, Murat). Expo slug meyve-oyunu kalır
 (adaylar: Prism Orchard, Glimmer Grove, Glintberry; "Crystal …" adları dolu).
 
+## TASARIM İLKESİ (15 Aralık 2026, Murat; HER İŞTEN ÖNCE)
+OYUN ÖNCELİKLE GÖRENLERİ HEDEFLER. Görsellik, yapı ve tasarım her zaman gören oyuncuya göre kurulur (Candy Crush tarzı zengin harita, animasyon,
+efekt, renk). Ekran okuyucuyla da tam oynanabilir olmalı, ama VoiceOver kolaylığı uğruna görüntüden ödün verilmez: önce gören oyuncu için tasarla,
+sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). Örnek: haritada kilitli bölümler taşlarıyla tam çizilir, VO'da tek öğe.
+
 ## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
 1. SEVİYELER: yeni bölümler eklenmeye devam (şu an 110 bölüm, 1100 seviye). Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
    (öneri: 8 yeni mekanikte 2 karışık); harita diyarlara bölündü (15 Aralık). 501-1100 telefonda denenmedi.
@@ -28,7 +33,8 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   15 Aralık 2026 Murat "2. yi yap": (2) ÇİFT ÜRETİCİSİ YAPILDI (haritadan önce, Murat'ın seçimi). Aynı gün "Tohumu yap": (3) TOHUM SİSTEMİ YAPILDI.
   Aynı gün "Başla": (1) HARİTA YAPILDI. Sırada: (4) çift bölümleri (üretim GitHub'da bitince; Murat "başla" demeli).
   HARİTA (oyun/HaritaEkrani.js): DİYAR = 10 bölüm (diyarlariKur: seviyesi olan bölümler bolumListesi sırasıyla 10'arlı; DIYAR_BOLUM). Bir seferde YALNIZ BİR DİYAR çizilir
-  (DiyarGorunumu, key=diyar; en çok 100 taş); diyarın kilitli bölümleri (b.ilk > acik) taşsız tek öğe KilitliBant ("…, seviye a ile b arası, kilitli").
+  (DiyarGorunumu, key=diyar; en çok 100 taş); kilitli bölümler (b.ilk > acik) GÖRENLER İÇİN taşlarıyla tam çizilir, VO'da bant tek öğe ("…, seviye a ile b arası, kilitli";
+  iç kısım no-hide-descendants). (İlk sürümde taşsız kart yapmıştım; Murat: oyun görenler için, düzeltildi.)
   Üst çubuk 2 satır (onLayout ile ölçülür): Geri/Harita/can/yıldız + "N. Diyar / Seviye a–b" (VO başlık: "…, 12 diyardan 12.") + "Diyar seç" düğmesi →
   DiyarSecici (GirisKart içinde bütün diyarlar: ✅ tamamlandı / ⭐ sıradaki burada / 🔒 kilitli (seçilemez), yıldız x/300, gösterilen vurgulu, açılınca ona kayar).
   Bantların üstünde/altında "Önceki diyar" / "Sonraki diyar" (kilitliyse pasif); son diyarda "Yeni seviyeler yakında". Açılışta sıradaki seviyenin diyarı + ona kayar.
