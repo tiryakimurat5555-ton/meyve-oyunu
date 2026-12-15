@@ -1,0 +1,80 @@
+// SEVİYE KAYNAĞI (tohum sistemi): oyunun bütün seviyelerine tek kapı.
+// Elle yazılmış seviyeler (seviyeler.js) olduğu gibi gelir. Çift bölümlerinin seviyeleri dosyada durmaz: ciftBolumleri.js'teki
+// küçük tariflerden (iki bağışçı seviye + hamle + yıldız) oyuncu açtığı anda cift.js ile kurulur ve bellekte saklanır.
+// Böylece 20.000 seviye birkaç yüz KB tutar. Ekranlar SEVIYELER/BOLUMLER yerine buradan okur.
+import { SEVIYELER, TANITIM } from './seviyeler';
+import { BOLUMLER as ELLE_BOLUMLER } from './bolumler';
+import { CIFT_BOLUMLERI } from './ciftBolumleri';
+import * as C from './cift';
+
+const ELLE = new Map(SEVIYELER.map((s) => [s.no, s]));
+const RENK_YEDEK = '#7ab04a';
+
+// Çift bölümü tarifi: { bolum: bölüm no, cift: [A, B] (mekanik = ilk getirdiği bölüm no), s: [[a, b, hamle, y2, y3, tur], ...] }
+// Bölüm no'su n olan bölüm (n-1)*10+1 ... n*10 seviyelerini kapsar (her bölüm 10 seviye).
+let ekBolumler = CIFT_BOLUMLERI;
+let BOLUM_LISTESI = [];
+let SEVIYE_SAYISI = 0;
+let tarifler = new Map(); // seviye no → { tarif, bolum }
+let kurulan = new Map(); // seviye no → kurulmuş seviye (aynı nesne: Oyun her açılışta aynısını alır)
+let katalog = null;
+
+function kur() {
+  const cift = ekBolumler.map((t) => {
+    const [a, b] = t.cift;
+    const ba = ELLE_BOLUMLER[a - 1];
+    const bb = ELLE_BOLUMLER[b - 1];
+    const ilk = (t.bolum - 1) * 10 + 1;
+    return {
+      ad: `${ba ? ba.ad : a} + ${bb ? bb.ad : b}`,
+      ilk,
+      son: ilk + t.s.length - 1,
+      renk: (ba && ba.renk) || RENK_YEDEK,
+      // Sahne: ilk mekaniğin bölümünün sahnesi (sahne.js bolumNo ile aynı sıra)
+      sahne: a - 1,
+      cift: t.cift,
+    };
+  });
+  BOLUM_LISTESI = [...ELLE_BOLUMLER, ...cift].sort((x, y) => x.ilk - y.ilk);
+  SEVIYE_SAYISI = BOLUM_LISTESI.length ? BOLUM_LISTESI[BOLUM_LISTESI.length - 1].son : 0;
+  tarifler = new Map();
+  kurulan = new Map();
+  ekBolumler.forEach((t, i) => t.s.forEach((x, j) => tarifler.set(cift[i].ilk + j, { x, bolum: cift[i] })));
+}
+kur();
+
+// Tarayıcı/bilgisayar denemesi için: çift bölümlerini değiştirir (telefonda kullanılmaz)
+export function ekBolumleriAyarla(liste) {
+  ekBolumler = liste || CIFT_BOLUMLERI;
+  kur();
+}
+if (typeof globalThis !== 'undefined' && globalThis.__denemeCift) ekBolumleriAyarla(globalThis.__denemeCift);
+
+export const seviyeSayisi = () => SEVIYE_SAYISI;
+export const bolumListesi = () => BOLUM_LISTESI;
+export const bolumBul = (no) => BOLUM_LISTESI.find((b) => no >= b.ilk && no <= b.son) || BOLUM_LISTESI[BOLUM_LISTESI.length - 1];
+export const seviyeVarMi = (no) => ELLE.has(no) || tarifler.has(no);
+export const seviyeNolari = (b) => {
+  const l = [];
+  for (let n = b.ilk; n <= b.son; n++) if (seviyeVarMi(n)) l.push(n);
+  return l;
+};
+
+// Seviye no → seviye nesnesi (yoksa null)
+export function seviyeAl(no) {
+  if (ELLE.has(no)) return ELLE.get(no);
+  if (kurulan.has(no)) return kurulan.get(no);
+  const t = tarifler.get(no);
+  if (!t) return null;
+  if (!katalog) katalog = C.mekanikKatalogu(SEVIYELER, ELLE_BOLUMLER);
+  const [a, b, hamle, y2, y3, tur] = t.x;
+  const sv = C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, SEVIYELER, katalog);
+  sv.sahne = t.bolum.sahne;
+  kurulan.set(no, sv);
+  return sv;
+}
+
+// Sahne sırası: elle seviyelerde seviye numarasından, çift seviyelerinde ilk mekaniğin bölümünden
+export const sahneSirasi = (seviye, bolumNo) => (seviye && seviye.sahne != null ? seviye.sahne : bolumNo(seviye.no));
+
+export { TANITIM };

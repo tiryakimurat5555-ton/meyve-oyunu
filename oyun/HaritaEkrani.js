@@ -3,10 +3,9 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SEVIYELER } from './seviyeler';
+import { seviyeSayisi, bolumListesi, seviyeNolari } from './seviyeKaynagi';
 import { Yildiz, st } from './gorsel';
 import { geceMi, gokRenk } from './sahne';
-import { BOLUMLER } from './bolumler';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
 
@@ -22,7 +21,7 @@ const UST_BOSLUK = 96; // bant başında tabelaya ayrılan yer
 export default function HaritaEkrani({ ilerleme, sec, geri }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
-  const siradaki = Math.min(ilerleme.acik, SEVIYELER.length);
+  const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
   const toplamYildiz = Object.values(ilerleme.yildiz || {}).reduce((a, b) => a + b, 0);
   const genislik = Math.min(EG, 520);
   const tas = Math.min(68, genislik / 6);
@@ -32,10 +31,11 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
   // Her bölümün bant yüksekliği ve taşların konumu
   const bantlar = useMemo(
     () =>
-      BOLUMLER.filter((b) => SEVIYELER.some((s) => s.no >= b.ilk && s.no <= b.son)).map((b, bi) => {
-        const nolar = SEVIYELER.filter((s) => s.no >= b.ilk && s.no <= b.son).map((s) => s.no);
+      bolumListesi().filter((b) => seviyeNolari(b).length).map((b, bi) => {
+        const nolar = seviyeNolari(b);
         const yerler = nolar.map((no, i) => ({ no, x: genislik / 2 + genlik * Math.sin(((no - 1) * Math.PI) / 3), y: UST_BOSLUK + i * SATIR }));
-        return { b, bi, yerler, yukseklik: UST_BOSLUK + nolar.length * SATIR };
+        // bi: sahne/gök sırası (çift bölümünde ilk mekaniğin bölümü)
+        return { b, bi: b.sahne != null ? b.sahne : bi, yerler, yukseklik: UST_BOSLUK + nolar.length * SATIR };
       }),
     [genislik]
   );

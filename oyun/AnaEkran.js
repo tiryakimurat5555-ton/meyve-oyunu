@@ -2,10 +2,9 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { SEVIYELER } from './seviyeler';
+import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi } from './seviyeKaynagi';
 import { MEYVELER, Yildiz, st } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
-import { bolumBul } from './bolumler';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
 import { CanGostergesi } from './Paneller';
 
@@ -36,9 +35,10 @@ function ZiplayanMeyve({ m, i, boy }) {
 export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, gunlukVar }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
-  const siradaki = Math.min(ilerleme.acik, SEVIYELER.length);
+  const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
+  const sahne = sahneSirasi(seviyeAl(siradaki), bolumNo);
   const toplamYildiz = Object.values(ilerleme.yildiz || {}).reduce((a, b) => a + b, 0);
-  const gece = geceMi(bolumNo(siradaki));
+  const gece = geceMi(sahne);
   const gucAcik = ilerleme.acik >= GUC_SEVIYE;
   const meyveBoy = Math.min(64, (Math.min(EG, 520) - 60) / 6);
   const dugmeBoy = Math.min(92, (Math.min(EG, 520) - 80) / 3.4);
@@ -74,7 +74,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
 
   return (
     <View style={[st.kok, { justifyContent: 'flex-start' }]}>
-      <Sahne bolum={bolumNo(siradaki)} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
+      <Sahne bolum={sahne} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
 
       {/* Üst bilgi: yıldız ve güçlendiriciler */}
       <View style={{ marginTop: ek.top + 14, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -82,7 +82,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
         <View style={ast.rozet} accessible accessibilityLabel={`Toplam ${toplamYildiz} yıldız`}>
           <Yildiz dolu boy={22} />
           <Text style={ast.rozetYazi}>
-            {toplamYildiz} / {SEVIYELER.length * 3}
+            {toplamYildiz} / {seviyeSayisi() * 3}
           </Text>
         </View>
         {gucAcik && (

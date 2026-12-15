@@ -8,7 +8,7 @@ import Oyun from './oyun/Oyun';
 import AnaEkran from './oyun/AnaEkran';
 import HaritaEkrani from './oyun/HaritaEkrani';
 import GunlukEkrani from './oyun/GunlukEkrani';
-import { SEVIYELER } from './oyun/seviyeler';
+import { seviyeAl, seviyeSayisi } from './oyun/seviyeKaynagi';
 import { cal, sesAyari, sesleriHazirla, titresimAyari, titret } from './oyun/ses';
 
 // Menü düğmelerinin tık sesi: ileri giden düğmeler 'dugme', geri dönen / kapatan düğmeler 'dugme_geri'
@@ -121,7 +121,7 @@ export default function App() {
     kaydet((onceki) => {
       const yeni = {
         ...onceki,
-        acik: Math.max(onceki.acik, Math.min(SEVIYELER.length, no + 1)),
+        acik: Math.max(onceki.acik, Math.min(seviyeSayisi(), no + 1)),
         yildiz: { ...onceki.yildiz, [no]: Math.max(onceki.yildiz[no] || 0, yildiz) },
         enIyi: { ...onceki.enIyi, [no]: Math.max(onceki.enIyi[no] || 0, puan) },
       };
@@ -177,18 +177,18 @@ export default function App() {
   if (ilerleme && ekran.ad === 'harita')
     icerik = <HaritaEkrani ilerleme={ilerleme} sec={tikla((no) => oyna(no, 'harita'))} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
   if (ilerleme && ekran.ad === 'gunluk')
-    icerik = <GunlukEkrani durum={gunlukDurum()} guc={ilerleme.guc} siradaki={Math.min(ilerleme.acik, SEVIYELER.length)} al={gunlukAl} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
+    icerik = <GunlukEkrani durum={gunlukDurum()} guc={ilerleme.guc} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} al={gunlukAl} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
   if (ilerleme && ekran.ad === 'oyun') {
-    const seviye = SEVIYELER.find((s) => s.no === ekran.no);
+    const seviye = seviyeAl(ekran.no);
     icerik = (
       <Oyun
         key={ekran.deneme}
         seviye={seviye}
         enIyi={ilerleme.enIyi[seviye.no] || 0}
-        sonrakiVar={seviye.no < SEVIYELER.length}
+        sonrakiVar={seviye.no < seviyeSayisi()}
         bitince={seviyeBitti}
         geri={tikla(() => setEkran({ ad: ekran.nereden || 'ana' }), 'dugme_geri')}
-        sonraki={tikla(() => oyna(Math.min(SEVIYELER.length, seviye.no + 1)))}
+        sonraki={tikla(() => oyna(Math.min(seviyeSayisi(), seviye.no + 1)))}
         tekrar={tikla(() => oyna(seviye.no))}
         bot={bot}
         botDegistir={tikla(setBot)}

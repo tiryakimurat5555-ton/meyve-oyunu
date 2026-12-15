@@ -10,6 +10,9 @@
 //   PARCA=3/60 SURE_DK=330 bun araclar/cift-uretici.mjs toplu
 //                                                     Yapıca uygun çiftlerin 3. parçasını üretir (GitHub Actions: .github/workflows/cift-uret.yml);
 //                                                     tarifi ya da uymayan kaydı olan çift atlanır, süre dolmadan durur.
+//   CIKIS=/tmp/x.js BASLANGIC=111 bun araclar/cift-uretici.mjs yaz 20
+//                                                     ozet.json'daki ilk 20 çifti (kolaydan zora) çift bölümü tarifi olarak yazar
+//                                                     (varsayılan oyun/ciftBolumleri.js; bölüm no BASLANGIC'tan art arda)
 //   bun araclar/cift-uretici.mjs ozet                 tarifler/ ve uymayan/ → araclar/cift/ozet.json (kolaydan zora sıralı çiftler)
 // Ayarlar: DENEME (ayar oyun sayısı, 40), SON_DENEME (doğrulama, 80), TOHUM.
 import fs from 'node:fs';
@@ -296,6 +299,26 @@ function ozet() {
   console.log(`Uygun ${o.uygun}, uymayan ${o.uymayan}, kalan ${o.kalan} (yapıca uygun ${o.yapica_uygun}).`);
 }
 
+// Tarifleri oyunun okuduğu biçimde yazar: { bolum, cift, s: [[a, b, hamle, 2★, 3★, tür], ...] }
+function yaz(n) {
+  const o = JSON.parse(fs.readFileSync(path.join(KLASOR, 'ozet.json'), 'utf8'));
+  const bas = Number(process.env.BASLANGIC || 111);
+  const secilen = o.ciftler.slice(0, n || o.ciftler.length);
+  const satirlar = secilen.map((c, i) => {
+    const t = JSON.parse(fs.readFileSync(path.join(KLASOR, 'tarifler', `${c.cift[0]}-${c.cift[1]}.json`), 'utf8'));
+    const s = t.seviyeler.map((x) => [x.a, x.b, x.hamle, x.yildiz[0], x.yildiz[1], x.tur]);
+    return `  { bolum: ${bas + i}, cift: ${JSON.stringify(t.cift)}, s: ${JSON.stringify(s)} }, // ${t.ad}`;
+  });
+  const cikis = process.env.CIKIS || path.join(path.dirname(KLASOR), '..', 'oyun', 'ciftBolumleri.js');
+  fs.writeFileSync(
+    cikis,
+    `// ÇİFT BÖLÜMLERİ (tarifler). Bu dosyayı elle düzenleme: \`bun araclar/cift-uretici.mjs yaz\` araclar/cift/tarifler'den yazar.\n` +
+      `// Her bölüm: { bolum: bölüm no, cift: [A, B], s: [[a, b, hamle, 2★, 3★, tür], ...] } (a, b bağışçı seviye no; seviyeKaynagi.js kurar).\n` +
+      `export const CIFT_BOLUMLERI = [\n${satirlar.join('\n')}${satirlar.length ? '\n' : ''}];\n`
+  );
+  console.log(`${secilen.length} çift bölümü (${bas}-${bas + secilen.length - 1}. bölümler) → ${cikis}`);
+}
+
 const [komut, x, y] = process.argv.slice(2);
 if (komut === 'tara') tara();
 else if (komut === 'uret' && x && y) {
@@ -312,5 +335,6 @@ else if (komut === 'uret' && x && y) {
   dene(na, nb);
 } else if (komut === 'toplu') toplu();
 else if (komut === 'ozet') ozet();
-else console.log('Kullanım: tara | uret A B | dene A B | toplu | ozet (A, B mekanik = bölüm numarası)');
+else if (komut === 'yaz') yaz(Number(x) || 0);
+else console.log('Kullanım: tara | uret A B | dene A B | toplu | ozet | yaz [N] (A, B mekanik = bölüm numarası)');
 M.seviyeKur(null);
