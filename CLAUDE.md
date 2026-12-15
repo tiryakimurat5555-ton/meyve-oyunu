@@ -376,12 +376,12 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
 - app.json'da proje kimliği yoksa iş akışı `eas init` ile bağlar, app.json'u kendisi gönderir (önce `git pull` yap).
 - Sonuç ve Expo Go bağlantısı `yayin-kaydi` dalındaki yayin-kaydi.txt'de: `git fetch origin +yayin-kaydi:refs/remotes/origin/yayin-kaydi && git show origin/yayin-kaydi:yayin-kaydi.txt` (dal her seferinde baştan yazılır; + şart). Çalışma listesi: `gh api repos/tiryakimurat5555-ton/meyve-oyunu/actions/runs`.
 - Expo derlemesi (build) Murat'a sormadan başlatılmaz.
-- iOS / TESTFLIGHT (15 Aralık 2026, Murat "TestFlight'tan indireceğim şekilde ekle"): Deneme deposunda (özel) `prism-ios.yml` (main'de kayıtlı, araçlar `prism`
-  dalında `araclar/prism_ios.mjs`; çalıştırma `gh api -X POST repos/tiryakimurat5555-ton/Deneme/actions/workflows/prism-ios.yml/dispatches -f ref=prism -f 'inputs[islem]=<kimlik|durum|grup>'`).
-  `kimlik` YAPILDI: Bundle ID com.murat5561.prismorchard Apple'da, Galaktik'in dağıtım sertifikası FR7J689JJR (2027-10-25) ile profil A96RC5H7AL, Expo'ya yüklendi,
-  ASC anahtarı Expo gönderim anahtarı. App Store Connect'te UYGULAMA KAYDI YOK: Apple API'si açtırmıyor, Murat açacak (appstoreconnect.apple.com/apps, +, Yeni Uygulama).
-  Sonra: eas.json submit.production.ios.ascAppId yaz → bu depoda `ios-derle.yml` (GitHub macos-15, eas build --local + eas submit; Expo derleme hakkı harcanmaz) →
-  `grup` ("Murat Test" dahili grubu, ekip üyeleri) → Murat TestFlight'tan kurar. app.json ios.config.usesNonExemptEncryption false.
+- iOS / TESTFLIGHT (15 Aralık 2026, Murat): App Store Connect kaydı Prism Orchard, ascAppId 6847753353 (eas.json submit.production.ios). Kimlik/profil/grup Deneme deposunda (özel) `prism-ios.yml`
+  (`prism` dalında `araclar/prism_ios.mjs`; `gh api -X POST repos/tiryakimurat5555-ton/Deneme/actions/workflows/prism-ios.yml/dispatches -f ref=prism -f 'inputs[islem]=<kimlik|durum|grup>'`).
+  Derleme bu depoda `ios-derle.yml` (eas build --local + eas submit; girdiler gonder, makine, xcode). macos-15 (arm) kuyruğu çoğu zaman dolu ("not acquired"):
+  `makine=macos-15-intel`, `xcode=26.3` ile derle (26.2 düştü; Xcode 16 SDK 58'i derlemez). Paket sürümleri Galaktik'in çalışan takımına SABİTLENDİ (expo 58.0.20, RN 0.88.0,
+  resolutions/overrides expo-modules-jsi 58.0.20 vb.; 58.0.24 Xcode 26.3'te "sending 'slot' risks causing data races" hatası). İLK YAPI: 1.0.0 (3) VALID 15 Aralık, "Murat Test" dahili grubunda
+  (Murat eklendi) + Team (Expo). Telefonda henüz denenmedi.
 - eas-cli SABİT 28.3.1, npm -g ile kurulur (15 Aralık: expo-github-action yarn ile kuruyordu, yarn aynası "@babel/helpers ^7.29.20" bulamadı). Sonra latest'e dönmeyi dene.
 - PLAY (26 Kasım): Android paketi `.github/workflows/android-derle.yml` ile GitHub'da derlenir (eas build --local, imza anahtarı Expo'da;
   sonuç GitHub sürümü android-<n>/prism-orchard.aab). Play işlemleri Deneme deposunun `prism` DALINDAKİ play-islem.yml ile (anahtarlar
