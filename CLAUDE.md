@@ -57,7 +57,7 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   kısa bot taraması), `uret A B` (→ araclar/cift/tarifler/A-B.json; uymazsa araclar/cift/uymayan.json), `dene A B` (tarifleri yeniden kurup doğrular).
   Örnek tarifler (+ 44-92 Boya+Köpük, 2-12 Yaz+Saat): 23-81 Kurbağa+Yılan (8-31 hamle, %69-95), 5-25 Tohum+Uzay (17-47, %69-98; 6 dk sürdü: inen parça botu iki hamle ileri bakıyor), 21-104 Bal+Robot (12-52, %73-96).
   Çift başı 1-6 dk. TOPLU ÜRETİM GITHUB'DA (15 Aralık, Murat: "açık depoda dakika sınırsız, Expo dakikası harcama"): .github/workflows/cift-uret.yml
-  (elle başlat, parca=80 makine, aynı anda 20; her biri `PARCA=i/80 SURE_DK=330 bun araclar/cift-uretici.mjs toplu`; topla işi sonuçları main'e araclar/cift/ altına
+  (elle başlat, parca=80 makine, aynı anda 18 (20 iş sınırı: Expo güncellemesine 2 yer kalsın); her biri `PARCA=i/80 SURE_DK=330 bun araclar/cift-uretici.mjs toplu`; topla işi sonuçları main'e araclar/cift/ altına
   gönderir + ozet.json: kolaydan zora sıralı çiftler). Yarıda kalırsa yeniden başlat: tarifi/uymayan kaydı olan çift atlanır. Başlatma: `gh workflow run cift-uret.yml -f parca=80`.
   Sonuç çift başına dosya: tarifler/A-B.json, uymayan/A-B.txt. Expo iş akışı araclar/**, docs/**, .github/** değişikliklerinde ÇALIŞMAZ (Expo'ya yük yok).
   Ayar düzeltmeleri: yalnız botla denenen aday sayılır (en çok 8; yapıca çakışan sayılmaz), bağışçı seviye en çok 3 kez; kendi kaybettiren mekaniklerde (saat, su,
