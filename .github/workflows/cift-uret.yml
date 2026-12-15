@@ -1,0 +1,94 @@
+# ÇİFT BÖLÜMLERİ üretimi (araclar/cift-uretici.mjs toplu): yapıca uygun çiftleri parçalara böler, her parçayı ayrı makinede
+# botla ayarlar. Expo'yu hiç kullanmaz; GitHub Actions süresi açık depoda ücretsiz. Sonuçlar araclar/cift/ altına yazılır
+# (Expo güncelleme iş akışı araclar/** değişikliklerini atlar). Tarifi ya da uymayan kaydı olan çift atlanır: yarıda kalırsa
+# yeniden başlatmak kaldığı yerden sürdürür.
+name: Cift bolumleri uretimi
+
+on:
+  workflow_dispatch:
+    inputs:
+      parca:
+        description: "Kaç parçaya bölünsün (her parça bir makine, en çok ~5,5 saat)"
+        default: "80"
+
+concurrency:
+  group: cift-uret
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: echo "liste=$(python3 -c "import json;print(json.dumps(list(range(int('${{ inputs.parca }}')))))")" >> "$GITHUB_OUTPUT"
+
+  uret:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        parca: ${{ fromJson(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Uret
+        env:
+          PARCA: ${{ matrix.parca }}/${{ inputs.parca }}
+          SURE_DK: "330"
+        run: |
+          mkdir -p araclar/cift/tarifler araclar/cift/uymayan
+          ls araclar/cift/tarifler araclar/cift/uymayan | sort > /tmp/once.txt
+          bun araclar/cift-uretici.mjs toplu 2>&1 | grep -v "seviye:" || true
+          mkdir -p /tmp/sonuc/tarifler /tmp/sonuc/uymayan
+          for d in tarifler uymayan; do
+            for f in araclar/cift/$d/*; do
+              [ -e "$f" ] || continue
+              grep -qx "$(basename "$f")" /tmp/once.txt || cp "$f" /tmp/sonuc/$d/
+            done
+          done
+          echo "Yeni: $(ls /tmp/sonuc/tarifler | wc -l) uygun, $(ls /tmp/sonuc/uymayan | wc -l) uymayan"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cift-${{ matrix.parca }}
+          path: /tmp/sonuc
+          if-no-files-found: ignore
+          retention-days: 7
+
+  topla:
+    needs: uret
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/gelen
+          pattern: cift-*
+      - name: Birlestir ve gonder
+        run: |
+          mkdir -p araclar/cift/tarifler araclar/cift/uymayan
+          for p in /tmp/gelen/cift-*; do
+            [ -d "$p/tarifler" ] && cp -n "$p"/tarifler/* araclar/cift/tarifler/ 2>/dev/null || true
+            [ -d "$p/uymayan" ] && cp -n "$p"/uymayan/* araclar/cift/uymayan/ 2>/dev/null || true
+          done
+          bun araclar/cift-uretici.mjs ozet | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add araclar/cift
+          git diff --cached --quiet && { echo "Yeni sonuç yok."; exit 0; }
+          git commit -qm "Cift bolumleri: uretim sonuclari ($(ls araclar/cift/tarifler | wc -l) uygun cift)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

@@ -12,6 +12,8 @@ on:
       - "README.md"
       - "CLAUDE.md"
       - "araclar/**"
+      - "docs/**"
+      - ".github/**"
   workflow_dispatch: {}
 
 concurrency:

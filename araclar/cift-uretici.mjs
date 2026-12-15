@@ -7,6 +7,10 @@
 //   BOT=1 bun araclar/cift-uretici.mjs tara           Yapıca uyanları botla da kısaca dener (uzun sürer; ARALIK=0-500 ile parça parça)
 //   bun araclar/cift-uretici.mjs uret 23 81           Kurbağa Gölü + Yılan Bahçesi: 10 seviye → araclar/cift/tarifler/23-81.json
 //   bun araclar/cift-uretici.mjs dene 23 81           Kaydedilmiş tarifleri yeniden kurar ve botla doğrular
+//   PARCA=3/60 SURE_DK=330 bun araclar/cift-uretici.mjs toplu
+//                                                     Yapıca uygun çiftlerin 3. parçasını üretir (GitHub Actions: .github/workflows/cift-uret.yml);
+//                                                     tarifi ya da uymayan kaydı olan çift atlanır, süre dolmadan durur.
+//   bun araclar/cift-uretici.mjs ozet                 tarifler/ ve uymayan/ → araclar/cift/ozet.json (kolaydan zora sıralı çiftler)
 // Ayarlar: DENEME (ayar oyun sayısı, 40), SON_DENEME (doğrulama, 80), TOHUM.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,7 +44,10 @@ function oran(sv, deneme) {
 // Hamle sayısını ayarlar: hedef oranı tutturan en az hamle. Dönüş: { hamle, oran, yildiz } ya da { neden }
 function ayarla(sv, hedefOran) {
   const dene = (h, d = DENEME) => oran({ ...sv, hamle: h }, d).oran;
-  if (dene(EN_COK_HAMLE, 20) < GECME_ALT) return { neden: `bot ${EN_COK_HAMLE} hamlede bile geçemiyor` };
+  // Tavan: bol hamleyle bile ulaşılan oran (saat, su, saatli bomba gibi kendi kaybettiren mekaniklerde hamle artırmak oranı yükseltmez)
+  const tavan = dene(EN_COK_HAMLE);
+  if (tavan < GECME_ALT) return { neden: `bot ${EN_COK_HAMLE} hamlede bile %${Math.round(tavan * 100)}` };
+  hedefOran = Math.max(GECME_ALT, Math.min(hedefOran, tavan - 0.04));
   let alt = EN_AZ_HAMLE;
   let ust = EN_COK_HAMLE;
   while (alt < ust) {
@@ -85,6 +92,7 @@ function ciftUret(na, nb) {
   const sayi = {};
   const seviyeler = [];
   const elenen = [];
+  const olmaz = new Set(); // botun bol hamleyle bile geçemediği birleşimler: sonraki seviyelerde yeniden denenmez
   for (let k = 0; k < 10; k++) {
     // k. seviye için bağışçılar: iki bölümde de aşağı yukarı aynı sıradakiler (erken seviyeler kolay)
     const pa = (k * (A.length - 1)) / 9;
@@ -97,13 +105,14 @@ function ciftUret(na, nb) {
     let denenen = 0;
     for (const x of adaylar) {
       const anahtar = x.a + '-' + x.b;
-      if (kullanilan.has(anahtar) || (sayi[x.a] || 0) >= 2 || (sayi[x.b] || 0) >= 2) continue;
-      if (++denenen > 8) break;
+      if (kullanilan.has(anahtar) || olmaz.has(anahtar) || (sayi[x.a] || 0) >= 3 || (sayi[x.b] || 0) >= 3) continue;
+      // Yapıca kurulamayan birleşim ucuzdur, sayılmaz; botla denenen en çok 8 aday
       const r = kur(x.a, x.b, ma, mb);
       if (!r.seviye) {
         elenen.push(`${anahtar}: ${r.neden}`);
         continue;
       }
+      if (++denenen > 8) break;
       let s;
       try {
         s = ayarla(r.seviye, HEDEF_ORAN[k]);
@@ -111,6 +120,7 @@ function ciftUret(na, nb) {
         s = { neden: 'oyun hatası: ' + e.message };
       }
       if (!s.hamle) {
+        olmaz.add(anahtar);
         elenen.push(`${anahtar}: ${s.neden}`);
         continue;
       }
@@ -215,6 +225,77 @@ function dene(na, nb) {
   console.log(hata ? `${hata} SORUN` : 'ÇİFT TARİFLERİ SAĞLAM');
 }
 
+// Sonucu kaydeder: uygunsa tarifler/A-B.json, değilse uymayan/A-B.txt (paralel işler çakışmasın diye çift başına ayrı dosya)
+function kaydet(na, nb, s) {
+  fs.mkdirSync(path.join(KLASOR, 'tarifler'), { recursive: true });
+  fs.mkdirSync(path.join(KLASOR, 'uymayan'), { recursive: true });
+  const tf = path.join(KLASOR, 'tarifler', `${na}-${nb}.json`);
+  const uf = path.join(KLASOR, 'uymayan', `${na}-${nb}.txt`);
+  fs.rmSync(tf, { force: true });
+  fs.rmSync(uf, { force: true });
+  if (s.uygun) {
+    const { elenen, ...kayit } = s;
+    kayit.seviyeler = kayit.seviyeler.map(({ hedef, ...r }) => r);
+    fs.writeFileSync(path.join(KLASOR, 'tarifler', `${na}-${nb}.json`), JSON.stringify(kayit) + '\n');
+  } else fs.writeFileSync(path.join(KLASOR, 'uymayan', `${na}-${nb}.txt`), s.neden + '\n');
+}
+const yapildi = (na, nb) => fs.existsSync(path.join(KLASOR, 'tarifler', `${na}-${nb}.json`)) || fs.existsSync(path.join(KLASOR, 'uymayan', `${na}-${nb}.txt`));
+
+function toplu() {
+  const [parca, toplam] = (process.env.PARCA || '0/1').split('/').map(Number);
+  const sureMs = Number(process.env.SURE_DK || 330) * 60000;
+  const bas = Date.now();
+  const kat = JSON.parse(fs.readFileSync(path.join(KLASOR, 'katalog.json'), 'utf8'));
+  const ciftler = kat.uygun.map(([a, b]) => [a, b]).filter((_, i) => i % toplam === parca);
+  let yapilan = 0;
+  let uygun = 0;
+  for (const [na, nb] of ciftler) {
+    if (yapildi(na, nb)) continue;
+    // Bir çift en çok ~20 dk sürer: süre dolmak üzereyse yenisine başlama
+    if (Date.now() - bas > sureMs - 20 * 60000) {
+      console.log('Süre doluyor, durdu.');
+      break;
+    }
+    const t0 = Date.now();
+    console.log(`Çift ${na}-${nb}: ${katalog[na].ad} + ${katalog[nb].ad}`);
+    let s;
+    try {
+      s = ciftUret(na, nb);
+    } catch (e) {
+      s = { uygun: false, neden: 'hata: ' + e.message };
+    }
+    kaydet(na, nb, s);
+    yapilan++;
+    if (s.uygun) uygun++;
+    console.log(`  → ${s.uygun ? 'UYGUN' : 'UYMUYOR: ' + s.neden} (${Math.round((Date.now() - t0) / 1000)} sn)`);
+  }
+  const kalan = ciftler.filter(([a, b]) => !yapildi(a, b)).length;
+  console.log(`Parça ${parca}/${toplam}: ${yapilan} çift yapıldı (${uygun} uygun), ${kalan} çift kaldı.`);
+}
+
+// Özet: uygun çiftler kolaydan zora (ortalama geçme oranı yüksek, hamle az olan önce)
+function ozet() {
+  const td = path.join(KLASOR, 'tarifler');
+  const ud = path.join(KLASOR, 'uymayan');
+  const tarifler = fs.existsSync(td) ? fs.readdirSync(td).filter((f) => f.endsWith('.json')) : [];
+  const uymayan = fs.existsSync(ud) ? fs.readdirSync(ud).filter((f) => f.endsWith('.txt')) : [];
+  const liste = tarifler.map((f) => {
+    const t = JSON.parse(fs.readFileSync(path.join(td, f), 'utf8'));
+    const oran = t.seviyeler.reduce((a, s) => a + s.oran, 0) / 10;
+    return { cift: t.cift, ad: t.ad, ortHamle: Math.round(t.ortHamle * 10) / 10, ortOran: Math.round(oran), kolaylik: Math.round(oran - t.ortHamle) };
+  });
+  liste.sort((a, b) => b.kolaylik - a.kolaylik);
+  const kat = JSON.parse(fs.readFileSync(path.join(KLASOR, 'katalog.json'), 'utf8'));
+  const neden = {};
+  for (const f of uymayan) {
+    const n = fs.readFileSync(path.join(ud, f), 'utf8').trim().replace(/\(.*\)/, '').replace(/\d+/g, 'N').trim();
+    neden[n] = (neden[n] || 0) + 1;
+  }
+  const o = { tarih: new Date().toISOString().slice(0, 10), yapica_uygun: kat.uygun.length, uygun: liste.length, uymayan: uymayan.length, kalan: kat.uygun.length - liste.length - uymayan.length, uymama_nedeni: neden, ciftler: liste };
+  fs.writeFileSync(path.join(KLASOR, 'ozet.json'), JSON.stringify(o, null, 1) + '\n');
+  console.log(`Uygun ${o.uygun}, uymayan ${o.uymayan}, kalan ${o.kalan} (yapıca uygun ${o.yapica_uygun}).`);
+}
+
 const [komut, x, y] = process.argv.slice(2);
 if (komut === 'tara') tara();
 else if (komut === 'uret' && x && y) {
@@ -223,21 +304,13 @@ else if (komut === 'uret' && x && y) {
   const bas = Date.now();
   const s = ciftUret(na, nb);
   console.log(s.uygun ? `UYGUN: ortalama ${s.ortHamle.toFixed(1)} hamle` : `UYMUYOR: ${s.neden}`);
-  if (s.elenen && s.elenen.length) console.log(`  elenen birleşimler: ${s.elenen.length} (${s.elenen.slice(0, 3).join(' | ')})`);
-  fs.mkdirSync(path.join(KLASOR, 'tarifler'), { recursive: true });
-  if (s.uygun) {
-    const { elenen, ...kayit } = s;
-    kayit.seviyeler = kayit.seviyeler.map(({ hedef, ...r }) => r);
-    fs.writeFileSync(path.join(KLASOR, 'tarifler', `${na}-${nb}.json`), JSON.stringify(kayit) + '\n');
-  } else {
-    const red = path.join(KLASOR, 'uymayan.json');
-    const l = fs.existsSync(red) ? JSON.parse(fs.readFileSync(red, 'utf8')) : {};
-    l[`${na}-${nb}`] = s.neden;
-    fs.writeFileSync(red, JSON.stringify(l, null, 1) + '\n');
-  }
+  if (s.elenen && s.elenen.length) console.log(`  elenen birleşimler: ${s.elenen.length}\n    ${(process.env.AYRINTI ? s.elenen : s.elenen.slice(0, 3)).join("\n    ")}`);
+  kaydet(na, nb, s);
   console.log(`Süre ${Math.round((Date.now() - bas) / 1000)} sn`);
 } else if (komut === 'dene' && x && y) {
   const [na, nb] = [Number(x), Number(y)].sort((p, q) => p - q);
   dene(na, nb);
-} else console.log('Kullanım: tara | uret A B | dene A B (A, B mekanik = bölüm numarası)');
+} else if (komut === 'toplu') toplu();
+else if (komut === 'ozet') ozet();
+else console.log('Kullanım: tara | uret A B | dene A B | toplu | ozet (A, B mekanik = bölüm numarası)');
 M.seviyeKur(null);

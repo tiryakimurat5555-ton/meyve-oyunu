@@ -37,8 +37,13 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
   Bot ayarı: ortak tohumla ikili arama → HEDEF_ORAN eğrisi [.92 .88 .84 .80 .90 .80 .76 .72 .86 .70] tutan en az hamle (8-60), 80 oyunla doğrulama (≥ hedef-0,06, hiçbiri <%65);
   en az hamlede bile çok kolay birleşim yedekte tutulur. Komutlar: `bun araclar/cift-uretici.mjs tara` (katalog.json: 4718 çift yapıca uygun, 35 elendi; BOT=1 ARALIK=a-b
   kısa bot taraması), `uret A B` (→ araclar/cift/tarifler/A-B.json; uymazsa araclar/cift/uymayan.json), `dene A B` (tarifleri yeniden kurup doğrular).
-  Örnek tarifler: 23-81 Kurbağa+Yılan (8-31 hamle, %69-95), 5-25 Tohum+Uzay (17-47, %69-98; 6 dk sürdü: inen parça botu iki hamle ileri bakıyor), 21-104 Bal+Robot (12-52, %73-96).
-  Çift başı 1-6 dk: 1000+ çift için üretim GitHub Actions'ta parça parça (açık depo, ücretsiz) yapılabilir. ÇİFT SEVİYELERİ OYUN EKRANINDA (Oyun.js) HİÇ DENENMEDİ:
+  Örnek tarifler (+ 44-92 Boya+Köpük, 2-12 Yaz+Saat): 23-81 Kurbağa+Yılan (8-31 hamle, %69-95), 5-25 Tohum+Uzay (17-47, %69-98; 6 dk sürdü: inen parça botu iki hamle ileri bakıyor), 21-104 Bal+Robot (12-52, %73-96).
+  Çift başı 1-6 dk. TOPLU ÜRETİM GITHUB'DA (15 Aralık, Murat: "açık depoda dakika sınırsız, Expo dakikası harcama"): .github/workflows/cift-uret.yml
+  (elle başlat, parca=80 makine, aynı anda 20; her biri `PARCA=i/80 SURE_DK=330 bun araclar/cift-uretici.mjs toplu`; topla işi sonuçları main'e araclar/cift/ altına
+  gönderir + ozet.json: kolaydan zora sıralı çiftler). Yarıda kalırsa yeniden başlat: tarifi/uymayan kaydı olan çift atlanır. Başlatma: `gh workflow run cift-uret.yml -f parca=80`.
+  Sonuç çift başına dosya: tarifler/A-B.json, uymayan/A-B.txt. Expo iş akışı araclar/**, docs/**, .github/** değişikliklerinde ÇALIŞMAZ (Expo'ya yük yok).
+  Ayar düzeltmeleri: yalnız botla denenen aday sayılır (en çok 8; yapıca çakışan sayılmaz), bağışçı seviye en çok 3 kez; kendi kaybettiren mekaniklerde (saat, su,
+  saatli bomba) hedef oran tavana (60 hamledeki oran −0,04) çekilir (yoksa hamle boşuna 60'a çıkıyordu); bol hamlede geçilemeyen birleşim tekrar denenmez. ÇİFT SEVİYELERİ OYUN EKRANINDA (Oyun.js) HİÇ DENENMEDİ:
   4. adımda web-deneme ile her çiftin bir seviyesini aç, sahne/tanıtım/bölüm adı ("Kurbağa Gölü + Yılan Bahçesi") ekle.
 - TEST KULLANICISI: Play kapalı testi galaktik-imparatorluk@googlegroups.com grubuna açık. Murat'ın gözlemi (Galaktik'te): test bağlantısında
   "Test kullanıcısı ol" diyen herkes (iPhone'dan da, indirmeden de) Play sayacına sayılır. Önerildi (onay yok): grup e-postası + Galaktik oyuncularına

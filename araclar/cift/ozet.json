@@ -1,0 +1,60 @@
+{
+ "tarih": "2026-12-15",
+ "yapica_uygun": 4718,
+ "uygun": 5,
+ "uymayan": 0,
+ "kalan": 4713,
+ "uymama_nedeni": {},
+ "ciftler": [
+  {
+   "cift": [
+    44,
+    92
+   ],
+   "ad": "Boya Atölyesi + Köpük Banyosu",
+   "ortHamle": 12.8,
+   "ortOran": 85,
+   "kolaylik": 72
+  },
+  {
+   "cift": [
+    23,
+    81
+   ],
+   "ad": "Kurbağa Gölü + Yılan Bahçesi",
+   "ortHamle": 14.8,
+   "ortOran": 84,
+   "kolaylik": 69
+  },
+  {
+   "cift": [
+    21,
+    104
+   ],
+   "ad": "Bal Kovanı + Robot Bahçıvan",
+   "ortHamle": 26.7,
+   "ortOran": 86,
+   "kolaylik": 59
+  },
+  {
+   "cift": [
+    5,
+    25
+   ],
+   "ad": "Çiçek Bahçesi + Uzay Bahçesi",
+   "ortHamle": 29.8,
+   "ortOran": 82,
+   "kolaylik": 52
+  },
+  {
+   "cift": [
+    2,
+    12
+   ],
+   "ad": "Yaz Bahçesi + Saat Kulesi",
+   "ortHamle": 30.7,
+   "ortOran": 73,
+   "kolaylik": 42
+  }
+ ]
+}
