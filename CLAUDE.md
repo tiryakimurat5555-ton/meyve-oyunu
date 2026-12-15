@@ -357,7 +357,7 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
 - app.json'da proje kimliği yoksa iş akışı `eas init` ile bağlar, app.json'u kendisi gönderir (önce `git pull` yap).
 - Sonuç ve Expo Go bağlantısı `yayin-kaydi` dalındaki yayin-kaydi.txt'de: `git fetch origin +yayin-kaydi:refs/remotes/origin/yayin-kaydi && git show origin/yayin-kaydi:yayin-kaydi.txt` (dal her seferinde baştan yazılır; + şart). Çalışma listesi: `gh api repos/tiryakimurat5555-ton/meyve-oyunu/actions/runs`.
 - Expo derlemesi (build) Murat'a sormadan başlatılmaz.
-- eas-cli SABİT 28.3.1 (15 Aralık: latest kurulamadı, "@babel/helpers ^7.29.20 bulunamadı"). Sonra latest'e dönmeyi dene.
+- eas-cli SABİT 28.3.1, npm -g ile kurulur (15 Aralık: expo-github-action yarn ile kuruyordu, yarn aynası "@babel/helpers ^7.29.20" bulamadı). Sonra latest'e dönmeyi dene.
 - PLAY (26 Kasım): Android paketi `.github/workflows/android-derle.yml` ile GitHub'da derlenir (eas build --local, imza anahtarı Expo'da;
   sonuç GitHub sürümü android-<n>/prism-orchard.aab). Play işlemleri Deneme deposunun `prism` DALINDAKİ play-islem.yml ile (anahtarlar
   orada kalır, buraya ASLA kopyalanmaz): `gh api -X POST repos/tiryakimurat5555-ton/Deneme/actions/workflows/play-islem.yml/dispatches
