@@ -29,6 +29,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: En yeni Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          echo "::notice::Xcode: $X"
+
       - name: EAS kurulumu
         run: npm install -g eas-cli@28.3.1 --no-audit --no-fund && eas --version
 
