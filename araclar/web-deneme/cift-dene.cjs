@@ -13,8 +13,12 @@ const SIRALAR = (process.env.SEVIYELER || '1,10').split(',').map(Number);
 const SURE = Number(process.env.SURE || 40);
 
 (async () => {
+  // OYUN=1: oyundaki gerçek çift/şenlik bölümleri (ciftBolumleri.js); BOLUMLER=111,120 ile seçilir. Yoksa tarifler deneme bölümü olur.
+  const OYUN = !!process.env.OYUN;
   const td = path.resolve(__dirname, '../cift/tarifler');
-  const ek = fs
+  const ek = OYUN
+    ? (process.env.BOLUMLER || '111,120').split(',').map((n) => ({ bolum: Number(n), s: Array(10).fill(0), ad: 'oyun' }))
+    : fs
     .readdirSync(td)
     .filter((f) => f.endsWith('.json'))
     .sort()
@@ -34,12 +38,12 @@ const SURE = Number(process.env.SURE || 40);
       s.on('console', (m) => m.type() === 'error' && hatalar.push('CE ' + m.text().slice(0, 200)));
       await s.addInitScript(
         (a) => {
-          globalThis.__denemeCift = a.ek;
+          if (!a.oyun) globalThis.__denemeCift = a.ek;
           globalThis.__denemeTahta = { yalnizKanca: true };
           const d = new Date();
           localStorage.setItem('meyve-ilerleme-v1', JSON.stringify({ acik: a.no, yildiz: {}, enIyi: {}, guc: { cekic: 2, karistir: 2, hamle3: 2 }, gunluk: { son: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), seri: 1 } }));
         },
-        { ek, no }
+        { ek, no, oyun: OYUN }
       );
       await s.goto('file://' + W + '/index.html');
       await s.waitForTimeout(800);
@@ -47,7 +51,7 @@ const SURE = Number(process.env.SURE || 40);
       const ana = await etiketler(/^Oyna|Seviye \d+/);
       await s.locator('[aria-label^="Oyna"]').first().click({ force: true });
       await s.waitForTimeout(500);
-      const giris = await etiketler(/^Seviye|Hedef|hamle/);
+      const giris = await etiketler(/^Seviye|Hedef|hamle|İki bahçe|Şenlik|bir arada/);
       await s.screenshot({ path: `${O}/c${no}-giris.png` });
       await s.locator('[aria-label="Başla"]').first().click({ force: true });
       await s.waitForTimeout(600);
@@ -67,7 +71,7 @@ const SURE = Number(process.env.SURE || 40);
       toplamHata += hatalar.length;
       console.log(`\n== Seviye ${no} (${bl.ad}, ${sira}. seviye)`);
       console.log('  ana ekran:', ana.slice(0, 2).join(' | '));
-      console.log('  giriş:', giris.slice(0, 3).join(' | '));
+      console.log('  giriş:', giris.slice(0, 4).join(' | ').slice(0, 330));
       console.log('  başta:', bas.join(' | '));
       console.log('  sonda:', son.join(' | '));
       console.log('  sonuç:', sonuc ? sonuc.slice(0, 2).join(' | ') : `${SURE} sn içinde bitmedi`);

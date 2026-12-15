@@ -11,6 +11,7 @@ const ELLE = new Map(SEVIYELER.map((s) => [s.no, s]));
 const RENK_YEDEK = '#7ab04a';
 
 // Çift bölümü tarifi: { bolum: bölüm no, cift: [A, B] (mekanik = ilk getirdiği bölüm no), s: [[a, b, hamle, y2, y3, tur], ...] }
+// Şenlik bölümü: { bolum, senlik: true, ad, sahne, renk, ciftler: [[A, B]...], s: [...] } (her seviye başka bir çiftten)
 // Bölüm no'su n olan bölüm (n-1)*10+1 ... n*10 seviyelerini kapsar (her bölüm 10 seviye).
 let ekBolumler = CIFT_BOLUMLERI;
 let BOLUM_LISTESI = [];
@@ -21,18 +22,29 @@ let katalog = null;
 
 function kur() {
   const cift = ekBolumler.map((t) => {
-    const [a, b] = t.cift;
+    // Şenlik bölümünde cift yok: ad/sahne/renk tarifte, seviyeler farklı çiftlerden
+    const [a, b] = t.cift || [Math.floor((t.s[0][0] - 1) / 10) + 1, Math.floor((t.s[0][1] - 1) / 10) + 1];
     const ba = ELLE_BOLUMLER[a - 1];
     const bb = ELLE_BOLUMLER[b - 1];
     const ilk = (t.bolum - 1) * 10 + 1;
+    const ad = t.ad || `${ba ? ba.ad : a} + ${bb ? bb.ad : b}`;
+    // Giriş kartı tanıtımı (bölümün ilk seviyesinde): şenlik ya da iki tanıdık bahçe bir arada
+    const tanitim = t.senlik
+      ? { baslik: ad, metin: 'Şenlik bölümü! Her seviyede başka iki bahçe buluşuyor. Bildiğin bütün kurallar burada; hedefe bak, hangi bahçelerin geldiğini gör ve tadını çıkar.' }
+      : {
+          baslik: `İki bahçe bir arada: ${ad}`,
+          metin: `Bu bölümde ${ba ? ba.ad : a} ile ${bb ? bb.ad : b} bölümlerinden tanıdığın kurallar birlikte. İkisinin hedefleri de aynı tahtada; birinin yardımıyla öbürünü çöz.`,
+        };
     return {
-      ad: `${ba ? ba.ad : a} + ${bb ? bb.ad : b}`,
+      ad,
       ilk,
       son: ilk + t.s.length - 1,
-      renk: (ba && ba.renk) || RENK_YEDEK,
-      // Sahne: ilk mekaniğin bölümünün sahnesi (sahne.js bolumNo ile aynı sıra)
-      sahne: a - 1,
+      renk: t.renk || (ba && ba.renk) || RENK_YEDEK,
+      // Sahne: ilk mekaniğin bölümünün sahnesi (sahne.js bolumNo ile aynı sıra); şenlikte verilen sahne
+      sahne: t.sahne != null ? t.sahne : a - 1,
       cift: t.cift,
+      senlik: !!t.senlik,
+      tanitim,
     };
   });
   BOLUM_LISTESI = [...ELLE_BOLUMLER, ...cift].sort((x, y) => x.ilk - y.ilk);
@@ -70,6 +82,8 @@ export function seviyeAl(no) {
   const [a, b, hamle, y2, y3, tur] = t.x;
   const sv = C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, SEVIYELER, katalog);
   sv.sahne = t.bolum.sahne;
+  if (no === t.bolum.ilk) sv.tanitim = t.bolum.tanitim;
+  sv.bolumAd = t.bolum.ad;
   kurulan.set(no, sv);
   return sv;
 }

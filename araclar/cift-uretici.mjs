@@ -13,6 +13,7 @@
 //   CIKIS=/tmp/x.js BASLANGIC=111 bun araclar/cift-uretici.mjs yaz 20
 //                                                     ozet.json'daki ilk 20 çifti (kolaydan zora) çift bölümü tarifi olarak yazar
 //                                                     (varsayılan oyun/ciftBolumleri.js; bölüm no BASLANGIC'tan art arda)
+//   bun araclar/cift-uretici.mjs bolumle 100          Oyuna 100 bölüm ekler (oyun/ciftBolumleri.js; şenlikler 10'un katlarında)
 //   bun araclar/cift-uretici.mjs ozet                 tarifler/ ve uymayan/ → araclar/cift/ozet.json (kolaydan zora sıralı çiftler)
 // Ayarlar: DENEME (ayar oyun sayısı, 40), SON_DENEME (doğrulama, 80), TOHUM.
 import fs from 'node:fs';
@@ -319,6 +320,89 @@ function yaz(n) {
   console.log(`${secilen.length} çift bölümü (${bas}-${bas + secilen.length - 1}. bölümler) → ${cikis}`);
 }
 
+// OYUNA BÖLÜM EKLER: oyun/ciftBolumleri.js'teki bölümlerin ardına N bölüm. Çiftler ozet.json sırasıyla (kolaydan zora);
+// çok kolay (2+ seviyesi en az hamlede ≥%97, ortalama oran >%90) ve kısa (ortalama < EN_AZ_ORT=14 hamle) çift atlanır; bir mekanik son 2 bölümde geçtiyse ve bu partide 3 kez kullanıldıysa sıradakine geçilir.
+// 10'un katı bölüm ŞENLİK: sıradaki 10 uygun çiftin her birinden bir seviye (k. seviye k. çiftin k. seviyesi; zorluk eğrisi korunur).
+// Kullanılan çiftler dosyada kalır (cift / ciftler), sonraki partide atlanır. Bölüm numarası son bölümden devam eder (ilk parti 111).
+const SENLIK = [
+  { ad: 'Kristal Meyve Şenliği', sahne: 29 },
+  { ad: 'Gökkuşağı Bayramı', sahne: 39 },
+  { ad: 'Bahar Panayırı', sahne: 49 },
+  { ad: 'Yaz Gecesi Şenliği', sahne: 59 },
+  { ad: 'Altın Hasat Bayramı', sahne: 69 },
+  { ad: 'Fener Alayı', sahne: 79 },
+  { ad: 'Kar Tanesi Şenliği', sahne: 89 },
+  { ad: 'Yıldız Yağmuru Şenliği', sahne: 99 },
+  { ad: 'İki Bin Meyve Şenliği', sahne: 109 },
+  { ad: 'Bahçe Şöleni', sahne: 29 },
+];
+async function bolumle(n) {
+  const dosya = path.join(path.dirname(KLASOR), '..', 'oyun', 'ciftBolumleri.js');
+  const { CIFT_BOLUMLERI: eski } = await import(dosya + '?' + Date.now());
+  const o = JSON.parse(fs.readFileSync(path.join(KLASOR, 'ozet.json'), 'utf8'));
+  const kullanilmis = new Set();
+  for (const b of eski) for (const c of b.cift ? [b.cift] : b.ciftler || []) kullanilmis.add(c.join('-'));
+  const tarif = (c) => JSON.parse(fs.readFileSync(path.join(KLASOR, 'tarifler', `${c[0]}-${c[1]}.json`), 'utf8'));
+  const adaylar = [];
+  for (const c of o.ciftler) {
+    if (kullanilmis.has(c.cift.join('-'))) continue;
+    const t = tarif(c.cift);
+    const cokKolay = t.seviyeler.filter((x) => x.hamle <= EN_AZ_HAMLE && x.oran >= 97).length;
+    // Fazla kolay ya da fazla kısa çiftler atlanır (101-110. bölümler 11-24 hamleydi; 8 hamlelik bölüm üst üste gelince oyun geri gider)
+    if (cokKolay > 1 || c.ortOran > 90 || c.ortHamle < Number(process.env.EN_AZ_ORT || 14)) continue;
+    adaylar.push(t);
+  }
+  const satir = (x) => [x.a, x.b, x.hamle, x.yildiz[0], x.yildiz[1], x.tur];
+  let bolum = eski.length ? eski[eski.length - 1].bolum + 1 : 111;
+  const yeni = [];
+  const sayac = {};
+  const son = []; // son çift bölümlerinin mekanikleri
+  const al = (uygun) => {
+    const i = adaylar.findIndex(uygun);
+    return i < 0 ? null : adaylar.splice(i, 1)[0];
+  };
+  for (let k = 0; k < n; k++, bolum++) {
+    if (bolum % 10 === 0) {
+      const sl = SENLIK[(((bolum / 10 - 12) % SENLIK.length) + SENLIK.length) % SENLIK.length]; // 120 → ilki, 200 → İki Bin Meyve
+      const ciftler = [];
+      for (let i = 0; i < 10; i++) {
+        const t = al((t) => !ciftler.some((c) => c.cift.some((m) => t.cift.includes(m)))) || al(() => true);
+        ciftler.push(t);
+      }
+      yeni.push({ bolum, senlik: true, ad: sl.ad, sahne: sl.sahne, renk: BOLUMLER[sl.sahne] && BOLUMLER[sl.sahne].renk, ciftler: ciftler.map((t) => t.cift), s: ciftler.map((t, i) => satir(t.seviyeler[i])), _ad: sl.ad });
+      continue;
+    }
+    const yakin = new Set(son.slice(-2).flat());
+    const t =
+      al((t) => t.cift.every((m) => !yakin.has(m) && (sayac[m] || 0) < 3)) ||
+      al((t) => t.cift.every((m) => !yakin.has(m))) ||
+      al(() => true);
+    for (const m of t.cift) sayac[m] = (sayac[m] || 0) + 1;
+    son.push(t.cift);
+    yeni.push({ bolum, cift: t.cift, s: t.seviyeler.map(satir), _ad: t.ad });
+  }
+  const yaz = (b) => {
+    const { _ad, ...r } = b;
+    const ad = _ad || (b.cift ? `${BOLUMLER[b.cift[0] - 1].ad} + ${BOLUMLER[b.cift[1] - 1].ad}` : b.ad);
+    return `  ${JSON.stringify(r)}, // ${ad}`;
+  };
+  const hepsi = [...eski, ...yeni];
+  fs.writeFileSync(
+    dosya,
+    `// ÇİFT BÖLÜMLERİ (tarifler). Bu dosyayı elle düzenleme: \`bun araclar/cift-uretici.mjs bolumle N\` sonuna N bölüm ekler.\n` +
+      `// Çift bölümü: { bolum, cift: [A, B], s: [[a, b, hamle, 2★, 3★, tür], ...] } (a, b bağışçı seviye no; seviyeKaynagi.js kurar).\n` +
+      `// Şenlik bölümü (10'un katları): { bolum, senlik: true, ad, sahne, renk, ciftler: [[A, B]...], s: [...] } (her seviye başka bir çiftten).\n` +
+      `export const CIFT_BOLUMLERI = [\n${hepsi.map(yaz).join('\n')}\n];\n`
+  );
+  const kullanim = Object.entries(sayac).sort((a, b) => b[1] - a[1]);
+  console.log(`${yeni.length} bölüm eklendi (${yeni[0].bolum}-${yeni[yeni.length - 1].bolum}), toplam ${hepsi.length} çift/şenlik bölümü → ${path.relative(process.cwd(), dosya)}`);
+  console.log(`  ${Object.keys(sayac).length} farklı mekanik; en çok kullanılan: ${kullanim.slice(0, 5).map(([m, s]) => `${BOLUMLER[m - 1].ad} ${s}`).join(', ')}`);
+  for (const b of yeni) {
+    const h = b.s.map((x) => x[2]);
+    console.log(`  ${b.bolum}. ${b._ad}: hamle ${Math.min(...h)}-${Math.max(...h)}`);
+  }
+}
+
 const [komut, x, y] = process.argv.slice(2);
 if (komut === 'tara') tara();
 else if (komut === 'uret' && x && y) {
@@ -336,5 +420,6 @@ else if (komut === 'uret' && x && y) {
 } else if (komut === 'toplu') toplu();
 else if (komut === 'ozet') ozet();
 else if (komut === 'yaz') yaz(Number(x) || 0);
-else console.log('Kullanım: tara | uret A B | dene A B | toplu | ozet | yaz [N] (A, B mekanik = bölüm numarası)');
+else if (komut === 'bolumle' && Number(x) > 0) await bolumle(Number(x));
+else console.log('Kullanım: tara | uret A B | dene A B | toplu | ozet | yaz [N] | bolumle [N] (A, B mekanik = bölüm numarası)');
 M.seviyeKur(null);

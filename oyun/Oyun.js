@@ -495,6 +495,8 @@ function kalanMetni(seviye, toplanan, puan) {
 
 export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = 'Ana ekran', basladi }) {
   let karanlikEngel = null;
+  // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
+  const tanitim = seviye.tanitim || (seviye.yeni && TANITIM[seviye.yeni]) || null;
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const TAHTA = Math.floor(Math.min(EG - 20, EY * 0.58, 560));
@@ -2469,10 +2471,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             <HedefGorseli seviye={seviye} />
             <Text style={yst.kartHedef}>{hedefMetni(seviye)}</Text>
             <Text style={st.kartAlt}>{seviye.hamle} hamle</Text>
-            {seviye.yeni && (
-              <View style={yst.tanitim} accessible accessibilityLabel={`${TANITIM[seviye.yeni].baslik}. ${TANITIM[seviye.yeni].metin}`}>
-                <Text style={yst.tanitimBaslik}>{TANITIM[seviye.yeni].baslik}</Text>
-                <Text style={yst.tanitimMetin}>{TANITIM[seviye.yeni].metin}</Text>
+            {tanitim && (
+              <View style={yst.tanitim} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
+                <Text style={yst.tanitimBaslik}>{tanitim.baslik}</Text>
+                <Text style={yst.tanitimMetin}>{tanitim.metin}</Text>
               </View>
             )}
             <Pressable accessibilityRole="button" accessibilityLabel="Başla" onPress={() => {
