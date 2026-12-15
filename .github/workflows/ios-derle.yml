@@ -6,6 +6,10 @@ name: iOS derlemesi
 on:
   workflow_dispatch:
     inputs:
+      makine:
+        description: GitHub Mac makinesi (macos-15, macos-14, macos-15-intel)
+        required: false
+        default: macos-15
       gonder:
         description: TestFlight'a gonderilsin mi (evet/hayir)
         required: true
@@ -16,7 +20,7 @@ permissions:
 
 jobs:
   derle:
-    runs-on: macos-15
+    runs-on: ${{ inputs.makine || 'macos-15' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
