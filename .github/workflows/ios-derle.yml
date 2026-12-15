@@ -10,6 +10,10 @@ on:
         description: GitHub Mac makinesi (macos-15, macos-14, macos-15-intel)
         required: false
         default: macos-15
+      xcode:
+        description: Xcode surumu (bos = en yeni)
+        required: false
+        default: ''
       gonder:
         description: TestFlight'a gonderilsin mi (evet/hayir)
         required: true
@@ -32,7 +36,7 @@ jobs:
       - name: En yeni Xcode
         run: |
           ls -d /Applications/Xcode*.app
-          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          X=/Applications/Xcode_${{ inputs.xcode }}.app; [ -n "${{ inputs.xcode }}" ] && [ -d "$X" ] || X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           sudo xcode-select -s "$X"
           xcodebuild -version
           echo "::notice::Xcode: $X"
