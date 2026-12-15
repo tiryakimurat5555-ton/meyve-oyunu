@@ -35,6 +35,9 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
   HARİTA (oyun/HaritaEkrani.js): DİYAR = 10 bölüm (diyarlariKur: seviyesi olan bölümler bolumListesi sırasıyla 10'arlı; DIYAR_BOLUM). Bir seferde YALNIZ BİR DİYAR çizilir
   (DiyarGorunumu, key=diyar; en çok 100 taş); kilitli bölümler (b.ilk > acik) GÖRENLER İÇİN taşlarıyla tam çizilir, VO'da bant tek öğe ("…, seviye a ile b arası, kilitli";
   iç kısım no-hide-descendants). (İlk sürümde taşsız kart yapmıştım; Murat: oyun görenler için, düzeltildi.)
+  AŞAĞIDAN YUKARI (15 Aralık, Murat): diyarın ilk bölümü en altta, bölümde ilk seviye altta (y = yükseklik − UST_BOSLUK − SATIR/2 − i·SATIR), tabela yolun
+  başında bandın ALTINDA (VO'dan gizli); VO başlığı bandın tepesinde görünmez öğe (VO ekranı yukarıdan okur). Tepede "▲ Sonraki diyar" (son diyarda
+  "Yeni seviyeler yakında"), en altta "▼ Önceki diyar" + bandın renginde alt boşluk. Açılış: sıradaki bu diyardaysa ona, değilse en alta (scrollToEnd; webde scrollTo 1e7).
   Üst çubuk 2 satır (onLayout ile ölçülür): Geri/Harita/can/yıldız + "N. Diyar / Seviye a–b" (VO başlık: "…, 12 diyardan 12.") + "Diyar seç" düğmesi →
   DiyarSecici (GirisKart içinde bütün diyarlar: ✅ tamamlandı / ⭐ sıradaki burada / 🔒 kilitli (seçilemez), yıldız x/300, gösterilen vurgulu, açılınca ona kayar).
   Bantların üstünde/altında "Önceki diyar" / "Sonraki diyar" (kilitliyse pasif); son diyarda "Yeni seviyeler yakında". Açılışta sıradaki seviyenin diyarı + ona kayar.

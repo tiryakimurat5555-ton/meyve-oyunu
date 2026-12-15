@@ -1,4 +1,5 @@
 // Harita: seviyeler kıvrılan bir patikanın üstünde taşlar halinde. Her bölüm kendi renginde bir bant; bölüm başında tabela.
+// AŞAĞIDAN YUKARI (15 Aralık 2026, Murat): yol alttan başlar, oyuncu yukarı tırmanır.
 // DİYARLAR (15 Aralık 2026): 10 bölüm = 1 diyar (100 seviye). Harita bir seferde yalnız bir diyarı çizer (binlerce seviyede de hafif kalsın).
 // OYUN ÖNCELİKLE GÖRENLER İÇİN (Murat): kilitli bölümler de taşlarıyla tam yol olarak çizilir (oyuncu önündeki yolu görür);
 // VoiceOver için kilitli bölüm tek öğedir (taşlar ekran okuyucudan gizli). Üst çubukta diyar adı + "Diyar seç"; listenin altında
@@ -128,64 +129,71 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
   );
 }
 
-// Bir diyar: bölüm bantları (kilitli bölüm tek kart), altta önceki/sonraki diyar. Açılınca sıradaki seviye bu diyardaysa ona kayar.
+// Bir diyar: aşağıdan yukarı tırmanılır (gören oyuncu için alışılmış harita): diyarın ilk bölümü en altta, her bölümde ilk seviye
+// altta ve tabela yolun başında (bandın altında); tepede "Sonraki diyar", en altta "Önceki diyar". Açılınca sıradaki seviye bu diyardaysa
+// ona, değilse en alta (diyarın başı) kayar.
 function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, ustBaslik, altBosluk }) {
   const { height: EY } = useWindowDimensions();
   const genislik = Math.min(EG, 520);
   const tas = Math.min(68, genislik / 6);
   const genlik = genislik * 0.3;
   const kayma = useRef(null);
+  // Görünüş sırası (yukarıdan aşağı): son bölüm en üstte
   const bantlar = useMemo(
     () =>
-      d.bolumler.map((x) => {
-        const kilitli = x.b.ilk > ilerleme.acik;
-        const yerler = x.nolar.map((no, i) => ({ no, x: genislik / 2 + genlik * Math.sin(((no - 1) * Math.PI) / 3), y: UST_BOSLUK + i * SATIR }));
-        return { ...x, kilitli, yerler, yukseklik: UST_BOSLUK + x.nolar.length * SATIR };
-      }),
+      d.bolumler
+        .map((x) => {
+          const kilitli = x.b.ilk > ilerleme.acik;
+          const yukseklik = UST_BOSLUK + x.nolar.length * SATIR;
+          const yerler = x.nolar.map((no, i) => ({ no, x: genislik / 2 + genlik * Math.sin(((no - 1) * Math.PI) / 3), y: yukseklik - UST_BOSLUK - SATIR / 2 - i * SATIR }));
+          return { ...x, kilitli, yerler, yukseklik };
+        })
+        .reverse(),
     [d, genislik, ilerleme.acik]
   );
-  const ustDugme = onceki ? 64 : 0;
+  const DUGME_Y = 64;
 
-  // Sıradaki seviyeye kay (içerik ölçülünce bir kez); bu diyarda değilse başta kalır
+  // Sıradaki seviyeye kay (içerik ölçülünce bir kez); bu diyarda değilse en alta (diyarın başı)
   const kaydi = useRef(false);
   const siradakineKay = () => {
     if (kaydi.current || !kayma.current) return;
     kaydi.current = true;
-    let y = ustDugme;
-    let bulundu = false;
+    let y = DUGME_Y;
     for (const bt of bantlar) {
       const yer = bt.yerler.find((p) => p.no === siradaki);
-      if (yer) {
-        y += yer.y;
-        bulundu = true;
-        break;
-      }
+      if (yer) return kayma.current.scrollTo({ y: Math.max(0, y + yer.y - (EY - ustBaslik) / 2), animated: false });
       y += bt.yukseklik;
     }
-    if (bulundu) kayma.current.scrollTo({ y: Math.max(0, y - (EY - ustBaslik) / 2), animated: false });
+    if (kayma.current.scrollToEnd) kayma.current.scrollToEnd({ animated: false });
+    else kayma.current.scrollTo({ y: 1e7, animated: false });
   };
   useEffect(() => {
     const t = setTimeout(siradakineKay, 300);
     return () => clearTimeout(t);
   }, []);
 
+  const ustRenk = gokRenk(bantlar[0].bi)[0];
+  const altRenk = gokRenk(bantlar[bantlar.length - 1].bi)[1];
   return (
-    <ScrollView ref={kayma} onContentSizeChange={() => setTimeout(siradakineKay, 30)} style={{ width: '100%', flex: 1 }} contentContainerStyle={{ paddingTop: ustBaslik, paddingBottom: altBosluk, alignItems: 'center' }}>
-      {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={gokRenk(bantlar[0].bi)[0]} />}
+    <ScrollView ref={kayma} onContentSizeChange={() => setTimeout(siradakineKay, 30)} style={{ width: '100%', flex: 1 }} contentContainerStyle={{ paddingTop: ustBaslik, alignItems: 'center' }}>
+      {sonraki ? (
+        <DiyarDugmesi d={sonraki} yon="sonraki" acik={sonraki.ilk <= ilerleme.acik} onPress={() => git(1)} EG={EG} renk={ustRenk} />
+      ) : (
+        <View style={{ width: EG, height: DUGME_Y, alignItems: 'center', justifyContent: 'center', backgroundColor: ustRenk }}>
+          <Text style={hst.yakinda}>Yeni seviyeler yakında</Text>
+        </View>
+      )}
       {bantlar.map((bt) => (
         <Bant key={bt.b.ilk} bt={bt} genislik={genislik} EG={EG} tas={tas} ilerleme={ilerleme} siradaki={siradaki} sec={sec} />
       ))}
-      {sonraki ? (
-        <DiyarDugmesi d={sonraki} yon="sonraki" acik={sonraki.ilk <= ilerleme.acik} onPress={() => git(1)} EG={EG} renk={gokRenk(bantlar[bantlar.length - 1].bi)[1]} />
-      ) : (
-        <Text style={hst.yakinda}>Yeni seviyeler yakında</Text>
-      )}
+      {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={altRenk} />}
+      <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk }} />
     </ScrollView>
   );
 }
 
 function DiyarDugmesi({ d, yon, acik, onPress, EG, renk }) {
-  const yazi = yon === 'onceki' ? `‹ Önceki diyar: ${d.no}. Diyar` : acik ? `Sonraki diyar: ${d.no}. Diyar ›` : `🔒 Sonraki diyar: ${d.no}. Diyar`;
+  const yazi = yon === 'onceki' ? `▼ Önceki diyar: ${d.no}. Diyar` : acik ? `▲ Sonraki diyar: ${d.no}. Diyar` : `🔒 Sonraki diyar: ${d.no}. Diyar`;
   const etiket = `${yon === 'onceki' ? 'Önceki' : 'Sonraki'} diyar, ${d.no}. Diyar, seviye ${d.ilk} ile ${d.son} arası${acik ? '' : ', kilitli'}`;
   return (
     <View style={{ width: EG, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: renk }}>
@@ -284,9 +292,11 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
         <View key={i} style={{ position: 'absolute', left: 0, right: 0, top: (bt.yukseklik * i) / 24, height: bt.yukseklik / 24 + 1, backgroundColor: renkKaristir(g1, g2, i / 23) }} />
       ))}
       <View style={{ width: genislik, height: bt.yukseklik }} {...gizle}>
-        <View style={{ position: 'absolute', top: 14, left: 0, right: 0, alignItems: 'center' }} accessible={!bt.kilitli} accessibilityRole="header" accessibilityLabel={`${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası`}>
+        {/* Tabela yolun başında (bandın altında). VoiceOver ekranı yukarıdan okur: bölüm başlığı bandın tepesinde görünmez bir öğe */}
+        <View style={{ position: 'absolute', bottom: 14, left: 0, right: 0, alignItems: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <Tabela ad={bt.b.ad} renk={bt.b.renk} />
         </View>
+        {!bt.kilitli && <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 18 }} accessible accessibilityRole="header" accessibilityLabel={`${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası`} />}
         {noktalar.map((n, i) => (
           <View key={i} style={{ position: 'absolute', left: n.x - 6, top: n.y - 6, width: 12, height: 12, borderRadius: 6, backgroundColor: n.acik ? '#fff4d0' : 'rgba(255,255,255,0.45)', borderWidth: 2, borderColor: n.acik ? '#e0a040' : 'rgba(120,140,160,0.4)' }} />
         ))}
@@ -380,5 +390,5 @@ const hst = {
   kilitli: { backgroundColor: '#dfe7ee', borderBottomColor: '#b9c6d2' },
   siradaki: { backgroundColor: '#ffcf1f', borderBottomColor: '#d49b00' },
   no: { color: '#ffffff', fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 } },
-  yakinda: { marginTop: 18, fontSize: 15, fontWeight: '700', color: '#4d6a80' },
+  yakinda: { fontSize: 15, fontWeight: '800', color: '#4d6a80' },
 };

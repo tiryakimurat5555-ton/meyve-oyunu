@@ -65,7 +65,7 @@ const bolumler = (n) => Array.from({ length: n }, (_, i) => { const t = tarif[i 
     await s.waitForTimeout(600);
     o = ozetle(await et());
     console.log('  Sonraki diyar:', o.diyar.join(' | '));
-    await s.locator('[aria-label^="Seviye 305"]').first().click({ force: true });
+    await s.locator('[aria-label^="Seviye 305"]').first().click();
     await s.waitForTimeout(600);
     console.log('  Seviye 305 taşına basınca:', (await et()).filter((x) => /^Seviye 305|Başla/.test(x)).slice(0, 2).join(' | '));
   });
