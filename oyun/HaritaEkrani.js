@@ -52,7 +52,7 @@ function diyarDurumu(d, acik) {
 
 export default function HaritaEkrani({ ilerleme, sec, geri }) {
   const ek = useSafeAreaInsets();
-  const { width: EG } = useWindowDimensions();
+  const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
   const toplamYildiz = Object.values(ilerleme.yildiz || {}).reduce((a, b) => a + b, 0);
   const diyarlar = useMemo(() => diyarlariKur(), []);
@@ -77,7 +77,7 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
           sec={sec}
           EG={EG}
           ustBaslik={ustBaslik}
-          altBosluk={ek.bottom + 40}
+          altBosluk={ek.bottom + 40 + Math.round(EY * 0.28)}
         />
       )}
 
@@ -211,7 +211,7 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
         <Bant key={bt.b.ilk} bt={bt} genislik={genislik} EG={EG} tas={tas} ilerleme={ilerleme} siradaki={siradaki} sec={sec} />
       ))}
       {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={altRenk} tema={altTema} />}
-      <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk, overflow: 'hidden' }}>{RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={altBosluk} tema={altTema} />}</View>
+      <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk, overflow: 'hidden' }}>{RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={altBosluk} tema={altTema} ustten />}</View>
     </ScrollView>
   );
 }
@@ -322,6 +322,15 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
     const b = bt.yerler[i + 1];
     for (const t of [0.3, 0.5, 0.7]) noktalar.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, acik: b.no <= ilerleme.acik });
   }
+  // Taşın kendisi ve altındaki yıldız sırasıyla çakışan noktalar çizilmez
+  const bos = (n) =>
+    bt.yerler.every((p) => {
+      const dx = n.x - p.x, dy = n.y - p.y;
+      if (dx * dx + dy * dy < (tas * 0.66) ** 2) return false;
+      if (Math.abs(dx) < tas * 0.62 && dy > tas * 0.3 && dy < tas * 0.5 + 26) return false;
+      return true;
+    });
+  for (let k = noktalar.length - 1; k >= 0; k--) if (!bos(noktalar[k])) noktalar.splice(k, 1);
   // Kilitli bölüm VoiceOver'da tek öğe: "…, kilitli" (gören oyuncu taşları ve yolu yine görür)
   const vo = bt.kilitli
     ? { accessible: true, accessibilityRole: 'header', accessibilityLabel: `${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası, kilitli` }
@@ -354,14 +363,14 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
 }
 
 // Bandın zemin resmi, alttan yukarı döşenir; her ikincisi ters (dikiş görünmesin). Yalnız çayırda bölüm rengiyle hafif boyanır (öteki temalar zaten kendi renginde).
-function CayirZemin({ EG, yukseklik, tema = 'cayir', renk }) {
+function CayirZemin({ EG, yukseklik, tema = 'cayir', renk, ustten }) {
   const [resim] = HARITA_ZEMIN[tema] || HARITA_ZEMIN.cayir;
   const H = Math.round((EG * 1912) / 1080);
   const n = Math.ceil(yukseklik / H);
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {Array.from({ length: n }, (_, i) => (
-        <Image key={i} source={resim} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: yukseklik - (i + 1) * H, width: EG, height: H, transform: i % 2 ? [{ scaleY: -1 }] : [] }} />
+        <Image key={i} source={resim} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: ustten ? i * H : yukseklik - (i + 1) * H, width: EG, height: H, transform: (ustten ? i % 2 === 0 : i % 2) ? [{ scaleY: -1 }] : [] }} />
       ))}
       {tema === 'cayir' && renk && <View style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik, backgroundColor: renk, opacity: 0.16 }} />}
     </View>
