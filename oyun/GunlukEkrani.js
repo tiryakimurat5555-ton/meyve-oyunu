@@ -20,7 +20,17 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   // Sayfa kaydırmasız tek ekrana sığsın (görenlerin oyunlarındaki gibi): sepet boyu hem genişliğe hem kalan yüksekliğe göre.
   // Sabit parçalar: üst satır (geri + başlık) 56, sayaç 56, alttaki Aç düğmesi / not ~104; dolap = 3,12 × sepet + 244.
   const kalanY = EY - ek.top - ek.bottom - 8 - 56 - 56 - 104 - 10;
-  const sepetBoy = Math.max(52, Math.min(96, (genislik - 30) / 3 - 14, (kalanY - 244) / 3.12));
+  const tahmin = Math.max(52, Math.min(96, (genislik - 30) / 3 - 14, (kalanY - 244) / 3.12));
+  // Tahmin telefonda tutmazsa gerçek ölçüyle düzelt: içerik kaydırma alanından uzunsa sepetler küçülür
+  const [olcek, setOlcek] = useState(1);
+  const alanY = useRef(0);
+  const icerikY = useRef(0);
+  const olcekDenetle = () => {
+    const a = alanY.current, i = icerikY.current;
+    if (!a || !i) return;
+    if (i > a + 1) setOlcek((o) => Math.max(0.55, o * (a - 4) / i));
+  };
+  const sepetBoy = tahmin * olcek;
   const gunIdx = durum.gun - 1;
 
   // Bugünün sepeti zıplar
@@ -109,7 +119,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           Günlük Ödül
         </Text>
       </View>
-      <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 12 }} style={{ width: '100%', flex: 1 }}>
+      <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 12 }} style={{ width: '100%', flex: 1 }} onLayout={(e) => { alanY.current = e.nativeEvent.layout.height; olcekDenetle(); }} onContentSizeChange={(w, h) => { icerikY.current = h; olcekDenetle(); }}>
         {/* Güçlendirici sayacı: uçan ödüller buraya gider */}
         <View style={[gst.sayac, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={`Güçlendiricilerin: ${guc.cekic || 0} çekiç, ${guc.karistir || 0} karıştır, ${guc.hamle3 || 0} artı 3 hamle`}>
           {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
