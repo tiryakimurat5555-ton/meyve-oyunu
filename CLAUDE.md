@@ -20,6 +20,15 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
    denetle). Google giriş kimlikleri pakete özel: AYRI Google Cloud projesinde yeni Android/iOS istemci kimliği (onay ekranında "Prism Orchard"
    yazsın), Murat konsolda oluşturur, adım adım bağlantılarla anlat. ANAHTARLAR YALNIZ ÖZEL Deneme DEPOSUNDA, bu açık depoya ASLA girmez.
    Mağaza formları (Veri güvenliği, gizlilik politikası, Uygulama erişimi, IARC reklam) o zaman güncellenir.
+   DAVET PLANI (16 Aralık 2026, Murat "Ekle"): ödüllü arkadaş daveti, KOD YAZDIRMADAN linkle: davet düğmesi oyuncunun kendi bağlantısını paylaşır (mesajda kısa kod da yazılı).
+   Android: Play bağlantısına `&referrer=<kod>`, oyun ilk açılışta Play Install Referrer ile okur (yerel modül → mağaza derlemesi). iPhone: bağlantı önce bizim sayfamıza gider,
+   sayfa kodu panoya kopyalar + App Store'a yollar, oyun ilk açılışta panoyu okur (iOS "Yapıştırmaya izin ver" sorar; reddedilirse kod kaybolur). Tanınmazsa Ayarlar'da yedek kod alanı.
+   Oyun kuruluysa bağlantı oyunu açar (universal link / şema). Ödülü SUNUCU verir (Galaktik davet.js kalıbı: arkadaş birkaç gün oynayınca ikisine de; aynı telefon/kurulum kimliği sayılmaz,
+   davet sınırı). Ücretli tanıma hizmeti (Branch vb.) yok; Firebase Dynamic Links 2025'te kapandı. Facebook bağlanınca "Facebook arkadaşlarını davet et" + haritada arkadaşlar da düşünülebilir.
+   Basit paylaşma düğmesi (ödülsüz) oyun mağazada herkese açılınca da eklenebilir.
+   SUNUCU (16 Aralık 2026, Murat sordu): Galaktik'in Cloudflare hesabı ve Workers Paid aboneliği (hesap düzeyinde, ek ücret yok; kotalar paylaşılır) kullanılır, ama AYRI Worker + AYRI
+   Durable Object (Galaktik'in koduna/dünya kaydına girmez; biri bozulsa öbürü etkilenmez). Adres: workers.dev bazı mobil operatörlerde engelli çıkmıştı (Galaktik, Kasım 2026),
+   davet sayfası da orada olacağı için kendi alan adı önerildi (ya da galaktikimparatorluk.com alt alanı); Murat karar verecek.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
