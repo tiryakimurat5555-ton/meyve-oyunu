@@ -10,6 +10,11 @@ const BOT_GORUNUR = (() => { try { return require('expo-updates').channel !== 'p
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { sahneSirasi } from './seviyeKaynagi';
 import { TANITIM, hedefTamam, yildizHesapla } from './seviyeler';
+
+function yildizSoz(seviye, puan, tamam) {
+  const n = !tamam ? 0 : puan >= seviye.yildiz[1] ? 3 : puan >= seviye.yildiz[0] ? 2 : 1;
+  return n ? `${n} yıldız` : 'henüz yıldız yok';
+}
 import { cal, meyveSesi, titret } from './ses';
 import {
   BuzIkon,
@@ -68,6 +73,7 @@ import {
   st,
   RESIMLI_ARAYUZ,
   ARAYUZ_RESIM,
+  PuanCubugu,
   PanoArka,
   DugmeArka,
 } from './gorsel';
@@ -509,6 +515,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const [, setSurum] = useState(0);
   const yenile = useCallback(() => setSurum((s) => s + 1), []);
   const [asama, setAsama] = useState('giris'); // giris | oyun | senlik | sonuc
+  const [durakli, setDurakli] = useState(false);
   const [puan, setPuan] = useState(0);
   const [hamle, setHamle] = useState(seviye.hamle);
   const [toplanan, setToplanan] = useState({});
@@ -2310,23 +2317,35 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       <Sahne bolum={sahneSirasi(seviye, bolumNo)} EG={EG} EY={EY} />
 
       <View style={yst.ustSatir}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Geri, ${geriAd.toLocaleLowerCase('tr')}`} onPress={geri} hitSlop={10} style={({ pressed }) => [yst.geri, RESIMLI_ARAYUZ && yst.geriResim, pressed && { opacity: 0.6, transform: [{ scale: 0.95 }] }]}>
-          {RESIMLI_ARAYUZ && <DugmeArka />}
-          <Text style={[yst.geriYazi, RESIMLI_ARAYUZ && yst.geriYaziResim]}>‹ Geri</Text>
-        </Pressable>
+        {RESIMLI_ARAYUZ ? (
+          <Pressable accessibilityRole="button" accessibilityLabel="Duraklat" onPress={() => { cal('dugme'); setDurakli(true); }} hitSlop={10} style={({ pressed }) => [yst.duraklatDugme, pressed && { transform: [{ scale: 0.92 }] }]}>
+            <Image source={ARAYUZ_RESIM.tahtaDaire} style={{ position: 'absolute', left: 0, top: 0, width: 52, height: 52 }} resizeMode="contain" fadeDuration={0} />
+            <Image source={ARAYUZ_RESIM.duraklat} style={{ position: 'absolute', left: 14, top: 14, width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} />
+          </Pressable>
+        ) : (
+          <Pressable accessibilityRole="button" accessibilityLabel={`Geri, ${geriAd.toLocaleLowerCase('tr')}`} onPress={geri} hitSlop={10} style={({ pressed }) => [yst.geri, pressed && { opacity: 0.6 }]}>
+            <Text style={yst.geriYazi}>‹ Geri</Text>
+          </Pressable>
+        )}
         <Text style={[yst.seviyeBaslik, geceMi(sahneSirasi(seviye, bolumNo)) && yst.geceYazi]} accessibilityRole="header" accessibilityLabel={`Seviye ${seviye.no}${seviye.yercekimi ? `, yerçekimi ${M.YON_AD[yon]}` : ''}${seviye.gunduzGece ? (M.gunduzMu() ? ', gündüz' : ', gece') : ''}${seviye.yasaklar ? `, yasak renk ${kucukAd(M.yasakRenk())}` : ''}`}>
           Seviye {seviye.no}
           {seviye.gunduzGece ? (M.gunduzMu() ? ' ☀️' : ' 🌙') : ''}
           {seviye.yasaklar ? ` 🚫${MEYVELER[M.yasakRenk()] ? MEYVELER[M.yasakRenk()].isim : ''}` : ''}
           {seviye.yercekimi ? ` ${{ asagi: '⬇️', yukari: '⬆️', sol: '⬅️', sag: '➡️' }[yon]}` : ''}
         </Text>
-        <View style={{ width: 96 }} />
+        <View style={{ width: RESIMLI_ARAYUZ ? 52 : 96 }} />
       </View>
 
       <View style={st.ust}>
         <HedefKutusu seviye={seviye} toplanan={toplanan} puan={puan} />
         <Kutu baslik="Hamle" deger={hamle} etiket={`${hamle} hamle kaldı`} vurgu={hamle <= 5 && asama === 'oyun'} buyuk />
-        <Kutu baslik="Puan" deger={puan} etiket={`Puan ${puan}`} />
+        {RESIMLI_ARAYUZ ? (
+          <Kutu deger={puan} etiket={`Puan ${puan}, ${yildizSoz(seviye, puan, hedefTamam(seviye, toplanan, puan))}`}>
+            <PuanCubugu puan={puan} esikler={seviye.yildiz} hedefTamam={hedefTamam(seviye, toplanan, puan)} />
+          </Kutu>
+        ) : (
+          <Kutu baslik="Puan" deger={puan} etiket={`Puan ${puan}`} />
+        )}
       </View>
 
       <Animated.View style={[yst.cerceve, { width: TAHTA + 18, height: TAHTA + 18, transform: [{ translateX: sarsinti }] }]}>
@@ -2492,6 +2511,23 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         </View>
       )}
 
+      {durakli && (
+        <View style={st.perde} accessibilityViewIsModal>
+          <GirisKart>
+            <Text style={st.kartBaslik} accessibilityRole="header">Duraklatıldı</Text>
+            <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel="Devam et" onPress={() => { cal('dugme'); setDurakli(false); }} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, pressed && { transform: [{ scale: 0.96 }] }]}>
+              <Image source={ARAYUZ_RESIM.oynat} style={{ width: 26, height: 26, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />
+              <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Devam et</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" accessibilityLabel={geriAd} onPress={() => { cal('dugme_geri'); setDurakli(false); geri(); }} style={({ pressed }) => [yst.ikinciDugme, { marginTop: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, pressed && { opacity: 0.7 }]}>
+              <Image source={ARAYUZ_RESIM.ev} style={{ width: 22, height: 22, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />
+              <Text style={yst.ikinciYazi}>{geriAd}</Text>
+            </Pressable>
+          </GirisKart>
+        </View>
+      )}
+
       {asama === 'teklif' && (
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart>
@@ -2633,7 +2669,7 @@ function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress,
           </View>
         )}
       </View>
-      <Text style={[yst.gucAd, gece && yst.geceYazi]}>{yazi}</Text>
+      {!resim && <Text style={[yst.gucAd, gece && yst.geceYazi]}>{yazi}</Text>}
     </Pressable>
   );
 }
@@ -2647,8 +2683,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
     return (
       <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
-        <Text style={st.kutuBaslik}>Hedef</Text>
-        <Text style={[st.kutuDeger, { fontSize: 18 }]}>{h.puan}</Text>
+                <Text style={[st.kutuDeger, { fontSize: 18 }]}>{h.puan}</Text>
         <View style={yst.cubuk}>
           <View style={[yst.cubukDolu, { width: `${oran * 100}%`, backgroundColor: oran >= 1 ? '#45c33a' : '#ffb21f' }]} />
         </View>
@@ -2659,8 +2694,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
   return (
     <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
-      <Text style={st.kutuBaslik}>Hedef</Text>
-      <View style={{ flexDirection: 'row', marginTop: 2 }}>
+            <View style={{ flexDirection: 'row', marginTop: 2 }}>
         {h.buz ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <BuzIkon boy={24} />
@@ -2895,6 +2929,7 @@ const yst = {
   ustSatir: { width: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, marginBottom: 4 },
   geri: { backgroundColor: 'rgba(255,255,255,0.85)', borderRadius: 18, paddingVertical: 7, paddingHorizontal: 12, minWidth: 96 },
   geriYazi: { fontSize: 15, fontWeight: '800', color: '#2b5876' },
+  duraklatDugme: { width: 52, height: 52 },
   geriResim: { backgroundColor: 'transparent', paddingVertical: 10, paddingHorizontal: 18, alignItems: 'center' },
   geriYaziResim: { fontSize: 17, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(90,45,10,0.8)', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } },
   bot: { alignItems: 'center' },

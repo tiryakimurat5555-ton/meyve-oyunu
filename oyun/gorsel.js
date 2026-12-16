@@ -1572,7 +1572,7 @@ export function Ovgu({ metin, bitti }) {
 }
 
 // Değer değişince sayaç gibi yükselir ve kutu hafifçe zıplar; vurgu açıkken kalp gibi atar
-export function Kutu({ baslik, deger, etiket, vurgu, buyuk }) {
+export function Kutu({ baslik, deger, etiket, vurgu, buyuk, children }) {
   const [gosterilen, setGosterilen] = useState(deger);
   const onceki = useRef(deger);
   const olcek = useRef(new Animated.Value(1)).current;
@@ -1621,8 +1621,9 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk }) {
       accessibilityLabel={etiket}
     >
       {RESIMLI_ARAYUZ && <PanoArka tur={buyuk ? 'altin' : 'krem'} kose={buyuk ? 22 : 18} />}
-      <Text style={st.kutuBaslik}>{baslik}</Text>
+      {baslik ? <Text style={st.kutuBaslik}>{baslik}</Text> : null}
       <Text style={[st.kutuDeger, buyuk && { fontSize: 34 }, vurgu && { color: '#e8364a' }]}>{gosterilen}</Text>
+      {children}
     </Animated.View>
   );
 }
@@ -1811,6 +1812,14 @@ export const ARAYUZ_RESIM = {
   cekic: require('../assets/arayuz/cekic.png'),
   karistir: require('../assets/arayuz/karistir.png'),
   hamle3: require('../assets/arayuz/kum_saati.png'),
+  yildizDolu: require('../assets/arayuz/yildiz_dolu.png'),
+  yildizBos: require('../assets/arayuz/yildiz_bos.png'),
+  tahtaDaire: require('../assets/arayuz/tahta_daire.png'),
+  duraklat: require('../assets/arayuz/duraklat.png'),
+  oynat: require('../assets/arayuz/oynat.png'),
+  ev: require('../assets/arayuz/ev.png'),
+  cubukBos: [require('../assets/arayuz/cubuk_bos_sol.png'), require('../assets/arayuz/cubuk_bos_orta.png'), require('../assets/arayuz/cubuk_bos_sag.png')],
+  cubukDolu: [require('../assets/arayuz/cubuk_dolu_sol.png'), require('../assets/arayuz/cubuk_dolu_orta.png'), require('../assets/arayuz/cubuk_dolu_sag.png')],
 };
 const P9 = (k) => ({ source: k, resizeMode: 'stretch', fadeDuration: 0 });
 // Kutunun arkasını dolduran çerçeve (köşeler sabit, kenarlar ve orta uzar)
@@ -1838,6 +1847,50 @@ export function DugmeArka({ uc = 20 }) {
       <Image {...P9(ARAYUZ_RESIM.dugmeSol)} style={{ width: uc, height: '100%' }} />
       <Image {...P9(ARAYUZ_RESIM.dugmeOrta)} style={{ flex: 1, height: '100%' }} />
       <Image {...P9(ARAYUZ_RESIM.dugmeSag)} style={{ width: uc, height: '100%' }} />
+    </View>
+  );
+}
+
+// 3 parçalı yatay hap (uçlar yüksekliğe oranlı)
+function Hap3({ parca, w, h, oranUc }) {
+  const uc = Math.min(w / 2, h * oranUc);
+  return (
+    <View pointerEvents="none" style={{ flexDirection: 'row', width: w, height: h }}>
+      <Image {...P9(parca[0])} style={{ width: uc, height: h }} />
+      <Image {...P9(parca[1])} style={{ width: Math.max(0, w - 2 * uc), height: h }} />
+      <Image {...P9(parca[2])} style={{ width: uc, height: h }} />
+    </View>
+  );
+}
+// Puan çubuğu: bal dolan oluk + 3 yıldız. 1. yıldız hedef tamamlanınca, 2. ve 3. yıldız eşiklerinde yanar.
+export function PuanCubugu({ puan, esikler, hedefTamam, genislik = 84 }) {
+  const enCok = Math.max(1, esikler[1]);
+  const oran = Math.max(0, Math.min(1, puan / enCok));
+  const H = 20, IH = 12, ic = 4;
+  const icW = genislik - 2 * ic;
+  const dolW = oran > 0 ? Math.max(IH * 1.2, icW * oran) : 0;
+  const Y = 18;
+  // Yıldızlar en az bir yıldız genişliği aralıkla dursun
+  const yer = [0.5 * esikler[0] / enCok, esikler[0] / enCok, 1].map((v) => v * genislik);
+  yer[2] = genislik - Y / 2;
+  yer[1] = Math.min(yer[1], yer[2] - Y);
+  yer[0] = Math.min(yer[0], yer[1] - Y);
+  yer[0] = Math.max(Y / 2, yer[0]);
+  const yanik = [hedefTamam, hedefTamam && puan >= esikler[0], hedefTamam && puan >= esikler[1]];
+  return (
+    <View pointerEvents="none" style={{ width: genislik, height: H + 8, marginTop: 4 }}>
+      <View style={{ position: 'absolute', left: 0, top: 6 }}>
+        <Hap3 parca={ARAYUZ_RESIM.cubukBos} w={genislik} h={H} oranUc={0.56} />
+      </View>
+      {dolW > 0 && (
+        <View style={{ position: 'absolute', left: ic, top: 6 + (H - IH) / 2 }}>
+          <Hap3 parca={ARAYUZ_RESIM.cubukDolu} w={Math.min(icW, dolW)} h={IH} oranUc={0.56} />
+        </View>
+      )}
+      {yer.map((y, i) => (
+        <Image key={i} source={yanik[i] ? ARAYUZ_RESIM.yildizDolu : ARAYUZ_RESIM.yildizBos} fadeDuration={0} resizeMode="contain"
+          style={{ position: 'absolute', top: 7 - Y / 2, left: y - Y / 2, width: Y, height: Y }} />
+      ))}
     </View>
   );
 }
