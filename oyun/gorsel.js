@@ -1850,6 +1850,23 @@ export const ARAYUZ_RESIM = {
   raf: [require('../assets/arayuz/raf_sol.png'), require('../assets/arayuz/raf_orta.png'), require('../assets/arayuz/raf_sag.png')],
   cayir: require('../assets/sahne/harita_cayir.jpg'),
 };
+// Harita bandı zeminleri (16 Aralık 2026): tema adı → resim + ortalama renk (resim yüklenene kadar ve şeritlerde)
+export const HARITA_ZEMIN = {
+  cayir: [require('../assets/sahne/harita_cayir.jpg'), '#9ab24b'],
+  sonbahar: [require('../assets/sahne/harita_sonbahar.jpg'), '#b2963c'],
+  hasat: [require('../assets/sahne/harita_hasat.jpg'), '#deae55'],
+  kis: [require('../assets/sahne/harita_kis.jpg'), '#cdd2dc'],
+  tropik: [require('../assets/sahne/harita_tropik.jpg'), '#809b3b'],
+  kiraz: [require('../assets/sahne/harita_kiraz.jpg'), '#a1a761'],
+  aksam: [require('../assets/sahne/harita_aksam.jpg'), '#a28d3e'],
+  gece: [require('../assets/sahne/harita_gece.jpg'), '#234957'],
+  kristal: [require('../assets/sahne/harita_kristal.jpg'), '#afccb3'],
+  orman: [require('../assets/sahne/harita_orman.jpg'), '#73863e'],
+  gol: [require('../assets/sahne/harita_gol.jpg'), '#99af63'],
+  kumsal: [require('../assets/sahne/harita_kumsal.jpg'), '#ceba85'],
+  uzay: [require('../assets/sahne/harita_uzay.jpg'), '#4d487b'],
+  senlik: [require('../assets/sahne/harita_senlik.jpg'), '#a8ad5c'],
+};
 // Tek simge resmi (kare)
 export function Simge({ ad, boy = 24, stil }) {
   return <Image source={ARAYUZ_RESIM[ad]} style={[{ width: boy, height: boy }, stil]} resizeMode="contain" fadeDuration={0} />;

@@ -627,7 +627,7 @@ const RENKLER = [
   },
 ];
 // 33-50. bölümler: var olan sahnelerden türetilir (gök rengi ve uçuşanlar bölüme göre)
-const tret = (i, ek) => ({ ...RENKLER[i], ...ek });
+const tret = (i, ek) => ({ ...RENKLER[i], ...ek, taban: i });
 RENKLER.push(
   tret(1, { gok: ['#6fc3ff', '#fff0c8'] }), // 33 Dev Meyve Bahçesi
   tret(6, { gok: ['#f7a8d0', '#fff0f6'] }), // 34 İkiz Bahçe
@@ -712,6 +712,19 @@ RENKLER.push(
 // Bölümün gök renkleri (harita bantları için)
 export const gokRenk = (bolum) => (RENKLER[bolum] || RENKLER[0]).gok;
 export const geceMi = (bolum) => !!(RENKLER[bolum] && RENKLER[bolum].gece);
+
+// Harita bandının resim teması (16 Aralık 2026): elle sahnelerin temeli; türetilmiş sahne kendi temelinin temasını alır.
+// 16 Gizli Bahçe kendisi kiraz/lila, ondan türetilenler (su basan, borular, balık, köpük) göl; 29 Büyük Hasat hasat, ondan türetilen şenlikler şenlik.
+const HARITA_TEMA = ['cayir', 'cayir', 'sonbahar', 'kis', 'cayir', 'tropik', 'kiraz', 'aksam', 'gece', 'kristal', 'cayir', 'aksam', 'cayir', 'orman', 'cayir', 'gol',
+  'kiraz', 'tropik', 'senlik', 'hasat', 'cayir', 'kis', 'gol', 'gece', 'uzay', 'cayir', 'kumsal', 'cayir', 'kristal', 'hasat', 'hasat', 'kumsal'];
+export function haritaTemasi(bolum) {
+  const r = RENKLER[bolum];
+  if (!r) return 'cayir';
+  if (r.taban == null) return HARITA_TEMA[bolum] || 'cayir';
+  if (r.taban === 16) return 'gol';
+  if (r.taban === 29) return 'senlik';
+  return HARITA_TEMA[r.taban] || 'cayir';
+}
 
 const GIZLI = { pointerEvents: 'none', importantForAccessibility: 'no-hide-descendants', accessibilityElementsHidden: true };
 
