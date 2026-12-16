@@ -54,9 +54,11 @@ function ResimliLogo({ EG, EY }) {
       </Animated.View>
       <View style={{ width: afisG, height: afisY, marginTop: -agac * 0.14, alignItems: 'center', justifyContent: 'center' }}>
         <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: afisG, height: afisY }} resizeMode="stretch" fadeDuration={0} />
-        <Text accessibilityRole="header" style={oy({ fontSize: Math.round(afisG * 0.115), color: '#7a3a0c', textAlign: 'center', marginTop: -afisY * 0.12, textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>
-          Prism Orchard
-        </Text>
+        <View style={{ width: afisG * 0.6, marginTop: -afisY * 0.2, alignItems: 'center' }}>
+          <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={oy({ fontSize: Math.round(afisG * 0.092), color: '#7a3a0c', textAlign: 'center', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>
+            Prism Orchard
+          </Text>
+        </View>
       </View>
     </View>
   );
