@@ -1048,24 +1048,20 @@ function KarTanesi({ x, sure, bas, buyuk, EY, hareket }) {
 }
 
 // ---------- kelebek ----------
+// Kelebek: kristal kelebek resmi (16 Aralık 2026; eski kodla çizim telefonda "duraklat" simgesine benziyordu), kanat çırpma = yatay sıkıştırma
+const KELEBEK_RESIM = require('../assets/nesne/kelebek.png');
 function Kelebek({ y, sure, bas, renk, EG, yon, hareket }) {
   const v = useDongu(sure, hareket);
   const kanat = useDongu(420, hareket);
   const t = Animated.modulo(Animated.add(v, bas), 1);
-  const tx = t.interpolate({ inputRange: [0, 1], outputRange: yon > 0 ? [-30, EG + 30] : [EG + 30, -30] });
+  const tx = t.interpolate({ inputRange: [0, 1], outputRange: yon > 0 ? [-34, EG + 34] : [EG + 34, -34] });
   const ty = t.interpolate({ inputRange: [0, 0.2, 0.4, 0.6, 0.8, 1], outputRange: [0, -22, 6, -18, 10, 0] });
-  const cirp = kanat.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.25, 1] });
+  const cirp = kanat.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.35, 1] });
   return (
-    <Animated.View style={{ position: 'absolute', left: 0, top: y, width: 26, height: 22, transform: [{ translateX: tx }, { translateY: ty }, { scaleX: yon }] }}>
-      <Animated.View style={{ position: 'absolute', left: 0, top: 0, width: 26, height: 22, transform: [{ scaleX: cirp }] }}>
-        <View style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 12, borderRadius: 6, backgroundColor: renk }} />
-        <View style={{ position: 'absolute', left: 14, top: 0, width: 12, height: 12, borderRadius: 6, backgroundColor: renk }} />
-        <View style={{ position: 'absolute', left: 2, top: 10, width: 9, height: 9, borderRadius: 5, backgroundColor: renk, opacity: 0.85 }} />
-        <View style={{ position: 'absolute', left: 15, top: 10, width: 9, height: 9, borderRadius: 5, backgroundColor: renk, opacity: 0.85 }} />
-        <View style={{ position: 'absolute', left: 3, top: 3, width: 4, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.8)' }} />
-        <View style={{ position: 'absolute', left: 19, top: 3, width: 4, height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.8)' }} />
+    <Animated.View style={{ position: 'absolute', left: 0, top: y, width: 32, height: 32, transform: [{ translateX: tx }, { translateY: ty }, { scaleX: yon }] }}>
+      <Animated.View style={{ width: 32, height: 32, transform: [{ scaleX: cirp }] }}>
+        <Image source={KELEBEK_RESIM} style={{ width: 32, height: 32 }} resizeMode="contain" fadeDuration={0} />
       </Animated.View>
-      <View style={{ position: 'absolute', left: 11.5, top: 3, width: 3, height: 15, borderRadius: 2, backgroundColor: '#3b2a1e' }} />
     </Animated.View>
   );
 }
