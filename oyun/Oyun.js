@@ -1647,7 +1647,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const yildiz = yildizHesapla(seviye, p, basarili);
     const rekor = basarili && enIyi > 0 && p > enIyi;
     const bolumOdulu = basarili && bolumOdulVar;
-    bitince && bitince({ no: seviye.no, basarili, yildiz, puan: p });
+    const kn = kayipNeden.current;
+    bitince &&
+      bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
     setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current });
     setAsama('sonuc');
     if (basarili) {

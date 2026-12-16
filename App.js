@@ -19,6 +19,7 @@ const tikla = (f, ses = 'dugme') => (...a) => {
 };
 import { st } from './oyun/gorsel';
 import { guncellemeyiIzle } from './oyun/guncelleme';
+import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, GUNLUK_ODUL } from './oyun/Paneller';
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
@@ -67,6 +68,28 @@ export default function App() {
   const harcanan = useRef(null);
 
   useEffect(() => guncellemeyiIzle(), []);
+  // Sunucu (16 Aralık 2026): seviye istatistikleri ve hata günlüğü; bot oyunları sayılmaz
+  useEffect(() => {
+    hataYakalayiciKur();
+    sunucuKur();
+  }, []);
+  const botRef = useRef(false);
+  botRef.current = bot;
+  // Süren seviye: { no, guc (kullanılan güçlendirici) }; bitince ya da ortada çıkınca boşalır
+  const surenSeviye = useRef(null);
+  const acilisBildirildi = useRef(false);
+  useEffect(() => {
+    if (ilerleme && !acilisBildirildi.current) {
+      acilisBildirildi.current = true;
+      olay({ t: 'a', n: ilerleme.acik });
+    }
+  }, [ilerleme]);
+  // Seviyeden bitmeden çıkılırsa (geri, tekrar, sonraki) çıkış olayı
+  const seviyedenCik = () => {
+    const s = surenSeviye.current;
+    surenSeviye.current = null;
+    if (s && !s.bot && !botRef.current) olay({ t: 'c', n: s.no, g: s.guc }, true);
+  };
   useEffect(() => {
     sesleriHazirla();
     AsyncStorage.getItem(KAYIT)
@@ -119,7 +142,13 @@ export default function App() {
     if (d.titresim) titret('orta');
   };
 
-  const seviyeBitti = ({ no, basarili, yildiz, puan }) => {
+  const seviyeBitti = ({ no, basarili, yildiz, puan, kalan, ek, neden }) => {
+    const s = surenSeviye.current;
+    surenSeviye.current = null;
+    if (s && s.no === no && !s.bot && !botRef.current) {
+      if (basarili) olay({ t: 'k', n: no, k: kalan || 0, y: yildiz || 0, e: ek ? 1 : 0, g: s.guc }, true);
+      else olay({ t: 'y', n: no, r: neden || 'hamle', e: ek ? 1 : 0, g: s.guc }, true);
+    }
     if (!basarili) return;
     // Kazanınca seviye başında düşülen can geri verilir
     const iade = harcanan.current === no;
@@ -141,7 +170,11 @@ export default function App() {
     });
   };
 
-  const gucHarca = (ad) => kaydet((o) => ({ ...o, guc: { ...o.guc, [ad]: Math.max(0, (o.guc[ad] || 0) - 1) } }));
+  const gucHarca = (ad) => {
+    if (surenSeviye.current) surenSeviye.current.guc++;
+    return kaydetGuc(ad);
+  };
+  const kaydetGuc = (ad) => kaydet((o) => ({ ...o, guc: { ...o.guc, [ad]: Math.max(0, (o.guc[ad] || 0) - 1) } }));
 
   // nereden: oyundan geri dönülecek ekran (ana ya da harita)
   // Can yoksa (21. seviyeden sonra) oyun yerine can kartı açılır
@@ -156,6 +189,8 @@ export default function App() {
   };
   // Seviye başladı (Başla düğmesi): can düşülür; ortada çıkılırsa ya da kaybedilirse geri gelmez
   const seviyeBasladi = (no) => {
+    surenSeviye.current = { no, guc: 0, bot: botRef.current };
+    if (!botRef.current) olay({ t: 'b', n: no });
     if (!canGerekli(no)) return;
     harcanan.current = canHarca(ilerleme.can).harcandi ? no : null;
     kaydet((o) => ({ ...o, can: canHarca(o.can).can }));
@@ -193,9 +228,18 @@ export default function App() {
         enIyi={ilerleme.enIyi[seviye.no] || 0}
         sonrakiVar={seviye.no < seviyeSayisi()}
         bitince={seviyeBitti}
-        geri={tikla(() => setEkran({ ad: ekran.nereden || 'ana' }), 'dugme_geri')}
-        sonraki={tikla(() => oyna(Math.min(seviyeSayisi(), seviye.no + 1)))}
-        tekrar={tikla(() => oyna(seviye.no))}
+        geri={tikla(() => {
+          seviyedenCik();
+          setEkran({ ad: ekran.nereden || 'ana' });
+        }, 'dugme_geri')}
+        sonraki={tikla(() => {
+          seviyedenCik();
+          oyna(Math.min(seviyeSayisi(), seviye.no + 1));
+        })}
+        tekrar={tikla(() => {
+          seviyedenCik();
+          oyna(seviye.no);
+        })}
         bot={bot}
         botDegistir={tikla(setBot)}
         guc={ilerleme.guc}

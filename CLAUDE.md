@@ -29,6 +29,16 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
    SUNUCU (16 Aralık 2026, Murat sordu): Galaktik'in Cloudflare hesabı ve Workers Paid aboneliği (hesap düzeyinde, ek ücret yok; kotalar paylaşılır) kullanılır, ama AYRI Worker + AYRI
    Durable Object (Galaktik'in koduna/dünya kaydına girmez; biri bozulsa öbürü etkilenmez). Adres: workers.dev bazı mobil operatörlerde engelli çıkmıştı (Galaktik, Kasım 2026),
    davet sayfası da orada olacağı için kendi alan adı önerildi (ya da galaktikimparatorluk.com alt alanı); Murat karar verecek.
+   SUNUCU KURULDU (16 Aralık 2026, Murat "Bağla"; şimdilik ücretsiz adres, mağaza yayınına yakın kendi alan adı alınacak): https://prism-orchard.tiryakimurat5555.workers.dev
+   Kod özel Deneme deposunun ORPHAN `prism-sunucu` dalında (prism-sunucu/wrangler.toml + src/index.js; Worker + SQLite Durable Object `Bahce` "dunya"). Dala gönderim
+   (.github/workflows/prism-sunucu.yml) Cloudflare'e yükler + sağlık denetimi (Galaktik'e dokunmaz; Galaktik Workers Builds yalnız Deneme main). Uçlar: GET /saglik, POST /olay
+   {i kimlik, p, v "sürüm/güncelleme", o:[{t a|b|k|y|c, n seviye, k kalan, y yıldız, e ek hamle, g güçlendirici, r neden hamle|saat|su|diger}]} (en çok 60), POST /hata {i,p,v,m,y},
+   POST /okuma (X-Okuma = Deneme gizli/prism-okuma.txt; kodda yalnız SHA-256). Tablolar oyuncu, seviye_gun, oyuncu_seviye (ilk kazanca deneme), neden_gun, hata (en çok 300).
+   OKUMA: bu ortam workers.dev'e ulaşamaz → prism-sunucu dalında oku/istek.txt'yi değiştirip gönder → prism-oku.yml özeti Deneme `prism-veri` dalına ozet.json yazar
+   (oyuncu sayıları, huni (en az N. seviyeyi açan), seviyeler: başla/kazan/kaybet/çıkış/ek hamle/ort. kalan/yıldız/ilk kazanca deneme/takılan (3 gündür gelmeyen), günlük, hatalar).
+   İstemci oyun/sunucu.js: kimlik 'meyve-kimlik-v1' (32 hex), kuyruk 'meyve-kuyruk-v1' (en çok 300, 50'lik partiler, 30 sn'de bir + seviye sonu + arka plan), hata yakalayıcı
+   (ErrorUtils, oturumda en çok 10). App.js: açılış 'a', seviyeBasladi 'b', bitince 'k'/'y' (Oyun bitince kalan/ek/neden verir), geri/tekrar/sonraki ortada 'c'; BOT OYUNLARI SAYILMAZ.
+   Web denemesinde (document var) hiçbir şey gönderilmez. Gizlilik sayfası güncellendi (isimsiz istatistik). Play Veri güvenliği formu: aşağıda.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
