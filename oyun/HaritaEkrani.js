@@ -10,7 +10,7 @@ import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari } from './seviyeKaynagi';
 import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, DugmeArka, TahtaDaire, Simge , SekerDugme, HARITA_ZEMIN } from './gorsel';
-import { geceMi, gokRenk, haritaTemasi } from './sahne';
+import { geceMi, gokRenk, haritaTemasi, sahneResmi } from './sahne';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
 
@@ -241,6 +241,7 @@ function DiyarDugmesi({ d, yon, acik, onPress, EG, renk, tema }) {
 }
 
 // Bütün diyarların listesi: durum (tamamlandı / sıradaki burada / kilitli) ve yıldızlar. Kilitli diyar seçilemez.
+const TAM_K = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
 function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   const kayma = useRef(null);
   const SATIR_Y = 74;
@@ -269,8 +270,14 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
                 accessibilityState={{ disabled: durum === 'kilitli', selected: i === di }}
                 disabled={durum === 'kilitli'}
                 onPress={() => sec(i)}
-                style={({ pressed }) => [hst.satir, { height: SATIR_Y - 6 }, i === di && hst.satirSecili, durum === 'kilitli' && { opacity: 0.55 }, pressed && { opacity: 0.6 }]}
+                style={({ pressed }) => [hst.satir, { height: SATIR_Y - 6 }, RESIMLI_ARAYUZ && hst.satirResim, i === di && hst.satirSecili, durum === 'kilitli' && { opacity: 0.55 }, pressed && { opacity: 0.6 }]}
               >
+                {RESIMLI_ARAYUZ && (
+                  <View style={{ width: 54, height: 54, borderRadius: 12, overflow: 'hidden', marginRight: 10, borderWidth: 3, borderColor: i === di ? '#e8a317' : '#c88442' }}>
+                    <Image source={sahneResmi(d.bolumler[0].bi)} style={{ width: 54, height: 96, marginTop: -26 }} resizeMode="cover" fadeDuration={0} />
+                    {durum === 'kilitli' && <View style={[TAM_K, { backgroundColor: 'rgba(40,30,20,0.35)' }]} />}
+                  </View>
+                )}
                 <View style={{ flex: 1 }}>
                   {RESIMLI_ARAYUZ ? (
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -439,6 +446,7 @@ const hst = {
   diyarDugmeResim: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 30 },
   diyarDugmeYaziResim: oy({ fontSize: 19, color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   diyarDugmeYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c' }),
+  satirResim: { backgroundColor: '#fff6e2', borderColor: '#e2c28e', paddingLeft: 6 },
   satir: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, marginBottom: 6, borderRadius: 14, backgroundColor: '#f6f9fb', borderWidth: 2, borderColor: '#e3eaf0' },
   satirSecili: { borderColor: '#ffb000', backgroundColor: '#fff6dc' },
   satirAd: oy({ fontSize: 18, fontWeight: '900', color: '#5a2c0c' }),

@@ -1043,16 +1043,31 @@ export function BatakZemin({ H, r, c }) {
 }
 
 // Hedef simgeleri
+const OK_RESIM = require('../assets/arayuz/geri.png');
+const CILEK_RESIM = require('../assets/meyve/cilek.png');
+// ad: NESNE_RESIM anahtarı, 'z:<ad>' ZEMIN_RESIM, ya da { kaynak, donus } (ok resmi döndürülmüş)
 const ik = (e, ad) =>
   function Ikon({ boy = 26 }) {
-    if (ad && RESIMLI_NESNE) return <Image source={NESNE_RESIM[ad]} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />;
+    if (ad && RESIMLI_NESNE) {
+      const kaynak = typeof ad === 'object' ? ad.kaynak : ad.startsWith('z:') ? ZEMIN_RESIM[ad.slice(2)] : NESNE_RESIM[ad];
+      const donus = typeof ad === 'object' && ad.donus ? [{ rotate: ad.donus }] : undefined;
+      return <Image source={kaynak} style={{ width: boy, height: boy, transform: donus }} resizeMode="contain" fadeDuration={0} />;
+    }
     return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>{e}</Text>;
   };
-export const DevIkon = ik('🍉');
+export function DevIkon({ boy = 26 }) {
+  if (!RESIMLI_NESNE) return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>🍉</Text>;
+  return (
+    <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={NESNE_RESIM.devCerceve} style={{ position: 'absolute', width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />
+      <Image source={CILEK_RESIM} style={{ width: boy * 0.66, height: boy * 0.66 }} resizeMode="contain" fadeDuration={0} />
+    </View>
+  );
+}
 export const KurdeleIkon = ik('🎀', 'kurdele');
 export const KristalIkon = ik('💎', 'kristal');
 export const CanIkon = ik('🔔', 'can');
-export const ToprakIkon = ik('🌱');
+export const ToprakIkon = ik('🌱', 'z:kuru');
 export const SalyangozIkon = ik('🐌', 'salyangoz');
 export const KazanIkon = ik('⚗️', 'kazan');
 export const VagonIkon = ik('🚃', 'vagon');
@@ -1060,13 +1075,13 @@ export const LavIkon = ik('🌋', 'lavKare');
 export const HayaletIkon = ik('👻', 'hayalet');
 export const BoyaIkon = ik('🎨', 'kova');
 export const FindikIkon = ik('🌰', 'findik');
-export const TozIkon = ik('✨');
-export const SolIkon = ik('⬅️');
-export const SagIkon = ik('➡️');
+export const TozIkon = ik('✨', 'z:toz');
+export const SolIkon = ik('⬅️', { kaynak: OK_RESIM });
+export const SagIkon = ik('➡️', { kaynak: OK_RESIM, donus: '180deg' });
 export const PompaIkon = ik('🚰', 'pompa');
 export const KelebekIkon = ik('🦋', 'kelebek');
 export const KapiIkon = ik('🚪', 'kapi');
-export const MozaikIkon = ik('🟥');
+export const MozaikIkon = ik('🟥', 'z:mozaik');
 export const MiknatisIkon = ik('🧲', 'miknatis');
 export const KayaIkon = ik('🪨', 'tasBlok');
 export const KarincaIkon = ik('🐜', 'karinca');
@@ -1074,8 +1089,8 @@ export const KomurIkon = ik('⚫', 'komur');
 export const KavanozIkon = ik('🍯', 'kavanoz');
 export const AgIkon = ik('🕸️', 'ag');
 export const OrumcekIkon = ik('🕷️', 'orumcek');
-export const NotaIkon = ik('🎵');
-export const HazineIkon = ik('💰');
+export const NotaIkon = ik('🎵', 'z:nota');
+export const HazineIkon = ik('💰', 'sandikAltin');
 export const KostebekIkon = ik('🐹', 'kostebek');
 export const BoruIkon = ik('🚿', 'boru');
 export const AgacIkon = ik('🌳', 'fidan3');
@@ -1084,7 +1099,7 @@ export const GunesIkon = ik('☀️', 'gunes');
 export const AyIkon = ik('🌙', 'ay');
 export const KartIkon = ik('🃏', 'kart');
 export const HayvanIkon = ik('🐰', 'hy3');
-export const RecelIkon = ik('🍓');
+export const RecelIkon = ik('🍓', 'z:recel');
 export const FisekIkon = ik('🎆', 'fisek');
 export const BalikIkon = ik('🐟', 'balik');
 export const LabutIkon = ik('🎳', 'labut');
@@ -1093,8 +1108,8 @@ export const KaraDelikIkon = ik('🕳️', 'karadelik');
 export const MatruskaIkon = ik('🪆', 'matruska');
 export const DevreIkon = ik('💡', 'ampul1');
 export const SihirIkon = ik('🎩', 'sapka');
-export const CitIkon = ik('🚧');
-export const PrizmaIkon = ik('🔷');
+export const CitIkon = ik('🚧', 'cit');
+export const PrizmaIkon = ik('🔷', 'prizma');
 export const BilardoIkon = ik('🎱', 'bilardo');
 export const KopukIkon = ik('🫧', 'kopuk');
 export const RenkKapiIkon = ik('🚪', 'kapi');
@@ -1103,11 +1118,18 @@ export const TavukIkon = ik('🐔', 'tavuk');
 export const ZincirIkon = ik('⛓️', 'zincir');
 export const SaksaganIkon = ik('🐦‍⬛', 'saksagan');
 export const MisirIkon = ik('🌽', 'misir');
-export const KelimeIkon = ik('🔤');
-export const DondurmaIkon = ik('🍦');
-export const OkIkon = ik('➡️');
+export function KelimeIkon({ boy = 26 }) {
+  if (!RESIMLI_NESNE) return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>🔤</Text>;
+  return (
+    <View style={{ width: boy, height: boy, borderRadius: boy * 0.22, backgroundColor: '#fff4d6', borderWidth: 2, borderColor: '#c88442', alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontFamily: 'PrismBahce', fontSize: boy * 0.42, color: '#7a3a0c' }}>ABC</Text>
+    </View>
+  );
+}
+export const DondurmaIkon = ik('🍦', 'dondurma0');
+export const OkIkon = ik('➡️', { kaynak: OK_RESIM, donus: '180deg' });
 export const YumakIkon = ik('🧶', 'yumak');
 export const SaatBombaIkon = ik('💣', 'bomba');
 export const YapbozIkon = ik('🧩', 'yapboz');
-export const GoktasiIkon = ik('☄️');
+export const GoktasiIkon = ik('☄️', 'tasBlok');
 export const MumIkon = ik('🕯️', 'mum1');

@@ -7,6 +7,11 @@ import { AccessibilityInfo, Animated, Easing, Image, View } from 'react-native';
 
 // Resimli bölüm arka planları (16 Aralık 2026: 32 temel sahnenin hepsi; türetilen sahneler (tret) tabanının resmini kullanır). Resim varsa gök, güneş, bulut ve tepeler çizilmez;
 // uçuşan taç yaprakları / kelebekler resmin üstünde kalır.
+// Bölüm sahnesinin resmi (türetilen sahnede tabanınki); diyar seçme küçük resmi de kullanır
+export function sahneResmi(bolum) {
+  const renk = RENKLER[bolum] || RENKLER[0];
+  return ARKA_RESIM[bolum] || (renk.taban != null ? ARKA_RESIM[renk.taban] : null) || ARKA_RESIM[0];
+}
 const ARKA_RESIM = {
   0: require('../assets/sahne/bolum01.jpg'),
   1: require('../assets/sahne/bolum02.jpg'),

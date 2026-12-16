@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
+import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
 import { BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIkon, IsikHatti, KazanIkon, KristalIkon, KurdeleIkon, KuruZemin, LavIkon, Ray, SagIkon, SalyangozIkon, SolIkon, TeraziCizgi, ToprakIkon, TozIkon, TozZemin, VagonIkon, PompaIkon, KelebekIkon, KapiIkon, MozaikIkon, MiknatisIkon, KayaIkon, KarincaIkon, KomurIkon, KavanozIkon, KayaZemin, MozaikZemin, KarincaYolu, SelaleSerit, AgIkon, OrumcekIkon, NotaIkon, HazineIkon, KostebekIkon, BoruIkon, AgacIkon, FirildakIkon, GunesIkon, AyIkon, NotaZemin, YuvaZemin, GunAyZemin, ZeminRozet, KartIkon, HayvanIkon, RecelIkon, FisekIkon, BalikIkon, LabutIkon, RecelZemin, YankiZemin, PistZemin, OltaSerit, KaranlikKatman, YilanIkon, KaraDelikIkon, MatruskaIkon, DevreIkon, SihirIkon, CitIkon, PrizmaIkon, KumSaatZemin, CitCizgi, PortalIsareti, DevreKablo, BilardoIkon, KopukIkon, RenkKapiIkon, BataklikIkon, TavukIkon, ZincirIkon, SaksaganIkon, MisirIkon, KelimeIkon, BatakZemin, DondurmaIkon, OkIkon, YumakIkon, SaatBombaIkon, YapbozIkon, GoktasiIkon, MumIkon, YapbozHedef } from './gorsel2';
 
 // Bot düğmesi yalnız Expo Go'da görünür; mağaza paketinde (production kanalı) gizli.
@@ -81,6 +82,7 @@ import {
   SekerDugme,
   Hap3,
   OZEL_RESIM,
+  TAS_RESIM,
 } from './gorsel';
 
 // Zincir yazıları İngilizce (Murat: global oyun). VoiceOver'a okunmaz; duyurular Türkçe kalır.
@@ -341,6 +343,114 @@ function karliAd(kat, ad) {
   if (M.mozaikMi(kat)) return `${M.RENK_SIFAT[kat - M.MOZAIK].replace(/^./, (h) => h.toLocaleUpperCase('tr'))} karoda ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
   if (M.cicekMi(kat)) return `${MEYVELER[kat - M.CICEK].isim} çiçeğinde ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
   return (kat >= 2 ? 'İki kat karlı ' : 'Karlı ') + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
+}
+
+// Yeni mekanik tanıtımında gösterilen büyük resim (görenler resimden anlar; metnin ilk cümlesi yazılır, ekran okuyucu tamamını duyar)
+const TANITIM_RESIM = {
+  dondurma: () => NESNE_RESIM.dondurma0,
+  robot: () => NESNE_RESIM.robot,
+  yumak: () => NESNE_RESIM.yumak,
+  saatbomba: () => NESNE_RESIM.bomba,
+  yapboz: () => NESNE_RESIM.yapboz,
+  goktasi: () => NESNE_RESIM.tasBlok,
+  mum: () => NESNE_RESIM.mum1,
+  bilardo: () => NESNE_RESIM.bilardo,
+  kopuk: () => NESNE_RESIM.kopuk,
+  renkkapi: () => NESNE_RESIM.kapi,
+  bataklik: () => ZEMIN_RESIM.batak,
+  tavuk: () => NESNE_RESIM.tavuk,
+  zincir: () => NESNE_RESIM.zincir,
+  saksagan: () => NESNE_RESIM.saksagan,
+  misir: () => NESNE_RESIM.misir,
+  yilan: () => NESNE_RESIM.yilan,
+  karadelik: () => NESNE_RESIM.karadelik,
+  matruska: () => NESNE_RESIM.matruska,
+  kumsaati: () => ARAYUZ_RESIM.hamle3,
+  devre: () => NESNE_RESIM.ampul1,
+  sapka: () => NESNE_RESIM.sapka,
+  cit: () => NESNE_RESIM.cit,
+  prizma: () => NESNE_RESIM.prizma,
+  kart: () => NESNE_RESIM.kart,
+  hayvan: () => NESNE_RESIM.hy0,
+  recel: () => ZEMIN_RESIM.recel,
+  fisek: () => NESNE_RESIM.fisek,
+  balik: () => NESNE_RESIM.balik,
+  bowling: () => NESNE_RESIM.labut,
+  pist: () => ZEMIN_RESIM.pist,
+  karanlik: () => NESNE_RESIM.atesb,
+  orumcek: () => NESNE_RESIM.orumcek,
+  nota: () => ZEMIN_RESIM.nota,
+  hazine: () => NESNE_RESIM.sandikAltin,
+  kostebek: () => NESNE_RESIM.kostebek,
+  boru: () => NESNE_RESIM.boru,
+  fidan: () => NESNE_RESIM.fidan3,
+  firildak: () => NESNE_RESIM.firildak,
+  gunduz: () => NESNE_RESIM.gunes,
+  ejderha: () => NESNE_RESIM.ejderha,
+  su: () => NESNE_RESIM.damla,
+  tirtil: () => NESNE_RESIM.tirtil,
+  gizlikapi: () => NESNE_RESIM.cit,
+  mozaik: () => ZEMIN_RESIM.mozaik,
+  miknatis: () => NESNE_RESIM.miknatis,
+  selale: () => NESNE_RESIM.damla,
+  karinca: () => NESNE_RESIM.karinca,
+  firtina: () => NESNE_RESIM.paratoner,
+  ayi: () => NESNE_RESIM.ayi,
+  dev: () => MEYVELER[0].resim,
+  kurdele: () => NESNE_RESIM.kurdele,
+  kristal: () => NESNE_RESIM.kkapak0,
+  can: () => NESNE_RESIM.can,
+  bulut: () => NESNE_RESIM.bulut,
+  salyangoz: () => NESNE_RESIM.salyangoz,
+  kazan: () => NESNE_RESIM.kazan,
+  vagon: () => NESNE_RESIM.vagon,
+  lav: () => NESNE_RESIM.lavKare,
+  hayalet: () => NESNE_RESIM.hayalet,
+  boya: () => NESNE_RESIM.kova,
+  isik: () => NESNE_RESIM.isikKulesi,
+  sincap: () => NESNE_RESIM.sincap,
+  sandik: () => NESNE_RESIM.sandikAltin,
+  cark: () => NESNE_RESIM.un,
+  kartopu: () => NESNE_RESIM.kartopu,
+  istiridye: () => NESNE_RESIM.ist1,
+  domino: () => NESNE_RESIM.domino,
+  kovan: () => NESNE_RESIM.kovan,
+  fener: () => NESNE_RESIM.fener1,
+  kurbaga: () => NESNE_RESIM.kurbaga,
+  bal: () => ZEMIN_RESIM.bal,
+  siparis: () => ARAYUZ_RESIM.sepet,
+  balon: () => NESNE_RESIM.balon,
+  bukalemun: () => NESNE_RESIM.bukalemunBas,
+  kafes: () => NESNE_RESIM.kafes,
+  civciv: () => NESNE_RESIM.civciv,
+  mantar: () => NESNE_RESIM.mantar,
+  saat: () => NESNE_RESIM.saat,
+  sis: () => TAS_RESIM.sis,
+  fici: () => TAS_RESIM.fici,
+  fici_odul: () => TAS_RESIM.fici,
+  sarmasik: () => NESNE_RESIM.sarmasik,
+  kar: () => TAS_RESIM.kar,
+  kar2: () => TAS_RESIM.kar,
+  tohum: () => TAS_RESIM.tohum,
+  guc: () => ARAYUZ_RESIM.cekic,
+  cizgili: () => OZEL_RESIM.cizgili,
+  bomba: () => OZEL_RESIM.halka,
+  gokkusagi: () => OZEL_RESIM.gokkusagi,
+  buz: () => TAS_RESIM.buz,
+  kasa: () => TAS_RESIM.kasa,
+  kasa2: () => TAS_RESIM.kasa2,
+  yanki: () => NESNE_RESIM.ayna,
+  ayna: () => NESNE_RESIM.aynaCubuk,
+  kum: () => ZEMIN_RESIM.kum,
+  toz: () => ZEMIN_RESIM.toz,
+};
+function tanitimResmi(yeni) {
+  const f = yeni && TANITIM_RESIM[yeni];
+  try { return f ? f() : null; } catch (e) { return null; }
+}
+function ilkCumle(m) {
+  const i = m.search(/[.!?](\s|$)/);
+  return i > 0 ? m.slice(0, i + 1) : m;
 }
 
 // Sipariş (Hasat Pazarı) yardımcıları
@@ -2529,12 +2639,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                 <Text style={st.kartAlt}>{seviye.hamle} hamle</Text>
               </>
             )}
-            {tanitim && (
+            {tanitim && RESIMLI_ARAYUZ ? (
+              <TanitimKutusu tanitim={tanitim} resimler={(seviye.tanitim ? seviye.tanitim.yeniler || [] : [seviye.yeni]).map(tanitimResmi).filter(Boolean)} />
+            ) : tanitim ? (
               <View style={yst.tanitim} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
                 <Text style={yst.tanitimBaslik}>{tanitim.baslik}</Text>
                 <Text style={yst.tanitimMetin}>{tanitim.metin}</Text>
               </View>
-            )}
+            ) : null}
             <SekerDugme etiket="Başla" yazi="Başla" onPress={() => {
                 cal('dugme');
                 basla();
@@ -2717,6 +2829,46 @@ function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress,
 }
 
 // Hedef kutusu: toplanacak meyveler ve kalan sayılar ya da puan hedefi çubuğu
+// Resimli tanıtım: "YENİ!" kurdelesi, zıplayan büyük resim, kısa başlık ve tek cümle
+function TanitimKutusu({ tanitim, resimler }) {
+  const resim = resimler.length > 0;
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const d = Animated.loop(Animated.sequence([
+      Animated.timing(a, { toValue: 1, duration: 700, useNativeDriver: true }),
+      Animated.timing(a, { toValue: 0, duration: 700, useNativeDriver: true }),
+    ]));
+    d.start();
+    return () => d.stop();
+  }, []);
+  const baslik = tanitim.baslik.replace(/^Yeni:\s*/, '');
+  const yeni = /^Yeni:/.test(tanitim.baslik);
+  return (
+    <View style={[yst.tanitim, { alignItems: 'center', paddingTop: 16 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
+      {yeni && (
+        <View style={{ position: 'absolute', top: -12, backgroundColor: '#e0402a', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 2, borderWidth: 2, borderColor: '#fff3c4' }}>
+          <Text style={oy({ color: '#ffffff', fontSize: 15 })}>YENİ!</Text>
+        </View>
+      )}
+      {resim && (
+        <Animated.View style={{ transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -6] }) }, { scale: a.interpolate({ inputRange: [0, 1], outputRange: [1, 1.06] }) }] }}>
+          {resimler.length === 1 && <View style={{ position: 'absolute', left: 6, top: 6, width: 72, height: 72, borderRadius: 36, backgroundColor: 'rgba(255,214,90,0.45)' }} />}
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            {resimler.map((r, i) => (
+              <React.Fragment key={i}>
+                {i > 0 && <Text style={oy({ fontSize: 28, color: '#7a3a0c', marginHorizontal: 6 })}>+</Text>}
+                <Image source={r} style={{ width: resimler.length > 1 ? 66 : 84, height: resimler.length > 1 ? 66 : 84 }} resizeMode="contain" fadeDuration={0} />
+              </React.Fragment>
+            ))}
+          </View>
+        </Animated.View>
+      )}
+      <Text style={oy({ fontSize: 19, color: '#7a3a0c', textAlign: 'center', marginTop: resim ? 2 : 0 })}>{baslik}</Text>
+      <Text style={[yst.tanitimMetin, { fontSize: 14 }]}>{ilkCumle(tanitim.metin)}</Text>
+    </View>
+  );
+}
+
 function HedefKutusu({ seviye, toplanan, puan }) {
   const h = seviye.hedef;
   const etiket = 'Hedef: ' + kalanMetni(seviye, toplanan, puan);

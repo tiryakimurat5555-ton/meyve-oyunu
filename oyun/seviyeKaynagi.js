@@ -20,6 +20,12 @@ let tarifler = new Map(); // seviye no → { tarif, bolum }
 let kurulan = new Map(); // seviye no → kurulmuş seviye (aynı nesne: Oyun her açılışta aynısını alır)
 let katalog = null;
 
+// Bir elle bölümün tanıttığı mekanik (tanıtım resmi için): bölümdeki ilk `yeni` anahtarı
+function bolumYenisi(b) {
+  const x = SEVIYELER.find((sv) => sv.no > (b - 1) * 10 && sv.no <= b * 10 && sv.yeni);
+  return x ? x.yeni : null;
+}
+
 function kur() {
   const cift = ekBolumler.map((t) => {
     // Şenlik bölümünde cift yok: ad/sahne/renk tarifte, seviyeler farklı çiftlerden
@@ -34,6 +40,7 @@ function kur() {
       : {
           baslik: `İki bahçe bir arada: ${ad}`,
           metin: `Bu bölümde ${ba ? ba.ad : a} ile ${bb ? bb.ad : b} bölümlerinden tanıdığın kurallar birlikte. İkisinin hedefleri de aynı tahtada; birinin yardımıyla öbürünü çöz.`,
+          yeniler: [bolumYenisi(a), bolumYenisi(b)],
         };
     return {
       ad,
