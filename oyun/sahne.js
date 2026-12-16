@@ -3,7 +3,13 @@
 // Resimli arka planlar gelince gökyüzü ve tepeler resimle değişir; hareketli katmanlar üstte kalır.
 // Hepsi süs: dokunmayı geçirir ve VoiceOver'dan gizlidir. "Hareketi azalt" açıksa sahne durgun kalır.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, View } from 'react-native';
+
+// Resimli bölüm arka planları (16 Aralık 2026, deneme: yalnız 1. bölüm). Resim varsa gök, güneş, bulut ve tepeler çizilmez;
+// uçuşan taç yaprakları / kelebekler resmin üstünde kalır.
+const ARKA_RESIM = {
+  0: require('../assets/sahne/bolum01.jpg'),
+};
 
 export const bolumNo = (seviyeNo) => Math.min(RENKLER.length - 1, Math.floor((seviyeNo - 1) / 10));
 
@@ -1093,8 +1099,13 @@ function Sahne({ bolum = 0, EG, EY, gunesX, gunesY, gunesBoy = 58 }) {
     );
   }, [bolum, EG, EY, hareket]);
 
+  const resim = ARKA_RESIM[bolum];
   return (
     <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, overflow: 'hidden' }} {...GIZLI}>
+      {resim ? (
+        <Image source={resim} style={{ position: 'absolute', left: 0, top: 0, width: EG, height: EY }} resizeMode="cover" fadeDuration={0} />
+      ) : (
+      <>
       <Gok renk={renk.gok} EY={EY} />
       {renk.gece && <Yildizlar EG={EG} EY={EY} hareket={hareket} />}
       {renk.gece ? (
@@ -1107,6 +1118,8 @@ function Sahne({ bolum = 0, EG, EY, gunesX, gunesY, gunesBoy = 58 }) {
       <Bulut y={EY * 0.42} olcek={0.9} sure={82000} bas={0.35} EG={EG} saydam={renk.gece ? 0.18 : 0.85} hareket={hareket} />
       <Bulut y={EY * 0.6} olcek={0.7} sure={60000} bas={0.85} EG={EG} saydam={renk.gece ? 0.16 : 0.8} hareket={hareket} />
       {durgun}
+      </>
+      )}
       {renk.parca.map((p, i) =>
         p.tip === 'ari' ? (
           <UcanAri key={i} y={EY * (0.6 + (i % 3) * 0.09)} sure={13000 + i * 2700} bas={(i * 0.41) % 1} EG={EG} yon={i % 2 ? -1 : 1} hareket={hareket} />

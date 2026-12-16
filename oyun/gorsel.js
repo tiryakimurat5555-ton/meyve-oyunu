@@ -344,7 +344,7 @@ export function Donusum({ e, H, bitti }) {
 
 // ---------- Engeller (kodla; ileride resimle değişebilir) ----------
 // Buz: meyvenin üstünde yarı saydam mavi kristal katman ve parlama çizgileri
-export function BuzKatman({ H }) {
+function BuzKatmanKod({ H }) {
   const b = H * 0.94;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b, borderRadius: H * 0.2, overflow: 'hidden' }}>
@@ -379,7 +379,7 @@ function Yaprakci({ x, y, boy, aci, renk }) {
   );
 }
 // Sis (Gece Bahçesi): altındaki meyveyi tamamen örten yumuşak, mor-gri bulut; ortada hafif sarmal ve iki küçük yıldız parıltısı
-export function SisKatman({ H }) {
+function SisKatmanKod({ H }) {
   const b = H * 0.96;
   const puf = (x, y, r, renk) => <View style={{ position: 'absolute', left: b * x - r, top: b * y - r, width: r * 2, height: r * 2, borderRadius: r, backgroundColor: renk }} />;
   return (
@@ -773,7 +773,7 @@ export function SarmasikKatman({ H }) {
 }
 
 // Tahta kasa: tahta kutu, iki yatay tahta çizgisi, köşe çivileri; iki katlıda iki metal kuşak
-export function Kasa({ H, kat }) {
+function KasaKod({ H, kat }) {
   const b = H * 0.9;
   const civi = H * 0.08;
   return (
@@ -801,7 +801,7 @@ export function Kasa({ H, kat }) {
 
 // Fıçı (Bağ Bozumu): yanları yuvarlak ahşap fıçı, dikey tahta çıtalar, iki metal çember.
 // Kat azaldıkça çatlaklar belirir; ödüllü fıçının önünde altın yıldızlı bir mühür var.
-export function Fici({ H, kat = 3, odul = false }) {
+function FiciKod({ H, kat = 3, odul = false }) {
   const b = H * 0.9;
   const catlak = (x, y, a, u) => <View style={{ position: 'absolute', left: b * x, top: b * y, width: b * u, height: 2.5, borderRadius: 2, backgroundColor: '#3d2208', transform: [{ rotate: a + 'deg' }] }} />;
   return (
@@ -897,7 +897,7 @@ export function Kirilma({ e, H, bitti }) {
 
 // Kar (zemin katmanı): hücrenin içinde beyaz kar yığını; iki katlıda daha kalın, mavimsi kenarlı ve tepeli.
 // Parçaların ALTINDA çizilir; meyvenin kenarlarından görünür.
-export function KarZemin({ H, kat, r, c }) {
+function KarZeminKod({ H, kat, r, c }) {
   const b = H - 3;
   const iki = kat >= 2;
   return (
@@ -938,7 +938,7 @@ export function KarUst({ H, kat, r, c }) {
 }
 
 // Tohum: tombul kahverengi tohum, tepesinde iki yapraklı filiz, sevimli yüz
-export function Tohum({ H }) {
+function TohumKod({ H }) {
   const b = H * 0.72;
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'flex-end' }}>
@@ -1277,11 +1277,7 @@ export function TohumIkon({ boy = 26 }) {
   return <Tohum H={boy * 1.05} />;
 }
 export function BuzIkon({ boy = 26 }) {
-  return (
-    <View style={{ width: boy, height: boy, borderRadius: boy * 0.22, backgroundColor: '#bfe6ff', borderWidth: 2, borderColor: '#ffffff', overflow: 'hidden' }}>
-      <View style={{ position: 'absolute', left: boy * 0.2, top: -boy * 0.1, width: boy * 0.18, height: boy * 0.9, backgroundColor: 'rgba(255,255,255,0.85)', transform: [{ rotate: '35deg' }] }} />
-    </View>
-  );
+  return <TasResmi kaynak={TAS_RESIM.buz} boy={boy * 1.1} />;
 }
 export function KasaIkon({ boy = 26 }) {
   return <Kasa H={boy / 0.9} kat={1} />;
@@ -1708,3 +1704,91 @@ export const st = StyleSheet.create({
   kartPuan: { fontSize: 56, fontWeight: '900', color: '#ff7a3d', marginTop: 6 },
   kartAlt: { fontSize: 17, fontWeight: '700', color: '#6a7f91' },
 });
+
+// ---------- Resimli taşlar (16 Aralık 2026, deneme seti; ElevenLabs Seedream 5.5, şeffaf PNG, sanat kitabı) ----------
+// Kodla çizilen eski hâlleri (…Kod) yedek olarak duruyor; RESIMLI_TAS false yapılırsa onlara döner.
+export const RESIMLI_TAS = true;
+export const TAS_RESIM = {
+  buz: require('../assets/tas/buz.png'),
+  kasa: require('../assets/tas/kasa.png'),
+  kasa2: require('../assets/tas/kasa2.png'),
+  kar: require('../assets/tas/kar.png'),
+  fici: require('../assets/tas/fici.png'),
+  sis: require('../assets/tas/sis.png'),
+  tohum: require('../assets/tas/tohum.png'),
+  haritaTas: require('../assets/tas/harita_tas.png'),
+};
+function TasResmi({ kaynak, boy, stil }) {
+  return <Image source={kaynak} style={[{ width: boy, height: boy }, stil]} resizeMode="contain" fadeDuration={0} />;
+}
+// Buz: kenarı buzlu, ortası yarı saydam (meyve altından görünür)
+export function BuzKatman({ H }) {
+  if (!RESIMLI_TAS) return <BuzKatmanKod H={H} />;
+  const b = H * 1.02;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2 }}>
+      <TasResmi kaynak={TAS_RESIM.buz} boy={b} />
+    </View>
+  );
+}
+// Sis: meyveyi tamamen örten bulut
+export function SisKatman({ H }) {
+  if (!RESIMLI_TAS) return <SisKatmanKod H={H} />;
+  const b = H * 1.04;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2 }}>
+      <TasResmi kaynak={TAS_RESIM.sis} boy={b} />
+    </View>
+  );
+}
+// Kasa: tek katlı açık ahşap, iki katlı koyu ceviz
+export function Kasa({ H, kat }) {
+  if (!RESIMLI_TAS) return <KasaKod H={H} kat={kat} />;
+  const b = H * 0.9;
+  return (
+    <View style={{ width: b, height: b, alignItems: 'center', justifyContent: 'center' }}>
+      <TasResmi kaynak={kat >= 2 ? TAS_RESIM.kasa2 : TAS_RESIM.kasa} boy={H * 1.0} />
+    </View>
+  );
+}
+// Fıçı: resim + kat azaldıkça çatlaklar; ödüllüde altın yıldızlı mühür (kodla)
+export function Fici({ H, kat = 3, odul = false }) {
+  if (!RESIMLI_TAS) return <FiciKod H={H} kat={kat} odul={odul} />;
+  const b = H * 0.9;
+  const catlak = (x, y, a, u) => <View style={{ position: 'absolute', left: b * x, top: b * y, width: b * u, height: 3, borderRadius: 2, backgroundColor: 'rgba(61,34,8,0.85)', transform: [{ rotate: a + 'deg' }] }} />;
+  return (
+    <View style={{ width: b, height: b, alignItems: 'center', justifyContent: 'center' }}>
+      <TasResmi kaynak={TAS_RESIM.fici} boy={H * 1.0} />
+      {kat <= 2 && catlak(0.22, 0.42, 35, 0.3)}
+      {kat <= 2 && catlak(0.36, 0.52, -25, 0.2)}
+      {kat <= 1 && catlak(0.5, 0.3, -40, 0.28)}
+      {kat <= 1 && catlak(0.52, 0.62, 30, 0.24)}
+      {odul && (
+        <View style={{ position: 'absolute', width: b * 0.4, height: b * 0.4, borderRadius: b, backgroundColor: '#ffd23f', borderWidth: 2, borderColor: '#b07800', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: b * 0.26, lineHeight: b * 0.32, color: '#b4570a', fontWeight: 'bold' }}>★</Text>
+        </View>
+      )}
+    </View>
+  );
+}
+// Kar (zemin): kare kar yastığı; iki katlıda mavimsi kalın kenar
+export function KarZemin({ H, kat, r, c }) {
+  if (!RESIMLI_TAS) return <KarZeminKod H={H} kat={kat} r={r} c={c} />;
+  const b = H - 2;
+  const iki = kat >= 2;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: r * H + 1, width: b, height: b, alignItems: 'center', justifyContent: 'center' }}>
+      <TasResmi kaynak={TAS_RESIM.kar} boy={b * 1.04} />
+      {iki && <View style={{ ...TAM, borderRadius: H * 0.24, borderWidth: 3.5, borderColor: 'rgba(110,180,235,0.9)' }} />}
+    </View>
+  );
+}
+// Tohum: filizlenmiş parlak tohum
+export function Tohum({ H }) {
+  if (!RESIMLI_TAS) return <TohumKod H={H} />;
+  return (
+    <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+      <TasResmi kaynak={TAS_RESIM.tohum} boy={H * 0.92} />
+    </View>
+  );
+}

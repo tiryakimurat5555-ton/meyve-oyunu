@@ -6,10 +6,10 @@
 // önceki / sonraki diyar düğmeleri. Açılınca sıradaki seviyenin diyarı gösterilir ve sıradaki seviyeye kayar.
 // VoiceOver: diyar adı ve bölüm adları başlık, seviyeler sırayla ("Seviye 47, sıradaki").
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari } from './seviyeKaynagi';
-import { Yildiz, GirisKart, st } from './gorsel';
+import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS } from './gorsel';
 import { geceMi, gokRenk } from './sahne';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -331,6 +331,16 @@ function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
       onPress={() => sec(p.no)}
       style={{ position: 'absolute', left: p.x - tas / 2 - 10, top: p.y - tas / 2, width: tas + 20, alignItems: 'center' }}
     >
+      {RESIMLI_TAS ? (
+        <Animated.View style={{ width: tas, height: tas, alignItems: 'center', justifyContent: 'center', transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] }}>
+          {siradaki && <View style={{ position: 'absolute', left: -tas * 0.09, top: -tas * 0.09, width: tas * 1.18, height: tas * 1.18, borderRadius: tas, backgroundColor: 'rgba(255,200,30,0.75)', borderWidth: 3, borderColor: '#fff3b0' }} />}
+          <Image source={TAS_RESIM.haritaTas} style={{ position: 'absolute', left: -tas * 0.01, top: -tas * 0.02, width: tas * 1.12, height: tas * 1.12, opacity: acik ? 1 : 0.55 }} resizeMode="contain" fadeDuration={0} />
+          {!acik && <View style={{ position: 'absolute', left: tas * 0.11, top: tas * 0.11, width: tas * 0.78, height: tas * 0.78, borderRadius: tas, backgroundColor: 'rgba(150,170,188,0.45)' }} />}
+          <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={[hst.noResim, { fontSize: tas * (p.no >= 10000 ? 0.27 : p.no >= 1000 ? 0.32 : 0.38) }, !acik && { color: '#7d8c99' }]}>{acik ? p.no : '🔒'}</Text>
+          </View>
+        </Animated.View>
+      ) : (
       <Animated.View
         style={[
           hst.tas,
@@ -342,6 +352,7 @@ function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
       >
         <Text style={[hst.no, { fontSize: tas * (p.no >= 10000 ? 0.27 : p.no >= 1000 ? 0.32 : 0.38) }, !acik && { color: '#9aa9b6' }]}>{acik ? p.no : '🔒'}</Text>
       </Animated.View>
+      )}
       {acik && (
         <View style={{ flexDirection: 'row', marginTop: 1 }}>
           {[0, 1, 2].map((i) => (
@@ -390,5 +401,6 @@ const hst = {
   kilitli: { backgroundColor: '#dfe7ee', borderBottomColor: '#b9c6d2' },
   siradaki: { backgroundColor: '#ffcf1f', borderBottomColor: '#d49b00' },
   no: { color: '#ffffff', fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 } },
+  noResim: { color: '#7a4510', fontWeight: '900', textShadowColor: 'rgba(255,255,255,0.8)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } },
   yakinda: { fontSize: 15, fontWeight: '800', color: '#4d6a80' },
 };
