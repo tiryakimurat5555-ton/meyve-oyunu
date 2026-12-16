@@ -122,7 +122,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             onPress={() => oyna(siradaki)}
             style={({ pressed }) => [RESIMLI_ARAYUZ ? ast.oynaResim : [st.dugme, ast.oyna], pressed && { transform: [{ scale: 0.95 }] }]}
           >
-            {RESIMLI_ARAYUZ && <YesilArka boy={104} />}
+            {RESIMLI_ARAYUZ && <YesilArka />}
             <Text style={ast.oynaYazi}>Oyna</Text>
             <Text style={ast.oynaAlt}>Seviye {siradaki}</Text>
           </Pressable>
@@ -187,7 +187,7 @@ const ast = {
   bolum: oy({ marginTop: 4, fontSize: 17, fontWeight: '800', color: '#8f6b48' }),
   oyna: { paddingVertical: 14, paddingHorizontal: 64, borderRadius: 34, alignItems: 'center', borderBottomWidth: 6 },
   rozetResim: { backgroundColor: 'transparent', paddingHorizontal: 16, paddingVertical: 9 },
-  oynaResim: { height: 104, paddingBottom: 8, paddingHorizontal: 76, alignItems: 'center', justifyContent: 'center' },
+  oynaResim: { width: 236, height: 110, paddingBottom: 10, alignItems: 'center', justifyContent: 'center' },
   oynaYazi: oy({ color: '#ffffff', fontSize: 36, fontWeight: '900', textShadowColor: 'rgba(130,50,0,0.55)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   oynaAlt: oy({ color: '#fff4e0', fontSize: 16, fontWeight: '800', marginTop: -2 }),
   altYazi: oy({ marginTop: 6, fontSize: 15, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } }),

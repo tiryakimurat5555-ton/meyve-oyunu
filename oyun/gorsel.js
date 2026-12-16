@@ -1835,7 +1835,7 @@ export const ARAYUZ_RESIM = {
   disli: require('../assets/arayuz/disli.png'),
   geri: require('../assets/arayuz/geri.png'),
   onay: require('../assets/arayuz/onay.png'),
-  yesil: [require('../assets/arayuz/yesil_sol.png'), require('../assets/arayuz/yesil_orta.png'), require('../assets/arayuz/yesil_sag.png')],
+  yesilHap: require('../assets/arayuz/yesil_hap.png'),
   cayir: require('../assets/sahne/harita_cayir.jpg'),
 };
 // Tek simge resmi (kare)
@@ -1843,15 +1843,9 @@ export function Simge({ ad, boy = 24, stil }) {
   return <Image source={ARAYUZ_RESIM[ad]} style={[{ width: boy, height: boy }, stil]} resizeMode="contain" fadeDuration={0} />;
 }
 // Yeşil şeker düğmenin arkası (uçlar sabit oranlı, orta uzar)
-export function YesilArka({ boy = 96 }) {
-  const uc = (boy * 52) / 96;
-  return (
-    <View pointerEvents="none" style={[TAM, { flexDirection: 'row' }]}>
-      <Image {...P9(ARAYUZ_RESIM.yesil[0])} style={{ width: uc, height: '100%' }} />
-      <Image {...P9(ARAYUZ_RESIM.yesil[1])} style={{ flex: 1, height: '100%' }} />
-      <Image {...P9(ARAYUZ_RESIM.yesil[2])} style={{ width: uc, height: '100%' }} />
-    </View>
-  );
+export function YesilArka() {
+  // Tek parça resim (parçalı uzatma telefonda dikiş gösteriyordu); düğme oranı resme yakın tutulur
+  return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={[TAM, { width: '100%', height: '100%' }]} />;
 }
 // Tahta daire düğme (ana ekran ve harita): içine simge
 export function TahtaDaire({ boy = 52, children }) {

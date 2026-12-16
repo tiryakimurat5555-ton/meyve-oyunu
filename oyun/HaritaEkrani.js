@@ -209,7 +209,7 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
         <Bant key={bt.b.ilk} bt={bt} genislik={genislik} EG={EG} tas={tas} ilerleme={ilerleme} siradaki={siradaki} sec={sec} />
       ))}
       {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={altRenk} />}
-      <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk }} />
+      <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk, overflow: 'hidden' }}>{RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={altBosluk} renk={altRenk} gece={false} ters />}</View>
     </ScrollView>
   );
 }
@@ -220,7 +220,8 @@ function DiyarDugmesi({ d, yon, acik, onPress, EG, renk }) {
     : yon === 'onceki' ? `▼ Önceki diyar: ${d.no}. Diyar` : acik ? `▲ Sonraki diyar: ${d.no}. Diyar` : `🔒 Sonraki diyar: ${d.no}. Diyar`;
   const etiket = `${yon === 'onceki' ? 'Önceki' : 'Sonraki'} diyar, ${d.no}. Diyar, seviye ${d.ilk} ile ${d.son} arası${acik ? '' : ', kilitli'}`;
   return (
-    <View style={{ width: EG, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: renk }}>
+    <View style={{ width: EG, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: renk, overflow: 'hidden' }}>
+      {RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={64} renk={renk} gece={false} />}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={etiket}
@@ -346,7 +347,7 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
 }
 
 // Resimli çayır: aynı resim alt alta, her ikincisi ters çevrilerek (dikiş görünmesin); üstte bölümün gök rengi hafifçe, gece bölümünde koyu perde
-function CayirZemin({ EG, yukseklik, renk, gece }) {
+function CayirZemin({ EG, yukseklik, renk, gece, ters }) {
   const H = Math.round((EG * 1912) / 1080);
   const n = Math.ceil(yukseklik / H);
   return (
@@ -354,7 +355,7 @@ function CayirZemin({ EG, yukseklik, renk, gece }) {
       {Array.from({ length: n }, (_, i) => (
         <Image key={i} source={ARAYUZ_RESIM.cayir} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: yukseklik - (i + 1) * H, width: EG, height: H, transform: i % 2 ? [{ scaleY: -1 }] : [] }} />
       ))}
-      <View style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik, backgroundColor: gece ? 'rgba(28,37,89,0.55)' : renk, opacity: gece ? 1 : 0.16 }} />
+      {!ters && <View style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik, backgroundColor: gece ? 'rgba(28,37,89,0.55)' : renk, opacity: gece ? 1 : 0.16 }} />}
     </View>
   );
 }
