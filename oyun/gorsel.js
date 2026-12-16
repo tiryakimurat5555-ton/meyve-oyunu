@@ -1,6 +1,13 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Platform, StyleSheet, Text, View } from 'react-native';
+
+// Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun). iPhone'da yuvarlak kalın Arial Rounded, Android'de kalın sans.
+// Ayrı yazı tipi dosyası gelince yalnız bunu değiştir.
+export const OYUN_YAZI = Platform.select({ ios: 'ArialRoundedMTBold', android: 'sans-serif-black', default: undefined });
+export const oy = (o) => (OYUN_YAZI ? { ...o, fontFamily: OYUN_YAZI, fontWeight: Platform.OS === 'ios' ? 'normal' : o.fontWeight } : o);
+// Tema renkleri: koyu bal kahvesi sayılar, açık kahve başlıklar
+export const YAZI_RENK = { koyu: '#5a2c0c', orta: '#9a5820', soluk: '#8f6b48' };
 import { EkKatman, YeniParca, yeniParcaMi } from './gorsel2';
 
 export const TOHUM_TUR = 21; // mantik.js TOHUM ile aynı
@@ -1651,8 +1658,8 @@ export const st = StyleSheet.create({
   kutuBuyuk: { paddingVertical: 10, minWidth: 104, borderWidth: 3, borderColor: '#ffcf3a' },
   kutuResim: { backgroundColor: 'transparent', borderRadius: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 10, paddingHorizontal: 16 },
   kutuBuyukResim: { borderWidth: 0, paddingVertical: 13 },
-  kutuBaslik: { fontSize: 13, fontWeight: '800', color: '#8a5a2a', letterSpacing: 0.5 },
-  kutuDeger: { fontSize: 24, fontWeight: '900', color: '#24384a' },
+  kutuBaslik: oy({ fontSize: 14, fontWeight: '800', color: '#9a5820', letterSpacing: 0.5 }),
+  kutuDeger: oy({ fontSize: 26, fontWeight: '900', color: '#5a2c0c', textShadowColor: 'rgba(255,255,255,0.9)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1.5 } }),
   cerceve: {
     padding: 6,
     borderRadius: 18,
@@ -1675,7 +1682,7 @@ export const st = StyleSheet.create({
     borderBottomColor: '#d4561c',
   },
   dugmeBuyuk: { marginTop: 18, paddingVertical: 16, paddingHorizontal: 40 },
-  dugmeYazi: { color: '#ffffff', fontSize: 17, fontWeight: '900' },
+  dugmeYazi: oy({ color: '#ffffff', fontSize: 18, fontWeight: '900', textShadowColor: 'rgba(120,50,0,0.55)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   puanYazi: {
     position: 'absolute',
     textAlign: 'center',
@@ -1704,9 +1711,9 @@ export const st = StyleSheet.create({
     borderColor: '#ffcf3a',
     minWidth: 260,
   },
-  kartBaslik: { fontSize: 26, fontWeight: '900', color: '#24384a' },
-  kartPuan: { fontSize: 56, fontWeight: '900', color: '#ff7a3d', marginTop: 6 },
-  kartAlt: { fontSize: 17, fontWeight: '700', color: '#6a7f91' },
+  kartBaslik: oy({ fontSize: 28, fontWeight: '900', color: '#5a2c0c' }),
+  kartPuan: oy({ fontSize: 58, fontWeight: '900', color: '#ff8a1e', marginTop: 6, textShadowColor: '#a44a08', textShadowRadius: 0, textShadowOffset: { width: 0, height: 3 } }),
+  kartAlt: oy({ fontSize: 17, fontWeight: '700', color: '#8f6b48' }),
 });
 
 // ---------- Resimli taşlar (16 Aralık 2026, deneme seti; ElevenLabs Seedream 5.5, şeffaf PNG, sanat kitabı) ----------
