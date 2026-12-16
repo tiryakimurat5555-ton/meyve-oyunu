@@ -61,7 +61,9 @@ export function CanYokPaneli({ can, oyna, kapat }) {
           {var_ ? 'Canın doldu!' : 'Canların bitti'}
         </Text>
         <View style={{ alignItems: 'center', marginTop: 10 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-          <GucSimge ad="can" boy={64} />
+          {RESIMLI_ARAYUZ
+            ? <Image source={ARAYUZ_RESIM[var_ ? 'kalp' : 'kalp_sure']} style={{ width: 110, height: 110 }} resizeMode="contain" fadeDuration={0} />
+            : <GucSimge ad="can" boy={64} />}
         </View>
         <Text style={pst.canMetin} accessible accessibilityLabel={var_ ? `${d.n} canın var, oynayabilirsin.` : `Sonraki can ${sureSoz(d.sonraki)} sonra gelecek. Canlar her 30 dakikada bir dolar.`}>
           {var_ ? `${d.n} canın var, oynayabilirsin.` : `Sonraki can: ${sureYazi(d.sonraki)}\nCanlar her 30 dakikada bir dolar.`}

@@ -1835,6 +1835,10 @@ export const ARAYUZ_RESIM = {
   // 16 Aralık 2026 (ana_4 sayfası): ana ekran ve harita
   kilit: require('../assets/arayuz/kilit.png'),
   kalp: require('../assets/arayuz/kalp.png'),
+  kalp_kirik: require('../assets/arayuz/kalp_kirik.png'),
+  kalp_sure: require('../assets/arayuz/kalp_sure.png'),
+  logo_agac: require('../assets/arayuz/logo_agac.png'),
+  logo_afis: require('../assets/arayuz/logo_afis.png'),
   harita: require('../assets/arayuz/harita.png'),
   sepet: require('../assets/arayuz/sepet.png'),
   disli: require('../assets/arayuz/disli.png'),

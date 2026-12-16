@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi } from './seviyeKaynagi';
-import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, PanoArka, YesilArka, Simge } from './gorsel';
+import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -29,6 +29,36 @@ function ZiplayanMeyve({ m, i, boy }) {
     <Animated.View style={{ marginHorizontal: 1, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -boy * 0.3] }) }] }}>
       <Image source={m.resim} style={{ width: boy, height: boy }} resizeMode="contain" />
     </Animated.View>
+  );
+}
+
+// Resimli logo: kristal meyve ağacı (hafifçe nefes alır) + krem-altın afişin üstünde oyunun adı
+function ResimliLogo({ EG, EY }) {
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const d = Animated.loop(Animated.sequence([
+      Animated.timing(a, { toValue: 1, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+      Animated.timing(a, { toValue: 0, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
+    ]));
+    d.start();
+    return () => d.stop();
+  }, []);
+  const agac = Math.max(110, Math.min(230, EY * 0.24));
+  const afisG = Math.min(EG * 0.9, 380);
+  const afisY = afisG * 325 / 720;
+  return (
+    <View style={{ alignItems: 'center' }}>
+      <Animated.View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden
+        style={{ transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [1, 1.04] }) }, { translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -4] }) }] }}>
+        <Image source={ARAYUZ_RESIM.logo_agac} style={{ width: agac, height: agac }} resizeMode="contain" fadeDuration={0} />
+      </Animated.View>
+      <View style={{ width: afisG, height: afisY, marginTop: -agac * 0.14, alignItems: 'center', justifyContent: 'center' }}>
+        <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: afisG, height: afisY }} resizeMode="stretch" fadeDuration={0} />
+        <Text accessibilityRole="header" style={oy({ fontSize: Math.round(afisG * 0.115), color: '#7a3a0c', textAlign: 'center', marginTop: -afisY * 0.12, textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>
+          Prism Orchard
+        </Text>
+      </View>
+    </View>
   );
 }
 
@@ -105,14 +135,20 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
 
       {/* Logo (oyunun adı seçilince PNG logo gelecek) */}
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
-        <View style={{ flexDirection: 'row', marginBottom: 6 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-          {MEYVELER.map((m, i) => (
-            <ZiplayanMeyve key={m.ad} m={m} i={i} boy={meyveBoy} />
-          ))}
-        </View>
-        <Text style={[ast.logo, gece && { color: '#ffffff', textShadowColor: '#1c2559' }]} accessibilityRole="header">
-          Prism Orchard
-        </Text>
+        {RESIMLI_ARAYUZ ? (
+          <ResimliLogo EG={EG} EY={EY} />
+        ) : (
+          <>
+            <View style={{ flexDirection: 'row', marginBottom: 6 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+              {MEYVELER.map((m, i) => (
+                <ZiplayanMeyve key={m.ad} m={m} i={i} boy={meyveBoy} />
+              ))}
+            </View>
+            <Text style={[ast.logo, gece && { color: '#ffffff', textShadowColor: '#1c2559' }]} accessibilityRole="header">
+              Prism Orchard
+            </Text>
+          </>
+        )}
         <Text style={[ast.bolum, yaziRengi]}>{bolumBul(siradaki).ad}</Text>
 
         <Animated.View style={{ marginTop: 22, transform: [{ scale: nefes.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>

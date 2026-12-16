@@ -1,4 +1,5 @@
 // Oyun ekranı: bir seviyeyi oynatır. Görenler kaydırarak, VoiceOver kullananlar dokunarak oynar.
+import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -2555,7 +2556,12 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {sonuc.basarili ? (
               <SonucYildizlari sayi={sonuc.yildiz} />
             ) : (
-              <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
+              <>
+                {RESIMLI_ARAYUZ && canGerekli(seviye.no) && (
+                  <Image source={ARAYUZ_RESIM.kalp_kirik} style={{ width: 84, height: 84, alignSelf: 'center', marginTop: 8 }} resizeMode="contain" fadeDuration={0} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+                )}
+                <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
+              </>
             )}
             <Text style={st.kartPuan}>{sonuc.puan}</Text>
             {sonuc.rekor && <Text style={st.kartAlt}>Yeni rekor!</Text>}
