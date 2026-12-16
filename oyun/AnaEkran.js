@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi } from './seviyeKaynagi';
-import { MEYVELER, Yildiz, st } from './gorsel';
+import { MEYVELER, Yildiz, st, oy } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -177,13 +177,13 @@ function AltDugme({ boy, yazi, etiket, onPress, kilitli, renk, gece, children })
 
 const ast = {
   rozet: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 18, paddingHorizontal: 12, paddingVertical: 5, margin: 4 },
-  rozetYazi: { fontSize: 17, fontWeight: '900', color: '#24384a', marginLeft: 5 },
-  logo: { fontSize: 40, fontWeight: '900', color: '#24384a', textShadowColor: '#ffffff', textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 }, textAlign: 'center' },
-  bolum: { marginTop: 4, fontSize: 17, fontWeight: '800', color: '#3d5a70' },
+  rozetYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c', marginLeft: 5 }),
+  logo: oy({ fontSize: 48, fontWeight: '900', color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 4 }, textAlign: 'center' }),
+  bolum: oy({ marginTop: 4, fontSize: 17, fontWeight: '800', color: '#8f6b48' }),
   oyna: { paddingVertical: 14, paddingHorizontal: 64, borderRadius: 34, alignItems: 'center', borderBottomWidth: 6 },
-  oynaYazi: { color: '#ffffff', fontSize: 32, fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.2)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 } },
-  oynaAlt: { color: '#fff4e0', fontSize: 16, fontWeight: '800', marginTop: -2 },
-  altYazi: { marginTop: 6, fontSize: 15, fontWeight: '900', color: '#24384a', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } },
+  oynaYazi: oy({ color: '#ffffff', fontSize: 36, fontWeight: '900', textShadowColor: 'rgba(130,50,0,0.55)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
+  oynaAlt: oy({ color: '#fff4e0', fontSize: 16, fontWeight: '800', marginTop: -2 }),
+  altYazi: oy({ marginTop: 6, fontSize: 15, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } }),
   nokta: { position: 'absolute', right: -4, top: -4, width: 26, height: 26, borderRadius: 13, backgroundColor: '#ff3b4e', borderWidth: 3, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
-  noktaYazi: { color: '#ffffff', fontSize: 14, fontWeight: '900', lineHeight: 16 },
+  noktaYazi: oy({ color: '#ffffff', fontSize: 14, fontWeight: '900', lineHeight: 16 }),
 };

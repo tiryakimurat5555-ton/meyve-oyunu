@@ -1,7 +1,7 @@
 // Ayarlar paneli (ekranın üstünde kart) ve günlük ödül tablosu. Günlük ödül sayfası GunlukEkrani.js'te.
 import React, { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
-import { GirisKart, st } from './gorsel';
+import { GirisKart, st, oy } from './gorsel';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
 
@@ -111,11 +111,11 @@ export function AyarlarPaneli({ ayar, degistir, kapat }) {
 
 const pst = {
   can: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 18, paddingHorizontal: 10, paddingVertical: 3, margin: 4 },
-  canSayi: { position: 'absolute', fontSize: 13, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } },
-  canAlt: { fontSize: 16, fontWeight: '900', color: '#24384a', marginLeft: 5, minWidth: 44 },
-  canMetin: { marginTop: 12, fontSize: 18, fontWeight: '800', color: '#24384a', textAlign: 'center', lineHeight: 26 },
+  canSayi: oy({ position: 'absolute', fontSize: 13, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } }),
+  canAlt: oy({ fontSize: 16, fontWeight: '900', color: '#5a2c0c', marginLeft: 5, minWidth: 44 }),
+  canMetin: oy({ marginTop: 12, fontSize: 18, fontWeight: '800', color: '#5a2c0c', textAlign: 'center', lineHeight: 26 }),
   satir: { borderWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#eef2f6' },
-  satirYazi: { fontSize: 18, fontWeight: '800', color: '#24384a', marginRight: 20 },
+  satirYazi: oy({ fontSize: 18, fontWeight: '800', color: '#5a2c0c', marginRight: 20 }),
   anahtar: { width: 54, height: 32, borderRadius: 16, backgroundColor: '#cfd8e1', padding: 3, justifyContent: 'center' },
   anahtarAcik: { backgroundColor: '#2fae4f' },
   top: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#ffffff' },

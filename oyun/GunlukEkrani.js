@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { st } from './gorsel';
+import { st, oy } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GUNLUK_ODUL, odulMetni } from './Paneller';
 import { GucSimge, Raf, Sandik, Sepet } from './arayuz';
@@ -173,18 +173,18 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
 
 const gst = {
   geri: { backgroundColor: 'rgba(255,255,255,0.9)', borderRadius: 18, paddingVertical: 7, paddingHorizontal: 14 },
-  geriYazi: { fontSize: 17, fontWeight: '900', color: '#24384a' },
-  baslik: { marginTop: 4, fontSize: 32, fontWeight: '900', color: '#24384a', textShadowColor: '#ffffff', textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } },
+  geriYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c' }),
+  baslik: oy({ marginTop: 4, fontSize: 32, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } }),
   sayac: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 20, paddingVertical: 6, paddingHorizontal: 10, marginTop: 8, marginBottom: 12 },
-  sayacYazi: { fontSize: 19, fontWeight: '900', color: '#24384a', marginLeft: 4 },
+  sayacYazi: oy({ fontSize: 19, fontWeight: '900', color: '#5a2c0c', marginLeft: 4 }),
   dolap: { backgroundColor: 'rgba(255,248,232,0.82)', borderRadius: 24, borderWidth: 3, borderColor: '#e0b070', paddingTop: 12, paddingBottom: 8, alignItems: 'center' },
-  gunNo: { fontSize: 14, fontWeight: '900', color: '#6a5030', marginBottom: 2 },
-  gunBugun: { color: '#e67e00', fontSize: 16 },
+  gunNo: oy({ fontSize: 14, fontWeight: '900', color: '#8f6b48', marginBottom: 2 }),
+  gunBugun: oy({ color: '#e67e00', fontSize: 16 }),
   odul: { flexDirection: 'row', alignItems: 'center', marginTop: 2, minHeight: 22 },
-  carpi: { fontSize: 13, fontWeight: '900', color: '#24384a' },
-  tik: { marginLeft: 3, fontSize: 15, fontWeight: '900', color: '#2fae4f' },
+  carpi: oy({ fontSize: 13, fontWeight: '900', color: '#5a2c0c' }),
+  tik: oy({ marginLeft: 3, fontSize: 15, fontWeight: '900', color: '#2fae4f' }),
   ac: { backgroundColor: '#2fae4f', borderBottomColor: '#1f8a3a', paddingHorizontal: 70 },
   not: { marginTop: 18, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 18, paddingVertical: 10, paddingHorizontal: 18, maxWidth: 360 },
-  notYazi: { fontSize: 17, fontWeight: '800', color: '#24384a', textAlign: 'center' },
+  notYazi: oy({ fontSize: 17, fontWeight: '800', color: '#5a2c0c', textAlign: 'center' }),
   ucan: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#ffffff', borderWidth: 3, borderColor: '#ffcf3a', alignItems: 'center', justifyContent: 'center' },
 };

@@ -9,7 +9,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari } from './seviyeKaynagi';
-import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS } from './gorsel';
+import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy } from './gorsel';
 import { geceMi, gokRenk } from './sahne';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -368,22 +368,22 @@ const hst = {
   ust: { position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 12, backgroundColor: 'rgba(255,255,255,0.92)', borderBottomWidth: 2, borderBottomColor: '#e6d2a8' },
   ustSatir: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 46 },
   geri: { backgroundColor: '#fff4dc', borderRadius: 18, paddingVertical: 7, paddingHorizontal: 14, borderWidth: 2, borderColor: '#e6c48a' },
-  geriYazi: { fontSize: 17, fontWeight: '900', color: '#24384a' },
-  baslik: { fontSize: 24, fontWeight: '900', color: '#24384a' },
+  geriYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c' }),
+  baslik: oy({ fontSize: 24, fontWeight: '900', color: '#5a2c0c' }),
   yildiz: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff4dc', borderRadius: 16, paddingHorizontal: 10, paddingVertical: 5, borderWidth: 2, borderColor: '#e6c48a' },
-  yildizYazi: { fontSize: 17, fontWeight: '900', color: '#24384a', marginLeft: 4 },
-  diyarAd: { fontSize: 19, fontWeight: '900', color: '#24384a' },
-  diyarAlt: { fontSize: 13, fontWeight: '700', color: '#5a7086' },
+  yildizYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c', marginLeft: 4 }),
+  diyarAd: oy({ fontSize: 19, fontWeight: '900', color: '#5a2c0c' }),
+  diyarAlt: oy({ fontSize: 13, fontWeight: '700', color: '#8f6b48' }),
   sec: { backgroundColor: '#2fae4f', borderRadius: 18, paddingVertical: 8, paddingHorizontal: 14, borderBottomWidth: 3, borderBottomColor: '#1f7d38' },
-  secYazi: { fontSize: 16, fontWeight: '900', color: '#ffffff' },
+  secYazi: oy({ fontSize: 16, fontWeight: '900', color: '#ffffff' }),
   diyarDugme: { backgroundColor: '#fff4dc', borderRadius: 22, paddingVertical: 12, paddingHorizontal: 20, borderWidth: 2, borderColor: '#e6c48a', borderBottomWidth: 4 },
   diyarDugmeKilitli: { backgroundColor: '#e8eef3', borderColor: '#c4d0da' },
-  diyarDugmeYazi: { fontSize: 17, fontWeight: '900', color: '#24384a' },
+  diyarDugmeYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c' }),
   satir: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, marginBottom: 6, borderRadius: 14, backgroundColor: '#f6f9fb', borderWidth: 2, borderColor: '#e3eaf0' },
   satirSecili: { borderColor: '#ffb000', backgroundColor: '#fff6dc' },
-  satirAd: { fontSize: 18, fontWeight: '900', color: '#24384a' },
-  satirAlt: { fontSize: 13, fontWeight: '700', color: '#5a7086', marginTop: 2 },
-  satirYildiz: { fontSize: 15, fontWeight: '900', color: '#24384a', marginLeft: 4 },
+  satirAd: oy({ fontSize: 18, fontWeight: '900', color: '#5a2c0c' }),
+  satirAlt: oy({ fontSize: 13, fontWeight: '700', color: '#8f6b48', marginTop: 2 }),
+  satirYildiz: oy({ fontSize: 15, fontWeight: '900', color: '#5a2c0c', marginLeft: 4 }),
   tas: {
     backgroundColor: '#ff9a3d',
     alignItems: 'center',
@@ -400,7 +400,7 @@ const hst = {
   },
   kilitli: { backgroundColor: '#dfe7ee', borderBottomColor: '#b9c6d2' },
   siradaki: { backgroundColor: '#ffcf1f', borderBottomColor: '#d49b00' },
-  no: { color: '#ffffff', fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 } },
-  noResim: { color: '#7a4510', fontWeight: '900', textShadowColor: 'rgba(255,255,255,0.8)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } },
-  yakinda: { fontSize: 15, fontWeight: '800', color: '#4d6a80' },
+  no: oy({ color: '#ffffff', fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 } }),
+  noResim: oy({ color: '#7a4510', fontWeight: '900', textShadowColor: 'rgba(255,255,255,0.8)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } }),
+  yakinda: oy({ fontSize: 15, fontWeight: '800', color: '#8f6b48' }),
 };
