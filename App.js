@@ -18,6 +18,7 @@ const tikla = (f, ses = 'dugme') => (...a) => {
   return f && f(...a);
 };
 import { st } from './oyun/gorsel';
+import { guncellemeyiIzle } from './oyun/guncelleme';
 import { AyarlarPaneli, CanYokPaneli, GUNLUK_ODUL } from './oyun/Paneller';
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
@@ -65,6 +66,7 @@ export default function App() {
   // Bu denemede can harcandı mı (kazanınca geri verilir)
   const harcanan = useRef(null);
 
+  useEffect(() => guncellemeyiIzle(), []);
   useEffect(() => {
     sesleriHazirla();
     AsyncStorage.getItem(KAYIT)

@@ -13,6 +13,7 @@ NODE_PATH=/opt/npm-tools/node_modules /opt/npm-tools/node_modules/.bin/esbuild "
   --alias:expo-audio="$T/expo-taklit.js" \
   --alias:expo-haptics="$T/expo-taklit.js" \
   --alias:expo-font="$T/expo-taklit.js" \
+  --alias:expo-updates="$T/expo-taklit.js" \
   --alias:expo-status-bar="$T/expo-taklit.js" \
   --alias:react-native-safe-area-context="$T/expo-taklit.js" \
   --alias:@react-native-async-storage/async-storage="$T/expo-taklit.js" \

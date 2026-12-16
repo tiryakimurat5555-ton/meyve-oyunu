@@ -109,3 +109,4 @@ export const OrientationLock = { LANDSCAPE: 'yatay', PORTRAIT_UP: 'dikey' };
 export async function lockAsync() {}
 
 export function useFonts() { return [true, null]; }
+export const isEnabled = false; export async function checkForUpdateAsync() { return {}; } export async function fetchUpdateAsync() { return {}; } export async function reloadAsync() {}
