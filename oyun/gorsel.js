@@ -8,7 +8,7 @@ export const OYUN_YAZI = 'PrismBahce';
 export const oy = (o) => ({ ...o, fontFamily: OYUN_YAZI, fontWeight: 'normal' });
 // Tema renkleri: koyu bal kahvesi sayılar, açık kahve başlıklar
 export const YAZI_RENK = { koyu: '#5a2c0c', orta: '#9a5820', soluk: '#8f6b48' };
-import { EkKatman, YeniParca, yeniParcaMi, RESIMLI_NESNE, NESNE_RESIM } from './gorsel2';
+import { EkKatman, YeniParca, yeniParcaMi, RESIMLI_NESNE, NESNE_RESIM, ZeminResim } from './gorsel2';
 
 export const TOHUM_TUR = 21; // mantik.js TOHUM ile aynı
 export const YUMURTA_TUR = 24; // mantik.js YUMURTA
@@ -47,7 +47,7 @@ const DONGU = (deger, sure) =>
 
 // ---------- Özel parça görünümleri (kodla; ileride resimle değişebilir) ----------
 // Çizgili: meyvenin üstünde parlayan üç çizgi ve iki uçta ok
-export function Cizgiler({ H, yon, renk }) {
+function CizgilerKod({ H, yon, renk }) {
   const a = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     const d = DONGU(a, 500);
@@ -99,7 +99,7 @@ export function Cizgiler({ H, yon, renk }) {
 }
 
 // Bomba: meyvenin arkasında nabız gibi atan renkli hale ve dönen kesikli halka
-export function BombaHale({ H, renk }) {
+function BombaHaleKod({ H, renk }) {
   const a = useRef(new Animated.Value(0)).current;
   const d = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -159,7 +159,7 @@ export function BombaHale({ H, renk }) {
 }
 
 // Gökkuşağı: beyaz parlak çekirdeğin çevresinde dönen altı renkli boncuk
-export function GokkusagiKure({ H }) {
+function GokkusagiKureKod({ H }) {
   const d = useRef(new Animated.Value(0)).current;
   const n = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -971,6 +971,7 @@ function TohumKod({ H }) {
 // ---------- Bal (Bal Kovanı) ----------
 // Zeminde parlak kehribar bal birikintisi; meyvenin üstünde üst kenardan sarkan damlalar
 export function BalZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="bal" />;
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, overflow: 'hidden', backgroundColor: '#ffb726', borderWidth: 2, borderColor: '#d98a00' }}>
@@ -1090,6 +1091,7 @@ function UnIkonKod({ boy = 26 }) {
 
 // ---------- Kum ve gömülü sandık (Define Adası) ----------
 export function KumZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="kum" />;
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, overflow: 'hidden', backgroundColor: '#f2d79a', borderWidth: 2, borderColor: '#d9b46a' }}>
@@ -2079,4 +2081,108 @@ export function Kurbaga({ H, n = 0 }) {
 }
 export function Balon({ H, renk }) {
   return RESIMLI_NESNE ? <NR H={H} ad="balon" /> : <BalonKod H={H} renk={renk} />;
+}
+
+// ---------- Özel parçalar resimli (16 Aralık 2026, sayfa p1): çizgili şerit, bomba halkası + kıvılcım, gökkuşağı küresi ----------
+const OZEL_RESIM = {
+  cizgili: require('../assets/zemin/cizgili.png'),
+  halka: require('../assets/zemin/halka.png'),
+  kivilcim: require('../assets/zemin/kivilcim.png'),
+  gokkusagi: require('../assets/zemin/gokkusagi.png'),
+};
+export function Cizgiler({ H, yon, renk }) {
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const d = DONGU(a, 500);
+    d.start();
+    return () => d.stop();
+  }, []);
+  if (!RESIMLI_NESNE) return <CizgilerKod H={H} yon={yon} renk={renk} />;
+  const w = H * 1.04;
+  const h = H * 0.6;
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={{ ...TAM, alignItems: 'center', justifyContent: 'center', opacity: a.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }), transform: [{ rotate: yon === 'satir' ? '0deg' : '90deg' }, { scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.04] }) }] }}
+    >
+      <Image source={OZEL_RESIM.cizgili} style={{ width: w, height: h }} resizeMode="stretch" fadeDuration={0} />
+    </Animated.View>
+  );
+}
+export function BombaHale({ H, renk }) {
+  const a = useRef(new Animated.Value(0)).current;
+  const d = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const n = DONGU(a, 380);
+    const r = Animated.loop(Animated.timing(d, { toValue: 1, duration: 3200, easing: Easing.linear, useNativeDriver: true }));
+    n.start();
+    r.start();
+    return () => {
+      n.stop();
+      r.stop();
+    };
+  }, []);
+  if (!RESIMLI_NESNE) return <BombaHaleKod H={H} renk={renk} />;
+  const b = H * 1.02;
+  return (
+    <>
+      <Animated.View
+        style={{
+          position: 'absolute',
+          left: (H - b * 0.86) / 2,
+          top: (H - b * 0.86) / 2,
+          width: b * 0.86,
+          height: b * 0.86,
+          borderRadius: b,
+          backgroundColor: renk,
+          opacity: a.interpolate({ inputRange: [0, 1], outputRange: [0.45, 0.75] }),
+          transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1.06] }) }],
+        }}
+      />
+      <Animated.View style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b, zIndex: 2, transform: [{ rotate: d.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
+        <Image source={OZEL_RESIM.halka} fadeDuration={0} resizeMode="contain" style={{ width: b, height: b }} />
+      </Animated.View>
+      <Animated.View
+        style={{
+          position: 'absolute',
+          top: -H * 0.04,
+          right: -H * 0.02,
+          width: H * 0.36,
+          height: H * 0.36,
+          zIndex: 3,
+          opacity: a.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }),
+          transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1.15] }) }],
+        }}
+      >
+        <Image source={OZEL_RESIM.kivilcim} fadeDuration={0} resizeMode="contain" style={{ width: H * 0.36, height: H * 0.36 }} />
+      </Animated.View>
+    </>
+  );
+}
+export function GokkusagiKure({ H }) {
+  const d = useRef(new Animated.Value(0)).current;
+  const n = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const r = Animated.loop(Animated.timing(d, { toValue: 1, duration: 5200, easing: Easing.linear, useNativeDriver: true }));
+    const p = DONGU(n, 450);
+    r.start();
+    p.start();
+    return () => {
+      r.stop();
+      p.stop();
+    };
+  }, []);
+  if (!RESIMLI_NESNE) return <GokkusagiKureKod H={H} />;
+  const b = H * 0.92;
+  return (
+    <Animated.View
+      style={{
+        width: b,
+        height: b,
+        transform: [{ rotate: d.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }, { scale: n.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1.04] }) }],
+      }}
+    >
+      <Image source={OZEL_RESIM.gokkusagi} fadeDuration={0} resizeMode="contain" style={{ width: b, height: b }} />
+    </Animated.View>
+  );
 }

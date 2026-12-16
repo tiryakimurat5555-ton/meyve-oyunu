@@ -6,6 +6,33 @@ import { Image, Text, View } from 'react-native';
 const TAM2 = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
 // Nesne taşları resimli (16 Aralık 2026; ElevenLabs Seedream, 7 sayfa × 8, assets/nesne 256 px şeffaf). false → eski emoji/kod çizimleri.
 export const RESIMLI_NESNE = true;
+
+// ---------- Zemin katmanları resimli (16 Aralık 2026, sayfa p1 + z2) ----------
+export const ZEMIN_RESIM = {
+  bal: require('../assets/zemin/bal.png'),
+  kum: require('../assets/zemin/kum.png'),
+  kuru: require('../assets/zemin/kuru.png'),
+  recel: require('../assets/zemin/recel.png'),
+  batak: require('../assets/zemin/batak.png'),
+  pist: require('../assets/zemin/pist.png'),
+  kaya1: require('../assets/zemin/kaya1.png'),
+  kaya2: require('../assets/zemin/kaya2.png'),
+  toz: require('../assets/zemin/toz.png'),
+  mozaik: require('../assets/zemin/mozaik.png'),
+  yuva: require('../assets/zemin/yuva.png'),
+  nota: require('../assets/zemin/nota.png'),
+};
+// Hücreyi kaplayan zemin resmi; renk verilirse resmin üstüne o renkte yarı saydam boyama (mozaik)
+export function ZeminResim({ H, r, c, ad, opak = 1, renk, children }) {
+  const b = H - 1;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 0.5, top: r * H + 0.5, width: b, height: b, opacity: opak }}>
+      <Image source={ZEMIN_RESIM[ad]} style={{ position: 'absolute', width: b, height: b }} resizeMode="stretch" fadeDuration={0} />
+      {renk ? <View style={{ position: 'absolute', left: b * 0.05, top: b * 0.05, width: b * 0.9, height: b * 0.9, borderRadius: b * 0.14, backgroundColor: renk, opacity: 0.42 }} /> : null}
+      {children}
+    </View>
+  );
+}
 export const NESNE_RESIM = {
   ag: require('../assets/nesne/ag.png'),
   ampul0: require('../assets/nesne/ampul0.png'),
@@ -703,6 +730,7 @@ export function DevMeyve({ r, c, H, resim, kat, enCok = 4 }) {
 
 // Kuru toprak (zemin) ve yıldız tozu (zemin)
 export function KuruZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="kuru" />;
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, backgroundColor: '#c49a6c', borderWidth: 2, borderColor: '#8a6038', overflow: 'hidden' }}>
@@ -713,6 +741,7 @@ export function KuruZemin({ H, r, c }) {
   );
 }
 export function TozZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="toz" opak={0.92} />;
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, backgroundColor: 'rgba(120,100,220,0.35)', borderWidth: 2, borderColor: 'rgba(200,180,255,0.9)' }}>
@@ -763,6 +792,7 @@ export function TeraziCizgi({ H }) {
 
 // Şelale taşı (zemin, 1-2 kat) ve mozaik karo (zemin, renkli)
 export function KayaZemin({ H, r, c, kat }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad={kat >= 2 ? 'kaya2' : 'kaya1'} />;
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.18, backgroundColor: kat >= 2 ? '#7c7f88' : '#a3a7b0', borderWidth: 2, borderColor: '#4c4f58' }}>
@@ -772,6 +802,7 @@ export function KayaZemin({ H, r, c, kat }) {
   );
 }
 export function MozaikZemin({ H, r, c, tur }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="mozaik" renk={RENK[tur]} />;
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.1, backgroundColor: '#f4efe4', borderWidth: 4, borderColor: RENK[tur] }}>
@@ -804,6 +835,12 @@ export function SelaleSerit({ selale, H }) {
 
 // Nota karosu (1-4), köstebek yuvası, güneş / ay çiçeği (açıkken parlak)
 export function NotaZemin({ H, r, c, k }) {
+  if (RESIMLI_NESNE)
+    return (
+      <ZeminResim H={H} r={r} c={c} ad="nota">
+        <Text style={{ position: 'absolute', left: H * 0.08, top: H * 0.02, fontSize: H * 0.28, fontWeight: '900', color: '#5a3ab8' }}>{k}</Text>
+      </ZeminResim>
+    );
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.18, backgroundColor: '#e6dcff', borderWidth: 3, borderColor: '#7a5ad8' }}>
@@ -813,6 +850,7 @@ export function NotaZemin({ H, r, c, k }) {
   );
 }
 export function YuvaZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="yuva" />;
   return <View pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.1, top: r * H + H * 0.55, width: H * 0.8, height: H * 0.38, borderRadius: H, backgroundColor: '#6a4a2a', borderWidth: 2, borderColor: '#3a2410' }} />;
 }
 export function GunAyZemin({ H, r, c, gunes, acik }) {
@@ -835,6 +873,7 @@ export function ZeminRozet({ H, r, c, yazi, renk, soluk }) {
 
 // Reçel ve yankı (zemin), buz pisti, olta sütunu, karanlık örtü
 export function RecelZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="recel" opak={0.9} />;
   const b = H - 3;
   return <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.24, backgroundColor: 'rgba(214,40,90,0.5)', borderWidth: 2, borderColor: '#b01850' }} />;
 }
@@ -846,6 +885,7 @@ export function YankiZemin({ H, r, c, n }) {
   );
 }
 export function PistZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="pist" opak={0.85} />;
   const b = H - 1;
   return <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 0.5, top: r * H + 0.5, width: b, height: b, backgroundColor: 'rgba(190,235,255,0.7)', borderWidth: 1, borderColor: 'rgba(120,190,230,0.9)' }} />;
 }
@@ -924,6 +964,7 @@ export function YapbozHedef({ sutunlar, H }) {
   );
 }
 export function BatakZemin({ H, r, c }) {
+  if (RESIMLI_NESNE) return <ZeminResim H={H} r={r} c={c} ad="batak" opak={0.92} />;
   const b = H - 3;
   return <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.24, backgroundColor: 'rgba(80,110,50,0.55)', borderWidth: 2, borderColor: '#4a6a2a' }} />;
 }
