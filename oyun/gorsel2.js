@@ -34,6 +34,14 @@ export function ZeminResim({ H, r, c, ad, opak = 1, renk, children }) {
   );
 }
 export const NESNE_RESIM = {
+  gunes: require('../assets/nesne/gunes.png'),
+  ay: require('../assets/nesne/ay.png'),
+  bulut: require('../assets/nesne/bulut.png'),
+  isikKulesi: require('../assets/nesne/isik_kulesi.png'),
+  istasyon: require('../assets/nesne/istasyon.png'),
+  karincaYuvasi: require('../assets/nesne/karinca_yuvasi.png'),
+  olta: require('../assets/nesne/olta.png'),
+  damla: require('../assets/nesne/damla.png'),
   ag: require('../assets/nesne/ag.png'),
   ampul0: require('../assets/nesne/ampul0.png'),
   ampul1: require('../assets/nesne/ampul1.png'),
@@ -756,7 +764,7 @@ export function BulutSerit({ sutunlar, H }) {
     <>
       {sutunlar.map((c) => (
         <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + 2, top: 0, width: H - 4, height: H * 8, borderRadius: H * 0.2, backgroundColor: 'rgba(90,150,230,0.26)' }}>
-          <Text style={{ position: 'absolute', top: -H * 0.08, left: H * 0.18, fontSize: H * 0.42, opacity: 0.95 }}>🌧️</Text>
+          <Image source={NESNE_RESIM.bulut} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', top: -H * 0.08, left: H * 0.18, width: H * 0.42 * 1.25, height: H * 0.42 * 1.25 }} />
         </View>
       ))}
     </>
@@ -770,7 +778,7 @@ export function IsikHatti({ yol, H }) {
       {yol.map(([r, c], i) => (
         <View key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.18, top: r * H + H * 0.18, width: H * 0.64, height: H * 0.64, borderRadius: H, backgroundColor: 'rgba(255,236,90,0.33)', borderWidth: 2, borderColor: 'rgba(255,214,0,0.55)' }} />
       ))}
-      {yol.length ? <Text style={{ position: 'absolute', left: -H * 0.05, top: yol[0][0] * H - H * 0.05, fontSize: H * 0.36 }}>🗼</Text> : null}
+      {yol.length ? <Image source={NESNE_RESIM.isikKulesi} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: -H * 0.05, top: yol[0][0] * H - H * 0.05, width: H * 0.36 * 1.25, height: H * 0.36 * 1.25 }} /> : null}
     </>
   );
 }
@@ -780,7 +788,7 @@ export function Ray({ satir, H }) {
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: satir * H + H * 0.78, width: H * 8, height: H * 0.16 }}>
       <View style={{ ...TAM2, borderTopWidth: 3, borderBottomWidth: 3, borderColor: 'rgba(110,80,50,0.7)' }} />
-      <Text style={{ position: 'absolute', right: 0, top: -H * 0.62, fontSize: H * 0.34 }}>🚉</Text>
+      <Image source={NESNE_RESIM.istasyon} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', right: 0, top: -H * 0.62, width: H * 0.34 * 1.25, height: H * 0.34 * 1.25 }} />
     </View>
   );
 }
@@ -817,7 +825,7 @@ export function KarincaYolu({ yol, H }) {
       {yol.map(([r, c], i) => (
         <View key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: H - 3, height: H - 3, borderRadius: H * 0.2, backgroundColor: 'rgba(170,120,60,0.42)', borderWidth: 2, borderColor: 'rgba(120,80,30,0.6)' }} />
       ))}
-      {yol.length ? <Text style={{ position: 'absolute', left: yol[yol.length - 1][1] * H + H * 0.5, top: yol[yol.length - 1][0] * H - H * 0.15, fontSize: H * 0.36 }}>🏠</Text> : null}
+      {yol.length ? <Image source={NESNE_RESIM.karincaYuvasi} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: yol[yol.length - 1][1] * H + H * 0.5, top: yol[yol.length - 1][0] * H - H * 0.15, width: H * 0.36 * 1.25, height: H * 0.36 * 1.25 }} /> : null}
     </>
   );
 }
@@ -826,7 +834,7 @@ export function SelaleSerit({ selale, H }) {
     <>
       {selale.map(([c, tur]) => (
         <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + 3, top: 0, width: H - 6, height: H * 8, borderRadius: H * 0.2, backgroundColor: 'rgba(120,200,255,0.32)', borderLeftWidth: 3, borderRightWidth: 3, borderColor: RENK[tur] }}>
-          <Text style={{ position: 'absolute', top: -H * 0.1, left: H * 0.22, fontSize: H * 0.36 }}>💦</Text>
+          <Image source={NESNE_RESIM.damla} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', top: -H * 0.1, left: H * 0.22, width: H * 0.36 * 1.25, height: H * 0.36 * 1.25 }} />
         </View>
       ))}
     </>
@@ -857,7 +865,7 @@ export function GunAyZemin({ H, r, c, gunes, acik }) {
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, backgroundColor: gunes ? 'rgba(255,214,60,0.45)' : 'rgba(90,100,200,0.45)', borderWidth: 3, borderColor: gunes ? '#f0a000' : '#4a4ab0', opacity: acik ? 1 : 0.4 }}>
-      <Text style={{ position: 'absolute', right: 1, top: -1, fontSize: H * 0.26 }}>{gunes ? '☀️' : '🌙'}</Text>
+      <Image source={gunes ? NESNE_RESIM.gunes : NESNE_RESIM.ay} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', right: 1, top: 1, width: H * 0.34, height: H * 0.34 }} />
     </View>
   );
 }
@@ -894,7 +902,7 @@ export function OltaSerit({ sutunlar, H }) {
     <>
       {sutunlar.map((c) => (
         <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.45, top: 0, width: 2, height: H * 8, backgroundColor: 'rgba(60,60,60,0.35)' }}>
-          <Text style={{ position: 'absolute', top: -H * 0.1, left: -H * 0.18, fontSize: H * 0.34 }}>🎣</Text>
+          <Image source={NESNE_RESIM.olta} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', top: -H * 0.1, left: -H * 0.18, width: H * 0.34 * 1.25, height: H * 0.34 * 1.25 }} />
         </View>
       ))}
     </>
@@ -1007,8 +1015,8 @@ export const KostebekIkon = ik('🐹', 'kostebek');
 export const BoruIkon = ik('🚿', 'boru');
 export const AgacIkon = ik('🌳', 'fidan3');
 export const FirildakIkon = ik('🌀', 'firildak');
-export const GunesIkon = ik('☀️', 'kt3');
-export const AyIkon = ik('🌙', 'kt2');
+export const GunesIkon = ik('☀️', 'gunes');
+export const AyIkon = ik('🌙', 'ay');
 export const KartIkon = ik('🃏', 'kart');
 export const HayvanIkon = ik('🐰', 'hy3');
 export const RecelIkon = ik('🍓');
