@@ -8,7 +8,7 @@ export const OYUN_YAZI = 'PrismBahce';
 export const oy = (o) => ({ ...o, fontFamily: OYUN_YAZI, fontWeight: 'normal' });
 // Tema renkleri: koyu bal kahvesi sayılar, açık kahve başlıklar
 export const YAZI_RENK = { koyu: '#5a2c0c', orta: '#9a5820', soluk: '#8f6b48' };
-import { EkKatman, YeniParca, yeniParcaMi } from './gorsel2';
+import { EkKatman, YeniParca, yeniParcaMi, RESIMLI_NESNE, NESNE_RESIM } from './gorsel2';
 
 export const TOHUM_TUR = 21; // mantik.js TOHUM ile aynı
 export const YUMURTA_TUR = 24; // mantik.js YUMURTA
@@ -421,7 +421,7 @@ function MantarTek({ x, y, boy }) {
     </View>
   );
 }
-export function MantarKatman({ H }) {
+function MantarKatmanKod({ H }) {
   const b = H * 0.96;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b, borderRadius: H * 0.2, borderWidth: 3, borderColor: 'rgba(110,150,60,0.85)' }}>
@@ -431,7 +431,7 @@ export function MantarKatman({ H }) {
     </View>
   );
 }
-export function MantarIkon({ boy = 26 }) {
+function MantarIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy }}>
       <MantarTek x={boy / 2} y={boy / 2} boy={boy} />
@@ -441,7 +441,7 @@ export function MantarIkon({ boy = 26 }) {
 
 // ---------- Kuş Yuvası ----------
 // Yumurta: saman yuvada benekli krem yumurta; çatlayınca zikzak çatlak
-export function Yumurta({ H, kat }) {
+function YumurtaKod({ H, kat }) {
   const b = H * 0.9;
   return (
     <View style={{ width: b, height: b, alignItems: 'center', justifyContent: 'flex-end' }}>
@@ -464,7 +464,7 @@ export function Yumurta({ H, kat }) {
   );
 }
 // Civciv: tombul sarı civciv, gözler, turuncu gaga, küçük kanat
-export function Civciv({ H }) {
+function CivcivKod({ H }) {
   const b = H * 0.78;
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
@@ -481,7 +481,7 @@ export function Civciv({ H }) {
     </View>
   );
 }
-export function CivcivIkon({ boy = 26 }) {
+function CivcivIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
       <Civciv H={boy * 1.15} />
@@ -490,7 +490,7 @@ export function CivcivIkon({ boy = 26 }) {
 }
 
 // ---------- Kafes ve anahtar ----------
-export function KafesKatman({ H }) {
+function KafesKatmanKod({ H }) {
   const b = H * 0.96;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b, borderRadius: H * 0.16, borderWidth: 3.5, borderColor: '#6b7a88', overflow: 'hidden' }}>
@@ -505,7 +505,7 @@ export function KafesKatman({ H }) {
     </View>
   );
 }
-export function KafesIkon({ boy = 26 }) {
+function KafesIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy }}>
       <KafesKatman H={boy / 0.96} />
@@ -513,7 +513,7 @@ export function KafesIkon({ boy = 26 }) {
   );
 }
 // Anahtar: parlak altın anahtar, halkası ve dişleri
-export function Anahtar({ H }) {
+function AnahtarKod({ H }) {
   const b = H * 0.8;
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-35deg' }] }}>
@@ -552,7 +552,7 @@ export function BukalemunIkon({ boy = 26 }) {
 }
 
 // ---------- Domino ----------
-export function Domino({ H, dikey = false }) {
+function DominoKod({ H, dikey = false }) {
   const uzun = H * 0.88;
   const kisa = H * 0.48;
   const w = dikey ? kisa : uzun;
@@ -573,12 +573,12 @@ export function Domino({ H, dikey = false }) {
     </View>
   );
 }
-export function DominoIkon({ boy = 26 }) {
+function DominoIkonKod({ boy = 26 }) {
   return <Domino H={boy * 1.1} />;
 }
 
 // ---------- Kartopu ----------
-export function Kartopu({ H, boy = 1 }) {
+function KartopuKod({ H, boy = 1 }) {
   const b = H * [0.5, 0.66, 0.84][Math.max(0, Math.min(2, boy - 1))];
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
@@ -599,12 +599,12 @@ export function Kartopu({ H, boy = 1 }) {
     </View>
   );
 }
-export function KartopuIkon({ boy = 26 }) {
+function KartopuIkonKod({ boy = 26 }) {
   return <Kartopu H={boy * 1.2} boy={2} />;
 }
 
 // ---------- İstiridye ----------
-export function Istiridye({ H, acik = false }) {
+function IstiridyeKod({ H, acik = false }) {
   const b = H * 0.86;
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
@@ -626,12 +626,12 @@ export function Istiridye({ H, acik = false }) {
     </View>
   );
 }
-export function IstiridyeIkon({ boy = 26 }) {
+function IstiridyeIkonKod({ boy = 26 }) {
   return <Istiridye H={boy * 1.15} acik />;
 }
 
 // ---------- Arı kovanı ----------
-export function Kovan({ H }) {
+function KovanKod({ H }) {
   const b = H * 0.86;
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
@@ -646,7 +646,7 @@ export function Kovan({ H }) {
 }
 
 // ---------- Fener ----------
-export function Fener({ H, yanik = false }) {
+function FenerKod({ H, yanik = false }) {
   const b = H * 0.8;
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
@@ -661,7 +661,7 @@ export function Fener({ H, yanik = false }) {
     </View>
   );
 }
-export function FenerIkon({ boy = 26 }) {
+function FenerIkonKod({ boy = 26 }) {
   return <Fener H={boy * 1.15} yanik />;
 }
 export function FenerYanma({ e, H, bitti }) {
@@ -686,7 +686,7 @@ export function FenerYanma({ e, H, bitti }) {
 }
 
 // ---------- Kurbağa ----------
-export function Kurbaga({ H, n = 0 }) {
+function KurbagaKod({ H, n = 0 }) {
   const b = H * 0.82;
   const goz = (x) => (
     <View style={{ position: 'absolute', left: b * x, top: -b * 0.08, width: b * 0.3, height: b * 0.3, borderRadius: b, backgroundColor: '#5ccf4f', borderWidth: 2, borderColor: '#2f8a28', alignItems: 'center', justifyContent: 'center' }}>
@@ -710,7 +710,7 @@ export function Kurbaga({ H, n = 0 }) {
     </View>
   );
 }
-export function KurbagaIkon({ boy = 26 }) {
+function KurbagaIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
       <View style={{ width: boy * 0.9, height: boy * 0.7, marginTop: boy * 0.15, borderRadius: boy * 0.35, backgroundColor: '#5ccf4f', borderWidth: 2, borderColor: '#2f8a28' }} />
@@ -721,7 +721,7 @@ export function KurbagaIkon({ boy = 26 }) {
 }
 
 // ---------- Balon ----------
-export function Balon({ H, renk = '#ff5c8a' }) {
+function BalonKod({ H, renk = '#ff5c8a' }) {
   const b = H * 0.66;
   return (
     <View style={{ width: H, height: H, alignItems: 'center' }}>
@@ -736,7 +736,7 @@ export function Balon({ H, renk = '#ff5c8a' }) {
     </View>
   );
 }
-export function BalonIkon({ boy = 26 }) {
+function BalonIkonKod({ boy = 26 }) {
   return <Balon H={boy * 1.1} />;
 }
 // Balon uçar: yükselir, küçülür, kaybolur
@@ -761,7 +761,7 @@ export function BalonUcus({ e, H, bitti }) {
   );
 }
 
-export function SarmasikKatman({ H }) {
+function SarmasikKatmanKod({ H }) {
   const b = H * 0.96;
   const dal = (aci, ust) => (
     <View style={{ position: 'absolute', left: -b * 0.1, top: ust, width: b * 1.2, height: H * 0.075, borderRadius: H, backgroundColor: '#2f8a28', borderWidth: 1, borderColor: '#1f5f19', transform: [{ rotate: `${aci}deg` }] }} />
@@ -1076,7 +1076,7 @@ export function CarkCerceve({ r, c, H }) {
 }
 
 // Un çuvalı simgesi
-export function UnIkon({ boy = 26 }) {
+function UnIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'flex-end' }}>
       <View style={{ width: boy * 0.42, height: boy * 0.16, borderTopLeftRadius: boy * 0.1, borderTopRightRadius: boy * 0.1, backgroundColor: '#e8d6b0', borderWidth: 1.5, borderColor: '#9a7a4a', marginBottom: -2 }} />
@@ -1125,7 +1125,7 @@ export function GomuluSandik({ s, H, bulundu }) {
     </View>
   );
 }
-export function SandikIkon({ boy = 26 }) {
+function SandikIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ width: boy * 0.9, height: boy * 0.62, borderRadius: boy * 0.12, backgroundColor: '#a8692e', borderWidth: 2, borderColor: '#6e3f17', alignItems: 'center' }}>
@@ -1166,7 +1166,7 @@ export function SaatRozet({ H, n }) {
     </View>
   );
 }
-export function SaatIkon({ boy = 26 }) {
+function SaatIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy, borderRadius: boy, backgroundColor: '#ffffff', borderWidth: 2.5, borderColor: '#5b6b7a', alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ position: 'absolute', width: 2.5, height: boy * 0.34, top: boy * 0.16, backgroundColor: '#24384a', borderRadius: 2 }} />
@@ -1266,7 +1266,7 @@ export function CicekAcma({ e, H, bitti }) {
 }
 
 // Hedef kutusundaki küçük simgeler
-export function SarmasikIkon({ boy = 26 }) {
+function SarmasikIkonKod({ boy = 26 }) {
   return (
     <View style={{ width: boy, height: boy, borderRadius: boy * 0.22, backgroundColor: '#eaf8e4', borderWidth: 2, borderColor: '#2f8a28', overflow: 'hidden' }}>
       <SarmasikKatman H={boy} />
@@ -1980,4 +1980,103 @@ export function PuanCubugu({ puan, esikler, hedefTamam, genislik = 84 }) {
       ))}
     </View>
   );
+}
+
+// ---------- Resimli engel ve nesneler (16 Aralık 2026, assets/nesne); RESIMLI_NESNE false → …Kod çizimleri ----------
+function NR({ H, ad, boy = 0.92, stil }) {
+  return (
+    <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={NESNE_RESIM[ad]} style={[{ width: H * boy, height: H * boy }, stil]} resizeMode="contain" fadeDuration={0} />
+    </View>
+  );
+}
+function NRortu({ H, ad, boy = 1.02, opak = 1 }) {
+  return (
+    <View pointerEvents="none" style={{ ...TAM, alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={NESNE_RESIM[ad]} style={{ width: H * boy, height: H * boy, opacity: opak }} resizeMode="contain" fadeDuration={0} />
+    </View>
+  );
+}
+function NRikon(ad) {
+  return ({ boy = 26 }) => <Image source={NESNE_RESIM[ad]} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />;
+}
+function SayiRozeti({ H, yazi, renk }) {
+  return (
+    <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.36, height: H * 0.3, paddingHorizontal: 3, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontWeight: '900', fontSize: H * 0.19, lineHeight: H * 0.25, color: renk }}>{yazi}</Text>
+    </View>
+  );
+}
+const ikonSec = (ad, kod) => (RESIMLI_NESNE ? NRikon(ad) : kod);
+export const MantarIkon = ikonSec('mantar', MantarIkonKod);
+export const CivcivIkon = ikonSec('civciv', CivcivIkonKod);
+export const KafesIkon = ikonSec('kafes', KafesIkonKod);
+export const DominoIkon = ikonSec('domino', DominoIkonKod);
+export const KartopuIkon = ikonSec('kartopu', KartopuIkonKod);
+export const IstiridyeIkon = ikonSec('ist1', IstiridyeIkonKod);
+export const FenerIkon = ikonSec('fener1', FenerIkonKod);
+export const KurbagaIkon = ikonSec('kurbaga', KurbagaIkonKod);
+export const BalonIkon = ikonSec('balon', BalonIkonKod);
+export const SarmasikIkon = ikonSec('sarmasik', SarmasikIkonKod);
+export const UnIkon = ikonSec('un', UnIkonKod);
+export const SandikIkon = ikonSec('sandikAltin', SandikIkonKod);
+export const SaatIkon = ikonSec('saat', SaatIkonKod);
+export function MantarKatman({ H }) {
+  return RESIMLI_NESNE ? (
+    <View pointerEvents="none" style={TAM}>
+      <Image source={NESNE_RESIM.mantar} style={{ position: 'absolute', left: -H * 0.04, bottom: -H * 0.04, width: H * 0.5, height: H * 0.5 }} resizeMode="contain" fadeDuration={0} />
+      <Image source={NESNE_RESIM.mantar} style={{ position: 'absolute', right: -H * 0.02, top: -H * 0.02, width: H * 0.36, height: H * 0.36 }} resizeMode="contain" fadeDuration={0} />
+    </View>
+  ) : (
+    <MantarKatmanKod H={H} />
+  );
+}
+export function KafesKatman({ H }) {
+  return RESIMLI_NESNE ? <NRortu H={H} ad="kafes" boy={1.04} /> : <KafesKatmanKod H={H} />;
+}
+export function SarmasikKatman({ H }) {
+  return RESIMLI_NESNE ? <NRortu H={H} ad="sarmasik" boy={1.06} /> : <SarmasikKatmanKod H={H} />;
+}
+export function Yumurta({ H, kat }) {
+  return RESIMLI_NESNE ? <NR H={H} ad={kat <= 1 ? 'yumurta1' : 'yumurta'} /> : <YumurtaKod H={H} kat={kat} />;
+}
+export function Civciv({ H }) {
+  return RESIMLI_NESNE ? <NR H={H} ad="civciv" /> : <CivcivKod H={H} />;
+}
+export function Anahtar({ H }) {
+  return RESIMLI_NESNE ? <NR H={H} ad="anahtar" stil={{ transform: [{ rotate: '-30deg' }] }} /> : <AnahtarKod H={H} />;
+}
+export function Domino({ H, dikey = false }) {
+  return RESIMLI_NESNE ? <NR H={H} ad="domino" boy={0.9} stil={dikey ? null : { transform: [{ rotate: '90deg' }] }} /> : <DominoKod H={H} dikey={dikey} />;
+}
+export function Kartopu({ H, boy = 1 }) {
+  if (!RESIMLI_NESNE) return <KartopuKod H={H} boy={boy} />;
+  const k = Math.max(1, Math.min(3, boy));
+  return (
+    <View style={{ width: H, height: H }}>
+      <NR H={H} ad="kartopu" boy={[0.6, 0.76, 0.94][k - 1]} />
+      {k >= 2 && <SayiRozeti H={H} yazi={k} renk="#3a7bd5" />}
+    </View>
+  );
+}
+export function Istiridye({ H, acik = false }) {
+  return RESIMLI_NESNE ? <NR H={H} ad={acik ? 'ist1' : 'ist0'} /> : <IstiridyeKod H={H} acik={acik} />;
+}
+export function Kovan({ H }) {
+  return RESIMLI_NESNE ? <NR H={H} ad="kovan" /> : <KovanKod H={H} />;
+}
+export function Fener({ H, yanik = false }) {
+  return RESIMLI_NESNE ? <NR H={H} ad={yanik ? 'fener1' : 'fener0'} /> : <FenerKod H={H} yanik={yanik} />;
+}
+export function Kurbaga({ H, n = 0 }) {
+  if (!RESIMLI_NESNE) return <KurbagaKod H={H} n={n} />;
+  return (
+    <View style={{ width: H, height: H }}>
+      <NR H={H} ad="kurbaga" />
+      <SayiRozeti H={H} yazi={`${n}/${KURBAGA_DOY}`} renk="#2f8a28" />
+    </View>
+  );
+}
+export function Balon({ H, renk }) {
+  return RESIMLI_NESNE ? <NR H={H} ad="balon" /> : <BalonKod H={H} renk={renk} />;
 }
