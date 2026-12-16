@@ -255,6 +255,10 @@ function DiyarDugmesi({ d, yon, acik, onPress, EG, renk, tema }) {
 const TAM_K = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
 function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   const kayma = useRef(null);
+  // Liste ekranın boyuna göre uzar: başlık, Kapat düğmesi ve kart kenarları dışında kalan yer
+  const { height: EY } = useWindowDimensions();
+  const ek = useSafeAreaInsets();
+  const listeY = Math.max(300, EY - ek.top - ek.bottom - 250);
   const SATIR_Y = 74;
   useEffect(() => {
     const t = setTimeout(() => kayma.current && kayma.current.scrollTo({ y: Math.max(0, (di - 2) * SATIR_Y), animated: false }), 50);
@@ -266,7 +270,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
         <Text style={st.kartBaslik} accessibilityRole="header">
           Diyar seç
         </Text>
-        <ScrollView ref={kayma} style={{ maxHeight: 420, minWidth: 280, marginTop: 10 }}>
+        <ScrollView ref={kayma} style={{ maxHeight: listeY, minWidth: 280, marginTop: 10 }}>
           {diyarlar.map((d, i) => {
             const durum = diyarDurumu(d, ilerleme.acik);
             const yildiz = diyarYildizi(d, ilerleme.yildiz);
