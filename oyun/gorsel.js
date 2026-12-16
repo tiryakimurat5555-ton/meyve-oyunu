@@ -1862,6 +1862,10 @@ export const ARAYUZ_RESIM = {
   parilti: require('../assets/arayuz/parilti.png'),
   ses: require('../assets/arayuz/ses.png'),
   zil: require('../assets/arayuz/zil.png'),
+  titresim: require('../assets/arayuz/titresim.png'),
+  destek: require('../assets/arayuz/destek.png'),
+  gizlilik: require('../assets/arayuz/gizlilik.png'),
+  muzik: require('../assets/arayuz/muzik.png'),
   raf: [require('../assets/arayuz/raf_sol.png'), require('../assets/arayuz/raf_orta.png'), require('../assets/arayuz/raf_sag.png')],
   cayir: require('../assets/sahne/harita_cayir.jpg'),
 };

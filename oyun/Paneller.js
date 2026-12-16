@@ -1,7 +1,9 @@
 // Ayarlar paneli (ekranın üstünde kart) ve günlük ödül tablosu. Günlük ödül sayfası GunlukEkrani.js'te.
 import React, { useEffect, useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
-import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM } from './gorsel';
+import { Image, Linking, Pressable, Text, View } from 'react-native';
+import * as Updates from 'expo-updates';
+import UYGULAMA from '../app.json';
+import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire } from './gorsel';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
 
@@ -89,18 +91,71 @@ function Anahtar({ ad, acik, degistir, simge }) {
   );
 }
 
+const GIZLILIK_ADRES = 'https://tiryakimurat5555-ton.github.io/meyve-oyunu/gizlilik.html';
+const DESTEK_ADRES = 'mailto:tiryakimurat5555@gmail.com?subject=' + encodeURIComponent('Prism Orchard');
+
+// Görenlerin oyunlarındaki gibi yuvarlak simge düğmesi: kapalıyken simge soluk ve üstünde kırmızı çizgi.
+// Ekran okuyucu için anahtar (switch): "Ses efektleri, açık".
+function SimgeAnahtar({ ad, simge, acik, degistir }) {
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityLabel={ad}
+      accessibilityState={{ checked: acik }}
+      onPress={() => degistir(!acik)}
+      style={({ pressed }) => [{ marginHorizontal: 12 }, pressed && { transform: [{ scale: 0.92 }] }]}
+    >
+      <TahtaDaire boy={82}>
+        <Image source={ARAYUZ_RESIM[simge]} style={{ width: 48, height: 48, opacity: acik ? 1 : 0.45 }} resizeMode="contain" fadeDuration={0} />
+        {!acik && <View style={pst.cizgi} />}
+      </TahtaDaire>
+    </Pressable>
+  );
+}
+
+// Sürüm ve telefona gelen son güncellemenin tarihi (hangi sürümün yüklü olduğu görülsün)
+function surumYazisi() {
+  let s = 'Sürüm ' + UYGULAMA.expo.version;
+  const t = Updates.createdAt;
+  if (t && !Updates.isEmbeddedLaunch) {
+    const g = new Date(t);
+    const iki = (n) => String(n).padStart(2, '0');
+    s += ` · ${iki(g.getDate())}.${iki(g.getMonth() + 1)}.${g.getFullYear()} ${iki(g.getHours())}:${iki(g.getMinutes())}`;
+  }
+  return s;
+}
+
 export function AyarlarPaneli({ ayar, degistir, kapat }) {
+  const surum = surumYazisi();
+  if (!RESIMLI_ARAYUZ)
+    return (
+      <View style={st.perde} accessibilityViewIsModal>
+        <GirisKart>
+          <Text style={st.kartBaslik} accessibilityRole="header">Ayarlar</Text>
+          <View style={{ marginTop: 14, minWidth: 250 }}>
+            <Anahtar ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
+            <Anahtar ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
+          </View>
+          <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
+        </GirisKart>
+      </View>
+    );
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart>
         <Text style={st.kartBaslik} accessibilityRole="header">
           Ayarlar
         </Text>
-        <View style={{ marginTop: 14, minWidth: 250 }}>
-          <Anahtar simge="ses" ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
-          <Anahtar simge="zil" ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
+        <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 16 }}>
+          <SimgeAnahtar simge="ses" ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
+          <SimgeAnahtar simge="titresim" ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
         </View>
-        <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
+        <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
+          <SekerDugme tur="tahta" kucuk simge="destek" etiket="Destek, e-posta gönder" yazi="Destek" onPress={() => Linking.openURL(DESTEK_ADRES).catch(() => {})} stil={{ marginHorizontal: 5, minWidth: 130 }} />
+          <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket="Gizlilik politikası" yazi="Gizlilik" onPress={() => Linking.openURL(GIZLILIK_ADRES).catch(() => {})} stil={{ marginHorizontal: 5, minWidth: 130 }} />
+        </View>
+        <SekerDugme etiket="Kapat" yazi="Kapat" onPress={kapat} />
+        <Text style={pst.surum} accessibilityLabel={surum}>{surum}</Text>
       </GirisKart>
     </View>
   );
@@ -115,5 +170,7 @@ const pst = {
   satirYazi: oy({ fontSize: 18, fontWeight: '800', color: '#5a2c0c', marginRight: 20 }),
   anahtar: { width: 54, height: 32, borderRadius: 16, backgroundColor: '#cfd8e1', padding: 3, justifyContent: 'center' },
   anahtarAcik: { backgroundColor: '#2fae4f' },
+  cizgi: { position: 'absolute', width: 7, height: 66, borderRadius: 4, backgroundColor: '#e0402f', borderWidth: 1.5, borderColor: '#ffffff', transform: [{ rotate: '45deg' }] },
+  surum: oy({ marginTop: 14, fontSize: 13, color: '#9a7a5a', textAlign: 'center' }),
   top: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#ffffff' },
 };
