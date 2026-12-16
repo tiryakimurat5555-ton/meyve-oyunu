@@ -1827,7 +1827,41 @@ export const ARAYUZ_RESIM = {
   ev: require('../assets/arayuz/ev.png'),
   cubukBos: [require('../assets/arayuz/cubuk_bos_sol.png'), require('../assets/arayuz/cubuk_bos_orta.png'), require('../assets/arayuz/cubuk_bos_sag.png')],
   cubukDolu: [require('../assets/arayuz/cubuk_dolu_sol.png'), require('../assets/arayuz/cubuk_dolu_orta.png'), require('../assets/arayuz/cubuk_dolu_sag.png')],
+  // 16 Aralık 2026 (ana_4 sayfası): ana ekran ve harita
+  kilit: require('../assets/arayuz/kilit.png'),
+  kalp: require('../assets/arayuz/kalp.png'),
+  harita: require('../assets/arayuz/harita.png'),
+  sepet: require('../assets/arayuz/sepet.png'),
+  disli: require('../assets/arayuz/disli.png'),
+  geri: require('../assets/arayuz/geri.png'),
+  onay: require('../assets/arayuz/onay.png'),
+  yesil: [require('../assets/arayuz/yesil_sol.png'), require('../assets/arayuz/yesil_orta.png'), require('../assets/arayuz/yesil_sag.png')],
+  cayir: require('../assets/sahne/harita_cayir.jpg'),
 };
+// Tek simge resmi (kare)
+export function Simge({ ad, boy = 24, stil }) {
+  return <Image source={ARAYUZ_RESIM[ad]} style={[{ width: boy, height: boy }, stil]} resizeMode="contain" fadeDuration={0} />;
+}
+// Yeşil şeker düğmenin arkası (uçlar sabit oranlı, orta uzar)
+export function YesilArka({ boy = 96 }) {
+  const uc = (boy * 52) / 96;
+  return (
+    <View pointerEvents="none" style={[TAM, { flexDirection: 'row' }]}>
+      <Image {...P9(ARAYUZ_RESIM.yesil[0])} style={{ width: uc, height: '100%' }} />
+      <Image {...P9(ARAYUZ_RESIM.yesil[1])} style={{ flex: 1, height: '100%' }} />
+      <Image {...P9(ARAYUZ_RESIM.yesil[2])} style={{ width: uc, height: '100%' }} />
+    </View>
+  );
+}
+// Tahta daire düğme (ana ekran ve harita): içine simge
+export function TahtaDaire({ boy = 52, children }) {
+  return (
+    <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={ARAYUZ_RESIM.tahtaDaire} style={{ position: 'absolute', left: 0, top: 0, width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />
+      <View style={[TAM, { alignItems: 'center', justifyContent: 'center' }]}>{children}</View>
+    </View>
+  );
+}
 const P9 = (k) => ({ source: k, resizeMode: 'stretch', fadeDuration: 0 });
 // Kutunun arkasını dolduran çerçeve (köşeler sabit, kenarlar ve orta uzar)
 export function PanoArka({ tur = 'krem', kose = 18 }) {

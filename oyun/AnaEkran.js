@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi } from './seviyeKaynagi';
-import { MEYVELER, Yildiz, st, oy } from './gorsel';
+import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, PanoArka, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -79,7 +79,8 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
       {/* Üst bilgi: yıldız ve güçlendiriciler */}
       <View style={{ marginTop: ek.top + 14, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
         {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} />}
-        <View style={ast.rozet} accessible accessibilityLabel={`Toplam ${toplamYildiz} yıldız`}>
+        <View style={[ast.rozet, RESIMLI_ARAYUZ && ast.rozetResim]} accessible accessibilityLabel={`Toplam ${toplamYildiz} yıldız`}>
+          {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
           <Yildiz dolu boy={22} />
           <Text style={ast.rozetYazi}>
             {toplamYildiz} / {seviyeSayisi() * 3}
@@ -87,10 +88,11 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
         </View>
         {gucAcik && (
           <View
-            style={ast.rozet}
+            style={[ast.rozet, RESIMLI_ARAYUZ && ast.rozetResim]}
             accessible
             accessibilityLabel={`Güçlendiricilerin: ${ilerleme.guc.cekic || 0} çekiç, ${ilerleme.guc.karistir || 0} karıştır, ${ilerleme.guc.hamle3 || 0} artı 3 hamle`}
           >
+            {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
             {['cekic', 'karistir', 'hamle3'].map((k) => (
               <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 5 }}>
                 <GucSimge ad={k} boy={22} />
@@ -118,8 +120,9 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             accessibilityRole="button"
             accessibilityLabel={`Oyna, seviye ${siradaki}`}
             onPress={() => oyna(siradaki)}
-            style={({ pressed }) => [st.dugme, ast.oyna, pressed && { transform: [{ scale: 0.95 }] }]}
+            style={({ pressed }) => [RESIMLI_ARAYUZ ? ast.oynaResim : [st.dugme, ast.oyna], pressed && { transform: [{ scale: 0.95 }] }]}
           >
+            {RESIMLI_ARAYUZ && <YesilArka boy={104} />}
             <Text style={ast.oynaYazi}>Oyna</Text>
             <Text style={ast.oynaAlt}>Seviye {siradaki}</Text>
           </Pressable>
@@ -140,7 +143,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           renk="#fff4cc"
           gece={gece}
         >
-          <Sepet boy={dugmeBoy * 0.8} />
+          {RESIMLI_ARAYUZ ? <Simge ad="sepet" boy={dugmeBoy * 0.82} /> : <Sepet boy={dugmeBoy * 0.8} />}
           {gunlukVar && (
             <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
               <Text style={ast.noktaYazi}>!</Text>
@@ -148,7 +151,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           )}
         </AltDugme>
         <AltDugme boy={dugmeBoy} yazi="Ayarlar" etiket="Ayarlar" onPress={ayarlarAc} gece={gece}>
-          <Text style={{ fontSize: dugmeBoy * 0.42 }}>⚙️</Text>
+          {RESIMLI_ARAYUZ ? <Simge ad="disli" boy={dugmeBoy * 0.62} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>⚙️</Text>}
         </AltDugme>
       </View>
     </View>
@@ -166,11 +169,13 @@ function AltDugme({ boy, yazi, etiket, onPress, kilitli, renk, gece, children })
     >
       <YuvarlakZemin boy={boy} renk={renk}>
         {children}
-        {kilitli && <Text style={{ position: 'absolute', right: -2, bottom: -2, fontSize: boy * 0.28 }}>🔒</Text>}
+        {kilitli && (RESIMLI_ARAYUZ ? <Simge ad="kilit" boy={boy * 0.4} stil={{ position: 'absolute', right: -4, bottom: -4 }} /> : <Text style={{ position: 'absolute', right: -2, bottom: -2, fontSize: boy * 0.28 }}>🔒</Text>)}
       </YuvarlakZemin>
-      <Text style={[ast.altYazi, gece && { color: '#ffffff' }]} importantForAccessibility="no" accessibilityElementsHidden>
-        {yazi}
-      </Text>
+      {!RESIMLI_ARAYUZ && (
+        <Text style={[ast.altYazi, gece && { color: '#ffffff' }]} importantForAccessibility="no" accessibilityElementsHidden>
+          {yazi}
+        </Text>
+      )}
     </Pressable>
   );
 }
@@ -181,6 +186,8 @@ const ast = {
   logo: oy({ fontSize: 48, fontWeight: '900', color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 4 }, textAlign: 'center' }),
   bolum: oy({ marginTop: 4, fontSize: 17, fontWeight: '800', color: '#8f6b48' }),
   oyna: { paddingVertical: 14, paddingHorizontal: 64, borderRadius: 34, alignItems: 'center', borderBottomWidth: 6 },
+  rozetResim: { backgroundColor: 'transparent', paddingHorizontal: 16, paddingVertical: 9 },
+  oynaResim: { height: 104, paddingBottom: 8, paddingHorizontal: 76, alignItems: 'center', justifyContent: 'center' },
   oynaYazi: oy({ color: '#ffffff', fontSize: 36, fontWeight: '900', textShadowColor: 'rgba(130,50,0,0.55)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   oynaAlt: oy({ color: '#fff4e0', fontSize: 16, fontWeight: '800', marginTop: -2 }),
   altYazi: oy({ marginTop: 6, fontSize: 15, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } }),

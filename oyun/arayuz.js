@@ -1,11 +1,21 @@
 // Ana ekran, harita ve günlük ödül için kodla çizilen arayüz parçaları.
 // Higgsfield PNG'leri gelince her bileşen kendi PNG'sini çizer; PNG yoksa bu kod çizimleri yedek olarak kalır.
 import React from 'react';
-import { Text, View } from 'react-native';
-import { oy } from './gorsel';
+import { Image, Text, View } from 'react-native';
+import { oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire } from './gorsel';
 
 // ---------- Güçlendirici simgeleri (PNG gelene kadar emoji / yazı) ----------
 export function GucSimge({ ad, boy = 24 }) {
+  if (RESIMLI_ARAYUZ) {
+    const k = ad === 'sinirsiz' ? 'kalp' : ad === 'can' ? 'kalp' : ad;
+    if (ARAYUZ_RESIM[k])
+      return (
+        <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
+          <Image source={ARAYUZ_RESIM[k]} style={{ width: boy * 1.1, height: boy * 1.1 }} resizeMode="contain" fadeDuration={0} />
+          {ad === 'sinirsiz' && <Text style={oy({ position: 'absolute', fontSize: boy * 0.42, color: '#ffffff' })}>∞</Text>}
+        </View>
+      );
+  }
   if (ad === 'can') return <Text style={{ fontSize: boy * 0.82, lineHeight: boy * 1.05, textAlign: 'center', minWidth: boy }}>❤️</Text>;
   if (ad === 'sinirsiz')
     return (
@@ -102,6 +112,7 @@ export function Raf({ genislik }) {
 // ---------- Ana ekran düğme simgeleri ----------
 export function HaritaSimge({ boy = 40 }) {
   const b = boy;
+  if (RESIMLI_ARAYUZ) return <Image source={ARAYUZ_RESIM.harita} style={{ width: b, height: b }} resizeMode="contain" fadeDuration={0} />;
   return (
     <View style={{ width: b, height: b, alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ width: b * 0.86, height: b * 0.7, backgroundColor: '#f6e3b4', borderRadius: 4, borderWidth: 2, borderColor: '#a8692c', transform: [{ rotate: '-6deg' }] }}>
@@ -115,6 +126,7 @@ export function HaritaSimge({ boy = 40 }) {
 
 // Ana ekranın yuvarlak düğme zemini
 export function YuvarlakZemin({ boy, renk = '#ffffff', children }) {
+  if (RESIMLI_ARAYUZ) return <TahtaDaire boy={boy * 1.08}>{children}</TahtaDaire>;
   return (
     <View
       style={{
