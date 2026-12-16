@@ -1304,6 +1304,7 @@ export function FiciIkon({ boy = 26 }) {
 
 // ---------- Yıldızlar ----------
 export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
+  if (RESIMLI_ARAYUZ) return <Image source={dolu ? ARAYUZ_RESIM.yildizDolu : ARAYUZ_RESIM.yildizBos} style={{ width: boy * 1.15, height: boy * 1.15 }} resizeMode="contain" fadeDuration={0} />;
   return <Text style={{ fontSize: boy, color: dolu ? renk : '#d3dbe3', lineHeight: boy * 1.15, textShadowColor: dolu ? '#c26a00' : 'transparent', textShadowRadius: 1, textShadowOffset: { width: 1, height: 1 } }}>★</Text>;
 }
 
@@ -1904,12 +1905,12 @@ export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', k
       accessibilityRole="button"
       accessibilityLabel={etiket}
       onPress={onPress}
-      style={({ pressed }) => [{ minWidth: kucuk ? 120 : yesil ? 200 : 170, maxWidth: '100%', alignSelf: 'center', height: H, marginTop: 16, paddingHorizontal: H * 0.55, paddingBottom: yesil ? H * 0.08 : 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, stil, pressed && { transform: [{ scale: 0.95 }] }]}
+      style={({ pressed }) => [{ minWidth: kucuk ? 120 : yesil ? 250 : 170, maxWidth: '100%', alignSelf: 'center', height: H, marginTop: 16, paddingHorizontal: H * 0.42, paddingBottom: yesil ? H * 0.08 : 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, stil, pressed && { transform: [{ scale: 0.95 }] }]}
     >
       {yesil ? <YesilArka /> : <DugmeArka uc={(H * 66) / 120} />}
       {simge && <Image source={ARAYUZ_RESIM[simge]} style={{ width: H * 0.42, height: H * 0.42, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />}
-      <View style={{ alignItems: 'center' }}>
-        <Text style={oy({ color: '#ffffff', fontSize: kucuk ? 17 : yesil ? 24 : 19, textShadowColor: yesil ? 'rgba(20,90,10,0.7)' : '#6a3208', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <View style={{ alignItems: 'center', flexShrink: 1 }}>
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={oy({ color: '#ffffff', fontSize: kucuk ? 17 : yesil ? 24 : 19, textShadowColor: yesil ? 'rgba(20,90,10,0.7)' : '#6a3208', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
         {alt ? <Text style={oy({ color: '#f2ffe0', fontSize: 13, marginTop: -2 })}>{alt}</Text> : null}
       </View>
     </Pressable>
