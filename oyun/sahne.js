@@ -5,10 +5,41 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, View } from 'react-native';
 
-// Resimli bölüm arka planları (16 Aralık 2026, deneme: yalnız 1. bölüm). Resim varsa gök, güneş, bulut ve tepeler çizilmez;
+// Resimli bölüm arka planları (16 Aralık 2026: 32 temel sahnenin hepsi; türetilen sahneler (tret) tabanının resmini kullanır). Resim varsa gök, güneş, bulut ve tepeler çizilmez;
 // uçuşan taç yaprakları / kelebekler resmin üstünde kalır.
 const ARKA_RESIM = {
   0: require('../assets/sahne/bolum01.jpg'),
+  1: require('../assets/sahne/bolum02.jpg'),
+  2: require('../assets/sahne/bolum03.jpg'),
+  3: require('../assets/sahne/bolum04.jpg'),
+  4: require('../assets/sahne/bolum05.jpg'),
+  5: require('../assets/sahne/bolum06.jpg'),
+  6: require('../assets/sahne/bolum07.jpg'),
+  7: require('../assets/sahne/bolum08.jpg'),
+  8: require('../assets/sahne/bolum09.jpg'),
+  9: require('../assets/sahne/bolum10.jpg'),
+  10: require('../assets/sahne/bolum11.jpg'),
+  11: require('../assets/sahne/bolum12.jpg'),
+  12: require('../assets/sahne/bolum13.jpg'),
+  13: require('../assets/sahne/bolum14.jpg'),
+  14: require('../assets/sahne/bolum15.jpg'),
+  15: require('../assets/sahne/bolum16.jpg'),
+  16: require('../assets/sahne/bolum17.jpg'),
+  17: require('../assets/sahne/bolum18.jpg'),
+  18: require('../assets/sahne/bolum19.jpg'),
+  19: require('../assets/sahne/bolum20.jpg'),
+  20: require('../assets/sahne/bolum21.jpg'),
+  21: require('../assets/sahne/bolum22.jpg'),
+  22: require('../assets/sahne/bolum23.jpg'),
+  23: require('../assets/sahne/bolum24.jpg'),
+  24: require('../assets/sahne/bolum25.jpg'),
+  25: require('../assets/sahne/bolum26.jpg'),
+  26: require('../assets/sahne/bolum27.jpg'),
+  27: require('../assets/sahne/bolum28.jpg'),
+  28: require('../assets/sahne/bolum29.jpg'),
+  29: require('../assets/sahne/bolum30.jpg'),
+  30: require('../assets/sahne/bolum31.jpg'),
+  31: require('../assets/sahne/bolum32.jpg'),
 };
 
 export const bolumNo = (seviyeNo) => Math.min(RENKLER.length - 1, Math.floor((seviyeNo - 1) / 10));
@@ -1108,7 +1139,7 @@ function Sahne({ bolum = 0, EG, EY, gunesX, gunesY, gunesBoy = 58 }) {
     );
   }, [bolum, EG, EY, hareket]);
 
-  const resim = ARKA_RESIM[bolum];
+  const resim = ARKA_RESIM[bolum] || (renk.taban != null ? ARKA_RESIM[renk.taban] : null);
   return (
     <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, overflow: 'hidden' }} {...GIZLI}>
       {resim ? (
