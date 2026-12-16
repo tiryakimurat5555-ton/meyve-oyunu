@@ -66,6 +66,10 @@ import {
   TAM,
   Yildiz,
   st,
+  RESIMLI_ARAYUZ,
+  ARAYUZ_RESIM,
+  PanoArka,
+  DugmeArka,
 } from './gorsel';
 
 // Zincir yazıları İngilizce (Murat: global oyun). VoiceOver'a okunmaz; duyurular Türkçe kalır.
@@ -2306,8 +2310,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       <Sahne bolum={sahneSirasi(seviye, bolumNo)} EG={EG} EY={EY} />
 
       <View style={yst.ustSatir}>
-        <Pressable accessibilityRole="button" accessibilityLabel={`Geri, ${geriAd.toLocaleLowerCase('tr')}`} onPress={geri} hitSlop={10} style={({ pressed }) => [yst.geri, pressed && { opacity: 0.6 }]}>
-          <Text style={yst.geriYazi}>‹ Geri</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel={`Geri, ${geriAd.toLocaleLowerCase('tr')}`} onPress={geri} hitSlop={10} style={({ pressed }) => [yst.geri, RESIMLI_ARAYUZ && yst.geriResim, pressed && { opacity: 0.6, transform: [{ scale: 0.95 }] }]}>
+          {RESIMLI_ARAYUZ && <DugmeArka />}
+          <Text style={[yst.geriYazi, RESIMLI_ARAYUZ && yst.geriYaziResim]}>‹ Geri</Text>
         </Pressable>
         <Text style={[yst.seviyeBaslik, geceMi(sahneSirasi(seviye, bolumNo)) && yst.geceYazi]} accessibilityRole="header" accessibilityLabel={`Seviye ${seviye.no}${seviye.yercekimi ? `, yerçekimi ${M.YON_AD[yon]}` : ''}${seviye.gunduzGece ? (M.gunduzMu() ? ', gündüz' : ', gece') : ''}${seviye.yasaklar ? `, yasak renk ${kucukAd(M.yasakRenk())}` : ''}`}>
           Seviye {seviye.no}
@@ -2601,7 +2606,8 @@ function CerceveSusu() {
 }
 
 // Güçlendirici / ipucu düğmesi: yuvarlak, altında adı, köşesinde kaç tane kaldığı
-function GucDugmesi({ simge, simgeYazi, yazi, sayi, secili, etiket, onPress, gece }) {
+function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress, gece }) {
+  const resim = RESIMLI_ARAYUZ && ARAYUZ_RESIM[ad];
   const bos = sayi === 0;
   return (
     <Pressable
@@ -2612,8 +2618,15 @@ function GucDugmesi({ simge, simgeYazi, yazi, sayi, secili, etiket, onPress, gec
       hitSlop={6}
       style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 7 }, pressed && { transform: [{ scale: 0.92 }] }]}
     >
-      <View style={[yst.gucDaire, secili && yst.gucSecili, bos && { opacity: 0.5 }]}>
-        {simgeYazi ? <Text style={yst.gucSimgeYazi}>{simgeYazi}</Text> : <Text style={yst.gucSimge}>{simge}</Text>}
+      <View style={[yst.gucDaire, resim && yst.gucDaireResim, secili && yst.gucSecili, secili && resim && yst.gucSeciliResim, bos && { opacity: 0.5 }]}>
+        {resim && <Image source={ARAYUZ_RESIM.yuvarlak} style={{ position: 'absolute', left: -4, top: -4, width: 62, height: 62 }} resizeMode="contain" fadeDuration={0} />}
+        {resim ? (
+          <Image source={resim} style={{ position: 'absolute', left: 7, top: 7, width: 40, height: 40 }} resizeMode="contain" fadeDuration={0} />
+        ) : simgeYazi ? (
+          <Text style={yst.gucSimgeYazi}>{simgeYazi}</Text>
+        ) : (
+          <Text style={yst.gucSimge}>{simge}</Text>
+        )}
         {sayi != null && (
           <View style={[yst.gucRozet, bos && { backgroundColor: '#9aa9b6' }]}>
             <Text style={yst.gucRozetYazi}>{sayi}</Text>
@@ -2632,7 +2645,8 @@ function HedefKutusu({ seviye, toplanan, puan }) {
   if (h.puan) {
     const oran = Math.min(1, puan / h.puan);
     return (
-      <View style={[st.kutu, yst.hedefKutu]} accessible accessibilityLabel={etiket}>
+      <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
+        {RESIMLI_ARAYUZ && <PanoArka />}
         <Text style={st.kutuBaslik}>Hedef</Text>
         <Text style={[st.kutuDeger, { fontSize: 18 }]}>{h.puan}</Text>
         <View style={yst.cubuk}>
@@ -2643,7 +2657,8 @@ function HedefKutusu({ seviye, toplanan, puan }) {
   }
   const kalan = (n, k) => Math.max(0, n - (toplanan[k] || 0));
   return (
-    <View style={[st.kutu, yst.hedefKutu]} accessible accessibilityLabel={etiket}>
+    <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
+        {RESIMLI_ARAYUZ && <PanoArka />}
       <Text style={st.kutuBaslik}>Hedef</Text>
       <View style={{ flexDirection: 'row', marginTop: 2 }}>
         {h.buz ? (
@@ -2870,6 +2885,8 @@ const yst = {
   },
   gucSecili: { borderColor: '#ff7a3d', backgroundColor: '#fff1c4', transform: [{ scale: 1.12 }] },
   gucSimge: { fontSize: 26 },
+  gucDaireResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0 },
+  gucSeciliResim: { backgroundColor: 'rgba(255,122,61,0.35)', borderRadius: 31 },
   gucSimgeYazi: { fontSize: 21, fontWeight: '900', color: '#2fae4f' },
   gucRozet: { position: 'absolute', right: -7, bottom: -5, minWidth: 22, height: 22, borderRadius: 11, backgroundColor: '#ff7a3d', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderWidth: 2, borderColor: '#ffffff' },
   gucRozetYazi: { color: '#ffffff', fontSize: 12, fontWeight: '900' },
@@ -2878,6 +2895,8 @@ const yst = {
   ustSatir: { width: '100%', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, marginBottom: 4 },
   geri: { backgroundColor: 'rgba(255,255,255,0.85)', borderRadius: 18, paddingVertical: 7, paddingHorizontal: 12, minWidth: 96 },
   geriYazi: { fontSize: 15, fontWeight: '800', color: '#2b5876' },
+  geriResim: { backgroundColor: 'transparent', paddingVertical: 10, paddingHorizontal: 18, alignItems: 'center' },
+  geriYaziResim: { fontSize: 17, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(90,45,10,0.8)', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } },
   bot: { alignItems: 'center' },
   botAcik: { backgroundColor: '#2fae4f' },
   seviyeBaslik: { fontSize: 20, fontWeight: '900', color: '#24384a' },

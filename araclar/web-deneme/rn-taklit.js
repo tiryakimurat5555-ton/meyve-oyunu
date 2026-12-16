@@ -334,7 +334,7 @@ const View = React.forwardRef(function View(p, ref) {
 
 const Text = React.forwardRef(function Text(p, ref) {
   return (
-    <span ref={ref} style={{ display: 'block', whiteSpace: 'pre-wrap', ...css(p.style), ...dokunma(p) }} {...erisim(p)}>
+    <span ref={ref} style={{ display: 'block', position: 'relative', whiteSpace: 'pre-wrap', ...css(p.style), ...dokunma(p) }} {...erisim(p)}>
       {p.children}
     </span>
   );
@@ -462,7 +462,7 @@ const FlatList = React.forwardRef(function FlatList(p, ref) {
 });
 function Image(p) {
   const kaynak = p.source && (p.source.uri || p.source.default || p.source);
-  return <img src={typeof kaynak === 'string' ? kaynak : ''} alt={p.accessibilityLabel || ''} style={{ objectFit: p.resizeMode === 'contain' ? 'contain' : 'cover', ...css(p.style) }} />;
+  return <img src={typeof kaynak === 'string' ? kaynak : ''} alt={p.accessibilityLabel || ''} style={{ display: 'block', minWidth: 0, minHeight: 0, flexShrink: 0, objectFit: p.resizeMode === 'contain' ? 'contain' : p.resizeMode === 'stretch' ? 'fill' : 'cover', ...css(p.style) }} />;
 }
 function ActivityIndicator(p) {
   return <div aria-hidden="true" style={{ width: 24, height: 24, borderRadius: 12, border: '3px solid ' + (p.color || '#888') }} />;

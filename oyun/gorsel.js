@@ -1616,10 +1616,11 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk }) {
   }, [vurgu]);
   return (
     <Animated.View
-      style={[st.kutu, buyuk && st.kutuBuyuk, { transform: [{ scale: Animated.add(olcek, Animated.multiply(atis, 0.08)) }] }]}
+      style={[st.kutu, buyuk && st.kutuBuyuk, RESIMLI_ARAYUZ && st.kutuResim, RESIMLI_ARAYUZ && buyuk && st.kutuBuyukResim, { transform: [{ scale: Animated.add(olcek, Animated.multiply(atis, 0.08)) }] }]}
       accessible
       accessibilityLabel={etiket}
     >
+      {RESIMLI_ARAYUZ && <PanoArka tur={buyuk ? 'altin' : 'krem'} kose={buyuk ? 22 : 18} />}
       <Text style={st.kutuBaslik}>{baslik}</Text>
       <Text style={[st.kutuDeger, buyuk && { fontSize: 34 }, vurgu && { color: '#e8364a' }]}>{gosterilen}</Text>
     </Animated.View>
@@ -1647,7 +1648,9 @@ export const st = StyleSheet.create({
     elevation: 3,
   },
   kutuBuyuk: { paddingVertical: 10, minWidth: 104, borderWidth: 3, borderColor: '#ffcf3a' },
-  kutuBaslik: { fontSize: 13, fontWeight: '700', color: '#6a7f91', letterSpacing: 0.5 },
+  kutuResim: { backgroundColor: 'transparent', borderRadius: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 10, paddingHorizontal: 16 },
+  kutuBuyukResim: { borderWidth: 0, paddingVertical: 13 },
+  kutuBaslik: { fontSize: 13, fontWeight: '800', color: '#8a5a2a', letterSpacing: 0.5 },
   kutuDeger: { fontSize: 24, fontWeight: '900', color: '#24384a' },
   cerceve: {
     padding: 6,
@@ -1789,6 +1792,52 @@ export function Tohum({ H }) {
   return (
     <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
       <TasResmi kaynak={TAS_RESIM.tohum} boy={H * 0.92} />
+    </View>
+  );
+}
+
+// ---------- Resimli arayüz (16 Aralık 2026): pano çerçeveleri 9 parça, tahta düğme 3 parça, güçlendirici simgeleri ----------
+export const RESIMLI_ARAYUZ = true;
+const PANO = {
+  krem: { tl: require('../assets/arayuz/pano_krem_tl.png'), t: require('../assets/arayuz/pano_krem_t.png'), tr: require('../assets/arayuz/pano_krem_tr.png'), l: require('../assets/arayuz/pano_krem_l.png'), c: require('../assets/arayuz/pano_krem_c.png'), r: require('../assets/arayuz/pano_krem_r.png'), bl: require('../assets/arayuz/pano_krem_bl.png'), b: require('../assets/arayuz/pano_krem_b.png'), br: require('../assets/arayuz/pano_krem_br.png') },
+  altin: { tl: require('../assets/arayuz/pano_altin_tl.png'), t: require('../assets/arayuz/pano_altin_t.png'), tr: require('../assets/arayuz/pano_altin_tr.png'), l: require('../assets/arayuz/pano_altin_l.png'), c: require('../assets/arayuz/pano_altin_c.png'), r: require('../assets/arayuz/pano_altin_r.png'), bl: require('../assets/arayuz/pano_altin_bl.png'), b: require('../assets/arayuz/pano_altin_b.png'), br: require('../assets/arayuz/pano_altin_br.png') },
+};
+export const ARAYUZ_RESIM = {
+  dugmeSol: require('../assets/arayuz/dugme_sol.png'),
+  dugmeOrta: require('../assets/arayuz/dugme_orta.png'),
+  dugmeSag: require('../assets/arayuz/dugme_sag.png'),
+  yuvarlak: require('../assets/arayuz/yuvarlak.png'),
+  ipucu: require('../assets/arayuz/ipucu.png'),
+  cekic: require('../assets/arayuz/cekic.png'),
+  karistir: require('../assets/arayuz/karistir.png'),
+  hamle3: require('../assets/arayuz/kum_saati.png'),
+};
+const P9 = (k) => ({ source: k, resizeMode: 'stretch', fadeDuration: 0 });
+// Kutunun arkasını dolduran çerçeve (köşeler sabit, kenarlar ve orta uzar)
+export function PanoArka({ tur = 'krem', kose = 18 }) {
+  const p = PANO[tur] || PANO.krem;
+  const satir = (a, b, c, boy) => (
+    <View style={boy == null ? { flexDirection: 'row', flex: 1, minHeight: 0 } : { flexDirection: 'row', height: boy }}>
+      <Image {...P9(a)} style={{ width: kose, height: '100%' }} />
+      <Image {...P9(b)} style={{ flex: 1, height: '100%' }} />
+      <Image {...P9(c)} style={{ width: kose, height: '100%' }} />
+    </View>
+  );
+  return (
+    <View pointerEvents="none" style={[TAM, { flexDirection: 'column' }]}>
+      {satir(p.tl, p.t, p.tr, kose)}
+      {satir(p.l, p.c, p.r, undefined)}
+      {satir(p.bl, p.b, p.br, kose)}
+    </View>
+  );
+}
+// Tahta düğmenin arkası (yuvarlak uçlar sabit, orta uzar)
+export function DugmeArka({ uc = 20 }) {
+  return (
+    <View pointerEvents="none" style={[TAM, { flexDirection: 'row' }]}>
+      <Image {...P9(ARAYUZ_RESIM.dugmeSol)} style={{ width: uc, height: '100%' }} />
+      <Image {...P9(ARAYUZ_RESIM.dugmeOrta)} style={{ flex: 1, height: '100%' }} />
+      <Image {...P9(ARAYUZ_RESIM.dugmeSag)} style={{ width: uc, height: '100%' }} />
     </View>
   );
 }
