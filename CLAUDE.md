@@ -38,7 +38,10 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
    (oyuncu sayıları, huni (en az N. seviyeyi açan), seviyeler: başla/kazan/kaybet/çıkış/ek hamle/ort. kalan/yıldız/ilk kazanca deneme/takılan (3 gündür gelmeyen), günlük, hatalar).
    İstemci oyun/sunucu.js: kimlik 'meyve-kimlik-v1' (32 hex), kuyruk 'meyve-kuyruk-v1' (en çok 300, 50'lik partiler, 30 sn'de bir + seviye sonu + arka plan), hata yakalayıcı
    (ErrorUtils, oturumda en çok 10). App.js: açılış 'a', seviyeBasladi 'b', bitince 'k'/'y' (Oyun bitince kalan/ek/neden verir), geri/tekrar/sonraki ortada 'c'; BOT OYUNLARI SAYILMAZ.
-   Web denemesinde (document var) hiçbir şey gönderilmez. Gizlilik sayfası güncellendi (isimsiz istatistik). Play Veri güvenliği formu: aşağıda.
+   Web denemesinde (document var) hiçbir şey gönderilmez. Gizlilik sayfası güncellendi (isimsiz istatistik). PLAY VERİ GÜVENLİĞİ (16 Aralık, Murat "Veriyorum"): Deneme prism dalı
+   magaza/play/prism_veri_guvenligi.csv (kullanıcı etkileşimi, çökme kaydı, cihaz kimliği; yalnız toplanır, analiz, şifreli; hesap yok PSL_ACM_NONE, silme DATA_DELETION_NO),
+   play-islem.yml paket prismorchard iken VG ile bu dosyayı okur; `islem=veriGuvenligi paket=com.murat5561.prismorchard` KAYDEDILDI. DİKKAT: ilk denemede dal gönderimi reddedilmişti,
+   iş akışı eski haliyle Galaktik'in formunu Prism'e yazdı; 3 dk sonra doğrusu üstüne yazıldı. Dala gönderdikten sonra git ls-remote ile doğrulamadan çalıştırma.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
