@@ -2,10 +2,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
-// Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun). iPhone'da yuvarlak kalın Arial Rounded, Android'de kalın sans.
-// Ayrı yazı tipi dosyası gelince yalnız bunu değiştir.
-export const OYUN_YAZI = Platform.select({ ios: 'ArialRoundedMTBold', android: 'sans-serif-black', default: undefined });
-export const oy = (o) => (OYUN_YAZI ? { ...o, fontFamily: OYUN_YAZI, fontWeight: Platform.OS === 'ios' ? 'normal' : o.fontWeight } : o);
+// Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
+// assets/font/PrismBahce.ttf: Lilita One'dan türetildi, Türkçe ş ğ İ eklendi (App.js useFonts ile yüklenir).
+export const OYUN_YAZI = 'PrismBahce';
+export const oy = (o) => ({ ...o, fontFamily: OYUN_YAZI, fontWeight: 'normal' });
 // Tema renkleri: koyu bal kahvesi sayılar, açık kahve başlıklar
 export const YAZI_RENK = { koyu: '#5a2c0c', orta: '#9a5820', soluk: '#8f6b48' };
 import { EkKatman, YeniParca, yeniParcaMi } from './gorsel2';

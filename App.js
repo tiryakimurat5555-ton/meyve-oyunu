@@ -2,6 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Oyun from './oyun/Oyun';
@@ -50,6 +51,9 @@ function odulVer(o, odul) {
 }
 
 export default function App() {
+  // Oyun yazı tipi (gorsel.js OYUN_YAZI); yüklenemezse sistem yazısıyla devam edilir
+  const [yaziYuklendi, yaziHatasi] = useFonts({ PrismBahce: require('./assets/font/PrismBahce.ttf') });
+  const yaziHazir = yaziYuklendi || !!yaziHatasi;
   const [ilerleme, setIlerleme] = useState(null);
   const [ekran, setEkran] = useState({ ad: 'ana' });
   // Bot açık kalırsa sonraki seviyede de oynamaya devam eder
@@ -160,7 +164,7 @@ export default function App() {
     <CanYokPaneli can={ilerleme.can} oyna={tikla(() => oyna(canYok.no, canYok.nereden))} kapat={tikla(() => setCanYok(null), 'dugme_geri')} />
   );
   const ayarlar = ayarAcik && <AyarlarPaneli ayar={ayar} degistir={tikla(ayarDegistir)} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />;
-  if (ilerleme && ekran.ad === 'ana')
+  if (ilerleme && yaziHazir && ekran.ad === 'ana')
     icerik = (
       <>
         <AnaEkran
@@ -174,11 +178,11 @@ export default function App() {
         {ayarlar}
       </>
     );
-  if (ilerleme && ekran.ad === 'harita')
+  if (ilerleme && yaziHazir && ekran.ad === 'harita')
     icerik = <HaritaEkrani ilerleme={ilerleme} sec={tikla((no) => oyna(no, 'harita'))} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
-  if (ilerleme && ekran.ad === 'gunluk')
+  if (ilerleme && yaziHazir && ekran.ad === 'gunluk')
     icerik = <GunlukEkrani durum={gunlukDurum()} guc={ilerleme.guc} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} al={gunlukAl} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
-  if (ilerleme && ekran.ad === 'oyun') {
+  if (ilerleme && yaziHazir && ekran.ad === 'oyun') {
     const seviye = seviyeAl(ekran.no);
     icerik = (
       <Oyun

@@ -107,3 +107,5 @@ export async function setVisibilityAsync(v) {
 // expo-screen-orientation
 export const OrientationLock = { LANDSCAPE: 'yatay', PORTRAIT_UP: 'dikey' };
 export async function lockAsync() {}
+
+export function useFonts() { return [true, null]; }
