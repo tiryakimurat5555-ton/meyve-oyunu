@@ -1703,7 +1703,7 @@ export const st = StyleSheet.create({
     textShadowOffset: { width: 3, height: 3 },
   },
   perde: { ...TAM, backgroundColor: 'rgba(20,40,60,0.55)', alignItems: 'center', justifyContent: 'center' },
-  kartResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 34, paddingHorizontal: 38 },
+  kartResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 34, paddingHorizontal: 38, minWidth: 300 },
   kart: {
     backgroundColor: '#ffffff',
     borderRadius: 26,
@@ -1874,9 +1874,9 @@ export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', k
       accessibilityRole="button"
       accessibilityLabel={etiket}
       onPress={onPress}
-      style={({ pressed }) => [{ minWidth: kucuk ? 120 : yesil ? 200 : 170, height: H, marginTop: 16, paddingHorizontal: H * 0.55, paddingBottom: yesil ? H * 0.08 : 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, stil, pressed && { transform: [{ scale: 0.95 }] }]}
+      style={({ pressed }) => [{ minWidth: kucuk ? 120 : yesil ? 200 : 170, maxWidth: '100%', alignSelf: 'center', height: H, marginTop: 16, paddingHorizontal: H * 0.55, paddingBottom: yesil ? H * 0.08 : 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, stil, pressed && { transform: [{ scale: 0.95 }] }]}
     >
-      {yesil ? <YesilArka /> : <DugmeArka uc={H * 0.5} />}
+      {yesil ? <YesilArka /> : <DugmeArka uc={(H * 66) / 120} />}
       {simge && <Image source={ARAYUZ_RESIM[simge]} style={{ width: H * 0.42, height: H * 0.42, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />}
       <View style={{ alignItems: 'center' }}>
         <Text style={oy({ color: '#ffffff', fontSize: kucuk ? 17 : yesil ? 24 : 19, textShadowColor: yesil ? 'rgba(20,90,10,0.7)' : '#6a3208', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
@@ -1918,7 +1918,7 @@ export function DugmeArka({ uc = 20 }) {
   return (
     <View pointerEvents="none" style={[TAM, { flexDirection: 'row' }]}>
       <Image {...P9(ARAYUZ_RESIM.dugmeSol)} style={{ width: uc, height: '100%' }} />
-      <Image {...P9(ARAYUZ_RESIM.dugmeOrta)} style={{ flex: 1, height: '100%' }} />
+      <Image {...P9(ARAYUZ_RESIM.dugmeOrta)} style={{ flex: 1, height: '100%', marginHorizontal: -1 }} />
       <Image {...P9(ARAYUZ_RESIM.dugmeSag)} style={{ width: uc, height: '100%' }} />
     </View>
   );

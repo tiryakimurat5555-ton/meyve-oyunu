@@ -230,7 +230,7 @@ function DiyarDugmesi({ d, yon, acik, onPress, EG, renk }) {
         onPress={onPress}
         style={({ pressed }) => [RESIMLI_ARAYUZ ? hst.diyarDugmeResim : [hst.diyarDugme, !acik && hst.diyarDugmeKilitli], RESIMLI_ARAYUZ && !acik && { opacity: 0.7 }, pressed && { transform: [{ scale: 0.97 }] }]}
       >
-        {RESIMLI_ARAYUZ && <DugmeArka uc={22} />}
+        {RESIMLI_ARAYUZ && <DugmeArka uc={25} />}
         {RESIMLI_ARAYUZ && !acik && <Simge ad="kilit" boy={26} stil={{ marginRight: 6 }} />}
         <Text style={[RESIMLI_ARAYUZ ? hst.diyarDugmeYaziResim : hst.diyarDugmeYazi, !RESIMLI_ARAYUZ && !acik && { color: '#7a8a98' }]}>{yazi}</Text>
       </Pressable>
