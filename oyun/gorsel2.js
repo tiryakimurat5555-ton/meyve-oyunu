@@ -4,6 +4,82 @@ import React from 'react';
 import { Image, Text, View } from 'react-native';
 
 const TAM2 = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
+// Nesne taşları resimli (16 Aralık 2026; ElevenLabs Seedream, 7 sayfa × 8, assets/nesne 256 px şeffaf). false → eski emoji/kod çizimleri.
+export const RESIMLI_NESNE = true;
+export const NESNE_RESIM = {
+  ampul0: require('../assets/nesne/ampul0.png'),
+  ampul1: require('../assets/nesne/ampul1.png'),
+  ayi: require('../assets/nesne/ayi.png'),
+  basinc: require('../assets/nesne/basinc.png'),
+  bilardo: require('../assets/nesne/bilardo.png'),
+  bomba: require('../assets/nesne/bomba.png'),
+  can: require('../assets/nesne/can.png'),
+  ejderha: require('../assets/nesne/ejderha.png'),
+  fidan0: require('../assets/nesne/fidan0.png'),
+  fidan1: require('../assets/nesne/fidan1.png'),
+  fidan2: require('../assets/nesne/fidan2.png'),
+  fidan3: require('../assets/nesne/fidan3.png'),
+  findik: require('../assets/nesne/findik.png'),
+  firildak: require('../assets/nesne/firildak.png'),
+  fisek: require('../assets/nesne/fisek.png'),
+  hayalet: require('../assets/nesne/hayalet.png'),
+  hy0: require('../assets/nesne/hy0.png'),
+  hy1: require('../assets/nesne/hy1.png'),
+  hy2: require('../assets/nesne/hy2.png'),
+  hy3: require('../assets/nesne/hy3.png'),
+  hy4: require('../assets/nesne/hy4.png'),
+  hy5: require('../assets/nesne/hy5.png'),
+  kapi: require('../assets/nesne/kapi.png'),
+  karadelik: require('../assets/nesne/karadelik.png'),
+  karinca: require('../assets/nesne/karinca.png'),
+  kart: require('../assets/nesne/kart.png'),
+  kavanoz: require('../assets/nesne/kavanoz.png'),
+  asmaKilit: require('../assets/nesne/asma_kilit.png'),
+  koza: require('../assets/nesne/koza.png'),
+  kt0: require('../assets/nesne/kt0.png'),
+  kt1: require('../assets/nesne/kt1.png'),
+  kt2: require('../assets/nesne/kt2.png'),
+  kt3: require('../assets/nesne/kt3.png'),
+  kt4: require('../assets/nesne/kt4.png'),
+  kt5: require('../assets/nesne/kt5.png'),
+  labut: require('../assets/nesne/labut.png'),
+  matruska: require('../assets/nesne/matruska.png'),
+  miknatis: require('../assets/nesne/miknatis.png'),
+  misir: require('../assets/nesne/misir.png'),
+  mum0: require('../assets/nesne/mum0.png'),
+  mum1: require('../assets/nesne/mum1.png'),
+  orumcek: require('../assets/nesne/orumcek.png'),
+  paratoner: require('../assets/nesne/paratoner.png'),
+  pompa: require('../assets/nesne/pompa.png'),
+  robot: require('../assets/nesne/robot.png'),
+  saksagan: require('../assets/nesne/saksagan.png'),
+  salyangoz: require('../assets/nesne/salyangoz.png'),
+  sapka: require('../assets/nesne/sapka.png'),
+  sincap: require('../assets/nesne/sincap.png'),
+  tavuk: require('../assets/nesne/tavuk.png'),
+  tirtil: require('../assets/nesne/tirtil.png'),
+  top: require('../assets/nesne/top.png'),
+  vagon: require('../assets/nesne/vagon.png'),
+  yapboz: require('../assets/nesne/yapboz.png'),
+  yilan: require('../assets/nesne/yilan.png'),
+  yumak: require('../assets/nesne/yumak.png'),
+};
+// Tek nesne resmi, hücrenin ortasında (boy hücre oranı)
+function Nesne({ H, ad, boy = 0.92, stil }) {
+  return (
+    <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={NESNE_RESIM[ad]} style={[{ width: H * boy, height: H * boy }, stil]} resizeMode="contain" fadeDuration={0} />
+    </View>
+  );
+}
+// Sağ altta sayı rozeti (resmin üstünde)
+function Rozet({ H, yazi, renk = '#5a2c0c', zemin = '#fff6dc' }) {
+  return (
+    <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.34, height: H * 0.34, paddingHorizontal: 3, borderRadius: H, backgroundColor: zemin, borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ fontWeight: '900', fontSize: H * 0.22, lineHeight: H * 0.28, color: renk }}>{yazi}</Text>
+    </View>
+  );
+}
 // mantik.js ile aynı sayılar
 export const YENI_TUR = { DEV: 35, CAN: 36, SALYANGOZ: 37, KAZAN: 38, VAGON: 39, BOYA: 41, AYNA_T: 42, SINCAP: 43, FINDIK: 44, HAYALET: 45, KAVANOZ: 46, KAPALI: 47, BASINC: 48, POMPA: 49, TIRTIL: 52, MIKNATIS: 53, KARINCA: 54, KOMUR: 55, PARATONER: 56, AYI: 57, ORUMCEK: 58, BORU: 59, FIDAN: 61, FIRILDAK: 62, EJDERHA: 63, KART: 64, HAYVAN: 65, FISEK: 66, LABUT: 67, TOP: 68, YILAN: 69, KARADELIK: 70, MATRUSKA: 71, AMPUL: 72, SAPKA: 73, PRIZMA: 74, BILARDO: 75, RKAPI: 76, CAMUR: 77, TAVUK: 78, KILIT: 79, SAKSAGAN: 80, MISIR: 81, DONDURMA: 82, ROBOT: 83, YUMAK: 84, SAATBOMBA: 85, YAPBOZ: 86, MUM: 87 };
 export const yeniParcaMi = (v) => (v >= 35 && v <= 49) || (v >= 52 && v <= 59) || (v >= 61 && v <= 87);
@@ -26,6 +102,10 @@ export function YeniParca({ p, H }) {
   const T = YENI_TUR;
   const e = p.ek || '';
   if (p.tur === T.DEV) return null; // dev meyve tahtanın üstünde tek parça çizilir (DevMeyve)
+  if (RESIMLI_NESNE) {
+    const r = resimliParca(p, H, e);
+    if (r) return r;
+  }
   if (p.tur === T.CAN) return <Emoji H={H} e="🔔" zemin="#fff3c4" kenar="#d4a017" />;
   if (p.tur === T.SALYANGOZ) return <Emoji H={H} e="🐌" zemin="#e6f6d8" kenar="#7ab04a" />;
   if (p.tur === T.SINCAP) return <Emoji H={H} e="🐿️" zemin="#f6e2cc" kenar="#a8692e" />;
@@ -276,6 +356,143 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H * 0.86, height: H * 0.86, borderRadius: H * 0.2, backgroundColor: '#e9eef6', borderWidth: 2.5, borderColor: '#7a8aa8', alignItems: 'center', justifyContent: 'center' }}>
         <View style={{ width: H * 0.92, height: H * 0.16, borderRadius: H * 0.05, backgroundColor: '#bfe8ff', borderWidth: 2, borderColor: '#4a6a90', transform: [{ rotate: a }] }} />
+      </View>
+    );
+  }
+  return null;
+}
+
+// Resimli nesne taşları; kodla kalanlar (kapalı bölge, yılan gövdesi, prizma, dondurma, çamur, kömür, boru, kazan, boya, ayna) null döner
+function resimliParca(p, H, e) {
+  const T = YENI_TUR;
+  const sayi = (k) => Number(e.slice(k)) || 0;
+  const ikili = () => [Number(e.slice(2, e.indexOf('_'))) || 0, Number(e.slice(e.indexOf('_') + 1)) || 0];
+  const tek = { [T.CAN]: 'can', [T.SALYANGOZ]: 'salyangoz', [T.SINCAP]: 'sincap', [T.FINDIK]: 'findik', [T.VAGON]: 'vagon', [T.KAVANOZ]: 'kavanoz', [T.SAPKA]: 'sapka', [T.YUMAK]: 'yumak', [T.TAVUK]: 'tavuk', [T.KILIT]: 'asmaKilit', [T.BASINC]: 'basinc', [T.POMPA]: 'pompa', [T.KARINCA]: 'karinca', [T.AYI]: 'ayi', [T.FISEK]: 'fisek', [T.LABUT]: 'labut', [T.TOP]: 'top', [T.ORUMCEK]: 'orumcek', [T.EJDERHA]: 'ejderha', [T.BILARDO]: 'bilardo' };
+  if (tek[p.tur]) return <Nesne H={H} ad={tek[p.tur]} />;
+  if (p.tur === T.HAYALET) return <Nesne H={H} ad="hayalet" stil={{ opacity: 0.85 }} />;
+  if (p.tur === T.YILAN) return Number(e.slice(e.indexOf('_') + 1)) === 0 ? <Nesne H={H} ad="yilan" /> : null;
+  if (p.tur === T.TIRTIL) return <Nesne H={H} ad={e === 'tr1' ? 'koza' : 'tirtil'} />;
+  if (p.tur === T.AMPUL) return <Nesne H={H} ad={e.slice(e.indexOf('_') + 1) === '1' ? 'ampul1' : 'ampul0'} />;
+  if (p.tur === T.MUM) return <Nesne H={H} ad={e === 'mm1' ? 'mum1' : 'mum0'} />;
+  if (p.tur === T.FIDAN) return <Nesne H={H} ad={'fidan' + Math.min(3, sayi(2))} />;
+  if (p.tur === T.KARADELIK) {
+    const n = sayi(2) || 1;
+    return (
+      <View style={{ width: H, height: H }}>
+        <Nesne H={H} ad="karadelik" boy={0.62 + n * 0.07} />
+        <Rozet H={H} yazi={n} renk="#6a3ab8" />
+      </View>
+    );
+  }
+  if (p.tur === T.MATRUSKA) {
+    const n = sayi(2) || 1;
+    return (
+      <View style={{ width: H, height: H }}>
+        <Nesne H={H} ad="matruska" boy={0.56 + n * 0.12} />
+        <Rozet H={H} yazi={n} renk="#c8282a" />
+      </View>
+    );
+  }
+  if (p.tur === T.ROBOT) {
+    const y = sayi(2);
+    return (
+      <View style={{ width: H, height: H }}>
+        <Nesne H={H} ad="robot" />
+        <Rozet H={H} yazi={['↑', '→', '↓', '←'][y]} renk="#2a6ad8" />
+      </View>
+    );
+  }
+  if (p.tur === T.SAATBOMBA) {
+    const n = sayi(2);
+    return (
+      <View style={{ width: H, height: H }}>
+        <Nesne H={H} ad="bomba" />
+        <Rozet H={H} yazi={n} renk={n <= 2 ? '#e0402a' : '#3a3a4a'} zemin={n <= 2 ? '#ffe0d8' : '#fff6dc'} />
+      </View>
+    );
+  }
+  if (p.tur === T.YAPBOZ)
+    return (
+      <View style={{ width: H, height: H }}>
+        <Nesne H={H} ad="yapboz" />
+        <Rozet H={H} yazi={sayi(2) + 1} renk="#2a8a4a" />
+      </View>
+    );
+  if (p.tur === T.SAKSAGAN) {
+    const n = sayi(3);
+    return (
+      <View style={{ width: H, height: H }}>
+        <Nesne H={H} ad="saksagan" />
+        {n ? <Rozet H={H} yazi={n} renk="#e0402a" /> : null}
+      </View>
+    );
+  }
+  if (p.tur === T.MISIR) {
+    const n = sayi(2);
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        {n ? <View style={{ position: 'absolute', width: H * 0.86, height: H * 0.86, borderRadius: H, backgroundColor: ['transparent', 'rgba(255,170,60,0.45)', 'rgba(255,90,40,0.55)'][n] }} /> : null}
+        <Nesne H={H} ad="misir" />
+      </View>
+    );
+  }
+  if (p.tur === T.PARATONER) {
+    const n = sayi(2);
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        {n ? <View style={{ position: 'absolute', width: H * 0.8, height: H * 0.8, borderRadius: H, backgroundColor: 'rgba(255,236,90,0.5)' }} /> : null}
+        <Nesne H={H} ad="paratoner" />
+        <Rozet H={H} yazi={`${n}/3`} renk="#3a4a6a" />
+      </View>
+    );
+  }
+  if (p.tur === T.RKAPI) {
+    const [tur, n] = ikili();
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ position: 'absolute', width: H * 0.9, height: H * 0.9, borderRadius: H * 0.2, backgroundColor: RENK[tur], opacity: 0.9 }} />
+        <Nesne H={H} ad="kapi" boy={0.78} />
+        <Rozet H={H} yazi={n} renk={RENK[tur]} />
+      </View>
+    );
+  }
+  if (p.tur === T.MIKNATIS) {
+    const [tur, n] = ikili();
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ position: 'absolute', width: H * 0.88, height: H * 0.88, borderRadius: H, borderWidth: 3, borderColor: RENK[tur], backgroundColor: 'rgba(255,255,255,0.35)' }} />
+        <Nesne H={H} ad="miknatis" boy={0.78} />
+        <Rozet H={H} yazi={`${n}/5`} renk={RENK[tur]} />
+      </View>
+    );
+  }
+  if (p.tur === T.KART) {
+    const [resim, acik] = ikili();
+    return acik ? (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ position: 'absolute', width: H * 0.74, height: H * 0.9, borderRadius: H * 0.12, backgroundColor: '#fffdf4', borderWidth: 2.5, borderColor: '#e0a02e' }} />
+        <Nesne H={H} ad={'kt' + resim} boy={0.62} />
+      </View>
+    ) : (
+      <Nesne H={H} ad="kart" />
+    );
+  }
+  if (p.tur === T.HAYVAN) {
+    const [tur, n] = ikili();
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ position: 'absolute', width: H * 0.9, height: H * 0.9, borderRadius: H, borderWidth: 3, borderColor: RENK[tur], backgroundColor: 'rgba(255,246,224,0.6)' }} />
+        <Nesne H={H} ad={'hy' + tur} boy={0.8} />
+        <Rozet H={H} yazi={`${n}/2`} renk={RENK[tur]} />
+      </View>
+    );
+  }
+  if (p.tur === T.FIRILDAK) {
+    const y = sayi(2);
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <Nesne H={H} ad="firildak" />
+        <Text style={{ position: 'absolute', fontSize: H * 0.3, fontWeight: '900', color: '#c8401a', textShadowColor: '#fff', textShadowRadius: 3, transform: [{ rotate: `${y * 90}deg` }, { translateY: -H * 0.32 }] }}>▲</Text>
       </View>
     );
   }
@@ -625,70 +842,71 @@ export function BatakZemin({ H, r, c }) {
 }
 
 // Hedef simgeleri
-const ik = (e) =>
+const ik = (e, ad) =>
   function Ikon({ boy = 26 }) {
+    if (ad && RESIMLI_NESNE) return <Image source={NESNE_RESIM[ad]} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />;
     return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>{e}</Text>;
   };
 export const DevIkon = ik('🍉');
 export const KurdeleIkon = ik('🎀');
 export const KristalIkon = ik('💎');
-export const CanIkon = ik('🔔');
+export const CanIkon = ik('🔔', 'can');
 export const ToprakIkon = ik('🌱');
-export const SalyangozIkon = ik('🐌');
+export const SalyangozIkon = ik('🐌', 'salyangoz');
 export const KazanIkon = ik('⚗️');
-export const VagonIkon = ik('🚃');
+export const VagonIkon = ik('🚃', 'vagon');
 export const LavIkon = ik('🌋');
-export const HayaletIkon = ik('👻');
+export const HayaletIkon = ik('👻', 'hayalet');
 export const BoyaIkon = ik('🎨');
-export const FindikIkon = ik('🌰');
+export const FindikIkon = ik('🌰', 'findik');
 export const TozIkon = ik('✨');
 export const SolIkon = ik('⬅️');
 export const SagIkon = ik('➡️');
-export const PompaIkon = ik('🚰');
+export const PompaIkon = ik('🚰', 'pompa');
 export const KelebekIkon = ik('🦋');
-export const KapiIkon = ik('🚪');
+export const KapiIkon = ik('🚪', 'kapi');
 export const MozaikIkon = ik('🟥');
-export const MiknatisIkon = ik('🧲');
+export const MiknatisIkon = ik('🧲', 'miknatis');
 export const KayaIkon = ik('🪨');
-export const KarincaIkon = ik('🐜');
+export const KarincaIkon = ik('🐜', 'karinca');
 export const KomurIkon = ik('⚫');
-export const KavanozIkon = ik('🍯');
+export const KavanozIkon = ik('🍯', 'kavanoz');
 export const AgIkon = ik('🕸️');
-export const OrumcekIkon = ik('🕷️');
+export const OrumcekIkon = ik('🕷️', 'orumcek');
 export const NotaIkon = ik('🎵');
 export const HazineIkon = ik('💰');
 export const KostebekIkon = ik('🐹');
 export const BoruIkon = ik('🚿');
-export const AgacIkon = ik('🌳');
-export const FirildakIkon = ik('🌀');
-export const GunesIkon = ik('☀️');
-export const AyIkon = ik('🌙');
-export const KartIkon = ik('🃏');
-export const HayvanIkon = ik('🐰');
+export const AgacIkon = ik('🌳', 'fidan3');
+export const FirildakIkon = ik('🌀', 'firildak');
+export const GunesIkon = ik('☀️', 'kt3');
+export const AyIkon = ik('🌙', 'kt2');
+export const KartIkon = ik('🃏', 'kart');
+export const HayvanIkon = ik('🐰', 'hy3');
 export const RecelIkon = ik('🍓');
-export const FisekIkon = ik('🎆');
+export const FisekIkon = ik('🎆', 'fisek');
 export const BalikIkon = ik('🐟');
-export const LabutIkon = ik('🎳');
-export const YilanIkon = ik('🐍');
-export const KaraDelikIkon = ik('🕳️');
-export const MatruskaIkon = ik('🪆');
-export const DevreIkon = ik('💡');
-export const SihirIkon = ik('🎩');
+export const LabutIkon = ik('🎳', 'labut');
+export const YilanIkon = ik('🐍', 'yilan');
+export const KaraDelikIkon = ik('🕳️', 'karadelik');
+export const MatruskaIkon = ik('🪆', 'matruska');
+export const DevreIkon = ik('💡', 'ampul1');
+export const SihirIkon = ik('🎩', 'sapka');
 export const CitIkon = ik('🚧');
 export const PrizmaIkon = ik('🔷');
-export const BilardoIkon = ik('🎱');
+export const BilardoIkon = ik('🎱', 'bilardo');
 export const KopukIkon = ik('🫧');
-export const RenkKapiIkon = ik('🚪');
+export const RenkKapiIkon = ik('🚪', 'kapi');
 export const BataklikIkon = ik('🐸');
-export const TavukIkon = ik('🐔');
-export const ZincirIkon = ik('⛓️');
-export const SaksaganIkon = ik('🐦‍⬛');
-export const MisirIkon = ik('🌽');
+export const TavukIkon = ik('🐔', 'tavuk');
+export const ZincirIkon = ik('⛓️', 'asmaKilit');
+export const SaksaganIkon = ik('🐦‍⬛', 'saksagan');
+export const MisirIkon = ik('🌽', 'misir');
 export const KelimeIkon = ik('🔤');
 export const DondurmaIkon = ik('🍦');
 export const OkIkon = ik('➡️');
-export const YumakIkon = ik('🧶');
-export const SaatBombaIkon = ik('💣');
-export const YapbozIkon = ik('🧩');
+export const YumakIkon = ik('🧶', 'yumak');
+export const SaatBombaIkon = ik('💣', 'bomba');
+export const YapbozIkon = ik('🧩', 'yapboz');
 export const GoktasiIkon = ik('☄️');
-export const MumIkon = ik('🕯️');
+export const MumIkon = ik('🕯️', 'mum1');
