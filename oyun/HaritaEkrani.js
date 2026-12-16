@@ -207,8 +207,19 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
           <Text style={hst.yakinda}>Yeni seviyeler yakında</Text>
         </View>
       )}
-      {bantlar.map((bt) => (
-        <Bant key={bt.b.ilk} bt={bt} genislik={genislik} EG={EG} tas={tas} ilerleme={ilerleme} siradaki={siradaki} sec={sec} />
+      {bantlar.map((bt, i) => (
+        <Bant
+          key={bt.b.ilk}
+          bt={bt}
+          genislik={genislik}
+          EG={EG}
+          tas={tas}
+          ilerleme={ilerleme}
+          siradaki={siradaki}
+          sec={sec}
+          ustRenk={RESIMLI_ARAYUZ && i > 0 ? HARITA_ZEMIN[haritaTemasi(bantlar[i - 1].bi)][1] : null}
+          altRenk={RESIMLI_ARAYUZ && i < bantlar.length - 1 ? HARITA_ZEMIN[haritaTemasi(bantlar[i + 1].bi)][1] : null}
+        />
       ))}
       {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={altRenk} tema={altTema} />}
       <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk, overflow: 'hidden' }}>{RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={altBosluk} tema={altTema} ustten />}</View>
@@ -312,7 +323,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   );
 }
 
-function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
+function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk }) {
   const [g1, g2] = gokRenk(bt.bi);
   const gece = geceMi(bt.bi);
   // Patika: ardışık taşlar arasında noktalar
@@ -345,6 +356,9 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
           <View key={i} style={{ position: 'absolute', left: 0, right: 0, top: (bt.yukseklik * i) / 24, height: bt.yukseklik / 24 + 1, backgroundColor: renkKaristir(g1, g2, i / 23) }} />
         ))
       )}
+      {/* Bantlar arası yumuşak geçiş: komşu bandın rengi kenara doğru koyulaşır (resimlerin birleştiği yerde keskin çizgi görünmesin) */}
+      {ustRenk ? <Gecis renk={ustRenk} ust EG={EG} /> : null}
+      {altRenk ? <Gecis renk={altRenk} EG={EG} /> : null}
       <View style={{ width: genislik, height: bt.yukseklik }} {...gizle}>
         {/* Tabela yolun başında (bandın altında). VoiceOver ekranı yukarıdan okur: bölüm başlığı bandın tepesinde görünmez bir öğe */}
         <View style={{ position: 'absolute', bottom: 14, left: 0, right: 0, alignItems: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -358,6 +372,17 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec }) {
           <Tas key={p.no} p={p} tas={tas} acik={p.no <= ilerleme.acik} yildiz={(ilerleme.yildiz || {})[p.no] || 0} siradaki={p.no === siradaki} sec={sec} gece={gece} />
         ))}
       </View>
+    </View>
+  );
+}
+
+function Gecis({ renk, ust, EG }) {
+  const N = 12, Y = 44;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, width: EG, height: Y, [ust ? 'top' : 'bottom']: 0 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      {Array.from({ length: N }, (_, k) => (
+        <View key={k} style={{ position: 'absolute', left: 0, width: EG, height: Y / N + 0.5, [ust ? 'top' : 'bottom']: (k * Y) / N, backgroundColor: renk, opacity: 0.5 * (1 - k / N) ** 1.6 }} />
+      ))}
     </View>
   );
 }
