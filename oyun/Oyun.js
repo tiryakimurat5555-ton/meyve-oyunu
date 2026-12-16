@@ -80,6 +80,7 @@ import {
   DugmeArka,
   SekerDugme,
   Hap3,
+  OZEL_RESIM,
 } from './gorsel';
 
 // Zincir yazıları İngilizce (Murat: global oyun). VoiceOver'a okunmaz; duyurular Türkçe kalır.
@@ -349,6 +350,10 @@ function siparisAdi(s, n) {
   return `${n} ${MEYVELER[s.tur].isim.toLocaleLowerCase('tr')}`;
 }
 function SiparisSimge({ s, boy }) {
+  if (s.ozel && RESIMLI_ARAYUZ) {
+    const r = { cizgili: OZEL_RESIM.cizgili, bomba: OZEL_RESIM.halka, gokkusagi: OZEL_RESIM.gokkusagi }[s.ozel];
+    return <Image source={r} style={{ width: boy, height: s.ozel === 'cizgili' ? boy * 0.5 : boy }} resizeMode="contain" fadeDuration={0} />;
+  }
   if (s.ozel) return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>{OZEL_SIPARIS[s.ozel].simge}</Text>;
   return <Image source={MEYVELER[s.tur].resim} style={{ width: boy, height: boy }} resizeMode="contain" />;
 }
@@ -2334,9 +2339,21 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Text style={[yst.seviyeBaslik, geceMi(sahneSirasi(seviye, bolumNo)) && yst.geceYazi]} accessibilityRole="header" accessibilityLabel={`Seviye ${seviye.no}${seviye.yercekimi ? `, yerçekimi ${M.YON_AD[yon]}` : ''}${seviye.gunduzGece ? (M.gunduzMu() ? ', gündüz' : ', gece') : ''}${seviye.yasaklar ? `, yasak renk ${kucukAd(M.yasakRenk())}` : ''}`}>
           Seviye {seviye.no}
-          {seviye.yasaklar ? ` 🚫${MEYVELER[M.yasakRenk()] ? MEYVELER[M.yasakRenk()].isim : ''}` : ''}
-          {seviye.yercekimi ? ` ${{ asagi: '⬇️', yukari: '⬆️', sol: '⬅️', sag: '➡️' }[yon]}` : ''}
+          {!RESIMLI_ARAYUZ && seviye.yasaklar ? ` 🚫${MEYVELER[M.yasakRenk()] ? MEYVELER[M.yasakRenk()].isim : ''}` : ''}
+          {!RESIMLI_ARAYUZ && seviye.yercekimi ? ` ${{ asagi: '⬇️', yukari: '⬆️', sol: '⬅️', sag: '➡️' }[yon]}` : ''}
         </Text>
+        {RESIMLI_ARAYUZ && seviye.yasaklar && MEYVELER[M.yasakRenk()] ? (
+          <View style={{ marginLeft: 6, width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Image source={MEYVELER[M.yasakRenk()].resim} style={{ width: 26, height: 26, opacity: 0.85 }} resizeMode="contain" fadeDuration={0} />
+            <View style={{ position: 'absolute', width: 30, height: 30, borderRadius: 15, borderWidth: 3, borderColor: '#e0302a' }} />
+            <View style={{ position: 'absolute', width: 30, height: 3, backgroundColor: '#e0302a', transform: [{ rotate: '-45deg' }] }} />
+          </View>
+        ) : null}
+        {RESIMLI_ARAYUZ && seviye.yercekimi ? (
+          <View style={{ marginLeft: 6 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            <Image source={ARAYUZ_RESIM.geri} style={{ width: 30, height: 30, transform: [{ rotate: { sol: '0deg', yukari: '90deg', sag: '180deg', asagi: '270deg' }[yon] }] }} resizeMode="contain" fadeDuration={0} />
+          </View>
+        ) : null}
         {seviye.gunduzGece ? (
           <View style={{ marginLeft: 6 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
             {M.gunduzMu() ? <GunesIkon boy={30} /> : <AyIkon boy={30} />}
@@ -2781,7 +2798,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
             const s = seviye.siparisler[yapilan];
             return (
               <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-                {s ? <SiparisSimge s={s} boy={IK} /> : <Text style={{ fontSize: 20 }}>🧺</Text>}
+                {s ? <SiparisSimge s={s} boy={IK} /> : RESIMLI_ARAYUZ ? <Image source={ARAYUZ_RESIM.sepet} style={{ width: IK, height: IK }} resizeMode="contain" fadeDuration={0} /> : <Text style={{ fontSize: 20 }}>🧺</Text>}
                 <Text style={[yst.hedefSayi, sayiStil, !s && { color: '#2f9e2a' }]}>{s ? Math.max(0, s.n - (toplanan.siparisAdim || 0)) : '✓'}</Text>
                 <Text style={{ fontSize: 10, fontWeight: '800', color: '#6b7a88' }}>{Math.min(yapilan + 1, h.siparis)}/{h.siparis}</Text>
               </View>

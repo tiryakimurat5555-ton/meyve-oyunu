@@ -1283,6 +1283,7 @@ function SarmasikIkonKod({ boy = 26 }) {
   );
 }
 export function KarIkon({ boy = 26 }) {
+  if (RESIMLI_TAS) return <Image source={TAS_RESIM.kar} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />;
   return (
     <View style={{ width: boy, height: boy, borderRadius: boy * 0.22, backgroundColor: '#f7fcff', borderWidth: 2, borderColor: '#9fd0f5', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
       <Text style={{ fontSize: boy * 0.62, color: '#5aaee8', lineHeight: boy * 0.8 }}>❄</Text>
@@ -2096,7 +2097,7 @@ export function Balon({ H, renk }) {
 }
 
 // ---------- Özel parçalar resimli (16 Aralık 2026, sayfa p1): çizgili şerit, bomba halkası + kıvılcım, gökkuşağı küresi ----------
-const OZEL_RESIM = {
+export const OZEL_RESIM = {
   cizgili: require('../assets/zemin/cizgili.png'),
   halka: require('../assets/zemin/halka.png'),
   kivilcim: require('../assets/zemin/kivilcim.png'),
