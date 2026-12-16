@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { st, oy } from './gorsel';
+import { st, oy, SekerDugme, RESIMLI_ARAYUZ, TahtaDaire, Simge, PanoArka } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GUNLUK_ODUL, odulMetni } from './Paneller';
 import { GucSimge, Raf, Sandik, Sepet } from './arayuz';
@@ -93,8 +93,14 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
     <View style={[st.kok, { justifyContent: 'flex-start' }]}>
       <Sahne bolum={bolumNo(siradaki)} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
       <View style={{ width: '100%', paddingTop: ek.top + 8, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [gst.geri, pressed && { opacity: 0.6 }]}>
-          <Text style={gst.geriYazi}>‹ Geri</Text>
+        <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [RESIMLI_ARAYUZ ? gst.geriResim : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>
+          {RESIMLI_ARAYUZ ? (
+            <TahtaDaire boy={48}>
+              <Simge ad="geri" boy={28} />
+            </TahtaDaire>
+          ) : (
+            <Text style={gst.geriYazi}>‹ Geri</Text>
+          )}
         </Pressable>
       </View>
       <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: ek.bottom + 30 }} style={{ width: '100%' }}>
@@ -102,7 +108,8 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           Günlük Ödül
         </Text>
         {/* Güçlendirici sayacı: uçan ödüller buraya gider */}
-        <View style={gst.sayac} accessible accessibilityLabel={`Güçlendiricilerin: ${guc.cekic || 0} çekiç, ${guc.karistir || 0} karıştır, ${guc.hamle3 || 0} artı 3 hamle`}>
+        <View style={[gst.sayac, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={`Güçlendiricilerin: ${guc.cekic || 0} çekiç, ${guc.karistir || 0} karıştır, ${guc.hamle3 || 0} artı 3 hamle`}>
+          {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
           {['cekic', 'karistir', 'hamle3'].map((k) => (
             <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 7 }}>
               <GucSimge ad={k} boy={24} />
@@ -111,7 +118,8 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           ))}
         </View>
 
-        <View style={[gst.dolap, { width: genislik }]}>
+        <View style={[gst.dolap, RESIMLI_ARAYUZ && gst.resimliKutu, { width: genislik }]}>
+          {RESIMLI_ARAYUZ && <PanoArka kose={36} />}
           {[[0, 1, 2], [3, 4, 5]].map((sira, s) => (
             <View key={s} style={{ alignItems: 'center', marginBottom: 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
@@ -129,19 +137,13 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
         </View>
 
         {acildi ? (
-          <View style={gst.not} accessible accessibilityLabel={(durum.alinabilir ? '' : 'Bugünün ödülü alındı. ') + yarinMetni}>
+          <View style={[gst.not, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={(durum.alinabilir ? '' : 'Bugünün ödülü alındı. ') + yarinMetni}>
+            {RESIMLI_ARAYUZ && <PanoArka kose={18} />}
             {!durum.alinabilir && <Text style={gst.notYazi}>Bugünün ödülü alındı.</Text>}
             <Text style={gst.notYazi}>{yarinMetni}</Text>
           </View>
         ) : (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Aç, ${durum.gun}. günün sepeti`}
-            onPress={ac}
-            style={({ pressed }) => [st.dugme, st.dugmeBuyuk, gst.ac, pressed && { transform: [{ scale: 0.95 }] }]}
-          >
-            <Text style={[st.dugmeYazi, { fontSize: 24 }]}>Aç</Text>
-          </Pressable>
+          <SekerDugme etiket={`Aç, ${durum.gun}. günün sepeti`} yazi="Aç" onPress={ac} stil={[{ marginTop: 22 }, !RESIMLI_ARAYUZ && gst.ac]} />
         )}
       </ScrollView>
 
@@ -183,6 +185,8 @@ const gst = {
   odul: { flexDirection: 'row', alignItems: 'center', marginTop: 2, minHeight: 22 },
   carpi: oy({ fontSize: 13, fontWeight: '900', color: '#5a2c0c' }),
   tik: oy({ marginLeft: 3, fontSize: 15, fontWeight: '900', color: '#2fae4f' }),
+  geriResim: { alignSelf: 'flex-start' },
+  resimliKutu: { backgroundColor: 'transparent', borderWidth: 0 },
   ac: { backgroundColor: '#2fae4f', borderBottomColor: '#1f8a3a', paddingHorizontal: 70 },
   not: { marginTop: 18, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 18, paddingVertical: 10, paddingHorizontal: 18, maxWidth: 360 },
   notYazi: oy({ fontSize: 17, fontWeight: '800', color: '#5a2c0c', textAlign: 'center' }),

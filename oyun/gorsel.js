@@ -1,6 +1,6 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
 // Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
 // assets/font/PrismBahce.ttf: Lilita One'dan türetildi, Türkçe ş ğ İ eklendi (App.js useFonts ile yüklenir).
@@ -1299,14 +1299,16 @@ export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
 }
 
 export function GirisKart({ children }) {
+  const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.spring(t, { toValue: 1, speed: 12, bounciness: 12, useNativeDriver: true }).start();
   }, []);
   return (
     <Animated.View
-      style={[st.kart, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
+      style={[st.kart, resimli && st.kartResim, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
+      {resimli && <PanoArka tur="krem" kose={40} />}
       {children}
     </Animated.View>
   );
@@ -1701,6 +1703,7 @@ export const st = StyleSheet.create({
     textShadowOffset: { width: 3, height: 3 },
   },
   perde: { ...TAM, backgroundColor: 'rgba(20,40,60,0.55)', alignItems: 'center', justifyContent: 'center' },
+  kartResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 34, paddingHorizontal: 38 },
   kart: {
     backgroundColor: '#ffffff',
     borderRadius: 26,
@@ -1836,6 +1839,15 @@ export const ARAYUZ_RESIM = {
   geri: require('../assets/arayuz/geri.png'),
   onay: require('../assets/arayuz/onay.png'),
   yesilHap: require('../assets/arayuz/yesil_hap.png'),
+  // 16 Aralık 2026 (gunluk_2 sayfası): günlük ödül ve ayarlar
+  sepetKapali: require('../assets/arayuz/sepet_kapali.png'),
+  sepetAcik: require('../assets/arayuz/sepet_acik.png'),
+  sandikKapali: require('../assets/arayuz/sandik_kapali.png'),
+  sandikAcik: require('../assets/arayuz/sandik_acik.png'),
+  parilti: require('../assets/arayuz/parilti.png'),
+  ses: require('../assets/arayuz/ses.png'),
+  zil: require('../assets/arayuz/zil.png'),
+  raf: [require('../assets/arayuz/raf_sol.png'), require('../assets/arayuz/raf_orta.png'), require('../assets/arayuz/raf_sag.png')],
   cayir: require('../assets/sahne/harita_cayir.jpg'),
 };
 // Tek simge resmi (kare)
@@ -1846,6 +1858,32 @@ export function Simge({ ad, boy = 24, stil }) {
 export function YesilArka() {
   // Tek parça resim (parçalı uzatma telefonda dikiş gösteriyordu); düğme oranı resme yakın tutulur
   return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={[TAM, { width: '100%', height: '100%' }]} />;
+}
+// Kartlardaki düğme: 'yesil' asıl iş (Başla, Sonraki, Oyna), 'tahta' ikincil (Kapat, Vazgeç, Tekrar, geri). Yazı kodda.
+export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', kucuk, stil }) {
+  const yesil = tur === 'yesil';
+  const H = kucuk ? 54 : yesil ? 76 : 60;
+  if (!RESIMLI_ARAYUZ)
+    return (
+      <Pressable accessibilityRole="button" accessibilityLabel={etiket} onPress={onPress} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, stil, pressed && { transform: [{ scale: 0.96 }] }]}>
+        <Text style={[st.dugmeYazi, { fontSize: 20 }]}>{yazi}</Text>
+      </Pressable>
+    );
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={etiket}
+      onPress={onPress}
+      style={({ pressed }) => [{ minWidth: kucuk ? 120 : yesil ? 200 : 170, height: H, marginTop: 16, paddingHorizontal: H * 0.55, paddingBottom: yesil ? H * 0.08 : 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, stil, pressed && { transform: [{ scale: 0.95 }] }]}
+    >
+      {yesil ? <YesilArka /> : <DugmeArka uc={H * 0.5} />}
+      {simge && <Image source={ARAYUZ_RESIM[simge]} style={{ width: H * 0.42, height: H * 0.42, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />}
+      <View style={{ alignItems: 'center' }}>
+        <Text style={oy({ color: '#ffffff', fontSize: kucuk ? 17 : yesil ? 24 : 19, textShadowColor: yesil ? 'rgba(20,90,10,0.7)' : '#6a3208', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+        {alt ? <Text style={oy({ color: '#f2ffe0', fontSize: 13, marginTop: -2 })}>{alt}</Text> : null}
+      </View>
+    </Pressable>
+  );
 }
 // Tahta daire düğme (ana ekran ve harita): içine simge
 export function TahtaDaire({ boy = 52, children }) {

@@ -77,6 +77,7 @@ import {
   PuanCubugu,
   PanoArka,
   DugmeArka,
+  SekerDugme,
 } from './gorsel';
 
 // Zincir yazıları İngilizce (Murat: global oyun). VoiceOver'a okunmaz; duyurular Türkçe kalır.
@@ -2494,20 +2495,25 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               Seviye {seviye.no}
             </Text>
             <HedefGorseli seviye={seviye} />
-            <Text style={yst.kartHedef}>{hedefMetni(seviye)}</Text>
-            <Text style={st.kartAlt}>{seviye.hamle} hamle</Text>
+            {RESIMLI_ARAYUZ && !seviye.hedef.puan ? (
+              // Görenler hedefi simgelerden okur; ekran okuyucu cümleyi yine duyar
+              <View accessible accessibilityLabel={`${hedefMetni(seviye)}, ${seviye.hamle} hamle`} style={{ width: 1, height: 1 }} />
+            ) : (
+              <>
+                <Text style={yst.kartHedef}>{hedefMetni(seviye)}</Text>
+                <Text style={st.kartAlt}>{seviye.hamle} hamle</Text>
+              </>
+            )}
             {tanitim && (
               <View style={yst.tanitim} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
                 <Text style={yst.tanitimBaslik}>{tanitim.baslik}</Text>
                 <Text style={yst.tanitimMetin}>{tanitim.metin}</Text>
               </View>
             )}
-            <Pressable accessibilityRole="button" accessibilityLabel="Başla" onPress={() => {
+            <SekerDugme etiket="Başla" yazi="Başla" onPress={() => {
                 cal('dugme');
                 basla();
-              }} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, pressed && { transform: [{ scale: 0.96 }] }]}>
-              <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Başla</Text>
-            </Pressable>
+              }} />
           </GirisKart>
         </View>
       )}
@@ -2517,14 +2523,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
           <GirisKart>
             <Text style={st.kartBaslik} accessibilityRole="header">Duraklatıldı</Text>
             <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel="Devam et" onPress={() => { cal('dugme'); setDurakli(false); }} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, pressed && { transform: [{ scale: 0.96 }] }]}>
-              <Image source={ARAYUZ_RESIM.oynat} style={{ width: 26, height: 26, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />
-              <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Devam et</Text>
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel={geriAd} onPress={() => { cal('dugme_geri'); setDurakli(false); geri(); }} style={({ pressed }) => [yst.ikinciDugme, { marginTop: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, pressed && { opacity: 0.7 }]}>
-              <Image source={ARAYUZ_RESIM.ev} style={{ width: 22, height: 22, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />
-              <Text style={yst.ikinciYazi}>{geriAd}</Text>
-            </Pressable>
+            <SekerDugme etiket="Devam et" yazi="Devam et" simge="oynat" onPress={() => { cal('dugme'); setDurakli(false); }} />
+            <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge="ev" onPress={() => { cal('dugme_geri'); setDurakli(false); geri(); }} />
           </GirisKart>
         </View>
       )}
@@ -2537,16 +2537,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             </Text>
             <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
             <Text style={[yst.kartHedef, { marginTop: 16 }]}>Biraz kaldı! {EK_HAMLE} hamle daha?</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={`Artı ${EK_HAMLE} hamle, ücretsiz`} onPress={ekHamleAl} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, { backgroundColor: '#2fae4f', borderBottomColor: '#1f8a3a' }, pressed && { transform: [{ scale: 0.96 }] }]}>
-              <Text style={[st.dugmeYazi, { fontSize: 22 }]}>+{EK_HAMLE} Hamle</Text>
-              <Text style={[st.dugmeYazi, { fontSize: 13, textAlign: 'center', opacity: 0.9 }]}>Ücretsiz</Text>
-            </Pressable>
-            <Pressable accessibilityRole="button" accessibilityLabel="Vazgeç" onPress={() => {
+            <SekerDugme etiket={`Artı ${EK_HAMLE} hamle, ücretsiz`} yazi={`+${EK_HAMLE} Hamle`} alt="Ücretsiz" simge="hamle3" onPress={ekHamleAl} />
+            <SekerDugme tur="tahta" etiket="Vazgeç" yazi="Vazgeç" onPress={() => {
                 cal('dugme_geri');
                 teklifiReddet();
-              }} style={({ pressed }) => [yst.ikinciDugme, { marginTop: 14 }, pressed && { opacity: 0.7 }]}>
-              <Text style={yst.ikinciYazi}>Vazgeç</Text>
-            </Pressable>
+              }} />
           </GirisKart>
         </View>
       )}
@@ -2567,22 +2562,38 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {sonuc.bolumOdulu && (
               <View style={yst.tanitim}>
                 <Text style={yst.tanitimBaslik}>Bölüm tamamlandı!</Text>
-                <Text style={yst.tanitimMetin}>Ödül: 🔨 1   🔄 1   +3 hamle 1   ❤️ 1</Text>
+                {RESIMLI_ARAYUZ ? (
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }} accessible accessibilityLabel="Ödül: 1 çekiç, 1 karıştır, 1 artı 3 hamle, 1 can">
+                    {['cekic', 'karistir', 'hamle3', 'kalp'].map((k) => (
+                      <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 6 }}>
+                        <Image source={ARAYUZ_RESIM[k]} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
+                        <Text style={yst.hedefSayi}>1</Text>
+                      </View>
+                    ))}
+                  </View>
+                ) : (
+                  <Text style={yst.tanitimMetin}>Ödül: 🔨 1   🔄 1   +3 hamle 1   ❤️ 1</Text>
+                )}
               </View>
             )}
             {sonuc.basarili && sonrakiVar ? (
-              <Pressable accessibilityRole="button" accessibilityLabel="Sonraki seviye" onPress={sonraki} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, pressed && { transform: [{ scale: 0.96 }] }]}>
-                <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Sonraki seviye</Text>
-              </Pressable>
+              <SekerDugme etiket="Sonraki seviye" yazi="Sonraki seviye" simge="oynat" onPress={sonraki} />
             ) : null}
-            <View style={{ flexDirection: 'row', marginTop: 12 }}>
-              <Pressable accessibilityRole="button" accessibilityLabel={sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'} onPress={tekrar} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
-                <Text style={yst.ikinciYazi}>{sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'}</Text>
-              </Pressable>
-              <Pressable accessibilityRole="button" accessibilityLabel={geriAd} onPress={geri} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
-                <Text style={yst.ikinciYazi}>{geriAd}</Text>
-              </Pressable>
-            </View>
+            {RESIMLI_ARAYUZ ? (
+              <View style={{ flexDirection: 'row' }}>
+                <SekerDugme tur="tahta" kucuk etiket={sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'} yazi={sonuc.basarili ? 'Tekrar' : 'Tekrar dene'} onPress={tekrar} stil={{ marginHorizontal: 5 }} />
+                <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge="ev" onPress={geri} stil={{ marginHorizontal: 5 }} />
+              </View>
+            ) : (
+              <View style={{ flexDirection: 'row', marginTop: 12 }}>
+                <Pressable accessibilityRole="button" accessibilityLabel={sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'} onPress={tekrar} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
+                  <Text style={yst.ikinciYazi}>{sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'}</Text>
+                </Pressable>
+                <Pressable accessibilityRole="button" accessibilityLabel={geriAd} onPress={geri} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
+                  <Text style={yst.ikinciYazi}>{geriAd}</Text>
+                </Pressable>
+              </View>
+            )}
           </GirisKart>
         </View>
       )}

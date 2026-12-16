@@ -1,7 +1,7 @@
 // Ayarlar paneli (ekranın üstünde kart) ve günlük ödül tablosu. Günlük ödül sayfası GunlukEkrani.js'te.
 import React, { useEffect, useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
-import { GirisKart, st, oy } from './gorsel';
+import { Image, Pressable, Text, View } from 'react-native';
+import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM } from './gorsel';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
 
@@ -67,22 +67,19 @@ export function CanYokPaneli({ can, oyna, kapat }) {
           {var_ ? `${d.n} canın var, oynayabilirsin.` : `Sonraki can: ${sureYazi(d.sonraki)}\nCanlar her 30 dakikada bir dolar.`}
         </Text>
         {var_ && (
-          <Pressable accessibilityRole="button" accessibilityLabel="Oyna" onPress={oyna} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, pressed && { transform: [{ scale: 0.96 }] }]}>
-            <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Oyna</Text>
-          </Pressable>
+          <SekerDugme etiket="Oyna" yazi="Oyna" onPress={oyna} />
         )}
-        <Pressable accessibilityRole="button" accessibilityLabel="Kapat" onPress={kapat} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }, pressed && { transform: [{ scale: 0.96 }] }]}>
-          <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Kapat</Text>
-        </Pressable>
+        <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
       </GirisKart>
     </View>
   );
 }
 
-function Anahtar({ ad, acik, degistir }) {
+function Anahtar({ ad, acik, degistir, simge }) {
   return (
     <Pressable accessibilityRole="switch" accessibilityLabel={ad} accessibilityState={{ checked: acik }} onPress={() => degistir(!acik)} style={pst.satir}>
-      <Text style={pst.satirYazi}>{ad}</Text>
+      {simge && RESIMLI_ARAYUZ ? <Image source={ARAYUZ_RESIM[simge]} style={{ width: 34, height: 34, marginRight: 10 }} resizeMode="contain" fadeDuration={0} /> : null}
+      <Text style={[pst.satirYazi, { flex: 1 }]}>{ad}</Text>
       <View style={[pst.anahtar, acik && pst.anahtarAcik]}>
         <View style={[pst.top, acik && { alignSelf: 'flex-end' }]} />
       </View>
@@ -98,12 +95,10 @@ export function AyarlarPaneli({ ayar, degistir, kapat }) {
           Ayarlar
         </Text>
         <View style={{ marginTop: 14, minWidth: 250 }}>
-          <Anahtar ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
-          <Anahtar ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
+          <Anahtar simge="ses" ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
+          <Anahtar simge="zil" ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Kapat" onPress={kapat} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, pressed && { transform: [{ scale: 0.96 }] }]}>
-          <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Kapat</Text>
-        </Pressable>
+        <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
       </GirisKart>
     </View>
   );

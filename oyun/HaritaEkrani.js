@@ -9,7 +9,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari } from './seviyeKaynagi';
-import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, DugmeArka, TahtaDaire, Simge } from './gorsel';
+import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, DugmeArka, TahtaDaire, Simge , SekerDugme } from './gorsel';
 import { geceMi, gokRenk } from './sahne';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -297,9 +297,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
             );
           })}
         </ScrollView>
-        <Pressable accessibilityRole="button" accessibilityLabel="Kapat" onPress={kapat} style={({ pressed }) => [st.dugme, st.dugmeBuyuk, pressed && { transform: [{ scale: 0.96 }] }]}>
-          <Text style={[st.dugmeYazi, { fontSize: 20 }]}>Kapat</Text>
-        </Pressable>
+        <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
       </GirisKart>
     </View>
   );

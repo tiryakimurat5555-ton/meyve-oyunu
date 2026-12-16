@@ -31,8 +31,17 @@ export function GucSimge({ ad, boy = 24 }) {
 
 // ---------- Hasır sepet (günlük ödül) ----------
 // acik: bezi kalkmış, içi boş görünür
+function ResimliOdul({ b, en, boyY, resim, parlak }) {
+  return (
+    <View style={{ width: en, height: boyY, alignItems: 'center', justifyContent: 'flex-end' }}>
+      {parlak && <Image source={ARAYUZ_RESIM.parilti} style={{ position: 'absolute', width: b * 1.35, height: b * 1.35, top: boyY / 2 - b * 0.68, left: en / 2 - b * 0.675 }} resizeMode="contain" fadeDuration={0} />}
+      <Image source={resim} style={{ position: 'relative', width: b, height: b }} resizeMode="contain" fadeDuration={0} />
+    </View>
+  );
+}
 export function Sepet({ boy = 80, acik = false, parlak = false }) {
   const b = boy;
+  if (RESIMLI_ARAYUZ) return <ResimliOdul b={b * 1.08} en={b} boyY={b} resim={acik ? ARAYUZ_RESIM.sepetAcik : ARAYUZ_RESIM.sepetKapali} parlak={parlak} />;
   return (
     <View style={{ width: b, height: b, alignItems: 'center', justifyContent: 'flex-end' }}>
       {parlak && <View style={{ position: 'absolute', width: b * 1.15, height: b * 1.15, borderRadius: b, top: -b * 0.08, backgroundColor: 'rgba(255,214,60,0.45)' }} />}
@@ -64,6 +73,7 @@ export function Sepet({ boy = 80, acik = false, parlak = false }) {
 // ---------- Hazine sandığı (7. gün) ----------
 export function Sandik({ boy = 110, acik = false, parlak = false }) {
   const b = boy;
+  if (RESIMLI_ARAYUZ) return <ResimliOdul b={b * 0.95} en={b} boyY={b * 0.86} resim={acik ? ARAYUZ_RESIM.sandikAcik : ARAYUZ_RESIM.sandikKapali} parlak={parlak} />;
   return (
     <View style={{ width: b, height: b * 0.86, alignItems: 'center', justifyContent: 'flex-end' }}>
       {parlak && <View style={{ position: 'absolute', width: b * 1.2, height: b * 1.05, borderRadius: b, top: -b * 0.1, backgroundColor: 'rgba(255,214,60,0.5)' }} />}
@@ -96,6 +106,16 @@ export function Sandik({ boy = 110, acik = false, parlak = false }) {
 
 // ---------- Ahşap raf ----------
 export function Raf({ genislik }) {
+  if (RESIMLI_ARAYUZ) {
+    const H = 30, uc = (H * 27) / 60;
+    return (
+      <View style={{ width: genislik, height: 22, flexDirection: 'row', overflow: 'visible' }}>
+        <Image source={ARAYUZ_RESIM.raf[0]} style={{ width: uc, height: H, marginTop: -4 }} resizeMode="stretch" fadeDuration={0} />
+        <Image source={ARAYUZ_RESIM.raf[1]} style={{ flex: 1, height: H, marginTop: -4 }} resizeMode="stretch" fadeDuration={0} />
+        <Image source={ARAYUZ_RESIM.raf[2]} style={{ width: uc, height: H, marginTop: -4 }} resizeMode="stretch" fadeDuration={0} />
+      </View>
+    );
+  }
   return (
     <View style={{ width: genislik, height: 22, alignItems: 'center' }}>
       <View style={{ width: genislik, height: 14, borderRadius: 4, backgroundColor: '#b8783c', borderWidth: 2, borderColor: '#7a4a1c' }}>
