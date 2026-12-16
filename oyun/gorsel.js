@@ -532,6 +532,13 @@ function AnahtarKod({ H }) {
 // Meyvenin çevresinde gökkuşağı renkli halka ve köşede sevimli bukalemun gözü (renk değiştireceğini gösterir)
 export function BukalemunHale({ H }) {
   const b = H * 0.94;
+  if (RESIMLI_NESNE)
+    return (
+      <View pointerEvents="none" style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b }}>
+        <Image source={NESNE_RESIM.bukHalka} style={{ position: 'absolute', left: -b * 0.04, top: -b * 0.04, width: b * 1.08, height: b * 1.08, opacity: 0.78 }} resizeMode="contain" fadeDuration={0} />
+        <Image source={NESNE_RESIM.bukalemunBas} style={{ position: 'absolute', right: -b * 0.1, top: -b * 0.1, width: b * 0.42, height: b * 0.42 }} resizeMode="contain" fadeDuration={0} />
+      </View>
+    );
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b }}>
       <View style={{ position: 'absolute', left: 0, top: 0, width: b, height: b, borderRadius: b, borderWidth: 3.5, borderTopColor: '#ff3b4e', borderRightColor: '#ffd21f', borderBottomColor: '#7ed321', borderLeftColor: '#4263eb', opacity: 0.9 }} />

@@ -42,6 +42,28 @@ export const NESNE_RESIM = {
   karincaYuvasi: require('../assets/nesne/karinca_yuvasi.png'),
   olta: require('../assets/nesne/olta.png'),
   damla: require('../assets/nesne/damla.png'),
+  dondurma0: require('../assets/nesne/dondurma0.png'),
+  dondurma1: require('../assets/nesne/dondurma1.png'),
+  dondurma2: require('../assets/nesne/dondurma2.png'),
+  dondurma3: require('../assets/nesne/dondurma3.png'),
+  dondurma4: require('../assets/nesne/dondurma4.png'),
+  dondurma5: require('../assets/nesne/dondurma5.png'),
+  kkapak0: require('../assets/nesne/kkapak0.png'),
+  kkapak1: require('../assets/nesne/kkapak1.png'),
+  kkapak2: require('../assets/nesne/kkapak2.png'),
+  kkapak3: require('../assets/nesne/kkapak3.png'),
+  kkapak4: require('../assets/nesne/kkapak4.png'),
+  kkapak5: require('../assets/nesne/kkapak5.png'),
+  kulah: require('../assets/nesne/kulah.png'),
+  prizma: require('../assets/nesne/prizma.png'),
+  bukHalka: require('../assets/nesne/buk_halka.png'),
+  bukalemunBas: require('../assets/nesne/bukalemun_bas.png'),
+  yun: require('../assets/nesne/yun.png'),
+  devCerceve: require('../assets/nesne/dev_cerceve.png'),
+  catlak1: require('../assets/nesne/catlak1.png'),
+  catlak2: require('../assets/nesne/catlak2.png'),
+  catlak3: require('../assets/nesne/catlak3.png'),
+  aynaCubuk: require('../assets/nesne/ayna_cubuk.png'),
   ag: require('../assets/nesne/ag.png'),
   ampul0: require('../assets/nesne/ampul0.png'),
   ampul1: require('../assets/nesne/ampul1.png'),
@@ -436,12 +458,42 @@ export function YeniParca({ p, H }) {
   return null;
 }
 
-// Resimli nesne taşları; kodla kalanlar (kapalı bölge, yılan gövdesi, prizma, dondurma, çamur, kömür, boru, kazan, boya, ayna) null döner
+// Resimli nesne taşları (prizma, dondurma ve ayna dahil); resmi olmayanlar null döner, kodla çizilir
 function resimliParca(p, H, e) {
   const T = YENI_TUR;
   const sayi = (k) => Number(e.slice(k)) || 0;
   const ikili = () => [Number(e.slice(2, e.indexOf('_'))) || 0, Number(e.slice(e.indexOf('_') + 1)) || 0];
   const tek = { [T.CAN]: 'can', [T.SALYANGOZ]: 'salyangoz', [T.SINCAP]: 'sincap', [T.FINDIK]: 'findik', [T.VAGON]: 'vagon', [T.KAVANOZ]: 'kavanoz', [T.SAPKA]: 'sapka', [T.YUMAK]: 'yumak', [T.TAVUK]: 'tavuk', [T.KILIT]: 'asmaKilit', [T.BASINC]: 'basinc', [T.POMPA]: 'pompa', [T.KARINCA]: 'karinca', [T.AYI]: 'ayi', [T.FISEK]: 'fisek', [T.LABUT]: 'labut', [T.TOP]: 'top', [T.ORUMCEK]: 'orumcek', [T.EJDERHA]: 'ejderha', [T.BILARDO]: 'bilardo' };
+  if (p.tur === T.PRIZMA) {
+    const b = Number(e.slice(2)) || 0;
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <Image source={NESNE_RESIM.prizma} style={{ position: 'absolute', top: -H * 0.04, width: H * 0.96, height: H * 0.72 }} resizeMode="contain" fadeDuration={0} />
+        <View style={{ position: 'absolute', bottom: H * 0.06, flexDirection: 'row', flexWrap: 'wrap', width: H * 0.66, justifyContent: 'center' }}>
+          {RENK.map((r, i) => (
+            <View key={i} style={{ width: H * 0.13, height: H * 0.13, margin: 1, borderRadius: H, backgroundColor: b & (1 << i) ? r : 'rgba(255,255,255,0.75)', borderWidth: 1.5, borderColor: r }} />
+          ))}
+        </View>
+      </View>
+    );
+  }
+  if (p.tur === T.DONDURMA) {
+    const d = e.slice(2);
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'flex-end' }}>
+        <Image source={NESNE_RESIM.kulah} style={{ position: 'absolute', bottom: -H * 0.02, width: H * 0.56, height: H * 0.56 }} resizeMode="contain" fadeDuration={0} />
+        {d.split('').reverse().map((x, i) => (
+          <Image key={i} source={NESNE_RESIM['dondurma' + (Number(x) || 0)]} style={{ position: 'absolute', bottom: H * (0.3 + i * 0.16), width: H * 0.64, height: H * 0.64 * 0.8 }} resizeMode="contain" fadeDuration={0} />
+        ))}
+      </View>
+    );
+  }
+  if (p.tur === T.AYNA_T)
+    return (
+      <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
+        <Image source={NESNE_RESIM.aynaCubuk} style={{ width: H * 0.98, height: H * 0.98 * 137 / 320, transform: [{ rotate: e === 'ayA' ? '-45deg' : '45deg' }] }} resizeMode="contain" fadeDuration={0} />
+      </View>
+    );
   if (tek[p.tur]) return <Nesne H={H} ad={tek[p.tur]} />;
   if (p.tur === T.HAYALET) return <Nesne H={H} ad="hayalet" stil={{ opacity: 0.85 }} />;
   if (p.tur === T.YILAN) return <Nesne H={H} ad={Number(e.slice(e.indexOf('_') + 1)) === 0 ? 'yilan' : 'yilan2'} boy={Number(e.slice(e.indexOf('_') + 1)) === 0 ? 0.92 : 0.8} />;
@@ -622,6 +674,8 @@ export function EkKatman({ p, H }) {
     if (e === 'blk') return <Ortu H={H} ad="balik" boy={0.56} yer={{ right: -H * 0.04, bottom: -H * 0.02 }} />;
     if (e === 'ab') return <Ortu H={H} ad="atesb" boy={0.44} yer={{ left: -H * 0.04, top: -H * 0.04 }} />;
     if (e === 'kos') return <Ortu H={H} ad="kostebek" boy={0.72} yer={{ bottom: -H * 0.06 }} />;
+    if (e === 'ip') return <Ortu H={H} ad="yun" boy={0.98} opak={0.78} />;
+    if (/^kr\d/.test(e)) return <Ortu H={H} ad={'kkapak' + (Number(e.slice(2)) || 0)} boy={1.02} />;
     if (e === 'hy1') return <Ortu H={H} ad="hayalet" boy={0.4} opak={0.85} yer={{ left: -H * 0.02, top: -H * 0.02 }} />;
   }
   if (e === 'ip')
@@ -646,7 +700,7 @@ export function EkKatman({ p, H }) {
         <Text style={{ fontSize: H * 0.34 }}>⛓️</Text>
       </View>
     );
-  if (e.startsWith('kr')) {
+  if (/^kr\d/.test(e)) {
     const r = RENK[Number(e.slice(2)) || 0];
     return (
       <View pointerEvents="none" style={{ ...TAM2, alignItems: 'center', justifyContent: 'center' }}>
@@ -722,6 +776,17 @@ export function EkKatman({ p, H }) {
 export function DevMeyve({ r, c, H, resim, kat, enCok = 4 }) {
   const b = H * 2;
   const catlak = enCok - kat;
+  if (RESIMLI_NESNE)
+    return (
+      <View pointerEvents="none" style={{ position: 'absolute', left: c * H, top: r * H, width: b, height: b, alignItems: 'center', justifyContent: 'center' }}>
+        <Image source={NESNE_RESIM.devCerceve} style={{ position: 'absolute', width: b * 1.02, height: b * 1.02 }} resizeMode="contain" fadeDuration={0} />
+        <Image source={resim} style={{ width: b * 0.8, height: b * 0.8 }} resizeMode="contain" />
+        {catlak > 0 && <Image source={NESNE_RESIM['catlak' + Math.min(3, catlak)]} style={{ position: 'absolute', width: b * 0.62, height: b * 0.62, opacity: 0.9 }} resizeMode="contain" fadeDuration={0} />}
+        <View style={{ position: 'absolute', right: b * 0.04, bottom: b * 0.04, minWidth: H * 0.42, height: H * 0.42, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: '#d4a017', alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ color: '#5a2c0c', fontWeight: '900', fontSize: H * 0.26 }}>{kat}</Text>
+        </View>
+      </View>
+    );
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H, top: r * H, width: b, height: b, alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ position: 'absolute', width: b * 0.96, height: b * 0.96, borderRadius: b * 0.2, backgroundColor: 'rgba(255,240,200,0.55)', borderWidth: 3, borderColor: '#d4a017' }} />

@@ -2330,12 +2330,18 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             <Text style={yst.geriYazi}>‹ Geri</Text>
           </Pressable>
         )}
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Text style={[yst.seviyeBaslik, geceMi(sahneSirasi(seviye, bolumNo)) && yst.geceYazi]} accessibilityRole="header" accessibilityLabel={`Seviye ${seviye.no}${seviye.yercekimi ? `, yerçekimi ${M.YON_AD[yon]}` : ''}${seviye.gunduzGece ? (M.gunduzMu() ? ', gündüz' : ', gece') : ''}${seviye.yasaklar ? `, yasak renk ${kucukAd(M.yasakRenk())}` : ''}`}>
           Seviye {seviye.no}
-          {seviye.gunduzGece ? (M.gunduzMu() ? ' ☀️' : ' 🌙') : ''}
           {seviye.yasaklar ? ` 🚫${MEYVELER[M.yasakRenk()] ? MEYVELER[M.yasakRenk()].isim : ''}` : ''}
           {seviye.yercekimi ? ` ${{ asagi: '⬇️', yukari: '⬆️', sol: '⬅️', sag: '➡️' }[yon]}` : ''}
         </Text>
+        {seviye.gunduzGece ? (
+          <View style={{ marginLeft: 6 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {M.gunduzMu() ? <GunesIkon boy={30} /> : <AyIkon boy={30} />}
+          </View>
+        ) : null}
+        </View>
         <View style={{ width: RESIMLI_ARAYUZ ? 52 : 96 }} />
       </View>
 
