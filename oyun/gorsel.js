@@ -26,12 +26,12 @@ export const FICI_TUR = 22; // mantik.js FICI
 export const FICI_ODUL_TUR = 23; // mantik.js FICI_ODUL
 
 export const MEYVELER = [
-  { ad: 'cilek', koyu: '#a3122a', isim: 'Çilek', renk: '#ff3b4e', resim: require('../assets/meyve/cilek.png') },
-  { ad: 'limon', koyu: '#b98a00', isim: 'Limon', renk: '#ffd21f', resim: require('../assets/meyve/limon.png') },
-  { ad: 'uzum', koyu: '#5a1fa8', isim: 'Üzüm', renk: '#a24dff', resim: require('../assets/meyve/uzum.png') },
-  { ad: 'portakal', koyu: '#b8540a', isim: 'Portakal', renk: '#ff8a1f', resim: require('../assets/meyve/portakal.png') },
-  { ad: 'elma', koyu: '#3f7d0f', isim: 'Elma', renk: '#7ed321', resim: require('../assets/meyve/elma.png') },
-  { ad: 'erik', koyu: '#1c2f8a', isim: 'Erik', renk: '#4263eb', resim: require('../assets/meyve/erik.png') },
+  { ad: 'cilek', koyu: '#a3122a', isim: 'Çilek', renk: '#ff3b4e', resim: require('../assets/meyve/cilek.png'), satir: require('../assets/meyve/cilek_satir.png'), sutun: require('../assets/meyve/cilek_sutun.png') },
+  { ad: 'limon', koyu: '#b98a00', isim: 'Limon', renk: '#ffd21f', resim: require('../assets/meyve/limon.png'), satir: require('../assets/meyve/limon_satir.png'), sutun: require('../assets/meyve/limon_sutun.png') },
+  { ad: 'uzum', koyu: '#5a1fa8', isim: 'Üzüm', renk: '#a24dff', resim: require('../assets/meyve/uzum.png'), satir: require('../assets/meyve/uzum_satir.png'), sutun: require('../assets/meyve/uzum_sutun.png') },
+  { ad: 'portakal', koyu: '#b8540a', isim: 'Portakal', renk: '#ff8a1f', resim: require('../assets/meyve/portakal.png'), satir: require('../assets/meyve/portakal_satir.png'), sutun: require('../assets/meyve/portakal_sutun.png') },
+  { ad: 'elma', koyu: '#3f7d0f', isim: 'Elma', renk: '#7ed321', resim: require('../assets/meyve/elma.png'), satir: require('../assets/meyve/elma_satir.png'), sutun: require('../assets/meyve/elma_sutun.png') },
+  { ad: 'erik', koyu: '#1c2f8a', isim: 'Erik', renk: '#4263eb', resim: require('../assets/meyve/erik.png'), satir: require('../assets/meyve/erik_satir.png'), sutun: require('../assets/meyve/erik_sutun.png') },
 ];
 
 // Tüm alanı kaplayan katman. StyleSheet.absoluteFillObject bu React Native sürümünde yok (telefonda boş geliyordu).
@@ -1387,13 +1387,14 @@ export function Parca({ p, H }) {
         <GokkusagiKure H={H} />
       ) : (
         <Image
-          source={MEYVELER[p.tur].resim}
+          // Çizgili özel meyve: çizgiler meyvenin kendi resminde (16 Aralık 2026, Candy Crush gibi)
+          source={(RESIMLI_ARAYUZ && (p.ozel === 'satir' || p.ozel === 'sutun') && MEYVELER[p.tur][p.ozel]) || MEYVELER[p.tur].resim}
           // Mutlak konum: bomba halesinin üstünde çizilsin (sıra her ortamda aynı olsun)
           style={{ position: 'absolute', width: H * (p.ozel === 'bomba' ? 0.84 : 0.9), height: H * (p.ozel === 'bomba' ? 0.84 : 0.9), left: H * (p.ozel === 'bomba' ? 0.08 : 0.05), top: H * (p.ozel === 'bomba' ? 0.08 : 0.05) }}
           resizeMode="contain"
         />
       )}
-      {(p.ozel === 'satir' || p.ozel === 'sutun') && <Cizgiler key={p.ozel} H={H} yon={p.ozel} renk={MEYVELER[p.tur].koyu} />}
+      {(p.ozel === 'satir' || p.ozel === 'sutun') && (RESIMLI_ARAYUZ ? <CizgiParilti key={p.ozel} H={H} /> : <Cizgiler key={p.ozel} H={H} yon={p.ozel} renk={MEYVELER[p.tur].koyu} />)}
       {p.buz && <BuzKatman H={H} />}
       {p.sarmasik && <SarmasikKatman H={H} />}
       {p.mantar && <MantarKatman H={H} />}
@@ -2123,6 +2124,23 @@ export function Cizgiler({ H, yon, renk }) {
       style={{ ...TAM, alignItems: 'center', justifyContent: 'center', opacity: a.interpolate({ inputRange: [0, 1], outputRange: [0.8, 1] }), transform: [{ rotate: yon === 'satir' ? '0deg' : '90deg' }, { scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.04] }) }] }}
     >
       <Image source={OZEL_RESIM.cizgili} style={{ width: w, height: h }} resizeMode="stretch" fadeDuration={0} />
+    </Animated.View>
+  );
+}
+// Çizgili meyvenin üstünde hafif, yanıp sönen parıltı (meyveyi örtmez)
+export function CizgiParilti({ H }) {
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const d = DONGU(a, 700);
+    d.start();
+    return () => d.stop();
+  }, []);
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={{ position: 'absolute', width: H * 0.3, height: H * 0.3, right: H * 0.02, top: H * 0.02, opacity: a.interpolate({ inputRange: [0, 1], outputRange: [0.15, 0.9] }), transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1.05] }) }] }}
+    >
+      <Image source={OZEL_RESIM.kivilcim} fadeDuration={0} resizeMode="contain" style={{ width: H * 0.3, height: H * 0.3 }} />
     </Animated.View>
   );
 }
