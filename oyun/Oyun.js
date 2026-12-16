@@ -2869,6 +2869,12 @@ function TanitimKutusu({ tanitim, resimler }) {
   );
 }
 
+// Hedef sayısı; hedef tamamlanınca (değer '✓') görenlerin oyunlarındaki gibi yeşil onay rozeti resmi
+function HedefSayi({ stil, deger }) {
+  if (deger === '✓' && RESIMLI_ARAYUZ) return <Image source={ARAYUZ_RESIM.onay} style={{ width: 26, height: 26 }} resizeMode="contain" fadeDuration={0} />;
+  return <Text style={stil}>{deger}</Text>;
+}
+
 function HedefKutusu({ seviye, toplanan, puan }) {
   const h = seviye.hedef;
   const etiket = 'Hedef: ' + kalanMetni(seviye, toplanan, puan);
@@ -2881,7 +2887,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Image source={ARAYUZ_RESIM.yildizDolu} style={{ width: 30, height: 30, marginRight: 4 }} resizeMode="contain" fadeDuration={0} />
-              <Text style={[yst.hedefSayi, { fontSize: 22 }, oran >= 1 && { color: '#2f9e2a' }]}>{oran >= 1 ? '✓' : h.puan}</Text>
+              <HedefSayi stil={[yst.hedefSayi, { fontSize: 22 }, oran >= 1 && { color: '#2f9e2a' }]} deger={oran >= 1 ? '✓' : h.puan} />
             </View>
             <View style={{ width: 92, height: 18, marginTop: 4 }}>
               <Hap3 parca={ARAYUZ_RESIM.cubukBos} w={92} h={18} oranUc={0.56} />
@@ -2914,25 +2920,25 @@ function HedefKutusu({ seviye, toplanan, puan }) {
         {h.buz ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <BuzIkon boy={IK} />
-            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.buz, 'buz') && { color: '#2f9e2a' }]}>{kalan(h.buz, 'buz') || '✓'}</Text>
+            <HedefSayi stil={[yst.hedefSayi, sayiStil, !kalan(h.buz, 'buz') && { color: '#2f9e2a' }]} deger={kalan(h.buz, 'buz') || '✓'} />
           </View>
         ) : null}
         {h.kasa ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <KasaIkon boy={IK} />
-            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.kasa, 'kasa') && { color: '#2f9e2a' }]}>{kalan(h.kasa, 'kasa') || '✓'}</Text>
+            <HedefSayi stil={[yst.hedefSayi, sayiStil, !kalan(h.kasa, 'kasa') && { color: '#2f9e2a' }]} deger={kalan(h.kasa, 'kasa') || '✓'} />
           </View>
         ) : null}
         {h.fici ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <FiciIkon boy={IK} />
-            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.fici, 'fici') && { color: '#2f9e2a' }]}>{kalan(h.fici, 'fici') || '✓'}</Text>
+            <HedefSayi stil={[yst.hedefSayi, sayiStil, !kalan(h.fici, 'fici') && { color: '#2f9e2a' }]} deger={kalan(h.fici, 'fici') || '✓'} />
           </View>
         ) : null}
         {h.kar ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <KarIkon boy={IK} />
-            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.kar, 'kar') && { color: '#2f9e2a' }]}>{kalan(h.kar, 'kar') || '✓'}</Text>
+            <HedefSayi stil={[yst.hedefSayi, sayiStil, !kalan(h.kar, 'kar') && { color: '#2f9e2a' }]} deger={kalan(h.kar, 'kar') || '✓'} />
           </View>
         ) : null}
         {h.sarmasik ? (
@@ -2940,7 +2946,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
             <SarmasikIkon boy={IK} />
             {(() => {
               const k = toplanan.sarmasikKalan == null ? h.sarmasik : toplanan.sarmasikKalan;
-              return <Text style={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]}>{k || '✓'}</Text>;
+              return <HedefSayi stil={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]} deger={k || '✓'} />;
             })()}
           </View>
         ) : null}
@@ -2951,7 +2957,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
             return (
               <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
                 {s ? <SiparisSimge s={s} boy={IK} /> : RESIMLI_ARAYUZ ? <Image source={ARAYUZ_RESIM.sepet} style={{ width: IK, height: IK }} resizeMode="contain" fadeDuration={0} /> : <Text style={{ fontSize: 20 }}>🧺</Text>}
-                <Text style={[yst.hedefSayi, sayiStil, !s && { color: '#2f9e2a' }]}>{s ? Math.max(0, s.n - (toplanan.siparisAdim || 0)) : '✓'}</Text>
+                <HedefSayi stil={[yst.hedefSayi, sayiStil, !s && { color: '#2f9e2a' }]} deger={s ? Math.max(0, s.n - (toplanan.siparisAdim || 0)) : '✓'} />
                 <Text style={{ fontSize: 10, fontWeight: '800', color: '#6b7a88' }}>{Math.min(yapilan + 1, h.siparis)}/{h.siparis}</Text>
               </View>
             );
@@ -2962,20 +2968,20 @@ function HedefKutusu({ seviye, toplanan, puan }) {
           return (
             <View key={e.k} style={{ alignItems: 'center', marginHorizontal: 3 }}>
               <e.Ikon boy={IK} />
-              <Text style={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]}>{k || '✓'}</Text>
+              <HedefSayi stil={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]} deger={k || '✓'} />
             </View>
           );
         })}
         {h.sis ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <SisIkon boy={IK} />
-            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.sis, 'sis') && { color: '#2f9e2a' }]}>{kalan(h.sis, 'sis') || '✓'}</Text>
+            <HedefSayi stil={[yst.hedefSayi, sayiStil, !kalan(h.sis, 'sis') && { color: '#2f9e2a' }]} deger={kalan(h.sis, 'sis') || '✓'} />
           </View>
         ) : null}
         {h.tohum ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <TohumIkon boy={IK} />
-            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.tohum, 'tohum') && { color: '#2f9e2a' }]}>{kalan(h.tohum, 'tohum') || '✓'}</Text>
+            <HedefSayi stil={[yst.hedefSayi, sayiStil, !kalan(h.tohum, 'tohum') && { color: '#2f9e2a' }]} deger={kalan(h.tohum, 'tohum') || '✓'} />
           </View>
         ) : null}
         {Object.entries(h.topla || {}).map(([tur, n]) => {
@@ -2983,7 +2989,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
           return (
             <View key={tur} style={{ alignItems: 'center', marginHorizontal: 3 }}>
               <Image source={MEYVELER[tur].resim} style={{ width: IK + 2, height: IK + 2 }} resizeMode="contain" />
-              <Text style={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]}>{k ? k : '✓'}</Text>
+              <HedefSayi stil={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]} deger={k ? k : '✓'} />
             </View>
           );
         })}
