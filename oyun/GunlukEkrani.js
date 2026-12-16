@@ -2,7 +2,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { st, oy, SekerDugme, RESIMLI_ARAYUZ, TahtaDaire, Simge, PanoArka } from './gorsel';
+import { Image } from 'react-native';
+import { st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Simge, PanoArka } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GUNLUK_ODUL, odulMetni } from './Paneller';
 import { GucSimge, Raf, Sandik, Sepet } from './arayuz';
@@ -17,9 +18,12 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   const [acildi, setAcildi] = useState(!durum.alinabilir);
   const [ucanlar, setUcanlar] = useState([]);
   const genislik = Math.min(EG - 24, 460);
+  // Başlık afişi (ana ekrandaki Prism Orchard afişinin küçüğü): geri düğmesine binmesin
+  const afisG = Math.min(EG - 2 * 70, 270);
+  const ustY = RESIMLI_ARAYUZ ? Math.max(56, afisG * 325 / 720) : 56;
   // Sayfa kaydırmasız tek ekrana sığsın (görenlerin oyunlarındaki gibi): sepet boyu hem genişliğe hem kalan yüksekliğe göre.
   // Sabit parçalar: üst satır (geri + başlık) 56, sayaç 56, alttaki Aç düğmesi / not ~104; dolap = 3,12 × sepet + 244.
-  const kalanY = EY - ek.top - ek.bottom - 8 - 56 - 56 - 104 - 10;
+  const kalanY = EY - ek.top - ek.bottom - 4 - ustY - 56 - 104 - 10;
   const tahmin = Math.max(52, Math.min(96, (genislik - 30) / 3 - 14, (kalanY - 244) / 3.12));
   // Tahmin telefonda tutmazsa gerçek ölçüyle düzelt: içerik kaydırma alanından uzunsa sepetler küçülür
   const [olcek, setOlcek] = useState(1);
@@ -89,6 +93,9 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
       <View style={{ alignItems: 'center', marginHorizontal: 7 }} accessible accessibilityLabel={etiket}>
         <Text style={[gst.gunNo, d === 'bugun' && gst.gunBugun, gece && { color: '#ffffff' }, { marginBottom: boy * 0.1 }]}>{i + 1}. gün</Text>
         {d === 'bugun' ? <Animated.View style={{ transform: [{ translateY: zipla.interpolate({ inputRange: [0, 1], outputRange: [0, -10] }) }] }}>{ic}</Animated.View> : ic}
+        {d === 'alindi' && RESIMLI_ARAYUZ && (
+          <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', width: boy * 0.48, height: boy * 0.48, right: -boy * 0.06, bottom: 22 }} resizeMode="contain" fadeDuration={0} />
+        )}
         <View style={[gst.odul, d === 'alindi' && { opacity: 0.5 }]}>
           {Object.entries(o).map(([ad, n]) => (
             <View key={ad} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
@@ -96,7 +103,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
               {ad === 'sinirsiz' ? <Text style={gst.carpi}>{n >= 60 ? `${n / 60} sa` : `${n} dk`}</Text> : n > 1 && <Text style={gst.carpi}>×{n}</Text>}
             </View>
           ))}
-          {d === 'alindi' && <Text style={gst.tik}>✓</Text>}
+          {d === 'alindi' && !RESIMLI_ARAYUZ && <Text style={gst.tik}>✓</Text>}
         </View>
       </View>
     );
@@ -105,7 +112,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   return (
     <View style={[st.kok, { justifyContent: 'flex-start' }]}>
       <Sahne bolum={bolumNo(siradaki)} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
-      <View style={{ width: '100%', height: 56, marginTop: ek.top + 8, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+      <View style={{ width: '100%', height: ustY, marginTop: ek.top + 4, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12 }, RESIMLI_ARAYUZ ? null : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>
           {RESIMLI_ARAYUZ ? (
             <TahtaDaire boy={48}>
@@ -115,9 +122,20 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
             <Text style={gst.geriYazi}>‹ Geri</Text>
           )}
         </Pressable>
-        <Text style={[gst.baslik, gece && { color: '#ffffff', textShadowColor: '#1c2559' }]} accessibilityRole="header">
-          Günlük Ödül
-        </Text>
+        {RESIMLI_ARAYUZ ? (
+          <View style={{ width: afisG, height: afisG * 325 / 720, alignItems: 'center', justifyContent: 'center' }}>
+            <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: afisG, height: afisG * 325 / 720 }} resizeMode="stretch" fadeDuration={0} />
+            <View style={{ width: afisG * 0.6, marginTop: -afisG * 0.09, alignItems: 'center' }}>
+              <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={oy({ fontSize: Math.round(afisG * 0.1), color: '#7a3a0c', textAlign: 'center', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>
+                Günlük Ödül
+              </Text>
+            </View>
+          </View>
+        ) : (
+          <Text style={[gst.baslik, gece && { color: '#ffffff', textShadowColor: '#1c2559' }]} accessibilityRole="header">
+            Günlük Ödül
+          </Text>
+        )}
       </View>
       <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 12 }} style={{ width: '100%', flex: 1 }} onLayout={(e) => { alanY.current = e.nativeEvent.layout.height; olcekDenetle(); }} onContentSizeChange={(w, h) => { icerikY.current = h; olcekDenetle(); }}>
         {/* Güçlendirici sayacı: uçan ödüller buraya gider */}
@@ -173,7 +191,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
             top: EY * 0.5,
             opacity: u.a.interpolate({ inputRange: [0, 0.1, 0.85, 1], outputRange: [0, 1, 1, 0] }),
             transform: [
-              { translateY: u.a.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, -EY * 0.12, -EY * 0.5 + ek.top + 90] }) },
+              { translateY: u.a.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, -EY * 0.12, -EY * 0.5 + ek.top + ustY + 30] }) },
               { scale: u.a.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0.4, 1.8, 0.8] }) },
               { rotate: u.a.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) },
             ],
