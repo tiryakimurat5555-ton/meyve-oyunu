@@ -2691,40 +2691,43 @@ function HedefKutusu({ seviye, toplanan, puan }) {
     );
   }
   const kalan = (n, k) => Math.max(0, n - (toplanan[k] || 0));
+  const adet = Object.keys(h).filter((k) => k !== 'topla').length + Object.keys(h.topla || {}).length;
+  const IK = RESIMLI_ARAYUZ ? (adet <= 1 ? 40 : adet === 2 ? 32 : 26) : 24;
+  const sayiStil = RESIMLI_ARAYUZ && adet <= 2 ? { fontSize: 20 } : null;
   return (
     <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
             <View style={{ flexDirection: 'row', marginTop: 2 }}>
         {h.buz ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-            <BuzIkon boy={24} />
-            <Text style={[yst.hedefSayi, !kalan(h.buz, 'buz') && { color: '#2f9e2a' }]}>{kalan(h.buz, 'buz') || '✓'}</Text>
+            <BuzIkon boy={IK} />
+            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.buz, 'buz') && { color: '#2f9e2a' }]}>{kalan(h.buz, 'buz') || '✓'}</Text>
           </View>
         ) : null}
         {h.kasa ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-            <KasaIkon boy={24} />
-            <Text style={[yst.hedefSayi, !kalan(h.kasa, 'kasa') && { color: '#2f9e2a' }]}>{kalan(h.kasa, 'kasa') || '✓'}</Text>
+            <KasaIkon boy={IK} />
+            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.kasa, 'kasa') && { color: '#2f9e2a' }]}>{kalan(h.kasa, 'kasa') || '✓'}</Text>
           </View>
         ) : null}
         {h.fici ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-            <FiciIkon boy={24} />
-            <Text style={[yst.hedefSayi, !kalan(h.fici, 'fici') && { color: '#2f9e2a' }]}>{kalan(h.fici, 'fici') || '✓'}</Text>
+            <FiciIkon boy={IK} />
+            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.fici, 'fici') && { color: '#2f9e2a' }]}>{kalan(h.fici, 'fici') || '✓'}</Text>
           </View>
         ) : null}
         {h.kar ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-            <KarIkon boy={24} />
-            <Text style={[yst.hedefSayi, !kalan(h.kar, 'kar') && { color: '#2f9e2a' }]}>{kalan(h.kar, 'kar') || '✓'}</Text>
+            <KarIkon boy={IK} />
+            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.kar, 'kar') && { color: '#2f9e2a' }]}>{kalan(h.kar, 'kar') || '✓'}</Text>
           </View>
         ) : null}
         {h.sarmasik ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-            <SarmasikIkon boy={24} />
+            <SarmasikIkon boy={IK} />
             {(() => {
               const k = toplanan.sarmasikKalan == null ? h.sarmasik : toplanan.sarmasikKalan;
-              return <Text style={[yst.hedefSayi, !k && { color: '#2f9e2a' }]}>{k || '✓'}</Text>;
+              return <Text style={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]}>{k || '✓'}</Text>;
             })()}
           </View>
         ) : null}
@@ -2734,8 +2737,8 @@ function HedefKutusu({ seviye, toplanan, puan }) {
             const s = seviye.siparisler[yapilan];
             return (
               <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-                {s ? <SiparisSimge s={s} boy={24} /> : <Text style={{ fontSize: 20 }}>🧺</Text>}
-                <Text style={[yst.hedefSayi, !s && { color: '#2f9e2a' }]}>{s ? Math.max(0, s.n - (toplanan.siparisAdim || 0)) : '✓'}</Text>
+                {s ? <SiparisSimge s={s} boy={IK} /> : <Text style={{ fontSize: 20 }}>🧺</Text>}
+                <Text style={[yst.hedefSayi, sayiStil, !s && { color: '#2f9e2a' }]}>{s ? Math.max(0, s.n - (toplanan.siparisAdim || 0)) : '✓'}</Text>
                 <Text style={{ fontSize: 10, fontWeight: '800', color: '#6b7a88' }}>{Math.min(yapilan + 1, h.siparis)}/{h.siparis}</Text>
               </View>
             );
@@ -2745,29 +2748,29 @@ function HedefKutusu({ seviye, toplanan, puan }) {
           const k = e.kalanAnahtar ? (toplanan[e.k + 'Kalan'] == null ? h[e.k] : toplanan[e.k + 'Kalan']) : kalan(h[e.k], e.k);
           return (
             <View key={e.k} style={{ alignItems: 'center', marginHorizontal: 3 }}>
-              <e.Ikon boy={24} />
-              <Text style={[yst.hedefSayi, !k && { color: '#2f9e2a' }]}>{k || '✓'}</Text>
+              <e.Ikon boy={IK} />
+              <Text style={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]}>{k || '✓'}</Text>
             </View>
           );
         })}
         {h.sis ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-            <SisIkon boy={24} />
-            <Text style={[yst.hedefSayi, !kalan(h.sis, 'sis') && { color: '#2f9e2a' }]}>{kalan(h.sis, 'sis') || '✓'}</Text>
+            <SisIkon boy={IK} />
+            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.sis, 'sis') && { color: '#2f9e2a' }]}>{kalan(h.sis, 'sis') || '✓'}</Text>
           </View>
         ) : null}
         {h.tohum ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
-            <TohumIkon boy={24} />
-            <Text style={[yst.hedefSayi, !kalan(h.tohum, 'tohum') && { color: '#2f9e2a' }]}>{kalan(h.tohum, 'tohum') || '✓'}</Text>
+            <TohumIkon boy={IK} />
+            <Text style={[yst.hedefSayi, sayiStil, !kalan(h.tohum, 'tohum') && { color: '#2f9e2a' }]}>{kalan(h.tohum, 'tohum') || '✓'}</Text>
           </View>
         ) : null}
         {Object.entries(h.topla || {}).map(([tur, n]) => {
           const k = Math.max(0, n - (toplanan[tur] || 0));
           return (
             <View key={tur} style={{ alignItems: 'center', marginHorizontal: 3 }}>
-              <Image source={MEYVELER[tur].resim} style={{ width: 26, height: 26 }} resizeMode="contain" />
-              <Text style={[yst.hedefSayi, !k && { color: '#2f9e2a' }]}>{k ? k : '✓'}</Text>
+              <Image source={MEYVELER[tur].resim} style={{ width: IK + 2, height: IK + 2 }} resizeMode="contain" />
+              <Text style={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]}>{k ? k : '✓'}</Text>
             </View>
           );
         })}

@@ -1864,18 +1864,15 @@ function Hap3({ parca, w, h, oranUc }) {
 }
 // Puan çubuğu: bal dolan oluk + 3 yıldız. 1. yıldız hedef tamamlanınca, 2. ve 3. yıldız eşiklerinde yanar.
 export function PuanCubugu({ puan, esikler, hedefTamam, genislik = 84 }) {
-  const enCok = Math.max(1, esikler[1]);
-  const oran = Math.max(0, Math.min(1, puan / enCok));
-  const H = 20, IH = 12, ic = 4;
+  // Yıldızlar sabit yerlerde (çubuğun %30, %62 ve sonu); dolgu parça parça ölçeklenir:
+  // 2. yıldız eşiğine gelince dolgu 2. yıldıza, 3. eşiğe gelince sona ulaşır.
+  const [e2, e3] = [Math.max(1, esikler[0]), Math.max(esikler[0] + 1, esikler[1])];
+  const Y2 = 0.62;
+  const oran = puan <= e2 ? (puan / e2) * Y2 : Math.min(1, Y2 + ((puan - e2) / (e3 - e2)) * (1 - Y2));
+  const H = 20, IH = 12, ic = 4, Y = 18;
   const icW = genislik - 2 * ic;
   const dolW = oran > 0 ? Math.max(IH * 1.2, icW * oran) : 0;
-  const Y = 18;
-  // Yıldızlar en az bir yıldız genişliği aralıkla dursun
-  const yer = [0.5 * esikler[0] / enCok, esikler[0] / enCok, 1].map((v) => v * genislik);
-  yer[2] = genislik - Y / 2;
-  yer[1] = Math.min(yer[1], yer[2] - Y);
-  yer[0] = Math.min(yer[0], yer[1] - Y);
-  yer[0] = Math.max(Y / 2, yer[0]);
+  const yer = [0.3 * genislik, Y2 * genislik, genislik - Y / 2];
   const yanik = [hedefTamam, hedefTamam && puan >= esikler[0], hedefTamam && puan >= esikler[1]];
   return (
     <View pointerEvents="none" style={{ width: genislik, height: H + 8, marginTop: 4 }}>
