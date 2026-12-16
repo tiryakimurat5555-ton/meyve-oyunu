@@ -1956,7 +1956,7 @@ export function DugmeArka({ uc = 20 }) {
 }
 
 // 3 parçalı yatay hap (uçlar yüksekliğe oranlı)
-function Hap3({ parca, w, h, oranUc }) {
+export function Hap3({ parca, w, h, oranUc }) {
   const uc = Math.min(w / 2, h * oranUc);
   return (
     <View pointerEvents="none" style={{ flexDirection: 'row', width: w, height: h }}>

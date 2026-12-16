@@ -79,6 +79,7 @@ import {
   PanoArka,
   DugmeArka,
   SekerDugme,
+  Hap3,
 } from './gorsel';
 
 // Zincir yazıları İngilizce (Murat: global oyun). VoiceOver'a okunmaz; duyurular Türkçe kalır.
@@ -2707,10 +2708,29 @@ function HedefKutusu({ seviye, toplanan, puan }) {
     return (
       <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
-                <Text style={[st.kutuDeger, { fontSize: 18 }]}>{h.puan}</Text>
-        <View style={yst.cubuk}>
-          <View style={[yst.cubukDolu, { width: `${oran * 100}%`, backgroundColor: oran >= 1 ? '#45c33a' : '#ffb21f' }]} />
-        </View>
+        {RESIMLI_ARAYUZ ? (
+          <>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Image source={ARAYUZ_RESIM.yildizDolu} style={{ width: 30, height: 30, marginRight: 4 }} resizeMode="contain" fadeDuration={0} />
+              <Text style={[yst.hedefSayi, { fontSize: 22 }, oran >= 1 && { color: '#2f9e2a' }]}>{oran >= 1 ? '✓' : h.puan}</Text>
+            </View>
+            <View style={{ width: 92, height: 18, marginTop: 4 }}>
+              <Hap3 parca={ARAYUZ_RESIM.cubukBos} w={92} h={18} oranUc={0.56} />
+              {oran > 0 && (
+                <View style={{ position: 'absolute', left: 4, top: 4 }}>
+                  <Hap3 parca={ARAYUZ_RESIM.cubukDolu} w={Math.max(13, 84 * oran)} h={10} oranUc={0.56} />
+                </View>
+              )}
+            </View>
+          </>
+        ) : (
+          <>
+            <Text style={[st.kutuDeger, { fontSize: 18 }]}>{h.puan}</Text>
+            <View style={yst.cubuk}>
+              <View style={[yst.cubukDolu, { width: `${oran * 100}%`, backgroundColor: oran >= 1 ? '#45c33a' : '#ffb21f' }]} />
+            </View>
+          </>
+        )}
       </View>
     );
   }
