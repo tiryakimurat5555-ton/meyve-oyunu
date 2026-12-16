@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi } from './seviyeKaynagi';
-import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, YesilArka, Simge } from './gorsel';
+import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -151,7 +151,14 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             </Text>
           </>
         )}
-        <Text style={[ast.bolum, yaziRengi]}>{bolumBul(siradaki).ad}</Text>
+        {RESIMLI_ARAYUZ ? (
+          <View style={{ marginTop: 6, height: 42, paddingHorizontal: 26, justifyContent: 'center', alignSelf: 'center' }}>
+            <DugmeArka uc={24} />
+            <Text numberOfLines={1} style={oy({ fontSize: 17, color: '#ffffff', textShadowColor: '#6b3a12', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 }, marginTop: -3 })}>{bolumBul(siradaki).ad}</Text>
+          </View>
+        ) : (
+          <Text style={[ast.bolum, yaziRengi]}>{bolumBul(siradaki).ad}</Text>
+        )}
 
         <Animated.View style={{ marginTop: 22, transform: [{ scale: nefes.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
           <Pressable
