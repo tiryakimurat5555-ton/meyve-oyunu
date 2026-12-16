@@ -17,7 +17,10 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   const [acildi, setAcildi] = useState(!durum.alinabilir);
   const [ucanlar, setUcanlar] = useState([]);
   const genislik = Math.min(EG - 24, 460);
-  const sepetBoy = Math.min(96, (genislik - 30) / 3 - 14);
+  // Sayfa kaydırmasız tek ekrana sığsın (görenlerin oyunlarındaki gibi): sepet boyu hem genişliğe hem kalan yüksekliğe göre.
+  // Sabit parçalar: üst satır (geri + başlık) 56, sayaç 56, alttaki Aç düğmesi / not ~104; dolap = 3,12 × sepet + 244.
+  const kalanY = EY - ek.top - ek.bottom - 8 - 56 - 56 - 104 - 10;
+  const sepetBoy = Math.max(52, Math.min(96, (genislik - 30) / 3 - 14, (kalanY - 244) / 3.12));
   const gunIdx = durum.gun - 1;
 
   // Bugünün sepeti zıplar
@@ -70,15 +73,15 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
     const o = GUNLUK_ODUL[i];
     const etiket = `${i + 1}. gün, ${d === 'bugun' ? 'bugün, açılmadı' : d === 'alindi' ? 'alındı' : 'henüz gelmedi'}, ${odulMetni(o)}`;
     const Ciz = sandik ? Sandik : Sepet;
-    const boy = sandik ? sepetBoy * 1.5 : sepetBoy;
+    const boy = sandik ? sepetBoy * 1.3 : sepetBoy;
     const ic = <Ciz boy={boy} acik={d === 'alindi'} parlak={d === 'bugun'} />;
     return (
       <View style={{ alignItems: 'center', marginHorizontal: 7 }} accessible accessibilityLabel={etiket}>
-        <Text style={[gst.gunNo, d === 'bugun' && gst.gunBugun, gece && { color: '#ffffff' }]}>{i + 1}. gün</Text>
+        <Text style={[gst.gunNo, d === 'bugun' && gst.gunBugun, gece && { color: '#ffffff' }, { marginBottom: boy * 0.1 }]}>{i + 1}. gün</Text>
         {d === 'bugun' ? <Animated.View style={{ transform: [{ translateY: zipla.interpolate({ inputRange: [0, 1], outputRange: [0, -10] }) }] }}>{ic}</Animated.View> : ic}
         <View style={[gst.odul, d === 'alindi' && { opacity: 0.5 }]}>
           {Object.entries(o).map(([ad, n]) => (
-            <View key={ad} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 2 }}>
+            <View key={ad} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
               <GucSimge ad={ad} boy={18} />
               {ad === 'sinirsiz' ? <Text style={gst.carpi}>{n >= 60 ? `${n / 60} sa` : `${n} dk`}</Text> : n > 1 && <Text style={gst.carpi}>×{n}</Text>}
             </View>
@@ -92,8 +95,8 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   return (
     <View style={[st.kok, { justifyContent: 'flex-start' }]}>
       <Sahne bolum={bolumNo(siradaki)} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
-      <View style={{ width: '100%', paddingTop: ek.top + 8, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center' }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [RESIMLI_ARAYUZ ? gst.geriResim : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>
+      <View style={{ width: '100%', height: 56, marginTop: ek.top + 8, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12 }, RESIMLI_ARAYUZ ? null : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>
           {RESIMLI_ARAYUZ ? (
             <TahtaDaire boy={48}>
               <Simge ad="geri" boy={28} />
@@ -102,11 +105,11 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
             <Text style={gst.geriYazi}>‹ Geri</Text>
           )}
         </Pressable>
-      </View>
-      <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: ek.bottom + 30 }} style={{ width: '100%' }}>
         <Text style={[gst.baslik, gece && { color: '#ffffff', textShadowColor: '#1c2559' }]} accessibilityRole="header">
           Günlük Ödül
         </Text>
+      </View>
+      <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 12 }} style={{ width: '100%', flex: 1 }}>
         {/* Güçlendirici sayacı: uçan ödüller buraya gider */}
         <View style={[gst.sayac, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={`Güçlendiricilerin: ${guc.cekic || 0} çekiç, ${guc.karistir || 0} karıştır, ${guc.hamle3 || 0} artı 3 hamle`}>
           {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
@@ -132,10 +135,12 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           ))}
           <View style={{ alignItems: 'center' }}>
             <GunKutusu i={6} sandik />
-            <Raf genislik={genislik * 0.6} />
+            <Raf genislik={genislik - 28} />
           </View>
         </View>
 
+      </ScrollView>
+      <View style={{ width: '100%', alignItems: 'center', paddingBottom: ek.bottom + 10 }}>
         {acildi ? (
           <View style={[gst.not, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={(durum.alinabilir ? '' : 'Bugünün ödülü alındı. ') + yarinMetni}>
             {RESIMLI_ARAYUZ && <PanoArka kose={18} />}
@@ -143,9 +148,9 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
             <Text style={gst.notYazi}>{yarinMetni}</Text>
           </View>
         ) : (
-          <SekerDugme etiket={`Aç, ${durum.gun}. günün sepeti`} yazi="Aç" onPress={ac} stil={[{ marginTop: 22 }, !RESIMLI_ARAYUZ && gst.ac]} />
+          <SekerDugme etiket={`Aç, ${durum.gun}. günün sepeti`} yazi="Aç" onPress={ac} stil={[{ marginTop: 8 }, !RESIMLI_ARAYUZ && gst.ac]} />
         )}
-      </ScrollView>
+      </View>
 
       {/* Uçan ödüller (ekranın ortasından üstteki sayaca) */}
       {ucanlar.map((u) => (
@@ -176,19 +181,19 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
 const gst = {
   geri: { backgroundColor: 'rgba(255,255,255,0.9)', borderRadius: 18, paddingVertical: 7, paddingHorizontal: 14 },
   geriYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c' }),
-  baslik: oy({ marginTop: 4, fontSize: 32, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } }),
-  sayac: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 20, paddingVertical: 6, paddingHorizontal: 10, marginTop: 8, marginBottom: 12 },
+  baslik: oy({ fontSize: 32, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } }),
+  sayac: { flexDirection: 'row', backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 20, paddingVertical: 6, paddingHorizontal: 10, marginTop: 0, marginBottom: 10 },
   sayacYazi: oy({ fontSize: 19, fontWeight: '900', color: '#5a2c0c', marginLeft: 4 }),
   dolap: { backgroundColor: 'rgba(255,248,232,0.82)', borderRadius: 24, borderWidth: 3, borderColor: '#e0b070', paddingTop: 12, paddingBottom: 8, alignItems: 'center' },
-  gunNo: oy({ fontSize: 14, fontWeight: '900', color: '#8f6b48', marginBottom: 2 }),
-  gunBugun: oy({ color: '#e67e00', fontSize: 16 }),
+  gunNo: oy({ fontSize: 14, lineHeight: 20, paddingBottom: 2, fontWeight: '900', color: '#8f6b48' }),
+  gunBugun: oy({ color: '#e67e00', fontSize: 16, lineHeight: 22 }),
   odul: { flexDirection: 'row', alignItems: 'center', marginTop: 2, minHeight: 22 },
-  carpi: oy({ fontSize: 13, fontWeight: '900', color: '#5a2c0c' }),
+  carpi: oy({ fontSize: 13, fontWeight: '900', color: '#5a2c0c', marginLeft: 2 }),
   tik: oy({ marginLeft: 3, fontSize: 15, fontWeight: '900', color: '#2fae4f' }),
   geriResim: { alignSelf: 'flex-start' },
   resimliKutu: { backgroundColor: 'transparent', borderWidth: 0 },
   ac: { backgroundColor: '#2fae4f', borderBottomColor: '#1f8a3a', paddingHorizontal: 70 },
-  not: { marginTop: 18, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 18, paddingVertical: 10, paddingHorizontal: 18, maxWidth: 360 },
+  not: { marginTop: 8, backgroundColor: 'rgba(255,255,255,0.92)', borderRadius: 18, paddingVertical: 10, paddingHorizontal: 18, maxWidth: 360 },
   notYazi: oy({ fontSize: 17, fontWeight: '800', color: '#5a2c0c', textAlign: 'center' }),
   ucan: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#ffffff', borderWidth: 3, borderColor: '#ffcf3a', alignItems: 'center', justifyContent: 'center' },
 };
