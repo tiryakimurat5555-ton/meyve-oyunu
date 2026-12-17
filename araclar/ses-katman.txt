@@ -1,0 +1,32 @@
+# SES KİTABI v2 katmanları (17 Aralık 2026): <ad> <katman dosyası> <gecikme ms> <düzey dB (gövdenin tepesine göre)>
+# 'yerine' = gövde yerine bu dosya kullanılır (iki ezgi çatışmasın)
+# Katman özgünleri: Deneme prism-gorsel adaylar/katman_*.png (mp3); akış yicfa4mDoSgcHg66xemZ düğümleri katman_*
+meyve_cilek katman_pop.mp3 0 -7
+meyve_limon katman_pop.mp3 0 -7
+meyve_uzum katman_pop.mp3 0 -7
+meyve_portakal katman_pop.mp3 0 -7
+meyve_elma katman_pop.mp3 0 -7
+meyve_erik katman_pop.mp3 0 -7
+takas katman_vin.mp3 0 -8
+secim katman_tik.mp3 0 -8
+dugme katman_tik.mp3 0 -3
+dugme_geri katman_tik.mp3 0 -7
+cizgi katman_vin.mp3 0 -3
+cizgi katman_parilti.mp3 80 -9
+bomba katman_darbe.mp3 0 -2
+bomba katman_pop.mp3 0 -6
+gokkusagi katman_parilti.mp3 0 -3
+gokkusagi katman_darbe.mp3 0 -9
+ozel_olustu katman_parilti.mp3 0 -4
+karistir katman_vin.mp3 0 -4
+cekic katman_darbe.mp3 0 -5
+kasa_kir katman_darbe.mp3 0 -8
+buz katman_kristal.mp3 0 -12
+kristal_kir katman_kristal.mp3 0 -7
+kazandin katman_tada.mp3 0 yerine
+kaybettin katman_kayip.mp3 0 yerine
+pling katman_parilti.mp3 0 -8
+acilis katman_parilti.mp3 0 -6
+kart_cift katman_parilti.mp3 0 -8
+siparis katman_parilti.mp3 0 -8
+sandik katman_parilti.mp3 100 -8

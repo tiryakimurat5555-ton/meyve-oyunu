@@ -88,3 +88,17 @@ Dosya adı = oyundaki olay adı (assets/ses/<ad>.wav). Liste ve promptlar: aracl
 - Aday seçiminde ÖNCE ses düzeyi kapısı: özgün dosyanın tepesi −30 dB'den alçaksa aday ELENİR (ElevenLabs bazen neredeyse boş ses üretiyor; tiz ölçütü bunları "en yumuşak" sanıp seçiyordu: ilk sette seçim, çekiç, fındık, balon uçma, geçersiz hamle, limon böyle çıkmıştı).
 - KAYIPSIZ YOL: ElevenLabs'in ürettiği özgün mp3 (128 kbps) olduğu gibi indirilir (üretimin preview_url'si özgün baytlardır; sandbox/varlık önizlemesi YENİDEN sıkıştırır, kullanma), işlem `araclar/sesleri-kayipsiz.py` ile yerelde yapılır, oyuna 16 bit 44,1 kHz WAV girer. Araya ikinci bir mp3 adımı girmez.
 - Ses yüksekliği BS.1770 (100 ms blok, 75 ms adım, −70/−10 kapı), sınıf hedefleri yukarıdaki gibi.
+
+## v2 (17 Aralık 2026, Murat: "çok basit geliyor, modern oyun havası yok") — BU BÖLÜM ÖNCEKİLERİN ÜSTÜNDEDİR
+İlk kitap fazla boğuktu. Yeni ilkeler:
+- PARILTI AÇIK: 9 kHz kesimi ve 5 kHz'lik sabit kısma kalktı (yalnız 15,5 kHz yumuşak üst sınır). Tiz batma, 3-8 kHz bandındaki ani tepelerin
+  3:1 sıkıştırılmasıyla (dinamik yumuşatma) önlenir. Gürültü dokulu seslerde (8 kHz üstü enerji >%6) üst sınır 10 kHz.
+- MEKÂN: her sese sınıfına göre kısa sıcak yankı (iki kanal ayrı → stereo genişlik): ui 0,25 sn %7, meyve 0,55 sn %13, nesne 0,75 sn %15, özel 1,1 sn %19, büyük 1,5 sn %22.
+  Mekanik sesleri (nesne) boyut için tek kanal; ötekiler stereo. Tepe ≤ -1,5 dB.
+- KATMANLAR (araclar/ses-katman.txt): modern oyunlardaki gibi önemli anlar birden çok sesten kurulur: pop (her meyve eşleşmesi), vın (takas, çizgili, karıştır),
+  darbe (bomba, çekiç, kasa), parıltı (özel parça, gökkuşağı, pling → zincir/yıldız notaları, sipariş, sandık, açılış), kristal (buz), tık (düğmeler).
+  Kazanma ve kaybetme ezgileri yeni (katman_tada / katman_kayip 'yerine').
+- HER ÇALIŞTA DEĞİŞİM (oyun/ses.js degisim): meyve sesleri ±0,35 yarım ton, öteki efektler ±1 yarım ton, düzey %85-100; ezgili sesler yalnız düzey.
+- MÜZİK: assets/muzik/menu.m4a (99 BPM, pizzikato, marimba, glockenspiel, flüt) ve oyun.m4a (96 BPM, kalimba, ukulele, fırçalı davul, celesta);
+  ElevenLabs eleven_music_v2_5, 2'şer deneme; araclar/muzik-dongu.py vuruşa göre dikişsiz döngü (2 vuruşluk eşit güç geçişi), AAC 192 kbps.
+  Oyunda %50 düzeyde; kazanma/kaybetme/açılış ezgisinde kısılır; Ayarlar'da Müzik anahtarı.

@@ -11,7 +11,7 @@ import AnaEkran from './oyun/AnaEkran';
 import HaritaEkrani from './oyun/HaritaEkrani';
 import GunlukEkrani from './oyun/GunlukEkrani';
 import { seviyeAl, seviyeSayisi } from './oyun/seviyeKaynagi';
-import { cal, sesAyari, sesleriHazirla, titresimAyari, titret } from './oyun/ses';
+import { cal, muzik, muzikAyari, sesAyari, sesleriHazirla, titresimAyari, titret } from './oyun/ses';
 
 // Menü düğmelerinin tık sesi: ileri giden düğmeler 'dugme', geri dönen / kapatan düğmeler 'dugme_geri'
 const tikla = (f, ses = 'dugme') => (...a) => {
@@ -61,7 +61,7 @@ export default function App() {
   const [ekran, setEkran] = useState({ ad: 'ana' });
   // Bot açık kalırsa sonraki seviyede de oynamaya devam eder
   const [bot, setBot] = useState(false);
-  const [ayar, setAyar] = useState({ ses: true, titresim: true });
+  const [ayar, setAyar] = useState({ ses: true, titresim: true, muzik: true });
   const [ayarAcik, setAyarAcik] = useState(false);
   // Can bitince açılan kart: { no, nereden } (can dolunca o seviye oynanır)
   const [canYok, setCanYok] = useState(null);
@@ -71,6 +71,8 @@ export default function App() {
   const harcanan = useRef(null);
 
   useEffect(() => guncellemeyiIzle(), []);
+  // Arka plan müziği: seviyede oyun müziği, öteki ekranlarda menü müziği
+  useEffect(() => muzik(ekran.ad === 'oyun' ? 'oyun' : 'menu'), [ekran.ad]);
   // Sunucu (16 Aralık 2026): seviye istatistikleri ve hata günlüğü; bot oyunları sayılmaz
   useEffect(() => {
     hataYakalayiciKur();
@@ -104,9 +106,10 @@ export default function App() {
     AsyncStorage.getItem(AYAR_KAYIT)
       .then((v) => {
         if (!v) return;
-        const a = { ses: true, titresim: true, ...JSON.parse(v) };
+        const a = { ses: true, titresim: true, muzik: true, ...JSON.parse(v) };
         sesAyari(a.ses);
         titresimAyari(a.titresim);
+        muzikAyari(a.muzik);
         setAyar(a);
       })
       .catch(() => {});
@@ -139,6 +142,7 @@ export default function App() {
     const a = { ...ayar, ...d };
     sesAyari(a.ses);
     titresimAyari(a.titresim);
+    muzikAyari(a.muzik);
     setAyar(a);
     AsyncStorage.setItem(AYAR_KAYIT, JSON.stringify(a)).catch(() => {});
     if (d.ses) cal('pling', 0.7);

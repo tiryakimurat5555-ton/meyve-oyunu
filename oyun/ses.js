@@ -53,6 +53,7 @@ export async function sesleriHazirla() {
     if (i < sirali.length) setTimeout(parca, 60);
   };
   setTimeout(parca, 300);
+  setTimeout(muzikUygula, 50);
   if (IOS && SES_DOSYALARI.sessiz) {
     try {
       sessiz = createAudioPlayer(SES_DOSYALARI.sessiz, ayar);
@@ -97,15 +98,106 @@ function basaSarVeCal(p) {
   }
 }
 
+// Her çalışta küçük değişim (17 Aralık 2026, Murat: "modern oyun havası"): büyük oyunlardaki gibi aynı ses hiç birebir tekrar etmez.
+// Ezgili sesler (zincir, yıldız, kazanma, açılış, seslendirme, düğme) perdesini korur, yalnız düzeyi azıcık oynar.
+const EZGILI = /^(zincir_|yildiz_|pling|kazandin|kaybettin|acilis|ovgu_|dugme|sessiz)/;
+function degisim(ad) {
+  if (EZGILI.test(ad)) return { perde: 1, duzey: 0.92 + Math.random() * 0.08 };
+  // meyveler tonlu: perde çok az (±0,35 yarım ton); öteki sesler ±1 yarım ton
+  const yarim = ad.startsWith('meyve_') ? (Math.random() * 2 - 1) * 0.35 : (Math.random() * 2 - 1) * 1.0;
+  return { perde: Math.pow(2, yarim / 12), duzey: 0.85 + Math.random() * 0.15 };
+}
+
+// ---------- Arka plan müziği (17 Aralık 2026, Murat) ----------
+// İki döngü: 'menu' (ana ekran, harita, günlük ödül) ve 'oyun' (seviye). Yumuşak geçişle değişir, Ayarlar'daki Müzik anahtarıyla kapanır.
+const MUZIK_DOSYALARI = { menu: require('../assets/muzik/menu.m4a'), oyun: require('../assets/muzik/oyun.m4a') };
+const MUZIK_DUZEY = 0.5;
+let muzikAcik = true;
+let muzikIstenen = null;
+let muzikSimdiki = null; // { ad, p }
+let kisik = 0; // kazanma/kaybetme ezgisi çalarken müzik kısılır (zaman damgası)
+function sesYumusat(p, hedef, ms, bitince) {
+  const adim = 12;
+  let i = 0;
+  let bas = 0;
+  try { bas = p.volume; } catch (e) {}
+  const t = setInterval(() => {
+    i++;
+    try { p.volume = bas + ((hedef - bas) * i) / adim; } catch (e) {}
+    if (i >= adim) {
+      clearInterval(t);
+      if (bitince) bitince();
+    }
+  }, ms / adim);
+}
+function muzikHedef() {
+  return Date.now() < kisik ? MUZIK_DUZEY * 0.25 : MUZIK_DUZEY;
+}
+function muzikUygula() {
+  if (!hazir) return;
+  const ad = muzikAcik ? muzikIstenen : null;
+  if (muzikSimdiki && muzikSimdiki.ad === ad) {
+    try { if (!muzikSimdiki.p.playing) muzikSimdiki.p.play(); } catch (e) {}
+    return;
+  }
+  if (muzikSimdiki) {
+    const eski = muzikSimdiki.p;
+    muzikSimdiki = null;
+    sesYumusat(eski, 0, 600, () => {
+      try { eski.pause(); eski.remove(); } catch (e) {}
+    });
+  }
+  if (!ad || !MUZIK_DOSYALARI[ad]) return;
+  try {
+    const p = ayar ? createAudioPlayer(MUZIK_DOSYALARI[ad], ayar) : createAudioPlayer(MUZIK_DOSYALARI[ad]);
+    p.loop = true;
+    p.volume = 0;
+    p.play();
+    muzikSimdiki = { ad, p };
+    sesYumusat(p, muzikHedef(), 900);
+  } catch (e) {}
+}
+export function muzik(ad) {
+  muzikIstenen = ad;
+  muzikUygula();
+}
+export function muzikAyari(acik) {
+  muzikAcik = acik;
+  muzikUygula();
+}
+function muzikKis(ms) {
+  kisik = Date.now() + ms;
+  if (muzikSimdiki) sesYumusat(muzikSimdiki.p, MUZIK_DUZEY * 0.25, 200);
+  setTimeout(() => {
+    if (muzikSimdiki && Date.now() >= kisik) sesYumusat(muzikSimdiki.p, MUZIK_DUZEY, 800);
+  }, ms + 20);
+}
+AppState.addEventListener('change', (d) => {
+  if (!muzikSimdiki) return;
+  try {
+    if (d === 'active') muzikSimdiki.p.play();
+    else muzikSimdiki.p.pause();
+  } catch (e) {}
+});
+
 export function cal(ad, ses = 1) {
+  if (ad === 'kazandin' || ad === 'kaybettin' || ad === 'acilis') muzikKis(ad === 'kazandin' ? 3200 : 2600);
   if (!sesAcik) return;
   if (hazir && !havuzlar[ad]) havuzKur(ad);
   const h = havuzlar[ad];
   if (!h || !h.length) return;
   const p = h[sira[ad] % h.length];
   sira[ad]++;
+  const d = degisim(ad);
   try {
-    p.volume = ses;
+    if (d.perde !== 1 || p.__perde) {
+      p.shouldCorrectPitch = false;
+      p.setPlaybackRate(d.perde);
+      p.__perde = d.perde !== 1;
+    }
+  } catch (e) {}
+  try {
+    p.volume = Math.min(1, ses * d.duzey);
     if (IOS) {
       basaSarVeCal(p);
     } else {

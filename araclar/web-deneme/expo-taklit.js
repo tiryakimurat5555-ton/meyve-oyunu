@@ -27,6 +27,8 @@ export function createAudioPlayer(kaynak) {
     pause() {},
     seekTo() { return new Promise((r) => setTimeout(r, 5)); },
     release() {},
+    remove() {},
+    setPlaybackRate() {},
     addListener() { return { remove() {} }; },
     playing: false,
     duration: 1,

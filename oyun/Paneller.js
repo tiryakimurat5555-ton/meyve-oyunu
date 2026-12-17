@@ -103,7 +103,7 @@ function SimgeAnahtar({ ad, simge, acik, degistir }) {
       accessibilityLabel={ad}
       accessibilityState={{ checked: acik }}
       onPress={() => degistir(!acik)}
-      style={({ pressed }) => [{ marginHorizontal: 12 }, pressed && { transform: [{ scale: 0.92 }] }]}
+      style={({ pressed }) => [{ marginHorizontal: 8 }, pressed && { transform: [{ scale: 0.92 }] }]}
     >
       <TahtaDaire boy={82}>
         <Image source={ARAYUZ_RESIM[simge]} style={{ width: 48, height: 48, opacity: acik ? 1 : 0.45 }} resizeMode="contain" fadeDuration={0} />
@@ -135,6 +135,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat }) {
           <View style={{ marginTop: 14, minWidth: 250 }}>
             <Anahtar ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
             <Anahtar ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
+            <Anahtar ad="Müzik" acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
           </View>
           <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
         </GirisKart>
@@ -149,6 +150,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat }) {
         <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 16 }}>
           <SimgeAnahtar simge="ses" ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
           <SimgeAnahtar simge="titresim" ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
+          <SimgeAnahtar simge="muzik" ad="Müzik" acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
           <SekerDugme tur="tahta" kucuk simge="destek" etiket="Destek, e-posta gönder" yazi="Destek" onPress={() => Linking.openURL(DESTEK_ADRES).catch(() => {})} stil={{ marginHorizontal: 5, minWidth: 130 }} />

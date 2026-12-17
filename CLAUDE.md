@@ -63,6 +63,13 @@ ses düzeyi kapısı (tepe ≥ -30 dB) eklendi, 6 ses duyulur adayla değişti. 
 zincir/yildiz artık pling'den yeniden örneklemeyle (perde + süre birlikte, faz yapaylığı yok).
 Yeni ses eklenecekse: kitaptaki kalıpla üret, aynı ölçütle seç, ses-secilen.txt'ye ekle, özgününü indir. TELEFONDA DENENMEDİ.
 
+## SES v2 + MÜZİK (17 Aralık 2026, Murat: "ses efektleri çok basit, modern oyun havası yok" → "önerilerini yap, ElevenLabs'tan hallet")
+araclar/SES_KITABI.md "v2" bölümü geçerli: parıltı açık (dinamik tiz yumuşatma), yankı + stereo, katmanlar (araclar/ses-katman.txt; katman_* özgünleri Deneme prism-gorsel
+adaylar/katman_*.png, akış düğümleri katman_*), kazanma/kaybetme yeni ezgi. oyun/ses.js: her çalışta perde/düzey değişimi (setPlaybackRate + shouldCorrectPitch=false; TELEFONDA DENENMEDİ),
+müzik çalar muzik('menu'|'oyun') + muzikAyari, kazanma/kaybetme/açılışta kısılır, arka planda durur. App.js ekran.ad'a göre müzik; ayar.muzik ('meyve-ayar-v1');
+Paneller AyarlarPaneli 3. SimgeAnahtar "Müzik". Müzik: assets/muzik/menu.m4a + oyun.m4a (araclar/muzik-dongu.py; özgünler adaylar/muzik_menu1/oyun2.png, kullanılmayanlar menu2/oyun1).
+Boyut: assets/ses 33 MB (nesne sesleri tek kanal), müzik 4,2 MB. Krediler: katmanlar ~290, müzik 4480.
+
 ## GÜÇLENDİRİCİ RAFI (17 Aralık 2026, Murat: "Görenlerin oyununda düzen nasılsa öyle olsun")
 Güçlendiriciler (çekiç, karıştır, +3) ekranın EN ALTINDA, tahta rafın (arayuz.js Raf) üstünde (Oyun.js yst.gucRaf; arada flex:1 boşluk); seviye 5'ten önce raf hiç yok.
 İPUCU DÜĞMESİ KALDIRILDI (bu türde yok): ipucu yalnız kendiliğinden (5 sn hamlesizlikte iki meyve nabız atar). Ekran okuyucu ipucunu KENDİLİĞİNDEN OKUMAZ, aç/kapat ayarı da YOK (Murat).
