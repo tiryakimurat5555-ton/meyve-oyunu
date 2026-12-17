@@ -9,6 +9,7 @@ T="$KOK/araclar/web-deneme"
 NODE_PATH=/opt/npm-tools/node_modules /opt/npm-tools/node_modules/.bin/esbuild "$T/giris.js" \
   --bundle --outfile="$CIKIS/paket.js" --format=iife --jsx=transform \
   --define:process.env.NODE_ENV='"development"' \
+  --define:process.env.EXPO_PUBLIC_DENEME='""' \
   --alias:react-native="$T/rn-taklit.js" \
   --alias:expo-audio="$T/expo-taklit.js" \
   --alias:expo-haptics="$T/expo-taklit.js" \
