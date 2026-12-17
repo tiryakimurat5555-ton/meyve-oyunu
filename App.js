@@ -1,6 +1,6 @@
 // Meyve Oyunu (geçici ad). Ekranlar: ana ekran, harita, günlük ödül ve oyun. İlerleme, güçlendiriciler ve ayarlar telefonda saklanır.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, AppState, View } from 'react-native';
+import { AccessibilityInfo, AppState, Linking, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -28,6 +28,7 @@ import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
 const KAYIT = 'meyve-ilerleme-v1';
+const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
 const AYAR_KAYIT = 'meyve-ayar-v1';
 // muzikDuzey / sesDuzey: Ayarlar sürgüleri (0-1); ses / muzik eski aç-kapa anahtarlarıydı (17 Aralık'tan beri sürgü 0 = kapalı)
 const AYAR_BOS = { ses: true, titresim: true, muzik: true, muzikDuzey: 0.6, sesDuzey: 1 };
@@ -112,7 +113,14 @@ export default function App() {
     AsyncStorage.getItem(KAYIT)
       .then((v) => {
         const o = v ? JSON.parse(v) : {};
-        setIlerleme({ ...BOS, ...o, guc: { ...BOS.guc, ...(o.guc || {}) }, gunluk: o.gunluk || BOS.gunluk, bolumOdul: o.bolumOdul || {}, can: o.can || BOS_CAN });
+        const yuklenen = { ...BOS, ...o, guc: { ...BOS.guc, ...(o.guc || {}) }, gunluk: o.gunluk || BOS.gunluk, bolumOdul: o.bolumOdul || {}, can: o.can || BOS_CAN };
+        // Emülatör denemesi (yalnız GitHub'daki deneme derlemesinde; mağaza/OTA paketinde DENEME yok): her yer açık
+        if (DENEME) {
+          yuklenen.acik = seviyeSayisi();
+          yuklenen.guc = { ...yuklenen.guc, cekic: 9, karistir: 9, hamle3: 9 };
+          yuklenen.can = { n: 999, zaman: null, sinirsiz: 0 };
+        }
+        setIlerleme(yuklenen);
       })
       .catch(() => setIlerleme(BOS));
     AsyncStorage.getItem(AYAR_KAYIT)
@@ -254,6 +262,25 @@ export default function App() {
     setCanYok(null);
     setEkran((e) => ({ ad: 'oyun', no, deneme: Date.now(), nereden: nereden || e.nereden || 'ana' }));
   };
+  // Emülatör denemesi: prismorchard://seviye/245, prismorchard://ekran/harita|gunluk|ana|ayarlar|hesap
+  const denemeRef = useRef(null);
+  denemeRef.current = (url) => {
+    const m = /prismorchard:\/\/(seviye|ekran)\/([a-z0-9]+)/i.exec(url || '');
+    if (!m || !ilerleme) return;
+    setAcilis(false);
+    setCanYok(null);
+    setAyarAcik(false);
+    setHesapAcik(false);
+    if (m[1] === 'seviye') { oyna(Number(m[2]), 'ana'); return; }
+    if (m[2] === 'ayarlar') { setEkran({ ad: 'ana' }); setAyarAcik(true); return; }
+    if (m[2] === 'hesap') { setEkran({ ad: 'ana' }); setAyarAcik(true); setHesapAcik(true); return; }
+    setEkran({ ad: m[2] });
+  };
+  useEffect(() => {
+    if (!DENEME) return undefined;
+    const abone = Linking.addEventListener('url', ({ url }) => denemeRef.current(url));
+    return () => abone.remove();
+  }, []);
   // Seviye başladı (Başla düğmesi): can düşülür; ortada çıkılırsa ya da kaybedilirse geri gelmez
   const seviyeBasladi = (no) => {
     surenSeviye.current = { no, guc: 0, bot: botRef.current };

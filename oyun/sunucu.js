@@ -17,7 +17,7 @@ const ARALIK = 30000;
 const HATA_OTURUM_SINIRI = 10;
 
 // Tarayıcı denemesinde (araclar/web-deneme) hiçbir şey gönderilmez
-const KAPALI = Platform.OS === 'web' || typeof document !== 'undefined';
+const KAPALI = Platform.OS === 'web' || typeof document !== 'undefined' || process.env.EXPO_PUBLIC_DENEME === '1';
 let kimlik = null;
 let kuyruk = [];
 let gonderiliyor = false;
