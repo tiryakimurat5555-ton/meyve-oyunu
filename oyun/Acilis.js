@@ -44,12 +44,11 @@ export default function Acilis({ bitti, hazir = true }) {
           setTimeout(() => Animated.timing(a, { toValue: 1, duration: 1100, easing: Easing.out(Easing.quad), useNativeDriver: true }).start(), 110 * i)
         )
       );
-      zaman.current.push(setTimeout(() => cal('yildiz_1', 0.6), 450));
+      zaman.current.push(setTimeout(() => cal('acilis', 0.8), 150));
       zaman.current.push(
         setTimeout(() => {
           Animated.spring(afisA, { toValue: 1, speed: 9, bounciness: 12, useNativeDriver: true }).start();
           Animated.timing(isikA, { toValue: 1, duration: 900, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
-          cal('yildiz_3', 0.8);
         }, 1250)
       );
       zaman.current.push(setTimeout(bitir, SURE));

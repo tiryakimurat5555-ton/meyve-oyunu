@@ -1,3 +1,4 @@
+# ESKİ: 17 Aralık 2026 sonrası KULLANMA; yeni sesler araclar/sesleri-yerlestir.py ile (CLAUDE.md SES KİTABI).
 # ElevenLabs ile üretilen "Kristal Bahçe" seslerini (araclar/ham-sesler/*.mp3) oyuna hazırlar:
 # baştaki sessizliği kırpar, sonunu yumuşak söndürür, meyveleri kendi notalarına kaydırır, ses seviyelerini eşitler,
 # meyve seslerinin sol/orta/sağ kopyalarını, zincir ve yıldız notalarını üretir; assets/ses ve oyun/sesListesi.js'i yazar.

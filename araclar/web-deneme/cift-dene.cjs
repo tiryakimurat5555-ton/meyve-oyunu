@@ -46,7 +46,7 @@ const SURE = Number(process.env.SURE || 40);
         { ek, no, oyun: OYUN }
       );
       await s.goto('file://' + W + '/index.html');
-      await s.waitForTimeout(800);
+      await s.waitForTimeout(3500); // açılış animasyonu (2,8 sn) bitsin
       const etiketler = async (re) => s.$$eval('[aria-label]', (e, r) => e.map((x) => x.getAttribute('aria-label')).filter((x) => new RegExp(r).test(x)), re.source);
       const ana = await etiketler(/^Oyna|Seviye \d+/);
       await s.locator('[aria-label^="Oyna"]').first().click({ force: true });

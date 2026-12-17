@@ -1,0 +1,1490 @@
+[
+ {
+  "ad": "meyve_cilek",
+  "sinif": "meyve",
+  "prompt": "Single soft marimba note C5 with a tiny glass bowl shimmer, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "ouHXKCXBePe0CrwOcLLV",
+   "8hwIuvmPt6WkfcLsOoYl",
+   "IHMqduJ31GcYNOo4yiA9",
+   "8cQ4J4liz3AkUi6MtoC9"
+  ]
+ },
+ {
+  "ad": "meyve_limon",
+  "sinif": "meyve",
+  "prompt": "Single soft kalimba note E5, round and sweet, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "0toH7KsBBibsJVJErMt7",
+   "Ej5WlSVpKArsE86xNHny",
+   "aqbnABsi3zpsvCnAwuHK",
+   "8Lo5wf5tZkNq1VUV1bi3"
+  ]
+ },
+ {
+  "ad": "meyve_uzum",
+  "sinif": "meyve",
+  "prompt": "Small cluster of wooden beads rolling and clicking softly together, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "m0ZRsG40ySOoj6tqWdDJ",
+   "LmRkt6LsacTTSunO1408",
+   "3MDREv9UmihTbNnI1Yld",
+   "PXtq011vE4GdU57Fwq3r"
+  ]
+ },
+ {
+  "ad": "meyve_portakal",
+  "sinif": "meyve",
+  "prompt": "Single round wooden marimba note G4, bouncy, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "yHOKdGE71BxxvIbvwWra",
+   "npUFfrpi9jwdf3RjhjLg",
+   "Fu5cP1DN7KQjc54xymH4",
+   "52avbHJJHD2kFP1sLmaO"
+  ]
+ },
+ {
+  "ad": "meyve_elma",
+  "sinif": "meyve",
+  "prompt": "Single soft vibraphone note A4 with felt mallet, short decay, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "JdLD0boo7R7sEyVP3Pu1",
+   "u6KaQkQ6hSJOChasG91Q",
+   "Or9qQXvJdbc3xtLEvWlw",
+   "8BjHNlXimlrc19fF0z4S"
+  ]
+ },
+ {
+  "ad": "meyve_erik",
+  "sinif": "meyve",
+  "prompt": "Single low soft marimba note D4, deep and round, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "FLk8cmXtW14WZ9glQqzb",
+   "8VSHvyly19vCwgws4Bzo",
+   "umHiHFuVHXi4UghVd36B",
+   "EnAf3BoVjmRn6kk9ZCux"
+  ]
+ },
+ {
+  "ad": "pling",
+  "sinif": "ozel",
+  "prompt": "Single soft glass singing bowl note C5 struck with felt mallet, pure and calm, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "acByQPbs4sW7dUbOAaQ5",
+   "j66FkbL60QvCih6HinEA",
+   "Sc5GGBkA31sBnXGcpAbD",
+   "c8PZ1o5Kpm5CEnAFzg7W"
+  ]
+ },
+ {
+  "ad": "secim",
+  "sinif": "ui",
+  "prompt": "Tiny soft wooden tap, very short click of a wooden bead, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "LhkwEWbRJhn2zt9vZ9jh",
+   "DQ1dvLen1Tn7ZOY2hRcx",
+   "BELIq67U3lpIFZx3Uv0W",
+   "I4grsUGiKaZNS8yUvkeP"
+  ]
+ },
+ {
+  "ad": "takas",
+  "sinif": "ui",
+  "prompt": "Quick soft airy swish with a faint wooden slide, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "oqhIuuK7DZYE0BlhI3lO",
+   "HrVg8UPA8ykeLwIymXtZ",
+   "flt2bovQIIEhfjduEfO7",
+   "3PD1AkjEt5QTVPdhfiEq"
+  ]
+ },
+ {
+  "ad": "gecersiz",
+  "sinif": "ui",
+  "prompt": "Soft muffled wooden bonk, gentle dull low knock, not annoying, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "wJUWgM5kDQgVdHt6vcww",
+   "TSsKfI7U86rNOJ0HDwfM",
+   "XCuwidaskJRKNQyeAQQA",
+   "gsUZmqOioI1CcTh8bHqg"
+  ]
+ },
+ {
+  "ad": "dugme",
+  "sinif": "ui",
+  "prompt": "Tiny soft wooden button click, pleasant and round, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "TFXU3SHizXspji70pYvF",
+   "ziBdKEkFHBdR9MYYB38j",
+   "SPwoB4zV3Sf1a0w1k8vl"
+  ]
+ },
+ {
+  "ad": "dugme_geri",
+  "sinif": "ui",
+  "prompt": "Tiny soft lower wooden button click, pleasant and round, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "9V3RQp5MycP3hk7waEuM",
+   "Klxcpv76T22iLbgGBXHs",
+   "r1cqs1CrVI2ZKffUqk1L"
+  ]
+ },
+ {
+  "ad": "ozel_olustu",
+  "sinif": "ozel",
+  "prompt": "Magical soft rising shimmer of felt mallet glass bowls and harp, gentle swell, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "GmfUmpV1opdwwznlYFXV",
+   "xJ8NrsVYw0NyypMrms6l",
+   "HuSIF1EAflcjXIBKHHMh"
+  ]
+ },
+ {
+  "ad": "cizgi",
+  "sinif": "ozel",
+  "prompt": "Fast soft airy swoosh sweeping across with a light harp glissando trail, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "osQxSrGzeE3ENdKEn7UL",
+   "InMEdPx6HinZCAclBOuJ",
+   "r20nLfOxDCuE18xUDLYx"
+  ]
+ },
+ {
+  "ad": "bomba",
+  "sinif": "ozel",
+  "prompt": "Soft round magical poof burst with a warm low thump and gentle sparkle tail, no harsh noise, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "xKA1PocUrX4K4cChwlAs",
+   "sEOB8tML5Qejmboiw3VC",
+   "K6Gjl4fUUoDJi5mT6Xcv"
+  ]
+ },
+ {
+  "ad": "gokkusagi",
+  "sinif": "ozel",
+  "prompt": "Cascading soft harp glissando with gentle wind chimes far away, magical and calm, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "aLyBJkKLDT2UBaONgGOU",
+   "rOjaEm5bjr7vv0rOnbxF",
+   "fjhFpaIsbWxnwUJAZh7P"
+  ]
+ },
+ {
+  "ad": "karistir",
+  "sinif": "ozel",
+  "prompt": "Wooden marbles rolling and swirling softly in a wooden bowl, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "5l8KSfYwzkX5NtkJ3qIP",
+   "Vt2rYyr6Yw4URKzpWpNA",
+   "oOsoFXX6PYUAbsXJ04Je"
+  ]
+ },
+ {
+  "ad": "buz",
+  "sinif": "meyve",
+  "prompt": "Soft muffled ice crumble, gentle crunch of thin frost, rounded, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "FhLGp2Xu6R6sfW4hLPvH",
+   "46VJlKGE1cYBpNLfynKp",
+   "MtXJGvhTvXmxs0uWYfVr",
+   "XrExpxyK0qht4rSnYL0P",
+   "ZX7xehaFOuhyugk0vjF6",
+   "hmRQjn6zCN1RQoRkzy1t"
+  ]
+ },
+ {
+  "ad": "kasa_vur",
+  "sinif": "meyve",
+  "prompt": "Single soft knock on a small wooden crate, hollow warm thud, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "gVGyI1VK8zOuqFKPQ9v2",
+   "cT4As3h8t4z2JJ9tkyDK",
+   "gQonwNOpjBNvEzvg3ZHI"
+  ]
+ },
+ {
+  "ad": "kasa_kir",
+  "sinif": "meyve",
+  "prompt": "Small wooden crate gently breaking apart, soft muffled wooden crumble, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "eafcJnhHIP4eh6dVoiLv",
+   "EbYQFD5ZniHZkhmBbqbQ",
+   "TmBp8N7FwdFzDFNNS4Ki",
+   "chYiGJARSh4zkOpHjCV7",
+   "iEhF0izxOluxRFu6K8hW",
+   "wRAVYCDZbYvAiLZnC8Ly"
+  ]
+ },
+ {
+  "ad": "cekic",
+  "sinif": "meyve",
+  "prompt": "Small wooden mallet tapping a wooden block, soft round thock, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "jhvtxIzAA0PnmyHn9mPQ",
+   "fs2HgqBMtYJM1zpqWwre",
+   "i5Q6LXGCIL8hgZvVAuqj",
+   "89BMH7NqG2AbUTTIDPfb"
+  ]
+ },
+ {
+  "ad": "kazandin",
+  "sinif": "buyuk",
+  "prompt": "Short cheerful victory melody on soft marimba and harp rising in C major, warm and happy, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "VFT95aHEFeMOykF0evHu",
+   "PgW2NLCVOgdAEoJxBJys",
+   "HUr2B1btAHYSiNVKmvBY",
+   "ekJhZ1YNhttcg3pB5fjR"
+  ]
+ },
+ {
+  "ad": "kaybettin",
+  "sinif": "buyuk",
+  "prompt": "Short gentle descending melody on soft marimba, three notes A G E, calm, not sad, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "XfKbxSOIn5he6xnmL5Pq",
+   "Kt9dpyIC00zySJLybWlc",
+   "xliMEM7jPx093MGlx1tA",
+   "B7P2C9jgudFojUfvgv4f"
+  ]
+ },
+ {
+  "ad": "kar_eri",
+  "sinif": "meyve",
+  "prompt": "Soft snow puff melting with a gentle airy whoosh, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "D2wGcTEqQwgKZaIPK19S",
+   "avo1K58m2du1ZnUYVDUn"
+  ]
+ },
+ {
+  "ad": "tohum_cicek",
+  "sinif": "nesne",
+  "prompt": "Soft little pop of a flower blooming with a gentle harp pluck, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "atCdlyeBTJPggQ0MCcRw",
+   "vIBRYPZXPL5sh4MIIbXM"
+  ]
+ },
+ {
+  "ad": "fici_odul",
+  "sinif": "nesne",
+  "prompt": "Wooden barrel lid popping open softly with a warm harp sparkle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "kPzwEeShcApDynqkpPvF",
+   "QZiDuc1tgQheuHCkVL0V"
+  ]
+ },
+ {
+  "ad": "yercekimi",
+  "sinif": "nesne",
+  "prompt": "Soft low airy whoosh turning around, gentle swirl, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "GLV3wnqbep6QbMCJlI3k",
+   "0TYhJbKB4Q2Hel1qdkvR"
+  ]
+ },
+ {
+  "ad": "ayna_hamle",
+  "sinif": "nesne",
+  "prompt": "Soft mirrored harp pluck echo, gentle shimmer, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "eRVgia5J2qCErd6uereg",
+   "Kb8nTOKfZNYXGqnX2GBA"
+  ]
+ },
+ {
+  "ad": "kafes",
+  "sinif": "nesne",
+  "prompt": "Soft wooden cage latch clicking open gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Q2KHLwHqcm9Dj6oGigw3",
+   "PkXi3hZPWNeA995eOqby"
+  ]
+ },
+ {
+  "ad": "balon_yuksel",
+  "sinif": "nesne",
+  "prompt": "Soft rubber balloon squeak floating up gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "XsnrUxQwgVxRzbSAfGjJ",
+   "Cs0WrUtnILu6gslizvSN"
+  ]
+ },
+ {
+  "ad": "balon_uc",
+  "sinif": "nesne",
+  "prompt": "Soft balloon pop with a gentle airy puff, not loud, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "OY1wuZf9moEsl6aotNoc",
+   "lrIimkYp1j4alP04NzNA"
+  ]
+ },
+ {
+  "ad": "siparis",
+  "sinif": "nesne",
+  "prompt": "Cheerful soft two note marimba ding, order complete, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "U3PDXs43xRiymIyWAae0",
+   "VgKMfoIIt34CNCkzyci2"
+  ]
+ },
+ {
+  "ad": "bal_temizle",
+  "sinif": "nesne",
+  "prompt": "Soft gentle sticky honey wipe with a light wet swish, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "AYmtzkij7zmhMvxqLHdy",
+   "fv1nD1wcBOgD3PPekcGD"
+  ]
+ },
+ {
+  "ad": "bal_yay",
+  "sinif": "nesne",
+  "prompt": "Slow soft sticky honey ooze, gentle gloopy sound, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Nd9yyiCL5WJ7qEQrItSQ",
+   "J2LUemLYKwhTM0HXKFPs",
+   "inu5gWc5VmHuuCnyiQk5",
+   "9lPt83LanlzYnQEUve9v",
+   "jzwGnzGh85wKFtnzmalq"
+  ]
+ },
+ {
+  "ad": "kartopu_buyu",
+  "sinif": "nesne",
+  "prompt": "Soft snow crunch growing, gentle packed snow squeeze, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "HuGyV1xwM3PmY8qlHiGL",
+   "S2ce4tq6RGHTG0Z9gK8u"
+  ]
+ },
+ {
+  "ad": "kartopu_patla",
+  "sinif": "nesne",
+  "prompt": "Soft snowball poof bursting into powder, gentle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "naT1DjBMTP9sQ7dtMkMQ",
+   "ImUalPV8eC0CjImHIM4x"
+  ]
+ },
+ {
+  "ad": "kurbaga_ye",
+  "sinif": "nesne",
+  "prompt": "Cute soft frog gulp, gentle little slurp, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "DKhMAzZWcNYBptRwCiMe",
+   "PlAlVHQsHsshrm92emAB"
+  ]
+ },
+ {
+  "ad": "kurbaga_patla",
+  "sinif": "nesne",
+  "prompt": "Cute soft frog happy croak with a soft poof, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "saXb0jjXzSaTHu3TYCYw",
+   "Xgc3tvSFU6HGGhwEkjEX"
+  ]
+ },
+ {
+  "ad": "fener_yan",
+  "sinif": "nesne",
+  "prompt": "Soft warm lantern lighting up with a gentle whoomp and harp twinkle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "KG60FFHsdSqWiPMw5QO8",
+   "i9aOCNeCcT0ps9gpwxH4"
+  ]
+ },
+ {
+  "ad": "ari_kovan",
+  "sinif": "nesne",
+  "prompt": "Short soft friendly bee buzz flying out, gentle hum, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "dMlPVuiu9xPasHNlKqb7",
+   "pqRk3VjeB5Jn17w0Zw3K"
+  ]
+ },
+ {
+  "ad": "istiridye_don",
+  "sinif": "nesne",
+  "prompt": "Soft seashell opening and closing, gentle wet shell clack, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "QNPYlMV3HFE4goxUsZfg",
+   "bNPVPjmLrDPdgDvXDPSq"
+  ]
+ },
+ {
+  "ad": "inci",
+  "sinif": "nesne",
+  "prompt": "Single soft glass bowl note with a gentle bubble, pearl found, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "2ZSDRM2vUX0OXkMCt0eG",
+   "KVhHjAdHMZUaLJv6NyUQ"
+  ]
+ },
+ {
+  "ad": "domino",
+  "sinif": "nesne",
+  "prompt": "Soft wooden domino tiles toppling in a quick gentle row, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "0UjVxgrGksAYuf5eKUAS",
+   "u7WuPicw2lpXyXipif8G"
+  ]
+ },
+ {
+  "ad": "un",
+  "sinif": "nesne",
+  "prompt": "Soft flour sack puff, gentle powdery thump, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "0bG4DsWzs2mr4cf8GQuo",
+   "WUdq5HPH2qAHqr9PSITt"
+  ]
+ },
+ {
+  "ad": "terazi",
+  "sinif": "nesne",
+  "prompt": "Soft wooden balance scale tilting with a gentle creak and tap, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "it6Aj7uFJ5yKndAMtmwk",
+   "q5GHaxvXQMg2pseUIiCV"
+  ]
+ },
+ {
+  "ad": "anahtar",
+  "sinif": "nesne",
+  "prompt": "Soft wooden key turning in a lock with a warm click, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "u4NoRxqmFOAENwmto0ai",
+   "wSkYlvxXtaFWUG3qpVCu"
+  ]
+ },
+ {
+  "ad": "ayi_uyan",
+  "sinif": "nesne",
+  "prompt": "Cute sleepy bear soft yawn grumble, friendly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "QmAdTxcKJi7tTMrMAyLg",
+   "LWPlR22Cq7kMvnHkE6yc"
+  ]
+ },
+ {
+  "ad": "ayna_don",
+  "sinif": "nesne",
+  "prompt": "Small mirror frame turning with a soft wooden swivel, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Irm3N0jS7lhhXZuuefo1",
+   "qNpAxOYXyO9BYiNtNMo9"
+  ]
+ },
+ {
+  "ad": "boya",
+  "sinif": "nesne",
+  "prompt": "Soft wet paint splash, gentle and playful, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "8Q3yanoobnIlNz34JpJH",
+   "5Rr0cOY0nVarin5kPNm3"
+  ]
+ },
+ {
+  "ad": "bukalemun",
+  "sinif": "nesne",
+  "prompt": "Soft playful color change shimmer with a gentle airy swirl, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "4Dm2RL0wZd4tj2BrwccM",
+   "DT69WbwJCZFXUXjpTbSr"
+  ]
+ },
+ {
+  "ad": "can_cal",
+  "sinif": "nesne",
+  "prompt": "Single warm soft wooden bell tone with felt mallet, calm, soft felt mallet, warm and mellow, gentle attack, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "OQ8UMWaLZZDtPgNlVont",
+   "Mp8YM0DtJUG7pu74wc6N"
+  ]
+ },
+ {
+  "ad": "cark",
+  "sinif": "nesne",
+  "prompt": "Small wooden mill wheel turning with soft creaks, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "kYVuxhCW8kU8wzDp9CHW",
+   "7ozgYZ5QlATLPpGVNtxu"
+  ]
+ },
+ {
+  "ad": "cicek",
+  "sinif": "nesne",
+  "prompt": "Soft flower petals rustling with a gentle harp pluck, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "TVUjofGGkKqNCNMkRrYA",
+   "a7KoMIsBu5LLdBhF5CAL"
+  ]
+ },
+ {
+  "ad": "civciv",
+  "sinif": "nesne",
+  "prompt": "Cute soft baby chick peep, gentle and short, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "EUHmtnFJWbrhDIW5HTTw",
+   "SGe67JfRRfGT3EGH5gMN"
+  ]
+ },
+ {
+  "ad": "dev_catla",
+  "sinif": "nesne",
+  "prompt": "Big round fruit softly cracking, gentle muffled crack, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "dqz6YjRoatGolUqfY8gp",
+   "2q5WhDNmSTq0MhTbWeYq"
+  ]
+ },
+ {
+  "ad": "dev_kir",
+  "sinif": "nesne",
+  "prompt": "Big fruit bursting open softly with a warm poof and gentle harp sparkle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "CxvhaWTZJ242LLBFVF1C",
+   "HUPUsLTORM6jOsLXcGJS"
+  ]
+ },
+ {
+  "ad": "findik",
+  "sinif": "nesne",
+  "prompt": "Soft wooden hazelnut dropping and rolling briefly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "VDRof6S84lhoOe9Lbx34",
+   "I9PNscJoI82fsfBtrmCT",
+   "whW0qEh8GUxkPLDmpT6Y",
+   "EBjw2XjMpA2Q0V60MHew",
+   "CrX7tb4AYpD5ZV8QcbD8"
+  ]
+ },
+ {
+  "ad": "gizli_kapi",
+  "sinif": "nesne",
+  "prompt": "Small wooden door creaking open softly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "yFulf2UznYfoMsjZY6VU",
+   "ngfjEFPxtJwtyhWI70pi"
+  ]
+ },
+ {
+  "ad": "hayalet",
+  "sinif": "nesne",
+  "prompt": "Soft playful airy whoosh, cute friendly ghost, not scary, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "y7SmQ5VxAiOPBPaYMjpr",
+   "IhmmNZjxWagSwzfXmOrR"
+  ]
+ },
+ {
+  "ad": "isik",
+  "sinif": "nesne",
+  "prompt": "Warm gentle light beam hum rising softly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "fc2l8rxQOXYNHYsbTeDH",
+   "lyINzft8VxFfM30nJjx1"
+  ]
+ },
+ {
+  "ad": "kapi",
+  "sinif": "nesne",
+  "prompt": "Soft water gate flowing open with a gentle splash, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "CQx3oM39mzTJanZAb6JG",
+   "Ia8Ta4P1OZAlH3Ot2gq5"
+  ]
+ },
+ {
+  "ad": "kazan_dol",
+  "sinif": "nesne",
+  "prompt": "Soft magic potion bubble plop into a cauldron, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "kYJfkWvE5v6xt25myGh3",
+   "PunrqBbdFKGUH4p1jiMd"
+  ]
+ },
+ {
+  "ad": "kazan_tasma",
+  "sinif": "nesne",
+  "prompt": "Magic cauldron softly bubbling over with gentle sparkly harp, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "uvsWoT588cbcDnMEDLdH",
+   "Zj8MBlaFd1sndlvJmJbh"
+  ]
+ },
+ {
+  "ad": "kelebek",
+  "sinif": "nesne",
+  "prompt": "Soft butterfly wings fluttering gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "IbESWh0cXMk0MYeKRDps",
+   "ew8jeYllGkIj4IxBjgyJ",
+   "JWbMXEVFyTDIrWszLn7K",
+   "kR6Bv484BQn1Yx0XO0YM",
+   "43NQqZWvSYXTLZmLXyua"
+  ]
+ },
+ {
+  "ad": "kristal_kir",
+  "sinif": "nesne",
+  "prompt": "Soft muffled gem crumble, gentle rounded crack with a soft bowl tone, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "IYBInXNh1WzEdUjCyqhZ",
+   "9yRTlVshCu2UJ3NAytrw",
+   "bENCXcWToFyy8c6fVOnO",
+   "piYKDodSijmxRilCOVaW",
+   "BUlVlF9QawPRkkfwzEdR"
+  ]
+ },
+ {
+  "ad": "kum",
+  "sinif": "nesne",
+  "prompt": "Soft sand pouring and brushing away gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "yPVPkgi0vdkfymhJoxV7",
+   "YwNh5wD6cqcjCXXZt5xg",
+   "q9JZeUXcialxWGVhTwLO",
+   "ixO1siqlehCZNsciWLkL",
+   "AEAQuqhhDsmbGrSw3v2T"
+  ]
+ },
+ {
+  "ad": "kurdele",
+  "sinif": "nesne",
+  "prompt": "Soft ribbon untying with a gentle fabric swish, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "9wDhBd4LLsgWfUeZuuMN",
+   "dNOyY6uz4bOc7oUg7MF9"
+  ]
+ },
+ {
+  "ad": "lav_sogu",
+  "sinif": "nesne",
+  "prompt": "Soft gentle steam puff cooling down, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "6aq2JBADDvu7z446zYxL",
+   "YoAmZrxdEkGc8PUlWMcO"
+  ]
+ },
+ {
+  "ad": "lav_yay",
+  "sinif": "nesne",
+  "prompt": "Slow soft warm bubbling ooze, gentle, not scary, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "rE8IlCy2vBximFAnnld6",
+   "R4xKWDtF9jKajkbg99Aq"
+  ]
+ },
+ {
+  "ad": "mantar",
+  "sinif": "nesne",
+  "prompt": "Cute soft mushroom pop growing, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "ILWcVPij5EydlMjnWfhg",
+   "x7V9cIcu3gS1YRl12SBy"
+  ]
+ },
+ {
+  "ad": "miknatis",
+  "sinif": "nesne",
+  "prompt": "Soft low warm hum pulling, gentle magnetic swirl, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "HZLDOb1CHxMyDPogyY0e",
+   "tG2aPzwnSdioN8xFwQ30"
+  ]
+ },
+ {
+  "ad": "panayir",
+  "sinif": "nesne",
+  "prompt": "Wooden prize wheel spinning with soft clicks slowing down, ending with a warm marimba ding, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "D3KCIoQ911k11eanV5vM",
+   "P15wzcyZtwCWRCMnjWB7"
+  ]
+ },
+ {
+  "ad": "pompa",
+  "sinif": "nesne",
+  "prompt": "Soft water pump gentle push with a bubbly gurgle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "wO7vB15JPmt0mgJrUx7i",
+   "pAvNq0iVrSEurToPtOgR"
+  ]
+ },
+ {
+  "ad": "ruzgar",
+  "sinif": "nesne",
+  "prompt": "Short soft breeze blowing through leaves, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "X1v2FBcDcmbsFKTDQ3XA",
+   "TIduqhB1IvlzHxCPIRz8"
+  ]
+ },
+ {
+  "ad": "saat_tik",
+  "sinif": "nesne",
+  "prompt": "Single soft wooden clock tick, gentle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "iP0B8WPLpuNd5Y3S385r"
+  ]
+ },
+ {
+  "ad": "saat_alarm",
+  "sinif": "nesne",
+  "prompt": "Soft wooden clock low chime, three gentle tones, calm not alarming, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Io1U3P03LhMhvyF5KoLZ"
+  ]
+ },
+ {
+  "ad": "salyangoz_adim",
+  "sinif": "nesne",
+  "prompt": "Tiny soft squishy slide of a cute snail, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "wus5OhJu8U6JotKeuKeU",
+   "SUn94RPhdqyLt0Xu8Cn0",
+   "KNitlnKyfWElzu1GhtKa",
+   "6g2lWoX9uAGxD1PM70s6"
+  ]
+ },
+ {
+  "ad": "salyangoz_bitis",
+  "sinif": "nesne",
+  "prompt": "Short cheerful three note soft marimba fanfare, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "kmvl6sIm8hgsA2UQ9mR9",
+   "q6Yw8QkmWeENxlYOyvoy"
+  ]
+ },
+ {
+  "ad": "sandik",
+  "sinif": "nesne",
+  "prompt": "Wooden treasure chest creaking open with a warm harp sparkle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "qjWjm4sM7EZsSHjv9OX2",
+   "5fCUGPv2Vk7lie3bzdLQ"
+  ]
+ },
+ {
+  "ad": "sarmasik_kes",
+  "sinif": "meyve",
+  "prompt": "Soft leafy vine snip, gentle rustle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "9vTopnPjtKp3A9JTkYng",
+   "5WgiuqpbOHXlqSn74utF",
+   "zHHb1oHdjJcLo7dauAUY",
+   "g5LOd0WLsy0PwqA3swXA",
+   "1utaPQeeeYcnbMEVGB5s"
+  ]
+ },
+ {
+  "ad": "sarmasik_yay",
+  "sinif": "nesne",
+  "prompt": "Soft leaves rustling and creeping slowly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "f2YIb8MsA89gOWyO0QcE",
+   "fX8obIrDym6H8nTotDXo",
+   "2X3ZGbxoFNoptQkzKtw0",
+   "WumssLpnlXN11AB1IQOs",
+   "C84nn0HVnzmCv5kKXHwA"
+  ]
+ },
+ {
+  "ad": "simsek",
+  "sinif": "nesne",
+  "prompt": "Soft distant rolling thunder rumble, gentle and low, not loud, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "NMWnh1JvnuWSCfqNcuw3",
+   "MnCAz4FlpB2e4UNeIf89"
+  ]
+ },
+ {
+  "ad": "sincap",
+  "sinif": "nesne",
+  "prompt": "Cute soft squirrel chitter, short and gentle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "BgeBefUbkQwvdg5QmK8j",
+   "HE536j9k7BngzOy7cFBn"
+  ]
+ },
+ {
+  "ad": "sis",
+  "sinif": "nesne",
+  "prompt": "Soft airy mist whoosh clearing gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "tlSVXPPSttHgctIVDpl8",
+   "GUoMLa4R1HIwR0cpo6K9"
+  ]
+ },
+ {
+  "ad": "su_yuksel",
+  "sinif": "nesne",
+  "prompt": "Soft water rising with gentle bubbles, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "PBk7Yi5xZpkk20TeK2kJ",
+   "REJwewRj21Qx76DU4yAj"
+  ]
+ },
+ {
+  "ad": "tas_kir",
+  "sinif": "nesne",
+  "prompt": "Small stone gently crumbling, soft muffled rocky crumble, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "luAHTNjMF6pBT9aJMsot",
+   "CVNkbH2clDPLFXhCVo22",
+   "sbBXqxQTMVltN6nf7KnF",
+   "qhU8ztuSC5v3UzcR0U4a",
+   "FFPBhO0w5UD6Cdn7COys"
+  ]
+ },
+ {
+  "ad": "toz",
+  "sinif": "nesne",
+  "prompt": "Soft sparkly dust puff, gentle airy shimmer, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "2aXd73pjEYbHcaFyV31j",
+   "C2v4GJ4qToBmXuIQ6MX1",
+   "kQSHSJjDMR7uZ6E6LASp",
+   "V5hN6JGCOC5A0Kvh4KIn",
+   "Kw2haWkUg1PMRAGn2Dcr"
+  ]
+ },
+ {
+  "ad": "tren_ilerle",
+  "sinif": "nesne",
+  "prompt": "Cute wooden toy train soft chug chug, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "xYB1cCd79XzCvItGzAVU",
+   "i2uiwKHVDllPOs0vvbki"
+  ]
+ },
+ {
+  "ad": "tren_vardi",
+  "sinif": "nesne",
+  "prompt": "Cute soft wooden toy train whistle toot, gentle and low, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "nAjKoKdUd8EwhYDVxDLD",
+   "JcULtpG06L6Xvd12gVES"
+  ]
+ },
+ {
+  "ad": "yagmur",
+  "sinif": "nesne",
+  "prompt": "Short gentle rain shower on soft leaves, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Z3rSx4P3Q7ECvFNkyBRI",
+   "CiThoJTQbt27PMC4VwGK",
+   "TKu0OC4DMoLXUQ7mediC",
+   "EneAF0gaswGA6N0svbWb",
+   "pTl1S3ohMFYaJHSG42ok"
+  ]
+ },
+ {
+  "ad": "yildiz_dus",
+  "sinif": "nesne",
+  "prompt": "Soft falling star whoosh with a gentle harp twinkle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "2Y1NSyK8F3Llh5kxBOF8",
+   "FuJsJD2EYRFI8MAEM2Xq",
+   "rJHAs9q1NPqH5MMEePD4",
+   "cyQFfY5VvW5RUpNgUT7P",
+   "wyzCOhgknZT0Ai61wjEw"
+  ]
+ },
+ {
+  "ad": "yumurta",
+  "sinif": "nesne",
+  "prompt": "Soft egg shell gentle tap crack, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "YBIr4kjLA2lKZRbKJdI8",
+   "CW0KgzAGdhI462ahga81",
+   "Q8mK9yFABp2NpUeD1JGY",
+   "hrLpaPid4Rmp9n2Kay86",
+   "1EikbZkZkE2u9mKD3D5G"
+  ]
+ },
+ {
+  "ad": "miknatis_patla",
+  "sinif": "nesne",
+  "prompt": "Soft round magnetic poof release with a warm low thump, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "jbzNmeDdDlcxsWwxjtbd",
+   "GFATMWCnMP2fYJ5CjlIW"
+  ]
+ },
+ {
+  "ad": "paratoner",
+  "sinif": "nesne",
+  "prompt": "Soft warm electric hum charging up gently, not buzzy, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "9zmWHHN7Qmw89aOPN1TX",
+   "O4cnc99KaszasPqEC6FQ"
+  ]
+ },
+ {
+  "ad": "boru_akis",
+  "sinif": "nesne",
+  "prompt": "Soft water flowing through a wooden pipe, gentle gurgle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "BKwaYMTvbBEpWWxKDW5p",
+   "Lg9kICcaPzXZFVAzHG21"
+  ]
+ },
+ {
+  "ad": "agac_meyve",
+  "sinif": "nesne",
+  "prompt": "Fruit tree branches rustling softly with a gentle harp pluck, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "DkptroCNu6VjqB3cqKcE",
+   "NvzNEWaaPknNmOH2RW6m"
+  ]
+ },
+ {
+  "ad": "orumcek",
+  "sinif": "nesne",
+  "prompt": "Cute tiny spider scurrying softly on leaves, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "l7et1pYkfNflkSoxY5f9",
+   "y85JI5TSBvY7IXLJ7r8R",
+   "lQYqWLftyvlM09szE5ix",
+   "74J7UsqTTSzAHmQCia2v",
+   "1JxAYKFWWPzugzbJuBcW"
+  ]
+ },
+ {
+  "ad": "ag_kes",
+  "sinif": "meyve",
+  "prompt": "Soft spider web gently tearing, light silky snap, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "UdfWKnvevAj86nPCD7mH",
+   "CasumURpbV3WJffintjX",
+   "cuKJpW64We1m1Xf5Ephw",
+   "5eYoqrOPxRVXVpTjexSF",
+   "XJZO4k6U8cnULByMufG9"
+  ]
+ },
+ {
+  "ad": "kostebek",
+  "sinif": "nesne",
+  "prompt": "Cute mole popping out of soft soil with a gentle dirt puff, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "hrzxxYbf9ngl8eFNYkdq",
+   "WVaDmZnAbPXiNgqtUvWG"
+  ]
+ },
+ {
+  "ad": "firildak",
+  "sinif": "nesne",
+  "prompt": "Small paper pinwheel spinning softly in the breeze, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "sfGi8cSnS5jUprXEBnHA",
+   "6N9yLQ7EGP0Mse3QI9qr",
+   "CMcJQLwnOiB0tRuuIIzM",
+   "49Zo3KvE2XRYeaspQZgZ",
+   "IraM4RjekAuCVspv48Of"
+  ]
+ },
+ {
+  "ad": "fidan_buyu",
+  "sinif": "nesne",
+  "prompt": "Small sapling growing with soft creaking wood and leaf rustle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "vwauiijbQmehe8UzhPek",
+   "YW5KHwLXMIdDqPOA7jlJ",
+   "YqnbADsnNWXZTonXn9po",
+   "1QUpWB8sTtxetLlBZx1W",
+   "HRDjmy93XR2TE76G6qNK"
+  ]
+ },
+ {
+  "ad": "gunes_dogus",
+  "sinif": "nesne",
+  "prompt": "Warm gentle morning shimmer, soft harp rising, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "3ZVQZzPtiWuFuCe4odGZ",
+   "vsar25K9bI6IHOI7xUJk"
+  ]
+ },
+ {
+  "ad": "ay_dogus",
+  "sinif": "nesne",
+  "prompt": "Calm soft night shimmer, gentle low harp falling, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "V7wQ3aUZvoVFo0fElSEg",
+   "rYAlGi7IyFtLDEQraRyI"
+  ]
+ },
+ {
+  "ad": "hayvan_ye",
+  "sinif": "nesne",
+  "prompt": "Cute farm animal soft munching sound, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "S2H9b1lJT3wSAQsOdMif",
+   "jjX3HYiqAQKR7GFLUeRR"
+  ]
+ },
+ {
+  "ad": "hayvan_doy",
+  "sinif": "nesne",
+  "prompt": "Cute farm animal happy soft sound, gentle content moo, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "VJD9YiL93qC17pYsHyZf",
+   "fjKsQNIeGKAKK6kSGsF6"
+  ]
+ },
+ {
+  "ad": "fisek",
+  "sinif": "nesne",
+  "prompt": "Soft distant firework pop with a gentle sparkle, not loud, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Vme9E6iXikP97D2eyjgv",
+   "7ZQdMoMMnPGyMBc3Dc2G"
+  ]
+ },
+ {
+  "ad": "labut",
+  "sinif": "nesne",
+  "prompt": "Soft wooden bowling pins tumbling gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "w0mrGVXil4zLiKaCWiBC",
+   "2SwdBT2Iy4K5vLrW4WkF"
+  ]
+ },
+ {
+  "ad": "top_yuvarlan",
+  "sinif": "nesne",
+  "prompt": "Soft wooden ball rolling across a wooden floor, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "TeJAeeHAooezTorASvoa",
+   "ZWTTZLS9XyVVVEBCeDoZ"
+  ]
+ },
+ {
+  "ad": "balik",
+  "sinif": "nesne",
+  "prompt": "Small fish splashing softly in water, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Bah2tFeZH0itOyq1PRBZ",
+   "zr9YTn7GFR4D7Nkgk0cm"
+  ]
+ },
+ {
+  "ad": "recel",
+  "sinif": "nesne",
+  "prompt": "Soft sticky jam spreading, gentle wet sound, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "PaAiSavFoAQLm7ibaJa3",
+   "yAdPSNJd3GNe54n8ZUiF"
+  ]
+ },
+ {
+  "ad": "kart_cevir",
+  "sinif": "nesne",
+  "prompt": "Soft paper card flipping over, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "L6kWatGshvU7BAt9sUAp",
+   "SKIHuXJcN81i718qbZ1w"
+  ]
+ },
+ {
+  "ad": "kart_cift",
+  "sinif": "nesne",
+  "prompt": "Two soft paper cards matching with a cheerful soft marimba ding, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "M7nDhzWk9ItJer373zTW",
+   "byZpqm0CfRO32evZ9Uy6"
+  ]
+ },
+ {
+  "ad": "prizma",
+  "sinif": "ozel",
+  "prompt": "Soft magical light refracting shimmer with gentle harp glissando, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "ZAODIHpPEg8Ji1Ia7AE4",
+   "B7PDNEUcTxsagkje6kkE"
+  ]
+ },
+ {
+  "ad": "ampul",
+  "sinif": "nesne",
+  "prompt": "Small warm light bulb turning on with a soft click and gentle hum, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "PfGb474vwNQASXItw4t5",
+   "T6khmtQFGGcsq1O6IDUJ"
+  ]
+ },
+ {
+  "ad": "yilan_kac",
+  "sinif": "nesne",
+  "prompt": "Cute snake slithering away quickly on soft grass, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "AhKiNzoaP8fsF5ZutBsn",
+   "tEIf9rZQBQa7Vdyz76rJ",
+   "umWyq9HLoPfULuclF9Dc",
+   "p7KjN39HQwETDdzZexTn",
+   "1fxUNAbSLfLEEPlOTa7t"
+  ]
+ },
+ {
+  "ad": "yilan_kisa",
+  "sinif": "nesne",
+  "prompt": "Cute snake soft hiss, short and friendly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "3piXMQWMllyAvkiI2pzw",
+   "8QPG8AYMKtrgy1hc3jAq",
+   "nX750NWOExKr4RhrHEdB",
+   "0pYtjT2OsK4fwhZAxyLN",
+   "dyoGJL5G8n1u5MJA5lWv"
+  ]
+ },
+ {
+  "ad": "yilan_uza",
+  "sinif": "nesne",
+  "prompt": "Cute snake slithering forward slowly on soft grass, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "23lvDLxaOafNS4xr9BJy",
+   "FAcp2HOTRbX7PqxZr9jl",
+   "CyqKGlelhrxaYQ5BU1Hw",
+   "CmS4CcElpKaNp0vMNF1S",
+   "j9JyQCLh8OLwZhqeL6P5"
+  ]
+ },
+ {
+  "ad": "karadelik",
+  "sinif": "nesne",
+  "prompt": "Soft low swirling whoosh pulling inward, gentle not scary, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "vIEY7bpqwPIgvVKygUSC",
+   "JwP0PjUrqSHsSTW42lxE"
+  ]
+ },
+ {
+  "ad": "karadelik_kucul",
+  "sinif": "nesne",
+  "prompt": "Soft swirling whoosh shrinking away with a gentle pop, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "2tlkoeVzkrcYyQNj9WFM",
+   "dlPHKO7vyjP2CtgQhdwY"
+  ]
+ },
+ {
+  "ad": "matruska_ac",
+  "sinif": "nesne",
+  "prompt": "Wooden nesting doll opening with a soft wooden twist and pop, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "jIxd0s1yNxVV2buOPC95",
+   "3BkQL6LHb9U8kmlwZy2M"
+  ]
+ },
+ {
+  "ad": "tavsan",
+  "sinif": "nesne",
+  "prompt": "Cute bunny hopping softly with a tiny munch, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "wonzQWn7bVXQbInS0LrH",
+   "0Ew1H7u5zrsh8ZDTyvNJ"
+  ]
+ },
+ {
+  "ad": "guvercin",
+  "sinif": "nesne",
+  "prompt": "Soft dove wings flapping away gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "A1gwP49zHe0qhQwhI1UX",
+   "4keeLRO2Wc9g5MO9bsCR"
+  ]
+ },
+ {
+  "ad": "konfeti",
+  "sinif": "nesne",
+  "prompt": "Soft paper confetti burst with a gentle cheerful harp sparkle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "leJdwhZ72vvqAcFoBYfV",
+   "TGyaQmufB0E3w9678IwI"
+  ]
+ },
+ {
+  "ad": "kum_saati",
+  "sinif": "nesne",
+  "prompt": "Soft sand trickling in an hourglass flip, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "k1X8oFMFXRppBMPKruw5",
+   "NKGhUtuOKPsWCKKv86va",
+   "nX4sUryCilO09A2WI2wT",
+   "ty6qONDS5xI7dANE7KZl",
+   "6DLSElmS9VPMIfPj18cM"
+  ]
+ },
+ {
+  "ad": "isinlanma",
+  "sinif": "nesne",
+  "prompt": "Soft magical whoosh teleport with a gentle bowl shimmer, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "2pzEIedjyszKNOf1Hv05",
+   "nP38EwyXeBNehLI6Js4c"
+  ]
+ },
+ {
+  "ad": "cit_kir",
+  "sinif": "meyve",
+  "prompt": "Small wooden fence slat breaking softly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "s3yxpIsKyMzOJsgAjXyV",
+   "RltTBsndHqibuPz4kJNc",
+   "F8Xp1FPqVLxRZP1ZH4Bd",
+   "3cwPNyUDIwz8JQZJ1KQ8",
+   "g2L1lB60ZARDhPnvdZJa"
+  ]
+ },
+ {
+  "ad": "bilardo",
+  "sinif": "nesne",
+  "prompt": "Soft wooden ball clacking gently and rolling, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "pEa0f1bM8vAzVmTyluXv",
+   "3IX4uTPmhpjo6NrfjdMz"
+  ]
+ },
+ {
+  "ad": "renk_kapi",
+  "sinif": "nesne",
+  "prompt": "Soft wooden gate unlocking with a gentle harp pluck, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "9EZe88jQg8v2rxt0T8ZB",
+   "gnTYwoba2rjR6ULaG494"
+  ]
+ },
+ {
+  "ad": "zincir_kir",
+  "sinif": "nesne",
+  "prompt": "Soft wooden chain links falling apart gently, muffled, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "IDNigdjqf7FEBwvtIq2r",
+   "xCcul4n4g2AJoLghfEIT",
+   "6Od0KlXFi5g3CzrSX6UO",
+   "WBlbWwkAmuwdCKZqNxlf",
+   "laRs605dhh1Itsk41Kj7"
+  ]
+ },
+ {
+  "ad": "saksagan",
+  "sinif": "nesne",
+  "prompt": "Cute magpie soft chirp flying away, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "TrnoXljll9FeoB35jA5p",
+   "19VITxoY3tXzjW4ybMa0"
+  ]
+ },
+ {
+  "ad": "tavuk",
+  "sinif": "nesne",
+  "prompt": "Cute hen soft clucking, short, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "dRkXlv346cCcNJMOqPdw",
+   "In0bfyXk3Sxfbehbv71i"
+  ]
+ },
+ {
+  "ad": "misir",
+  "sinif": "nesne",
+  "prompt": "Soft popcorn kernels popping in a pan, gentle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "3QBGeyLilw8MvUYvlvNs",
+   "lcLV9EbD0uoEYIo3uRJY",
+   "y6CeOMtyOf4ltDkoJeq6",
+   "99QtybdoDZyYr5ELtmnd",
+   "aNnO3Ni7Gjzg5gq5Lky4"
+  ]
+ },
+ {
+  "ad": "kopuk",
+  "sinif": "nesne",
+  "prompt": "Soft soap bubbles popping gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "i9cdLUZbTX4xr3Qb31rC",
+   "fvO4ScO8vpBd6i6Rp91Z"
+  ]
+ },
+ {
+  "ad": "bataklik",
+  "sinif": "nesne",
+  "prompt": "Soft muddy squelch, gentle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "gBkIGr4m0D9qKKz5Zfmy",
+   "rkVBN1zwFhmNU4A2bMHS"
+  ]
+ },
+ {
+  "ad": "dondurma",
+  "sinif": "nesne",
+  "prompt": "Soft scoop of ice cream plopping gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "shmFDVSG7WYM2agchc7y",
+   "AQueyyeRPBsyaFaEf27V",
+   "5JBkswGZmQfHLZQK74yZ",
+   "9igE2K0nf7ntLIdwPGEt",
+   "Ksdp0jecPAyr4dKxo9lE"
+  ]
+ },
+ {
+  "ad": "mum_yak",
+  "sinif": "nesne",
+  "prompt": "Soft candle lighting with a gentle match whoosh, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "dFh7XhNfBQbHEoPbTaVd",
+   "Fm05N7SirorVswCxDlO1"
+  ]
+ },
+ {
+  "ad": "mum_son",
+  "sinif": "nesne",
+  "prompt": "Soft candle being blown out, gentle breath, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "2Phq4qZ1WXonsDmASYzV",
+   "CSYkK58Du8xcNcn0AtwE"
+  ]
+ },
+ {
+  "ad": "goktasi",
+  "sinif": "nesne",
+  "prompt": "Soft distant meteor whoosh landing with a muffled thump, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "uslrTV25f4tDg2RuZ8hZ",
+   "2qIYuAxnwut9do4fUhx7"
+  ]
+ },
+ {
+  "ad": "saatli_bomba",
+  "sinif": "nesne",
+  "prompt": "Soft wooden ticking, two gentle ticks, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "KEgPiT3wQD4rCb2Ruosg",
+   "EhpuPZuZVUbNzHZPko2E"
+  ]
+ },
+ {
+  "ad": "yumak",
+  "sinif": "nesne",
+  "prompt": "Soft yarn ball rolling and unwinding, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "fggszQNU7CWZpITeUJrl",
+   "PWveDwaW11b5PF6tIyiO"
+  ]
+ },
+ {
+  "ad": "robot",
+  "sinif": "nesne",
+  "prompt": "Cute small wooden toy robot soft whirr and step, gentle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "j89kWLWSWoSv1oaN9TOO",
+   "cDVPkzsWoguAoWAUHxqJ"
+  ]
+ },
+ {
+  "ad": "ok_kir",
+  "sinif": "meyve",
+  "prompt": "Small wooden arrow sign snapping softly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "zis1WRoUYpJGPhLKCrog",
+   "0F5DX5FruATVjp0tHPA7",
+   "0lXpW44By9eKNbz0esfk",
+   "9X8MGn6N6VslGG3RemTm",
+   "TsjvmyRBv9gInyfsM60m"
+  ]
+ },
+ {
+  "ad": "ip_kes",
+  "sinif": "meyve",
+  "prompt": "Soft yarn string snipped gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "ujs0ll0tpoejX1bdQ1Rx",
+   "8CvfgVAeiBOLuPNjMRHp"
+  ]
+ },
+ {
+  "ad": "yanki",
+  "sinif": "nesne",
+  "prompt": "Soft wooden knock echoing gently in a small cave, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "VqvuGNbtc3QwdW45Txft",
+   "NO1P3jzCPvd7HkOfwFC3"
+  ]
+ },
+ {
+  "ad": "mozaik",
+  "sinif": "nesne",
+  "prompt": "Soft ceramic tile gentle tap and color shimmer, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "FiqjeF7FvhYpU3kPSlNe",
+   "vXql67xL1clRI73iymX6"
+  ]
+ },
+ {
+  "ad": "su_bosalt",
+  "sinif": "nesne",
+  "prompt": "Soft water draining away with gentle gurgle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "zyi78a5RgpidmuOZHF4g",
+   "x3qzwdGWVy8G2Nn2z3S9"
+  ]
+ },
+ {
+  "ad": "koza_ac",
+  "sinif": "nesne",
+  "prompt": "Soft cocoon opening with gentle silky rustle, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Oqpwii6oaImSOPQ9gXUS",
+   "T7j2UwZ6pxnQg2PZl5SF"
+  ]
+ },
+ {
+  "ad": "su_basti",
+  "sinif": "nesne",
+  "prompt": "Soft water wave washing over gently, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "USU1lqlMnbHLthA4Iaje",
+   "ZxSqIRghic6rPgawKF32"
+  ]
+ },
+ {
+  "ad": "tirtil_ye",
+  "sinif": "nesne",
+  "prompt": "Cute caterpillar munching a leaf softly, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "js8bfiYrN1oehgSFETM1",
+   "STku6CWZsjiq6OddUsZG",
+   "FuiTQT08TwvPKeSvlRDo",
+   "edpn3L4l4gyeLoq7zDy0",
+   "G7mrntq0AyT0rc4CmCmd"
+  ]
+ },
+ {
+  "ad": "karinca",
+  "sinif": "nesne",
+  "prompt": "Tiny ants marching softly with gentle patter, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "k1Tirecaf8XUemKoBGza",
+   "V1iPsuxCL95KmWSdttrS"
+  ]
+ },
+ {
+  "ad": "yasak_renk",
+  "sinif": "nesne",
+  "prompt": "Soft muffled wooden thunk, gentle warning, not annoying, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "Mhxpv6UQqMuOGz6V0Aft",
+   "mgqgM9sS5emtl3fvb5tk"
+  ]
+ },
+ {
+  "ad": "acilis",
+  "sinif": "buyuk",
+  "prompt": "Gentle magical intro, soft harp glissando rising into a warm marimba chord in C major, warm and soft, gentle, no harsh high frequencies, close-mic, short",
+  "adaylar": [
+   "OIrHob6CXapbTiVSEAXG",
+   "DRQA5TSztnrzimd5kJ6X"
+  ]
+ }
+]
