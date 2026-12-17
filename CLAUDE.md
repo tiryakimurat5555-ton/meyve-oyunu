@@ -93,8 +93,9 @@ APPLE_TEAM_ID/APPLE_KEY_ID/APPLE_PRIVATE_KEY gerekir: Deneme gizlilerinde YOK (G
 Gizlilik sayfası güncellendi (bulut kaydı bölümü). E-POSTAYLA SİLME (17 Aralık): Apple EMAIL kapsamı istenir; sunucu e-postanın yalnız SHA-256 özetini (hesap.eo) tutar;
 POST /yonet {silEposta} (X-Okuma) eşleşen hesabı siler → Deneme prism-sunucu dalında oku/sil.txt'ye adresi yaz + gönder (prism-sil.yml; sonra dosyayı boşalt). Sayfa
 docs/hesap-silme.html (Play'in hesap silme adresi). PLAY VERİ GÜVENLİĞİ GÜNCELLENDİ (17 Aralık, prism_veri_guvenligi.csv: PSL_ACM_OAUTH, DATA_DELETION_YES + silme adresi,
-User IDs + e-posta isteğe bağlı/uygulama işlevi + hesap yönetimi) KAYDEDILDI. MAĞAZA DERLEMESİ BAŞLATILDI (17 Aralık 15:30, Murat "Başlat"): iOS ios-derle (macos-15-intel,
-Xcode 26.3, TestFlight) + Android android-derle (sonra Play alpha). YAPILACAK: App Store gizlilik etiketi (App Store'a göndermeden önce; API yok, Murat ASC'de: User ID +
+User IDs + e-posta isteğe bağlı/uygulama işlevi + hesap yönetimi) KAYDEDILDI. MAĞAZA DERLEMESİ YAPILDI (17 Aralık, Murat "Başlat"): iOS 1.0.0 (6) VALID, TestFlight iç testte (ilk deneme
+xcodebuild -showBuildSettings zaman aşımı → ios-derle.yml FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT 90); Android sürüm kodu 4 (android-3 sürümü) Play alpha'ya gönderildi.
+Açılış resmi artık expo-splash-screen eklentisiyle (SDK 58'de üst düzey "splash" geçersiz; eski yapılarda açılış resmi YOKTU); expo-asset doğrudan bağımlılık. YAPILACAK: App Store gizlilik etiketi (App Store'a göndermeden önce; API yok, Murat ASC'de: User ID +
 E-posta + Gameplay Content, kimliğe bağlı, uygulama işlevi). Web denemesi: araclar/web-deneme/hesap-dene.cjs (globalThis.__denemeHesap). TELEFONDA DENENMEDİ.
 
 ## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
