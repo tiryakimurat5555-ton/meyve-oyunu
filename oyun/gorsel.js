@@ -1854,6 +1854,8 @@ export const ARAYUZ_RESIM = {
   disli: require('../assets/arayuz/disli.png'),
   geri: require('../assets/arayuz/geri.png'),
   onay: require('../assets/arayuz/onay.png'),
+  googleG: require('../assets/arayuz/google_g.png'),
+  bulut: require('../assets/nesne/bulut.png'),
   yesilHap: require('../assets/arayuz/yesil_hap.png'),
   // 16 Aralık 2026 (gunluk_2 sayfası): günlük ödül ve ayarlar
   sepetKapali: require('../assets/arayuz/sepet_kapali.png'),

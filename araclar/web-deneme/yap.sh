@@ -17,6 +17,10 @@ NODE_PATH=/opt/npm-tools/node_modules /opt/npm-tools/node_modules/.bin/esbuild "
   --alias:expo-status-bar="$T/expo-taklit.js" \
   --alias:react-native-safe-area-context="$T/expo-taklit.js" \
   --alias:@react-native-async-storage/async-storage="$T/expo-taklit.js" \
+  --alias:expo-modules-core="$T/expo-taklit.js" \
+  --alias:expo-apple-authentication="$T/expo-taklit.js" \
+  --alias:expo-web-browser="$T/expo-taklit.js" \
+  --alias:expo-auth-session/providers/google="$T/expo-taklit.js" \
   --loader:.js=jsx --loader:.wav=file --loader:.m4a=file --loader:.png=file --loader:.jpg=file --loader:.ttf=file --asset-names=[name] --log-level=warning
 cat > "$CIKIS/index.html" <<'H'
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390">

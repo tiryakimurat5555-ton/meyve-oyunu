@@ -112,3 +112,15 @@ export async function lockAsync() {}
 
 export function useFonts() { return [true, null]; }
 export const isEnabled = false; export const createdAt = null; export const isEmbeddedLaunch = true; export async function checkForUpdateAsync() { return {}; } export async function fetchUpdateAsync() { return {}; } export async function reloadAsync() {}
+// Bulut kaydı (hesap.js) taklitleri: globalThis.__denemeHesap varsa yerel modüller "var" sayılır
+export function requireOptionalNativeModule() { return globalThis.__denemeHesap ? {} : null; }
+export const AppleAuthenticationButtonType = { CONTINUE: 'devam' };
+export const AppleAuthenticationButtonStyle = { BLACK: 'siyah' };
+export function AppleAuthenticationButton(p) {
+  const React = require('react');
+  return React.createElement('div', { role: 'button', 'aria-label': 'Apple ile devam et', onClick: p.onPress,
+    style: { width: p.style.width, height: p.style.height, borderRadius: p.cornerRadius, background: '#000', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19, fontWeight: 600 } }, '\uF8FF Apple ile devam et');
+}
+export async function signInAsync() { throw Object.assign(new Error('iptal'), { code: 'ERR_REQUEST_CANCELED' }); }
+export function useIdTokenAuthRequest() { return [{}, null, () => {}]; }
+export function maybeCompleteAuthSession() {}

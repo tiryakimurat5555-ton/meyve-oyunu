@@ -1,6 +1,6 @@
 // Meyve Oyunu (geçici ad). Ekranlar: ana ekran, harita, günlük ödül ve oyun. İlerleme, güçlendiriciler ve ayarlar telefonda saklanır.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, View } from 'react-native';
+import { AccessibilityInfo, AppState, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -22,6 +22,9 @@ import { st } from './oyun/gorsel';
 import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, GUNLUK_ODUL } from './oyun/Paneller';
+import { HesapPaneli } from './oyun/HesapPaneli';
+import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
+import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
 const KAYIT = 'meyve-ilerleme-v1';
@@ -115,12 +118,58 @@ export default function App() {
       .catch(() => {});
   }, []);
 
+  // z: son değişiklik zamanı (bulut kaydı birleştirirken güçlendirici/can/günlük ödül daha yeni olandan alınır)
   const kaydet = (degistir) =>
     setIlerleme((onceki) => {
-      const yeni = degistir(onceki);
+      const yeni = { ...degistir(onceki), z: Date.now() };
+      AsyncStorage.setItem(KAYIT, JSON.stringify(yeni)).catch(() => {});
+      bulutaGonder();
+      return yeni;
+    });
+
+  // ---------- Bulut kaydı (17 Aralık 2026): hesap bağlıyken ilerleme sunucuya gönderilir ----------
+  const ilerlemeRef = useRef(null);
+  ilerlemeRef.current = ilerleme;
+  const [hesap, setHesap] = useState(null);
+  const [hesapAcik, setHesapAcik] = useState(false);
+  const bulutZaman = useRef(null);
+  useEffect(() => hesapDinle(setHesap), []);
+  // Sunucudan gelen (birleşik) kaydı telefondakiyle birleştirip yazar; bir şey değişmediyse dokunmaz
+  const bulutUygula = (gelen) => {
+    if (!gelen) return;
+    setIlerleme((onceki) => {
+      if (!onceki) return onceki;
+      const birlesik = kayitBirlestir(onceki, gelen);
+      if (JSON.stringify(kayitTemizle(onceki)) === JSON.stringify(birlesik)) return onceki;
+      const yeni = { ...onceki, ...birlesik };
       AsyncStorage.setItem(KAYIT, JSON.stringify(yeni)).catch(() => {});
       return yeni;
     });
+  };
+  const simdiEsitle = () => {
+    clearTimeout(bulutZaman.current);
+    bulutZaman.current = null;
+    if (ilerlemeRef.current) esitle(ilerlemeRef.current).then(bulutUygula);
+  };
+  // Değişiklikten 15 sn sonra (art arda değişikliklerde bir kez) gönderilir
+  const bulutaGonder = () => {
+    clearTimeout(bulutZaman.current);
+    bulutZaman.current = setTimeout(simdiEsitle, 15000);
+  };
+  useEffect(() => {
+    const d = AppState.addEventListener('change', (h) => {
+      if (h !== 'active' && bulutZaman.current) simdiEsitle();
+      else if (h === 'active') simdiEsitle();
+    });
+    return () => d.remove();
+  }, []);
+  // Açılışta: hesap bağlıysa buluttakiyle eşitlenir (başka telefonda oynanan ilerleme gelir)
+  const acilisEsitlendi = useRef(false);
+  useEffect(() => {
+    if (!ilerleme || acilisEsitlendi.current) return;
+    acilisEsitlendi.current = true;
+    hesapYukle().then((d) => d && simdiEsitle());
+  }, [ilerleme]);
 
   // Günlük ödül durumu: bugünün günü (1-7) ve bugün alınabilir mi (güçlendiriciler seviye 5'te açılır)
   const gunlukDurum = () => {
@@ -207,7 +256,11 @@ export default function App() {
   const canKarti = canYok && ilerleme && (
     <CanYokPaneli can={ilerleme.can} oyna={tikla(() => oyna(canYok.no, canYok.nereden))} kapat={tikla(() => setCanYok(null), 'dugme_geri')} />
   );
-  const ayarlar = ayarAcik && <AyarlarPaneli ayar={ayar} degistir={tikla(ayarDegistir)} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />;
+  const ayarlar = ayarAcik && (hesapAcik ? (
+    <HesapPaneli ilerleme={ilerleme} birlesikGeldi={bulutUygula} kapat={tikla(() => setHesapAcik(false), 'dugme_geri')} />
+  ) : (
+    <AyarlarPaneli ayar={ayar} degistir={tikla(ayarDegistir)} hesap={hesap} hesapAc={tikla(() => setHesapAcik(true))} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />
+  ));
   if (ilerleme && yaziHazir && ekran.ad === 'ana')
     icerik = (
       <>

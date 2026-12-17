@@ -11,7 +11,8 @@
       "bundleIdentifier": "com.murat5561.prismorchard",
       "config": {
         "usesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.murat5561.prismorchard",
@@ -37,6 +38,13 @@
       "image": "./assets/acilis.png",
       "resizeMode": "contain",
       "backgroundColor": "#d6e8ff"
-    }
+    },
+    "scheme": [
+      "prismorchard",
+      "com.murat5561.prismorchard"
+    ],
+    "plugins": [
+      "expo-apple-authentication"
+    ]
   }
 }

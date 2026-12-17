@@ -6,6 +6,7 @@ import UYGULAMA from '../app.json';
 import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire } from './gorsel';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
+import { HESAP_VAR, SAGLAYICI_AD } from './hesap';
 
 // 7 günlük ödül döngüsü (Murat onayladı, 25 Kasım). Bir gün kaçırılırsa 1. günden başlar.
 // 27 Kasım: her güne 1 can, 7. güne 1 saat sınırsız can eklendi (can sistemi). sinirsiz = dakika.
@@ -125,8 +126,20 @@ function surumYazisi() {
   return s;
 }
 
-export function AyarlarPaneli({ ayar, degistir, kapat }) {
+export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
   const surum = surumYazisi();
+  // Bulut kaydı (17 Aralık 2026): yalnızca Apple/Google girişi olan derlemede görünür
+  const bulutDugme = HESAP_VAR && hesapAc ? (
+    <SekerDugme
+      tur="tahta"
+      kucuk
+      simge="bulut"
+      etiket={hesap ? `Bulut kaydı, ${SAGLAYICI_AD[hesap.saglayici]} hesabına bağlı` : 'Bulut kaydı, hesabını bağla'}
+      yazi={hesap ? 'Bulut kaydı ✓' : 'Bulut kaydı'}
+      onPress={hesapAc}
+      stil={{ minWidth: 270, marginTop: 10 }}
+    />
+  ) : null;
   if (!RESIMLI_ARAYUZ)
     return (
       <View style={st.perde} accessibilityViewIsModal>
@@ -137,6 +150,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat }) {
             <Anahtar ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
             <Anahtar ad="Müzik" acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
           </View>
+          {bulutDugme}
           <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
         </GirisKart>
       </View>
@@ -152,6 +166,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat }) {
           <SimgeAnahtar simge="titresim" ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
           <SimgeAnahtar simge="muzik" ad="Müzik" acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
         </View>
+        {bulutDugme}
         <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
           <SekerDugme tur="tahta" kucuk simge="destek" etiket="Destek, e-posta gönder" yazi="Destek" onPress={() => Linking.openURL(DESTEK_ADRES).catch(() => {})} stil={{ marginHorizontal: 5, minWidth: 130 }} />
           <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket="Gizlilik politikası" yazi="Gizlilik" onPress={() => Linking.openURL(GIZLILIK_ADRES).catch(() => {})} stil={{ marginHorizontal: 5, minWidth: 130 }} />
