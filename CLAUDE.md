@@ -63,6 +63,11 @@ ses düzeyi kapısı (tepe ≥ -30 dB) eklendi, 6 ses duyulur adayla değişti. 
 zincir/yildiz artık pling'den yeniden örneklemeyle (perde + süre birlikte, faz yapaylığı yok).
 Yeni ses eklenecekse: kitaptaki kalıpla üret, aynı ölçütle seç, ses-secilen.txt'ye ekle, özgününü indir. TELEFONDA DENENMEDİ.
 
+## GÜÇLENDİRİCİ RAFI (17 Aralık 2026, Murat: "Görenlerin oyununda düzen nasılsa öyle olsun")
+Güçlendiriciler (çekiç, karıştır, +3) ekranın EN ALTINDA, tahta rafın (arayuz.js Raf) üstünde (Oyun.js yst.gucRaf; arada flex:1 boşluk); seviye 5'ten önce raf hiç yok.
+İPUCU DÜĞMESİ KALDIRILDI (bu türde yok): ipucu yalnız kendiliğinden (5 sn hamlesizlikte iki meyve nabız atar). Ekran okuyucu ipucunu KENDİLİĞİNDEN OKUMAZ, aç/kapat ayarı da YOK (Murat).
+Bot düğmesi (yalnız geliştirme) tahtanın hemen altında.
+
 ## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
 oyun/Acilis.js (App.js `acilis` durumu, her uygulama açılışında bir kez, en üst katman zIndex 100): zemin #d6e8ff (sistem açılış resmiyle aynı), arkada parıltı,
 kristal ağaç yaylanarak büyür, 6 meyve 110 ms arayla dallardan fırlayıp dönerek afişin altına sıralanır (ses yildiz_1), 1,25 sn'de afiş iner + "Prism Orchard" (ses yildiz_3),
@@ -406,8 +411,7 @@ ve Animated.Image yok (setTimeout ile sıralandı). Mağaza derlemesi gerekmez (
 - 25 Kasım ONAYLANDI (güçlendiriciler/günlük ödül): Çekiç (tek parça/buz/kasa kırar), Karıştır, +3 Hamle; hamle harcamazlar;
   seviye 5'ten açılır (L5 tanıtım 'guc'), başlangıç hediyesi 2'şer. Günlük ödül 7 gün: çekiç, karıştır, +3, çekiç, karıştır, +3,
   her birinden 2; gün kaçarsa 1. güne döner; seviye 5 açılınca listede gösterilir. Bölüm sonu (10/20/30 ilk geçiş) 1'er.
-  Kaybedince +5 hamle teklifi her denemede 1 kez, şimdilik ücretsiz (sonra ödüllü reklam). İpucu 5 sn + İpucu düğmesi
-  (VoiceOver'a hamleyi söyler). Ayarlar (sol üst dişli): ses efektleri, titreşim ('meyve-ayar-v1'). Müzik henüz yok.
+  Kaybedince +5 hamle teklifi her denemede 1 kez, şimdilik ücretsiz (sonra ödüllü reklam). İpucu 5 sn (kendiliğinden; İpucu düğmesi 17 Aralık'ta kaldırıldı). Ayarlar (sol üst dişli): ses efektleri, titreşim ('meyve-ayar-v1'). Müzik henüz yok.
 - CAN SİSTEMİ (27 Kasım, Murat onayladı): oyun/can.js (saf; test araclar/can-testi.mjs). En çok 5 can, her 30 dk'da 1 dolar (2,5 sa'te dolu), ödülle 5 üstü olabilir
   (sayaç yalnız 5 altında). ilk 20 seviye can harcamaz (canGerekli). Can seviye BAŞLARKEN düşülür (Oyun basla → prop basladi → App seviyeBasladi),
   kazanınca geri verilir (harcanan ref) → kaybedince ya da ortada çıkınca gider. Can yoksa App oyna() yerine CanYokPaneli (Paneller.js; can dolunca Oyna düğmesi).

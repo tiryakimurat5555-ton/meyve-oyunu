@@ -10,6 +10,7 @@ import { BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIk
 // Bot düğmesi yalnız Expo Go'da görünür; mağaza paketinde (production kanalı) gizli.
 const BOT_GORUNUR = (() => { try { return require('expo-updates').channel !== 'production'; } catch (e) { return true; } })();
 import Sahne, { bolumNo, geceMi } from './sahne';
+import { Raf } from './arayuz';
 import { sahneSirasi } from './seviyeKaynagi';
 import { TANITIM, hedefTamam, yildizHesapla } from './seviyeler';
 
@@ -1740,11 +1741,6 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   };
   const gucBas = async (ad) => {
     if (asamaRef.current !== 'oyun' || bittiRef.current) return;
-    if (ad === 'ipucu') {
-      if (mesgul.current) return;
-      ipucuGoster(true);
-      return;
-    }
     if (mesgul.current) return;
     if (gucModuRef.current === 'cekic' && ad === 'cekic') {
       gucModuAyarla(null);
@@ -2598,21 +2594,6 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         {ovgu && <Ovgu key={ovgu.id} metin={ovgu.metin} bitti={() => setOvgu((o) => (o && o.id === ovgu.id ? null : o))} />}
       </Animated.View>
 
-      {/* Güçlendiriciler ve ipucu */}
-      <View style={yst.gucSatir}>
-        <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="ipucu" simge="💡" yazi="İpucu" etiket="İpucu, uygun bir hamle gösterir" onPress={() => gucBas('ipucu')} />
-        {seviye.no >= GUC_SEVIYE && (
-          <>
-            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="cekic" simge="🔨" yazi="Çekiç" sayi={guc.cekic || 0} secili={gucModu === 'cekic'} etiket={`Çekiç, ${guc.cekic || 0} tane. Tek bir meyveyi, buzu ya da kasayı kırar`} onPress={() => gucBas('cekic')} />
-            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="karistir" simge="🔄" yazi="Karıştır" sayi={guc.karistir || 0} etiket={`Karıştır, ${guc.karistir || 0} tane. Meyveleri karıştırır`} onPress={() => gucBas('karistir')} />
-            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="hamle3" simgeYazi="+3" yazi="Hamle" sayi={guc.hamle3 || 0} etiket={`Artı 3 hamle, ${guc.hamle3 || 0} tane`} onPress={() => gucBas('hamle3')} />
-          </>
-        )}
-      </View>
-      <View style={{ height: 22, justifyContent: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        <Text style={[yst.cekicYazi, !gucModu && { opacity: 0 }]}>Kırmak istediğin parçaya dokun</Text>
-      </View>
-
       {/* Bot (otomatik oyun) düğmesi: tahtanın altında (sağ üst köşede Expo Go'nun dişli düğmesi duruyor) */}
       {BOT_GORUNUR && (<Pressable
         accessibilityRole="switch"
@@ -2624,6 +2605,24 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       >
         <Text style={[yst.geriYazi, bot && { color: '#ffffff' }]}>{bot ? 'Bot: Açık' : 'Bot: Kapalı'}</Text>
       </Pressable>)}
+
+      {/* Görenlerin oyunlarındaki gibi: güçlendiriciler ekranın en altında, tahta rafın üstünde (İpucu düğmesi yok; ipucu kendiliğinden, 5 sn hamlesizlikte) */}
+      <View style={{ flex: 1 }} />
+      <View style={{ height: 22, justifyContent: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <Text style={[yst.cekicYazi, !gucModu && { opacity: 0 }]}>Kırmak istediğin parçaya dokun</Text>
+      </View>
+      {seviye.no >= GUC_SEVIYE && (
+        <View style={[yst.gucRaf, { width: Math.min(EG - 24, 420) }]}>
+          <View style={yst.gucRafTahta} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden pointerEvents="none">
+            <Raf genislik={Math.min(EG - 24, 420)} />
+          </View>
+          <View style={yst.gucSatir}>
+            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="cekic" simge="🔨" yazi="Çekiç" sayi={guc.cekic || 0} secili={gucModu === 'cekic'} etiket={`Çekiç, ${guc.cekic || 0} tane. Tek bir meyveyi, buzu ya da kasayı kırar`} onPress={() => gucBas('cekic')} />
+            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="karistir" simge="🔄" yazi="Karıştır" sayi={guc.karistir || 0} etiket={`Karıştır, ${guc.karistir || 0} tane. Meyveleri karıştırır`} onPress={() => gucBas('karistir')} />
+            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="hamle3" simgeYazi="+3" yazi="Hamle" sayi={guc.hamle3 || 0} etiket={`Artı 3 hamle, ${guc.hamle3 || 0} tane`} onPress={() => gucBas('hamle3')} />
+          </View>
+        </View>
+      )}
 
       {asama === 'giris' && (
         <View style={st.perde} accessibilityViewIsModal>
@@ -3125,7 +3124,9 @@ const yst = {
     elevation: 7,
   },
   cerceveIc: { flex: 1, padding: 2.5, borderRadius: 17, backgroundColor: '#f6d7a0', alignItems: 'center', justifyContent: 'center' },
-  gucSatir: { flexDirection: 'row', justifyContent: 'center', marginTop: 12 },
+  gucSatir: { flexDirection: 'row', justifyContent: 'center', zIndex: 2 },
+  gucRaf: { alignSelf: 'center', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 14, marginBottom: 2 },
+  gucRafTahta: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 22, zIndex: 1 },
   gucDaire: {
     width: 54,
     height: 54,
