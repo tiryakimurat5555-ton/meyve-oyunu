@@ -626,7 +626,7 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = 'Ana ekran', basladi }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = 'Ana ekran', basladi, denemeIstek }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = seviye.tanitim || (seviye.yeni && TANITIM[seviye.yeni]) || null;
@@ -881,6 +881,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   }, []);
   const asamaRef = useRef('giris');
   asamaRef.current = asama;
+  // Emülatör denemesi (yalnız deneme paketi): bağlantıyla Başla / Duraklat / Devam
+  const ilkIstek = useRef(denemeIstek && denemeIstek.n);
+  useEffect(() => {
+    if (!denemeIstek || denemeIstek.n === ilkIstek.current) return;
+    if (denemeIstek.ad === 'basla' && asamaRef.current === 'giris') basla();
+    if (denemeIstek.ad === 'durakla') setDurakli(true);
+    if (denemeIstek.ad === 'devam') setDurakli(false);
+  }, [denemeIstek && denemeIstek.n]);
   // Bot açıkken tam otomatik: "Başla"ya basar; seviye bitince sonucu gösterip sonrakine geçer ya da tekrar dener
   useEffect(() => {
     if (!bot) return;

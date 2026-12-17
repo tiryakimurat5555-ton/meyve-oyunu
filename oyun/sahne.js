@@ -12,6 +12,45 @@ export function sahneResmi(bolum) {
   const renk = RENKLER[bolum] || RENKLER[0];
   return ARKA_RESIM[bolum] || (renk.taban != null ? ARKA_RESIM[renk.taban] : null) || ARKA_RESIM[0];
 }
+// Küçük resim (Diyar seç listesi): büyük arka planı 54 px'e küçültmek Android'de geç yükleniyordu
+export function sahneKucuk(bolum) {
+  const renk = RENKLER[bolum] || RENKLER[0];
+  return KUCUK_RESIM[bolum] || (renk.taban != null ? KUCUK_RESIM[renk.taban] : null) || KUCUK_RESIM[0];
+}
+const KUCUK_RESIM = {
+  0: require('../assets/sahne/kucuk/k01.jpg'),
+  1: require('../assets/sahne/kucuk/k02.jpg'),
+  2: require('../assets/sahne/kucuk/k03.jpg'),
+  3: require('../assets/sahne/kucuk/k04.jpg'),
+  4: require('../assets/sahne/kucuk/k05.jpg'),
+  5: require('../assets/sahne/kucuk/k06.jpg'),
+  6: require('../assets/sahne/kucuk/k07.jpg'),
+  7: require('../assets/sahne/kucuk/k08.jpg'),
+  8: require('../assets/sahne/kucuk/k09.jpg'),
+  9: require('../assets/sahne/kucuk/k10.jpg'),
+  10: require('../assets/sahne/kucuk/k11.jpg'),
+  11: require('../assets/sahne/kucuk/k12.jpg'),
+  12: require('../assets/sahne/kucuk/k13.jpg'),
+  13: require('../assets/sahne/kucuk/k14.jpg'),
+  14: require('../assets/sahne/kucuk/k15.jpg'),
+  15: require('../assets/sahne/kucuk/k16.jpg'),
+  16: require('../assets/sahne/kucuk/k17.jpg'),
+  17: require('../assets/sahne/kucuk/k18.jpg'),
+  18: require('../assets/sahne/kucuk/k19.jpg'),
+  19: require('../assets/sahne/kucuk/k20.jpg'),
+  20: require('../assets/sahne/kucuk/k21.jpg'),
+  21: require('../assets/sahne/kucuk/k22.jpg'),
+  22: require('../assets/sahne/kucuk/k23.jpg'),
+  23: require('../assets/sahne/kucuk/k24.jpg'),
+  24: require('../assets/sahne/kucuk/k25.jpg'),
+  25: require('../assets/sahne/kucuk/k26.jpg'),
+  26: require('../assets/sahne/kucuk/k27.jpg'),
+  27: require('../assets/sahne/kucuk/k28.jpg'),
+  28: require('../assets/sahne/kucuk/k29.jpg'),
+  29: require('../assets/sahne/kucuk/k30.jpg'),
+  30: require('../assets/sahne/kucuk/k31.jpg'),
+  31: require('../assets/sahne/kucuk/k32.jpg'),
+};
 const ARKA_RESIM = {
   0: require('../assets/sahne/bolum01.jpg'),
   1: require('../assets/sahne/bolum02.jpg'),

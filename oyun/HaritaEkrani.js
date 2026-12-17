@@ -10,7 +10,7 @@ import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari } from './seviyeKaynagi';
 import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, DugmeArka, TahtaDaire, Simge , SekerDugme, HARITA_ZEMIN } from './gorsel';
-import { geceMi, gokRenk, haritaTemasi, sahneResmi } from './sahne';
+import { geceMi, gokRenk, haritaTemasi, sahneKucuk } from './sahne';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
 
@@ -289,7 +289,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
               >
                 {RESIMLI_ARAYUZ && (
                   <View style={{ width: 54, height: 54, borderRadius: 12, overflow: 'hidden', marginRight: 10, borderWidth: 3, borderColor: i === di ? '#e8a317' : '#c88442' }}>
-                    <Image source={sahneResmi(d.bolumler[0].bi)} style={{ width: 54, height: 96, marginTop: -26 }} resizeMode="cover" fadeDuration={0} />
+                    <Image source={sahneKucuk(d.bolumler[0].bi)} style={{ width: 54, height: 96, marginTop: -26 }} resizeMode="cover" fadeDuration={0} />
                     {durum === 'kilitli' && <View style={[TAM_K, { backgroundColor: 'rgba(40,30,20,0.35)' }]} />}
                   </View>
                 )}

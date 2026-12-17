@@ -114,6 +114,17 @@ kristal ağaç yaylanarak büyür, 6 meyve 110 ms arayla dallardan fırlayıp d�
 2,8 sn'de solar (ses: 'acilis' ezgisi, 17 Aralık). Dokununca geçer. Hareketi azalt: animasyonsuz 1,2 sn. EKRAN OKUYUCU AÇIKKEN DE AYNEN OYNAR (Murat 17 Aralık: "galaktik kurallarıyla değerlendirme"); VO'da tek öğe "Prism Orchard". Web taklidinde Animated.stagger
 ve Animated.Image yok (setTimeout ile sıralandı). Mağaza derlemesi gerekmez (JS). Telefonda denenmedi.
 
+## ANDROID EMÜLATÖR DENEMESİ (17 Aralık 2026, Murat: "oyunun her yerine bak, pngler düzgün mü")
+.github/workflows/emulator-dene.yml (elle; girdi `seviyeler` boşluklu liste, boşsa her elle bölümün ilk seviyesi + birkaç çift): expo prebuild + gradlew assembleRelease
+(yalnız x86_64, ~10 dk) → API 34 Pixel 6 emülatörü (reactivecircus) → araclar/emulator/cek.sh ekranları çeker (~50 dk) → `emulator-ekran` dalına ekran/*.jpg (720 px), kayit.txt,
+logcat.txt, hatalar.txt (dal baştan yazılır). Okuma: `git clone -q --depth 1 -b emulator-ekran https://github.com/tiryakimurat5555-ton/meyve-oyunu.git /tmp/em/r`.
+DENEME PAKETİ: EXPO_PUBLIC_DENEME=1 yalnız bu derlemede (mağaza/OTA paketinde yok): bütün seviyeler açık, 9'ar güçlendirici, 999 can, sunucuya veri gitmez, app.json updates kapalı.
+Bağlantılar (App.js denemeRef): prismorchard://seviye/N, prismorchard://ekran/ana|harita|gunluk|ayarlar|hesap, ekran/basla|durakla|devam (Oyun denemeIstek), ekran/bot.
+uiautomator dökümü animasyonlu ekranda eski kalıyordu (dokunma yanlış yere): Başla'ya bağlantıyla basılır. İlk çalıştırma: çökme/JS hatası yok.
+Bulunanlar (17 Aralık): Günlük ödül "Aç" düğmesinin resmi Android'de sağa taşıyordu (YesilArka width/height '100%' kaldırıldı, TAM yeter); Diyar seç küçük resimleri geç
+yükleniyordu (assets/sahne/kucuk/kNN.jpg 108x192, sahne.js sahneKucuk); tanıtım kartında büyük resmi olmayan mekanikler: şekilli tahta, çiçek, rüzgâr, akıntı kapısı, uzay,
+panayır, kuyruklu yıldız, terazi (oklar), ışınlanma; Android açılışta sistem açılışından sonra kısa boş mavi ekran (yavaş emülatör olabilir).
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):

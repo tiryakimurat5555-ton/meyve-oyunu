@@ -58,22 +58,20 @@ for n in $LISTE; do
   bag "prismorchard://seviye/$n"
   sleep 3.5
   cek "${ad}_a_giris"
-  if dokun "Başla"; then
-    sleep 4.5
-    cek "${ad}_b_tahta"
-  fi
+  bag prismorchard://ekran/basla
+  sleep 4.5
+  cek "${ad}_b_tahta"
   canli || not "ÇÖKTÜ: seviye $n"
 done
 not "seviyeler bitti"
 
 # Duraklat kartı ve otomatik oyun (efektler, sonuç kartı)
 ac
-bag prismorchard://seviye/1; sleep 3.5; dokun "Başla"; sleep 4
-dokun "Duraklat" && { sleep 2; cek 900_duraklat; dokun "Devam" ; sleep 2; }
-dokun "Otomatik oyun"
+bag prismorchard://seviye/1; sleep 3.5; bag prismorchard://ekran/basla; sleep 4
+bag prismorchard://ekran/durakla; sleep 2; cek 900_duraklat; bag prismorchard://ekran/devam; sleep 2
+bag prismorchard://ekran/bot
 for i in $(seq 1 14); do sleep 6; cek "$(printf '901_bot_%02d' "$i")"; done
-bag prismorchard://seviye/245; sleep 3.5; dokun "Başla"; sleep 3
-dokun "Otomatik oyun"
+bag prismorchard://seviye/245; sleep 3.5; bag prismorchard://ekran/basla; sleep 3
 for i in $(seq 1 10); do sleep 6; cek "$(printf '902_bot245_%02d' "$i")"; done
 
 kill $LOGPID 2>/dev/null

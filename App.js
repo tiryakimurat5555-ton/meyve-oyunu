@@ -264,6 +264,7 @@ export default function App() {
   };
   // Emülatör denemesi: prismorchard://seviye/245, prismorchard://ekran/harita|gunluk|ana|ayarlar|hesap
   const denemeRef = useRef(null);
+  const [denemeIstek, setDenemeIstek] = useState(null);
   denemeRef.current = (url) => {
     const m = /prismorchard:\/\/(seviye|ekran)\/([a-z0-9]+)/i.exec(url || '');
     if (!m || !ilerleme) return;
@@ -271,6 +272,8 @@ export default function App() {
     setCanYok(null);
     setAyarAcik(false);
     setHesapAcik(false);
+    if (['basla', 'durakla', 'devam'].includes(m[2])) { setDenemeIstek((d) => ({ ad: m[2], n: ((d && d.n) || 0) + 1 })); return; }
+    if (m[2] === 'bot') { setBot(true); return; }
     if (m[1] === 'seviye') { oyna(Number(m[2]), 'ana'); return; }
     if (m[2] === 'ayarlar') { setEkran({ ad: 'ana' }); setAyarAcik(true); return; }
     if (m[2] === 'hesap') { setEkran({ ad: 'ana' }); setAyarAcik(true); setHesapAcik(true); return; }
@@ -345,6 +348,7 @@ export default function App() {
         basladi={() => seviyeBasladi(seviye.no)}
         bolumOdulVar={seviye.no % 10 === 0 && !ilerleme.bolumOdul[seviye.no]}
         geriAd={ekran.nereden === 'harita' ? 'Harita' : 'Ana ekran'}
+        denemeIstek={denemeIstek}
       />
     );
   }
