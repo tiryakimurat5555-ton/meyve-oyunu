@@ -33,9 +33,9 @@ for K in se max; do
       son="$v"
       [ "$v" = "bitti" ] && break
       ad=${v#*:}
-      case "$ad" in x*) ;; *) sleep 0.8; xcrun simctl io "$U" screenshot "$OUT/${K}_${ad}.png" > /dev/null 2>&1 ;; esac
+      case "$ad" in x*) ;; *) xcrun simctl io "$U" screenshot "$OUT/${K}_${ad}.png" > /dev/null 2>&1 ;; esac
     fi
-    [ $(( $(date +%s) - bas )) -gt 1500 ] && { not "ZAMAN AŞIMI $K (son adım $son)"; xcrun simctl io "$U" screenshot "$OUT/${K}_zz_son.png" > /dev/null 2>&1; break; }
+    [ $(( $(date +%s) - bas )) -gt 2400 ] && { not "ZAMAN AŞIMI $K (son adım $son)"; xcrun simctl io "$U" screenshot "$OUT/${K}_zz_son.png" > /dev/null 2>&1; break; }
     sleep 0.5
   done
   xcrun simctl spawn "$U" log show --last 30m --predicate "messageType == error AND process CONTAINS[c] \"orchard\"" 2>/dev/null | tail -100 > "$OUT/${K}_hatalar.txt"

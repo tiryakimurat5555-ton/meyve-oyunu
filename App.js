@@ -300,9 +300,9 @@ export default function App() {
       for (let i = 0; i < adimlar.length && !iptal; i++) {
         const [ad, yol] = adimlar[i];
         if (yol) denemeRef.current('prismorchard://' + yol);
-        await bekle(3500);
+        await bekle(4500);
         await AsyncStorage.setItem('deneme-adim', i + ':' + ad).catch(() => {});
-        await bekle(ad.startsWith('x') ? 1000 : 5000);
+        await bekle(ad.startsWith('x') ? 1500 : 12000);
       }
       await AsyncStorage.setItem('deneme-adim', 'bitti').catch(() => {});
     })();
