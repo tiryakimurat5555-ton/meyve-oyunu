@@ -259,7 +259,7 @@ export default function App() {
       <StatusBar style="dark" />
       {icerik}
       {canKarti}
-      {acilis && <Acilis bitti={() => setAcilis(false)} />}
+      {acilis && <Acilis hazir={yaziHazir} bitti={() => setAcilis(false)} />}
     </SafeAreaProvider>
   );
 }

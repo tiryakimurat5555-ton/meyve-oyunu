@@ -9,7 +9,7 @@ import { cal } from './ses';
 const SURE = 2800;
 const ZEMIN = '#d6e8ff';
 
-export default function Acilis({ bitti }) {
+export default function Acilis({ bitti, hazir = true }) {
   const { width: EG, height: EY } = useWindowDimensions();
   const agacA = useRef(new Animated.Value(0)).current;
   const meyveA = useRef(MEYVELER.map(() => new Animated.Value(0))).current;
@@ -26,7 +26,9 @@ export default function Acilis({ bitti }) {
     Animated.timing(cikisA, { toValue: 0, duration: 260, useNativeDriver: true }).start(() => bitti && bitti());
   };
 
+  // Oyun yazısı yüklenmeden başlamaz (yoksa afişteki başlık sistem yazısıyla görünüyordu; 17 Aralık, Murat'ın videosu)
   useEffect(() => {
+    if (!hazir) return;
     let iptal = false;
     // Ekran okuyucu açık olsa da animasyon aynen oynar (oyun görenlere göre; Murat 17 Aralık). Yalnız telefonun "hareketi azalt" ayarı açıksa animasyonsuz.
     Promise.resolve(AccessibilityInfo.isReduceMotionEnabled ? AccessibilityInfo.isReduceMotionEnabled().catch(() => false) : false).then((azalt) => {
@@ -56,7 +58,7 @@ export default function Acilis({ bitti }) {
       iptal = true;
       zaman.current.forEach(clearTimeout);
     };
-  }, []);
+  }, [hazir]);
 
   const agac = Math.max(150, Math.min(280, EY * 0.3));
   const afisG = Math.min(EG * 0.9, 400);
