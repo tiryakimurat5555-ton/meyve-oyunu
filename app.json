@@ -41,7 +41,8 @@
     },
     "scheme": [
       "prismorchard",
-      "com.murat5561.prismorchard"
+      "com.murat5561.prismorchard",
+      "com.googleusercontent.apps.1024237471450-ehvlvdv8m68ole4n9r1ki1epeotidl2a"
     ],
     "plugins": [
       "expo-apple-authentication"
