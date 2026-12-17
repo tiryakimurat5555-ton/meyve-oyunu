@@ -130,7 +130,7 @@ function surumYazisi() {
 // ---------- Ayarlar (17 Aralık 2026, Murat: "gerçek bir oyun tasarımı, müzik için sürgü") ----------
 // Sürgü: bal oluğu (puan çubuğunun parçaları) + kristal topuz. Sürüklenir ya da oluğa dokunulur; değer sürerken canlı uygulanır
 // (canli), bırakınca kaydedilir (degistir). VO: ayarlanabilir öğe, yukarı/aşağı kaydırma %10 artırır/azaltır.
-function Surgu({ ad, deger, canli, degistir, genislik = 150 }) {
+function Surgu({ ad, deger, canli, degistir, genislik = 138 }) {
   const H = 26, IH = 16, ic = 5, T = 38;
   const [v, setV] = useState(deger);
   const vRef = useRef(deger);
@@ -304,7 +304,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
 const pst = {
   ayarKutu: { marginTop: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 18, backgroundColor: 'rgba(160,110,60,0.10)', borderWidth: 1.5, borderColor: 'rgba(150,95,40,0.25)' },
   ayarSatir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, width: 300 },
-  ayarAd: oy({ flex: 1, fontSize: 19, color: '#5a2c0c', marginLeft: 10, marginRight: 6 }),
+  ayarAd: oy({ flex: 1, flexShrink: 1, fontSize: 19, color: '#5a2c0c', marginLeft: 10, marginRight: 4 }),
   ayarCizgi: { height: 1.5, backgroundColor: 'rgba(150,95,40,0.22)', marginHorizontal: 6 },
   can: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 18, paddingHorizontal: 10, paddingVertical: 3, margin: 4 },
   canSayi: oy({ position: 'absolute', fontSize: 13, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } }),
