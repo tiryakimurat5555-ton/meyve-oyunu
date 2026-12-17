@@ -111,8 +111,11 @@ function degisim(ad) {
 // ---------- Arka plan müziği (17 Aralık 2026, Murat) ----------
 // İki döngü: 'menu' (ana ekran, harita, günlük ödül) ve 'oyun' (seviye). Yumuşak geçişle değişir, Ayarlar'daki Müzik anahtarıyla kapanır.
 const MUZIK_DOSYALARI = { menu: require('../assets/muzik/menu.m4a'), oyun: require('../assets/muzik/oyun.m4a') };
-const MUZIK_DUZEY = 0.5;
+// Müzik düzeyi Ayarlar'daki sürgüden (0-1); çalardaki düzey = MUZIK_TAVAN × sürgü (varsayılan sürgü 0,6 ≈ eski sabit 0,5)
+const MUZIK_TAVAN = 0.85;
+let muzikSurgu = 0.6;
 let muzikAcik = true;
+const muzikDuzey = () => MUZIK_TAVAN * muzikSurgu;
 let muzikIstenen = null;
 let muzikSimdiki = null; // { ad, p }
 let kisik = 0; // kazanma/kaybetme ezgisi çalarken müzik kısılır (zaman damgası)
@@ -131,11 +134,11 @@ function sesYumusat(p, hedef, ms, bitince) {
   }, ms / adim);
 }
 function muzikHedef() {
-  return Date.now() < kisik ? MUZIK_DUZEY * 0.25 : MUZIK_DUZEY;
+  return Date.now() < kisik ? muzikDuzey() * 0.25 : muzikDuzey();
 }
 function muzikUygula() {
   if (!hazir) return;
-  const ad = muzikAcik ? muzikIstenen : null;
+  const ad = muzikAcik && muzikSurgu > 0.001 ? muzikIstenen : null;
   if (muzikSimdiki && muzikSimdiki.ad === ad) {
     try { if (!muzikSimdiki.p.playing) muzikSimdiki.p.play(); } catch (e) {}
     return;
@@ -165,11 +168,19 @@ export function muzikAyari(acik) {
   muzikAcik = acik;
   muzikUygula();
 }
+// Sürgü sürüklenirken anında uygulanır (0 → müzik durur)
+export function muzikDuzeyi(x) {
+  muzikSurgu = Math.max(0, Math.min(1, Number(x) || 0));
+  if (muzikSimdiki && muzikSurgu > 0.001) {
+    try { muzikSimdiki.p.volume = muzikHedef(); } catch (e) {}
+  } else muzikUygula();
+  if (muzikSurgu > 0.001 && !muzikSimdiki) muzikUygula();
+}
 function muzikKis(ms) {
   kisik = Date.now() + ms;
-  if (muzikSimdiki) sesYumusat(muzikSimdiki.p, MUZIK_DUZEY * 0.25, 200);
+  if (muzikSimdiki) sesYumusat(muzikSimdiki.p, muzikDuzey() * 0.25, 200);
   setTimeout(() => {
-    if (muzikSimdiki && Date.now() >= kisik) sesYumusat(muzikSimdiki.p, MUZIK_DUZEY, 800);
+    if (muzikSimdiki && Date.now() >= kisik) sesYumusat(muzikSimdiki.p, muzikDuzey(), 800);
   }, ms + 20);
 }
 AppState.addEventListener('change', (d) => {
@@ -182,7 +193,7 @@ AppState.addEventListener('change', (d) => {
 
 export function cal(ad, ses = 1) {
   if (ad === 'kazandin' || ad === 'kaybettin' || ad === 'acilis') muzikKis(ad === 'kazandin' ? 3200 : 2600);
-  if (!sesAcik) return;
+  if (!sesAcik || efektSurgu <= 0.001) return;
   if (hazir && !havuzlar[ad]) havuzKur(ad);
   const h = havuzlar[ad];
   if (!h || !h.length) return;
@@ -197,7 +208,7 @@ export function cal(ad, ses = 1) {
     }
   } catch (e) {}
   try {
-    p.volume = Math.min(1, ses * d.duzey);
+    p.volume = Math.min(1, ses * d.duzey * efektSurgu);
     if (IOS) {
       basaSarVeCal(p);
     } else {
@@ -227,6 +238,11 @@ export function titret(guc) {
 
 export function sesAyari(acik) {
   sesAcik = acik;
+}
+// Ses efektleri düzeyi (Ayarlar sürgüsü, 0-1; 0 = sessiz)
+let efektSurgu = 1;
+export function sesDuzeyi(x) {
+  efektSurgu = Math.max(0, Math.min(1, Number(x) || 0));
 }
 export function titresimAyari(acik) {
   titresimAcik = acik;

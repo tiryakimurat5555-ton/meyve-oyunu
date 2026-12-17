@@ -11,7 +11,7 @@ import AnaEkran from './oyun/AnaEkran';
 import HaritaEkrani from './oyun/HaritaEkrani';
 import GunlukEkrani from './oyun/GunlukEkrani';
 import { seviyeAl, seviyeSayisi } from './oyun/seviyeKaynagi';
-import { cal, muzik, muzikAyari, sesAyari, sesleriHazirla, titresimAyari, titret } from './oyun/ses';
+import { cal, muzik, muzikAyari, muzikDuzeyi, sesAyari, sesDuzeyi, sesleriHazirla, titresimAyari, titret } from './oyun/ses';
 
 // Menü düğmelerinin tık sesi: ileri giden düğmeler 'dugme', geri dönen / kapatan düğmeler 'dugme_geri'
 const tikla = (f, ses = 'dugme') => (...a) => {
@@ -29,6 +29,15 @@ import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } fro
 
 const KAYIT = 'meyve-ilerleme-v1';
 const AYAR_KAYIT = 'meyve-ayar-v1';
+// muzikDuzey / sesDuzey: Ayarlar sürgüleri (0-1); ses / muzik eski aç-kapa anahtarlarıydı (17 Aralık'tan beri sürgü 0 = kapalı)
+const AYAR_BOS = { ses: true, titresim: true, muzik: true, muzikDuzey: 0.6, sesDuzey: 1 };
+function ayarUygula(a) {
+  sesAyari(a.ses !== false);
+  sesDuzeyi(a.sesDuzey);
+  titresimAyari(a.titresim);
+  muzikAyari(a.muzik !== false);
+  muzikDuzeyi(a.muzikDuzey);
+}
 // guc: güçlendiriciler (başlangıç hediyesi her birinden 2); gunluk: son alınan gün ve kaçıncı gün; bolumOdul: verilen bölüm ödülleri
 const BOS = { acik: 1, yildiz: {}, enIyi: {}, guc: { cekic: 2, karistir: 2, hamle3: 2 }, gunluk: { son: null, seri: 0 }, bolumOdul: {}, can: BOS_CAN };
 const GUC_SEVIYE = 5;
@@ -64,7 +73,7 @@ export default function App() {
   const [ekran, setEkran] = useState({ ad: 'ana' });
   // Bot açık kalırsa sonraki seviyede de oynamaya devam eder
   const [bot, setBot] = useState(false);
-  const [ayar, setAyar] = useState({ ses: true, titresim: true, muzik: true });
+  const [ayar, setAyar] = useState(AYAR_BOS);
   const [ayarAcik, setAyarAcik] = useState(false);
   // Can bitince açılan kart: { no, nereden } (can dolunca o seviye oynanır)
   const [canYok, setCanYok] = useState(null);
@@ -109,10 +118,14 @@ export default function App() {
     AsyncStorage.getItem(AYAR_KAYIT)
       .then((v) => {
         if (!v) return;
-        const a = { ses: true, titresim: true, muzik: true, ...JSON.parse(v) };
-        sesAyari(a.ses);
-        titresimAyari(a.titresim);
-        muzikAyari(a.muzik);
+        const o = JSON.parse(v);
+        const a = { ...AYAR_BOS, ...o };
+        // Eski kayıt: kapalı anahtar → sürgü 0
+        if (o.sesDuzey == null && o.ses === false) a.sesDuzey = 0;
+        if (o.muzikDuzey == null && o.muzik === false) a.muzikDuzey = 0;
+        a.ses = true;
+        a.muzik = true;
+        ayarUygula(a);
         setAyar(a);
       })
       .catch(() => {});
@@ -189,12 +202,10 @@ export default function App() {
 
   const ayarDegistir = (d) => {
     const a = { ...ayar, ...d };
-    sesAyari(a.ses);
-    titresimAyari(a.titresim);
-    muzikAyari(a.muzik);
+    ayarUygula(a);
     setAyar(a);
     AsyncStorage.setItem(AYAR_KAYIT, JSON.stringify(a)).catch(() => {});
-    if (d.ses) cal('pling', 0.7);
+    if (d.sesDuzey > 0) cal('pling', 0.8);
     if (d.titresim) titret('orta');
   };
 
@@ -259,7 +270,7 @@ export default function App() {
   const ayarlar = ayarAcik && (hesapAcik ? (
     <HesapPaneli ilerleme={ilerleme} birlesikGeldi={bulutUygula} kapat={tikla(() => setHesapAcik(false), 'dugme_geri')} />
   ) : (
-    <AyarlarPaneli ayar={ayar} degistir={tikla(ayarDegistir)} hesap={hesap} hesapAc={tikla(() => setHesapAcik(true))} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />
+    <AyarlarPaneli ayar={ayar} degistir={ayarDegistir} hesap={hesap} hesapAc={tikla(() => setHesapAcik(true))} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />
   ));
   if (ilerleme && yaziHazir && ekran.ad === 'ana')
     icerik = (

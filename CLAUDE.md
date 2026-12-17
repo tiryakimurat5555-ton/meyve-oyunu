@@ -98,6 +98,16 @@ xcodebuild -showBuildSettings zaman aşımı → ios-derle.yml FASTLANE_XCODEBUI
 Açılış resmi artık expo-splash-screen eklentisiyle (SDK 58'de üst düzey "splash" geçersiz; eski yapılarda açılış resmi YOKTU); expo-asset doğrudan bağımlılık. YAPILACAK: App Store gizlilik etiketi (App Store'a göndermeden önce; API yok, Murat ASC'de: User ID +
 E-posta + Gameplay Content, kimliğe bağlı, uygulama işlevi). Web denemesi: araclar/web-deneme/hesap-dene.cjs (globalThis.__denemeHesap). TELEFONDA DENENMEDİ.
 
+## AYARLAR v2 (17 Aralık 2026, Murat: "gerçek bir oyun tasarımına getir, png gerekiyorsa ürettir, müzik için sürgü")
+Paneller.js AyarlarPaneli: pembe saten KurdeleBaslik ("Ayarlar" kartın üstüne taşar), açık tahta kutuda 3 AyarSatiri (tahta dairede simge + ad + denetim):
+Müzik = Surgu (bal oluğu cubukBos/cubukDolu + kristal topuz surgu_topuz; PanResponder: dokunulan yer locationX + sürüklemede dx; sürerken canli → ses.js muzikDuzeyi,
+bırakınca degistir({muzikDuzey})), Sesler = Surgu (sesDuzeyi; bırakınca pling), Titreşim = ResimliAnahtar (anahtar_acik yeşil şeker / anahtar_kapali tahta, inci topuz).
+VO: sürgü accessibilityRole adjustable ("Müzik, yüzde 60"; yukarı/aşağı ±%10), anahtar switch. Sonra Bulut kaydı, Destek/Gizlilik, Kapat, sürüm.
+ses.js: MUZIK_TAVAN 0,85 × muzikSurgu (varsayılan 0,6), efektSurgu (cal düzeyi çarpanı; 0 = sessiz). App.js AYAR_BOS {muzikDuzey 0.6, sesDuzey 1}, ayarUygula;
+eski kayıtta ses/muzik false → sürgü 0. PNG: sayfa ayar_ogeleri (ElevenLabs düğüm KjrtXUMfytpBhDDab2oG, üretim krgGABMJEBZTcjenGohd; Deneme adaylar/ayarlar_1.png
+(ESKİ ayar_4 aynı adla yazılmıştı: indirmeden sonra iş akışının bitmesini bekle)) → assets/arayuz/baslik_kurdele (640; nesne/kurdele.png ile ad çakışmasın), surgu_topuz,
+anahtar_acik/kapali (200x110). Krediler ~1200. Web: araclar/web-deneme ayar denemesi (sürükleme 0,77, titreşim kaydı), sayfa hatası yok. TELEFONDA DENENMEDİ.
+
 ## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
 oyun/Acilis.js (App.js `acilis` durumu, her uygulama açılışında bir kez, en üst katman zIndex 100): zemin #d6e8ff (sistem açılış resmiyle aynı), arkada parıltı,
 kristal ağaç yaylanarak büyür, 6 meyve 110 ms arayla dallardan fırlayıp dönerek afişin altına sıralanır (ses yildiz_1), 1,25 sn'de afiş iner + "Prism Orchard" (ses yildiz_3),
