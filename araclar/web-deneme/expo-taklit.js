@@ -116,6 +116,7 @@ export const isEnabled = false; export const createdAt = null; export const isEm
 export function requireOptionalNativeModule() { return globalThis.__denemeHesap ? {} : null; }
 export const AppleAuthenticationButtonType = { CONTINUE: 'devam' };
 export const AppleAuthenticationButtonStyle = { BLACK: 'siyah' };
+export const AppleAuthenticationScope = { EMAIL: 1 };
 export function AppleAuthenticationButton(p) {
   const React = require('react');
   return React.createElement('div', { role: 'button', 'aria-label': 'Apple ile devam et', onClick: p.onPress,

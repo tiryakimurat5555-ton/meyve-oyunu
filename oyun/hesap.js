@@ -1,6 +1,6 @@
 // Bulut kaydı (17 Aralık 2026, Murat): üyelik şart değil; oyuncu isterse Ayarlar > Bulut kaydı'ndan Apple ya da Google hesabını bağlar.
 // Bağlıyken ilerleme sunucuya gönderilir; telefon değişince aynı hesapla bağlanınca ilerleme geri gelir.
-// Sunucu (prism-sunucu) kimlik jetonunu doğrular, oturum kimliği verir; e-posta ve ad saklanmaz.
+// Sunucu (prism-sunucu) kimlik jetonunu doğrular, oturum kimliği verir; ad ve e-posta saklanmaz (yalnız e-postanın özeti, silme isteği için).
 // Yerel modüller (expo-apple-authentication, expo-auth-session, expo-crypto, expo-web-browser) yalnızca yeni mağaza
 // derlemesinde var: eski derlemede ya da tarayıcı denemesinde düğmeler hiç görünmez, uygulama çökmez.
 import { useEffect } from 'react';
@@ -119,7 +119,8 @@ async function istek(yol, govde) {
 export async function appleJetonu() {
   if (!Apple) return null;
   try {
-    const s = await Apple.signInAsync({ requestedScopes: [] });
+    // E-posta yalnızca özeti (SHA-256) saklansın diye istenir: e-postayla gelen silme isteğinde hesabı bulmak için
+    const s = await Apple.signInAsync({ requestedScopes: [Apple.AppleAuthenticationScope.EMAIL] });
     if (!s.identityToken) throw new HesapHatasi('Apple ile bağlanılamadı.');
     return { jeton: s.identityToken, kod: s.authorizationCode };
   } catch (e) {
