@@ -1,7 +1,7 @@
 // Açılış animasyonu (17 Aralık 2026): sistemin düz açılış resminden (kristal ağaç, açık mavi) sonra oyunun kendi kısa gösterisi.
 // Ağaç büyür, dallarından altı kristal meyve parlayarak saçılır ve aşağı düşer, afiş inip "Prism Orchard" belirir, kristal çan çalar.
-// Yaklaşık 2,8 sn; ekrana dokunan geçer. Hareketi azalt açıksa animasyonsuz kısa gösterim; ekran okuyucu açıksa yalnız "Prism Orchard" denir.
-import React, { useEffect, useRef, useState } from 'react';
+// Yaklaşık 2,8 sn; ekrana dokunan geçer. Ekran okuyucu açıkken de aynen oynar (tek öğe "Prism Orchard"); yalnız hareketi azalt açıksa animasyonsuz.
+import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { ARAYUZ_RESIM, MEYVELER, oy } from './gorsel';
 import { cal } from './ses';
@@ -16,7 +16,6 @@ export default function Acilis({ bitti }) {
   const afisA = useRef(new Animated.Value(0)).current;
   const isikA = useRef(new Animated.Value(0)).current;
   const cikisA = useRef(new Animated.Value(1)).current;
-  const [okuyucu, setOkuyucu] = useState(false);
   const bitirildi = useRef(false);
   const zaman = useRef([]);
 
@@ -29,16 +28,12 @@ export default function Acilis({ bitti }) {
 
   useEffect(() => {
     let iptal = false;
-    Promise.all([
-      AccessibilityInfo.isReduceMotionEnabled ? AccessibilityInfo.isReduceMotionEnabled().catch(() => false) : false,
-      AccessibilityInfo.isScreenReaderEnabled ? AccessibilityInfo.isScreenReaderEnabled().catch(() => false) : false,
-    ]).then(([azalt, vo]) => {
+    // Ekran okuyucu açık olsa da animasyon aynen oynar (oyun görenlere göre; Murat 17 Aralık). Yalnız telefonun "hareketi azalt" ayarı açıksa animasyonsuz.
+    Promise.resolve(AccessibilityInfo.isReduceMotionEnabled ? AccessibilityInfo.isReduceMotionEnabled().catch(() => false) : false).then((azalt) => {
       if (iptal) return;
-      setOkuyucu(!!vo);
-      if (azalt || vo) {
-        // Animasyonsuz: son kare kısa süre görünür
+      if (azalt) {
         [agacA, afisA, isikA, ...meyveA].forEach((a) => a.setValue(1));
-        zaman.current.push(setTimeout(bitir, vo ? 900 : 1200));
+        zaman.current.push(setTimeout(bitir, 1200));
         return;
       }
       Animated.spring(agacA, { toValue: 1, speed: 7, bounciness: 9, useNativeDriver: true }).start();

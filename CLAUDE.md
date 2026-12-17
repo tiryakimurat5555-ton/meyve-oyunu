@@ -7,6 +7,8 @@ Murat'ın meyve temalı 3'lü eşleştirme oyunu (Kasım 2026). Global ad "Prism
 OYUN ÖNCELİKLE GÖRENLERİ HEDEFLER. Görsellik, yapı ve tasarım her zaman gören oyuncuya göre kurulur (Candy Crush tarzı zengin harita, animasyon,
 efekt, renk). Ekran okuyucuyla da tam oynanabilir olmalı, ama VoiceOver kolaylığı uğruna görüntüden ödün verilmez: önce gören oyuncu için tasarla,
 sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). Örnek: haritada kilitli bölümler taşlarıyla tam çizilir, VO'da tek öğe.
+GALAKTİK KURALLARIYLA DEĞERLENDİRME (17 Aralık, Murat): ekran okuyucu açık diye animasyon, efekt, ses ya da görsel KAPATILMAZ/KISALTILMAZ; VO kullanan da aynı oyunu görür,
+yalnız etiket/duyuru eklenir. Tek istisna telefonun kendi "hareketi azalt" ayarı.
 
 ## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
 1. SEVİYELER: ÇİFT BÖLÜMLERİ BİTTİ (15 Aralık gece): 1280 bölüm, 12.800 seviye, 128 diyar (111-1280 çift/şenlik; kalite kurallarına uyan çiftler tükendi). Sonrası ancak yeni mekanikli elle bölümlerle. Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
@@ -46,7 +48,7 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
 ## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
 oyun/Acilis.js (App.js `acilis` durumu, her uygulama açılışında bir kez, en üst katman zIndex 100): zemin #d6e8ff (sistem açılış resmiyle aynı), arkada parıltı,
 kristal ağaç yaylanarak büyür, 6 meyve 110 ms arayla dallardan fırlayıp dönerek afişin altına sıralanır (ses yildiz_1), 1,25 sn'de afiş iner + "Prism Orchard" (ses yildiz_3),
-2,8 sn'de solar. Dokununca geçer. Hareketi azalt: animasyonsuz 1,2 sn; ekran okuyucu: animasyonsuz 0,9 sn, tek öğe "Prism Orchard" (başlık). Web taklidinde Animated.stagger
+2,8 sn'de solar. Dokununca geçer. Hareketi azalt: animasyonsuz 1,2 sn. EKRAN OKUYUCU AÇIKKEN DE AYNEN OYNAR (Murat 17 Aralık: "galaktik kurallarıyla değerlendirme"); VO'da tek öğe "Prism Orchard". Web taklidinde Animated.stagger
 ve Animated.Image yok (setTimeout ile sıralandı). Mağaza derlemesi gerekmez (JS). Telefonda denenmedi.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
