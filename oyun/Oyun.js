@@ -351,6 +351,15 @@ function karliAd(kat, ad) {
 
 // Yeni mekanik tanıtımında gösterilen büyük resim (görenler resimden anlar; metnin ilk cümlesi yazılır, ekran okuyucu tamamını duyar)
 const TANITIM_RESIM = {
+  delik: () => NESNE_RESIM.tnDelik,
+  cicek: () => NESNE_RESIM.tnCicek,
+  bant: () => NESNE_RESIM.tnRuzgar,
+  kapi: () => NESNE_RESIM.tnAkinti,
+  uzay: () => NESNE_RESIM.tnUzay,
+  panayir: () => NESNE_RESIM.tnPanayir,
+  terazi: () => NESNE_RESIM.tnTerazi,
+  kuyruklu: () => NESNE_RESIM.tnKuyruklu,
+  portal: () => NESNE_RESIM.tnPortal,
   dondurma: () => NESNE_RESIM.dondurma0,
   robot: () => NESNE_RESIM.robot,
   yumak: () => NESNE_RESIM.yumak,
