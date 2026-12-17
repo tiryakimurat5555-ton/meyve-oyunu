@@ -120,10 +120,10 @@ ve Animated.Image yok (setTimeout ile sıralandı). Mağaza derlemesi gerekmez (
 logcat.txt, hatalar.txt (dal baştan yazılır). Okuma: `git clone -q --depth 1 -b emulator-ekran https://github.com/tiryakimurat5555-ton/meyve-oyunu.git /tmp/em/r`.
 DENEME PAKETİ: EXPO_PUBLIC_DENEME=1 yalnız bu derlemede (mağaza/OTA paketinde yok): bütün seviyeler açık, 9'ar güçlendirici, 999 can, sunucuya veri gitmez, app.json updates kapalı.
 Bağlantılar (App.js denemeRef): prismorchard://seviye/N, prismorchard://ekran/ana|harita|gunluk|ayarlar|hesap, ekran/basla|durakla|devam (Oyun denemeIstek), ekran/bot.
-uiautomator dökümü animasyonlu ekranda eski kalıyordu (dokunma yanlış yere): Başla'ya bağlantıyla basılır. İlk çalıştırma: çökme/JS hatası yok.
-Bulunanlar (17 Aralık): Günlük ödül "Aç" düğmesinin resmi Android'de sağa taşıyordu (YesilArka width/height '100%' kaldırıldı, TAM yeter); Diyar seç küçük resimleri geç
+uiautomator dökümü animasyonlu ekranda eski kalıyordu (dokunma yanlış yere): Başla'ya bağlantıyla basılır. Üç çalıştırma: çökme/JS hatası yok. Emülatörde "Pixel Launcher yanıt vermiyor" penceresi çıkıyordu: cek.sh başlatıcıyı kapatır + hide_error_dialogs. "Diyar seç" düğmesi uiautomator'la bulunamıyor (animasyon).
+Bulunanlar (17 Aralık): Günlük ödül "Aç" düğmesinin resmi Android'de sağa taşıyordu → Aç'a sabit genişlik 260 (DİKKAT: YesilArka'dan width/height '100%' kaldırmak resmi DEV yaptı, ~2 saat yayında kaldı, geri alındı; YesilArka'ya dokunma); Diyar seç küçük resimleri geç
 yükleniyordu (assets/sahne/kucuk/kNN.jpg 108x192, sahne.js sahneKucuk); tanıtım kartında büyük resmi olmayan mekanikler: şekilli tahta, çiçek, rüzgâr, akıntı kapısı, uzay,
-panayır, kuyruklu yıldız, terazi (oklar), ışınlanma; Android açılışta sistem açılışından sonra kısa boş mavi ekran (yavaş emülatör olabilir).
+panayır, kuyruklu yıldız, terazi (oklar), ışınlanma; zincir hedef simgesi ince zincir şeridiydi → asma kilit (gorsel2 ZincirIkon); krem pano kutularında (hedef kutusu vb.) iç kenarda soluk dikiş çizgisi (9 parça); Android açılışta sistem açılışından sonra kısa boş mavi ekran (yavaş emülatör olabilir).
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
