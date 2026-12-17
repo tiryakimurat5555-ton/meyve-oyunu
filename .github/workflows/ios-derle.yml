@@ -48,6 +48,9 @@ jobs:
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           CI: '1'
+          # Yavaş Intel makinede xcodebuild -showBuildSettings 24 sn'yi aşıyordu (17 Aralık 2026)
+          FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: '90'
+          FASTLANE_XCODEBUILD_SETTINGS_RETRIES: '5'
         run: |
           set -o pipefail
           npm install --no-audit --no-fund

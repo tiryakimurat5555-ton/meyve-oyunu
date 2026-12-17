@@ -34,18 +34,22 @@
       "url": "https://u.expo.dev/ca9c080d-eb2a-46f0-a46d-dde0454c4ab4"
     },
     "icon": "./assets/simge.png",
-    "splash": {
-      "image": "./assets/acilis.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#d6e8ff"
-    },
     "scheme": [
       "prismorchard",
       "com.murat5561.prismorchard",
       "com.googleusercontent.apps.1024237471450-ehvlvdv8m68ole4n9r1ki1epeotidl2a"
     ],
     "plugins": [
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/acilis.png",
+          "backgroundColor": "#d6e8ff",
+          "imageWidth": 240,
+          "resizeMode": "contain"
+        }
+      ]
     ]
   }
 }
