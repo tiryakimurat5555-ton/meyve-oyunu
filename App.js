@@ -279,6 +279,35 @@ export default function App() {
     if (m[2] === 'hesap') { setEkran({ ad: 'ana' }); setAyarAcik(true); setHesapAcik(true); return; }
     setEkran({ ad: m[2] });
   };
+  // iPhone simülatöründe bağlantı açmak onay penceresi çıkarıyor: deneme paketi kendi turunu oynar,
+  // her adımda 'deneme-adim' kaydını yazar; dışarıdaki betik kaydı izleyip ekran görüntüsü alır.
+  const turBasladi = useRef(false);
+  useEffect(() => {
+    if (!DENEME || process.env.EXPO_PUBLIC_DENEME_TUR !== '1' || !ilerleme || turBasladi.current) return;
+    turBasladi.current = true;
+    const liste = (process.env.EXPO_PUBLIC_DENEME_SEVIYELER || '1 5 11 91 241 491 871 1101 6101 12800').split(/\s+/).filter(Boolean);
+    const adimlar = [['ana', 'ekran/ana'], ['ayarlar', 'ekran/ayarlar'], ['bulut', 'ekran/hesap'], ['gunluk', 'ekran/gunluk'], ['harita', 'ekran/harita']];
+    liste.forEach((n) => {
+      const ad = 's' + String(n).padStart(5, '0');
+      adimlar.push([ad + '_a_giris', 'seviye/' + n], [ad + '_b_tahta', 'ekran/basla']);
+    });
+    adimlar.push(['x1', 'seviye/1'], ['x2', 'ekran/basla'], ['900_duraklat', 'ekran/durakla'], ['x3', 'ekran/devam'], ['x4', 'ekran/bot']);
+    for (let i = 1; i <= 6; i++) adimlar.push(['901_bot_' + i, '']);
+    const iptal = false;
+    const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      await bekle(14000);
+      for (let i = 0; i < adimlar.length && !iptal; i++) {
+        const [ad, yol] = adimlar[i];
+        if (yol) denemeRef.current('prismorchard://' + yol);
+        await bekle(3500);
+        await AsyncStorage.setItem('deneme-adim', i + ':' + ad).catch(() => {});
+        await bekle(ad.startsWith('x') ? 1000 : 5000);
+      }
+      await AsyncStorage.setItem('deneme-adim', 'bitti').catch(() => {});
+    })();
+    return undefined;
+  }, [ilerleme]);
   useEffect(() => {
     if (!DENEME) return undefined;
     const abone = Linking.addEventListener('url', ({ url }) => denemeRef.current(url));

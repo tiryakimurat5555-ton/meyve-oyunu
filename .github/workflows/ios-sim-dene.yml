@@ -27,6 +27,8 @@ jobs:
     timeout-minutes: 200
     env:
       EXPO_PUBLIC_DENEME: '1'
+      EXPO_PUBLIC_DENEME_TUR: '1'
+      EXPO_PUBLIC_DENEME_SEVIYELER: ${{ inputs.seviyeler }}
       CI: '1'
     steps:
       - uses: actions/checkout@v4
@@ -55,8 +57,6 @@ jobs:
             CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build | tail -40
           ls -d build/Build/Products/Release-iphonesimulator/*.app
       - name: Ekranlari cek
-        env:
-          SEVIYELER: ${{ inputs.seviyeler }}
         run: |
           APP=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -1)
           bash araclar/emulator/ios-cek.sh "$APP"
