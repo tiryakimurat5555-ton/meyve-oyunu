@@ -125,6 +125,13 @@ Bulunanlar (17 Aralık): Günlük ödül "Aç" düğmesinin resmi Android'de sa�
 yükleniyordu (assets/sahne/kucuk/kNN.jpg 108x192, sahne.js sahneKucuk); tanıtım kartında büyük resmi olmayan 9 mekanik (şekilli tahta, çiçek, rüzgâr, akıntı kapısı, uzay,
 panayır, kuyruklu yıldız, terazi, ışınlanma) → 17 Aralık gece (Murat "Ürettir") tek 3x3 sayfa (düğüm Oabs1a8GtaaTMjyx62VA, üretim 9qyiMAJwRNOBonHsk01j, 302 kredi; şeffaf istendi ama BEYAZ zeminli geldi: kenardan taşma dolgusu + yumuşak kenar ile ayıklandı; Deneme adaylar/tanitim_1.png) → assets/nesne/tn_*.png, NESNE_RESIM tn*, TANITIM_RESIM delik/cicek/bant/kapi/uzay/panayir/terazi/kuyruklu/portal; zincir hedef simgesi ince zincir şeridiydi → asma kilit (gorsel2 ZincirIkon); krem pano kutularında (hedef kutusu vb.) iç kenarda soluk dikiş çizgisi (9 parça); Android açılışta sistem açılışından sonra kısa boş mavi ekran (yavaş emülatör olabilir).
 
+## iPHONE SİMÜLATÖR DENEMESİ (18 Aralık 2026, Murat "Bak")
+.github/workflows/ios-sim-dene.yml (macos-15-intel, Xcode 26.3, iOS 26.2): expo prebuild + pod install + xcodebuild Release iphonesimulator (CODE_SIGNING_ALLOWED=NO) → araclar/emulator/ios-cek.sh
+iPhone SE (3rd gen) + iPhone 17 Pro Max → `ios-ekran` dalı. simctl openurl ÖZEL ŞEMADA "Open in Prism Orchard?" ONAY PENCERESİ çıkarır (kullanılamaz): deneme paketi EXPO_PUBLIC_DENEME_TUR=1 ile
+kendi turunu oynar (App.js turBasladi; EXPO_PUBLIC_DENEME_SEVIYELER), her adımda AsyncStorage 'deneme-adim' = "i:ad" yazar, betik manifest.json'u izleyip görüntü alır. Yavaş simülatörde
+görüntüler 1-3 adım GECİKMELİ (adlar kayık; adım 4,5+12 sn beklese de). Tur ~2 saat. Sonuç 18 Aralık: SE'de ayarlar/tahta/raf sığıyor, Pro Max'te Apple+Google düğmeleri, harita, kartlar düzgün; çökme yok
+(hata kaydında yalnız simülatörün ses aygıtı hataları).
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
