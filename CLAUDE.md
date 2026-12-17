@@ -88,10 +88,14 @@ hibrit klasik c293c1b8…, Expo yükleme 40135d22…; Deneme play-islem `imza` i
 expo-auth-session ~58.0.14, expo-crypto ~58.0.7, expo-web-browser ~58.0.6; app.json ios.usesAppleSignIn + plugin. APPLE: Bundle ID'ye APPLE_ID_AUTH eklendi, yeni App Store profili
 2MF8X4Z73A Expo'da (Deneme prism_ios.mjs kimlik, ANAHTAR_ATLA=1). SUNUCU (prism-sunucu, SURUM 2): /hesap/bagla (jeton Worker'da doğrulanır: src/kimlik.js Galaktik'ten; aud
 Apple = paket, Google = GOOGLE_ISTEMCILERI (index.js: iOS + Android kimliği)), /hesap/esitle, /hesap/cik, /hesap/sil (+ /hesap/kim iç). Tablolar hesap (id "apple:sub",
-kayit JSON, acik, yildiz), oturum (ozet = SHA-256(oturum), en çok 20/hesap). E-POSTA/AD SAKLANMAZ. Okuma özetinde `hesaplar`. Apple yetki iptali (hesap silinince) için
+kayit JSON, acik, yildiz), oturum (ozet = SHA-256(oturum), en çok 20/hesap). AD/E-POSTA SAKLANMAZ (yalnız e-posta özeti). Okuma özetinde `hesaplar`. Apple yetki iptali (hesap silinince) için
 APPLE_TEAM_ID/APPLE_KEY_ID/APPLE_PRIVATE_KEY gerekir: Deneme gizlilerinde YOK (Galaktik'te de boşmuş); Murat "Sign in with Apple" anahtarı açarsa eklenir, yoksa silme yine çalışır.
-Gizlilik sayfası güncellendi (bulut kaydı bölümü). YAPILACAK: MAĞAZA DERLEMESİ (Murat onayı), App Store gizlilik etiketi (User ID + Gameplay Content, bağlı),
-Play Veri güvenliği (hesap isteğe bağlı, silme var). Web denemesi: araclar/web-deneme/hesap-dene.cjs (globalThis.__denemeHesap). TELEFONDA DENENMEDİ.
+Gizlilik sayfası güncellendi (bulut kaydı bölümü). E-POSTAYLA SİLME (17 Aralık): Apple EMAIL kapsamı istenir; sunucu e-postanın yalnız SHA-256 özetini (hesap.eo) tutar;
+POST /yonet {silEposta} (X-Okuma) eşleşen hesabı siler → Deneme prism-sunucu dalında oku/sil.txt'ye adresi yaz + gönder (prism-sil.yml; sonra dosyayı boşalt). Sayfa
+docs/hesap-silme.html (Play'in hesap silme adresi). PLAY VERİ GÜVENLİĞİ GÜNCELLENDİ (17 Aralık, prism_veri_guvenligi.csv: PSL_ACM_OAUTH, DATA_DELETION_YES + silme adresi,
+User IDs + e-posta isteğe bağlı/uygulama işlevi + hesap yönetimi) KAYDEDILDI. MAĞAZA DERLEMESİ BAŞLATILDI (17 Aralık 15:30, Murat "Başlat"): iOS ios-derle (macos-15-intel,
+Xcode 26.3, TestFlight) + Android android-derle (sonra Play alpha). YAPILACAK: App Store gizlilik etiketi (App Store'a göndermeden önce; API yok, Murat ASC'de: User ID +
+E-posta + Gameplay Content, kimliğe bağlı, uygulama işlevi). Web denemesi: araclar/web-deneme/hesap-dene.cjs (globalThis.__denemeHesap). TELEFONDA DENENMEDİ.
 
 ## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
 oyun/Acilis.js (App.js `acilis` durumu, her uygulama açılışında bir kez, en üst katman zIndex 100): zemin #d6e8ff (sistem açılış resmiyle aynı), arkada parıltı,
