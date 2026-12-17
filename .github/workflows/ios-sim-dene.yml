@@ -1,0 +1,76 @@
+# iPhone simülatöründe (küçük SE + büyük Pro Max) oyunun ekran görüntülerini alır. Yalnız deneme: mağazaya gitmez, Expo dakikası harcamaz.
+# Deneme paketi EXPO_PUBLIC_DENEME=1 (bütün seviyeler açık, sunucuya veri gitmez, prismorchard:// bağlantıları). Sonuç: "ios-ekran" dalı.
+name: iPhone simulator denemesi
+
+on:
+  workflow_dispatch:
+    inputs:
+      makine:
+        description: macOS makinesi (macos-15-intel, macos-15)
+        required: false
+        default: macos-15-intel
+      xcode:
+        description: Xcode sürümü
+        required: false
+        default: '26.3'
+      seviyeler:
+        description: Seviye listesi (boşluklu)
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  dene:
+    runs-on: ${{ inputs.makine || 'macos-15-intel' }}
+    timeout-minutes: 200
+    env:
+      EXPO_PUBLIC_DENEME: '1'
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Xcode sec
+        run: |
+          X=/Applications/Xcode_${{ inputs.xcode }}.app; [ -n "${{ inputs.xcode }}" ] && [ -d "$X" ] || X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          xcrun simctl list runtimes | tail -5
+      - name: Paketler ve yerel proje
+        run: |
+          npm install --no-audit --no-fund
+          jq '.expo.updates.enabled = false' app.json > /tmp/app.json && mv /tmp/app.json app.json
+          npx expo prebuild --platform ios --no-install --clean
+          cd ios && pod install
+      - name: Simulator icin derle
+        run: |
+          set -o pipefail
+          WS=$(ls -d ios/*.xcworkspace | head -1); SCHEME=$(basename "$WS" .xcworkspace)
+          echo "sema $SCHEME"
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build | tail -40
+          ls -d build/Build/Products/Release-iphonesimulator/*.app
+      - name: Ekranlari cek
+        env:
+          SEVIYELER: ${{ inputs.seviyeler }}
+        run: |
+          APP=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -1)
+          bash araclar/emulator/ios-cek.sh "$APP"
+      - name: Dala gonder
+        if: always()
+        run: |
+          mkdir -p ekran
+          pip3 install --quiet --break-system-packages pillow || pip3 install --quiet pillow
+          python3 araclar/emulator/kucult.py ekran
+          cd ekran
+          git init -q -b ios-ekran
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          echo "commit ${GITHUB_SHA}" >> kayit.txt
+          git add -A
+          git commit -qm "iPhone ekranlari ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ios-ekran
