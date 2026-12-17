@@ -428,6 +428,7 @@ ve Animated.Image yok (setTimeout ile sıralandı). Mağaza derlemesi gerekmez (
   1,1 sn arayla kendi oynar (ekran görüntüsü/video için). Tam otomatik: giriş kartında 1,8 sn sonra Başla'ya basar, sonuç
   kartından 4,5 sn sonra sonraki seviyeye geçer (kaybederse tekrar dener). Bot düğmesi Başla'dan sonra açılır (kart üstünü kapatır). Sağ üstte Expo Go dişlisi
   olduğu için oraya düğme koyma. MAĞAZA SÜRÜMÜNDEN ÖNCE kaldırılmalı ya da gizlenmeli (Murat'a sor).
+  17 Aralık (Murat: sesleri dinlemek için): Oyun.js BOT_GORUNUR = true (TestFlight/Play testinde de görünür; herkese açık yayından önce false), tempo gören oyuncu gibi: tahta durulunca 1,6-3,2 sn rastgele düşünme (BOT_DUSUN_*), giriş kartı 2,5 sn, sonuç 5 sn.
 
 ## Yayın
 - Murat'ın Expo derleme dakikası yok. main'e her gönderimde `.github/workflows/expo-guncelleme.yml` GitHub Actions'ta

@@ -7,8 +7,9 @@ import * as M from './mantik';
 import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
 import { BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIkon, IsikHatti, KazanIkon, KristalIkon, KurdeleIkon, KuruZemin, LavIkon, Ray, SagIkon, SalyangozIkon, SolIkon, TeraziCizgi, ToprakIkon, TozIkon, TozZemin, VagonIkon, PompaIkon, KelebekIkon, KapiIkon, MozaikIkon, MiknatisIkon, KayaIkon, KarincaIkon, KomurIkon, KavanozIkon, KayaZemin, MozaikZemin, KarincaYolu, SelaleSerit, AgIkon, OrumcekIkon, NotaIkon, HazineIkon, KostebekIkon, BoruIkon, AgacIkon, FirildakIkon, GunesIkon, AyIkon, NotaZemin, YuvaZemin, GunAyZemin, ZeminRozet, KartIkon, HayvanIkon, RecelIkon, FisekIkon, BalikIkon, LabutIkon, RecelZemin, YankiZemin, PistZemin, OltaSerit, KaranlikKatman, YilanIkon, KaraDelikIkon, MatruskaIkon, DevreIkon, SihirIkon, CitIkon, PrizmaIkon, KumSaatZemin, CitCizgi, PortalIsareti, DevreKablo, BilardoIkon, KopukIkon, RenkKapiIkon, BataklikIkon, TavukIkon, ZincirIkon, SaksaganIkon, MisirIkon, KelimeIkon, BatakZemin, DondurmaIkon, OkIkon, YumakIkon, SaatBombaIkon, YapbozIkon, GoktasiIkon, MumIkon, YapbozHedef } from './gorsel2';
 
-// Bot düğmesi yalnız Expo Go'da görünür; mağaza paketinde (production kanalı) gizli.
-const BOT_GORUNUR = (() => { try { return require('expo-updates').channel !== 'production'; } catch (e) { return true; } })();
+// Bot düğmesi deneme süresince her yerde (TestFlight / Play kapalı test dahil) görünür (17 Aralık, Murat: sesleri dinlemek için).
+// MAĞAZADA HERKESE AÇILMADAN ÖNCE false yapılmalı.
+const BOT_GORUNUR = true;
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { Raf } from './arayuz';
 import { sahneSirasi } from './seviyeKaynagi';
@@ -94,7 +95,9 @@ const IPUCU_SURE = 5000;
 const GUC_SEVIYE = 5; // güçlendiriciler bu seviyeden itibaren açılır
 const EK_HAMLE = 5; // kaybedince bir kez verilen ek hamle
 const SENLIK_EN_FAZLA = 15;
-const BOT_ARA = 1100; // bot hamleleri arası bekleme (ms)
+const BOT_ARA = 150; // bot denetim aralığı (ms)
+// Gören oyuncu temposu: tahta durulduktan sonra 1,6-3,2 sn düşünüp oynar
+const BOT_DUSUN_EN_AZ = 1600, BOT_DUSUN_EN_COK = 3200;
 const OZEL_AD = { satir: 'satır temizler', sutun: 'sütun temizler', bomba: 'bomba', gokkusagi: '' };
 
 let sonKimlik = 0;
@@ -864,8 +867,13 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   }, []);
 
   useEffect(() => {
+    let hedefZaman = 0;
     const id = setInterval(() => {
-      if (!botRef.current || mesgul.current || bittiRef.current || !izgara.current || asamaRef.current !== 'oyun') return;
+      if (!botRef.current || mesgul.current || bittiRef.current || !izgara.current || asamaRef.current !== 'oyun') { hedefZaman = 0; return; }
+      const simdi = Date.now();
+      if (!hedefZaman) { hedefZaman = simdi + BOT_DUSUN_EN_AZ + Math.random() * (BOT_DUSUN_EN_COK - BOT_DUSUN_EN_AZ); return; }
+      if (simdi < hedefZaman) return;
+      hedefZaman = 0;
       const h = M.enIyiHamle(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), seviye.hedef, seviye.ozel, 30, zemin.current);
       if (h) fonk.current.hamleYap(h[0], h[1]);
     }, BOT_ARA);
@@ -877,14 +885,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   useEffect(() => {
     if (!bot) return;
     let z = null;
-    if (asama === 'giris') z = setTimeout(() => botRef.current && asamaRef.current === 'giris' && basla(), 1800);
+    if (asama === 'giris') z = setTimeout(() => botRef.current && asamaRef.current === 'giris' && basla(), 2500);
     if (asama === 'teklif') z = setTimeout(() => botRef.current && ekHamleAl(), 1800);
     if (asama === 'sonuc' && sonuc)
       z = setTimeout(() => {
         if (!botRef.current) return;
         if (sonuc.basarili && sonrakiVar) sonraki();
         else tekrar();
-      }, 4500);
+      }, 5000);
     return () => clearTimeout(z);
   }, [asama, bot, sonuc]);
 
