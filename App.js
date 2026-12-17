@@ -6,6 +6,7 @@ import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Oyun from './oyun/Oyun';
+import Acilis from './oyun/Acilis';
 import AnaEkran from './oyun/AnaEkran';
 import HaritaEkrani from './oyun/HaritaEkrani';
 import GunlukEkrani from './oyun/GunlukEkrani';
@@ -64,6 +65,8 @@ export default function App() {
   const [ayarAcik, setAyarAcik] = useState(false);
   // Can bitince açılan kart: { no, nereden } (can dolunca o seviye oynanır)
   const [canYok, setCanYok] = useState(null);
+  // Açılış animasyonu (her uygulama açılışında bir kez)
+  const [acilis, setAcilis] = useState(true);
   // Bu denemede can harcandı mı (kazanınca geri verilir)
   const harcanan = useRef(null);
 
@@ -256,6 +259,7 @@ export default function App() {
       <StatusBar style="dark" />
       {icerik}
       {canKarti}
+      {acilis && <Acilis bitti={() => setAcilis(false)} />}
     </SafeAreaProvider>
   );
 }

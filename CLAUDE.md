@@ -43,6 +43,12 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
    play-islem.yml paket prismorchard iken VG ile bu dosyayı okur; `islem=veriGuvenligi paket=com.murat5561.prismorchard` KAYDEDILDI. DİKKAT: ilk denemede dal gönderimi reddedilmişti,
    iş akışı eski haliyle Galaktik'in formunu Prism'e yazdı; 3 dk sonra doğrusu üstüne yazıldı. Dala gönderdikten sonra git ls-remote ile doğrulamadan çalıştırma.
 
+## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
+oyun/Acilis.js (App.js `acilis` durumu, her uygulama açılışında bir kez, en üst katman zIndex 100): zemin #d6e8ff (sistem açılış resmiyle aynı), arkada parıltı,
+kristal ağaç yaylanarak büyür, 6 meyve 110 ms arayla dallardan fırlayıp dönerek afişin altına sıralanır (ses yildiz_1), 1,25 sn'de afiş iner + "Prism Orchard" (ses yildiz_3),
+2,8 sn'de solar. Dokununca geçer. Hareketi azalt: animasyonsuz 1,2 sn; ekran okuyucu: animasyonsuz 0,9 sn, tek öğe "Prism Orchard" (başlık). Web taklidinde Animated.stagger
+ve Animated.Image yok (setTimeout ile sıralandı). Mağaza derlemesi gerekmez (JS). Telefonda denenmedi.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
