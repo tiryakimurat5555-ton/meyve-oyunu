@@ -8,7 +8,10 @@ mkdir -p "$OUT"
 KAYIT="$OUT/kayit.txt"
 : > "$KAYIT"
 not() { echo "$(date +%H:%M:%S) $*" | tee -a "$KAYIT"; }
-cek() { adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null; }
+cek() {
+  adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
+  adb exec-out screencap -p > "$OUT/$1.png" 2>/dev/null
+}
 bag() { adb shell am start -a android.intent.action.VIEW -d "$1" "$PKG" > /dev/null 2>&1; }
 canli() { adb shell pidof "$PKG" > /dev/null 2>&1; }
 dokun() {  # metni/açıklaması içeren öğeye dokun
@@ -29,6 +32,11 @@ ac() {  # uygulama çöktüyse yeniden aç
 adb install -r "$APK" | tee -a "$KAYIT"
 adb shell settings put system screen_off_timeout 1800000
 adb shell svc power stayon true
+# Yavaş emülatörde "Pixel Launcher yanıt vermiyor" penceresi ekranı kapatıyordu
+adb shell settings put global hide_error_dialogs 1
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher > /dev/null 2>&1
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1
+sleep 5
 adb logcat -c
 adb logcat -v time ReactNativeJS:V ReactNative:W AndroidRuntime:E '*:S' > "$OUT/logcat.txt" 2>&1 &
 LOGPID=$!
