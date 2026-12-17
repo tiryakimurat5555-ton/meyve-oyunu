@@ -176,7 +176,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
             <Text style={gst.notYazi}>{yarinMetni}</Text>
           </View>
         ) : (
-          <SekerDugme etiket={`Aç, ${durum.gun}. günün sepeti`} yazi="Aç" onPress={ac} stil={[{ marginTop: 8 }, !RESIMLI_ARAYUZ && gst.ac]} />
+          <SekerDugme etiket={`Aç, ${durum.gun}. günün sepeti`} yazi="Aç" onPress={ac} stil={[{ marginTop: 8 }, RESIMLI_ARAYUZ ? { width: 260 } : gst.ac]} />
         )}
       </View>
 

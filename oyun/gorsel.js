@@ -1900,7 +1900,7 @@ export function Simge({ ad, boy = 24, stil }) {
 // Yeşil şeker düğmenin arkası (uçlar sabit oranlı, orta uzar)
 export function YesilArka() {
   // Tek parça resim (parçalı uzatma telefonda dikiş gösteriyordu); düğme oranı resme yakın tutulur
-  return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={TAM} />;
+  return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={[TAM, { width: '100%', height: '100%' }]} />;
 }
 // Kartlardaki düğme: 'yesil' asıl iş (Başla, Sonraki, Oyna), 'tahta' ikincil (Kapat, Vazgeç, Tekrar, geri). Yazı kodda.
 export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', kucuk, stil }) {
