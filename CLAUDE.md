@@ -81,16 +81,16 @@ FACEBOOK PLANDAN ÇIKTI. Üyelik yok; Ayarlar > "Bulut kaydı" (tahta düğme, y
 "Bağlantıyı kes" + "Hesabımı sil" (onaylı; Apple'da Apple ile yeniden onay ister). oyun/hesap.js: yerel modül yoksa (eski derleme, web) requireOptionalNativeModule ile
 APPLE_VAR/GOOGLE_VAR false → düğme hiç görünmez, çökmez (paketler lazy require). Durum 'meyve-hesap-v1' {o oturum, saglayici, son}. oyun/kayitBirlestir.js (AYNISI sunucuda):
 birleştirme ilerleme kaybettirmez (acik/yıldız/enIyi en büyüğü, bolumOdul birleşimi; guc/can/gunluk daha yeni z'den). App.js kaydet artık ilerlemeye z yazar; bağlıyken
-15 sn sonra + arka plana geçince + açılışta esitle → bulutUygula. oyun/girisAyarlari.js GOOGLE_IOS_ISTEMCI / GOOGLE_ANDROID_ISTEMCI (BOŞ: Murat Google Cloud'da
-"Prism Orchard" projesinde oluşturacak; boşken Google düğmesi yok). iOS kimliği gelince app.json scheme'e ters kimlik (com.googleusercontent.apps.XXX) eklenmeli
-(şimdi prismorchard + com.murat5561.prismorchard). Android istemcisi: paket + SHA-1 C2:86:24:AF:97:90:89:E2:23:D7:D4:1E:5F:42:9B:99:07:9D:78:43 (Play imzası V3.0;
+15 sn sonra + arka plana geçince + açılışta esitle → bulutUygula. oyun/girisAyarlari.js GOOGLE_IOS_ISTEMCI 1024237471450-ehvlvdv8m68ole4n9r1ki1epeotidl2a / GOOGLE_ANDROID_ISTEMCI 1024237471450-bjlhegeu08jvpckcoorkvk66k6bjnt8v
+(.apps.googleusercontent.com; Google Cloud projesi "Prism Orchard", Murat 17 Aralık kurdu: Branding ana sayfa docs/index.html + gizlilik, yetkili alan tiryakimurat5555-ton.github.io,
+External, In production). app.json scheme: prismorchard, com.murat5561.prismorchard, com.googleusercontent.apps.<iOS kimliği>. Android istemcisi: paket + SHA-1 C2:86:24:AF:97:90:89:E2:23:D7:D4:1E:5F:42:9B:99:07:9D:78:43 (Play imzası V3.0;
 hibrit klasik c293c1b8…, Expo yükleme 40135d22…; Deneme play-islem `imza` işlemi okur) + "Enable custom URI scheme". Paketler (Galaktik'le aynı): expo-apple-authentication ~58.0.2,
 expo-auth-session ~58.0.14, expo-crypto ~58.0.7, expo-web-browser ~58.0.6; app.json ios.usesAppleSignIn + plugin. APPLE: Bundle ID'ye APPLE_ID_AUTH eklendi, yeni App Store profili
 2MF8X4Z73A Expo'da (Deneme prism_ios.mjs kimlik, ANAHTAR_ATLA=1). SUNUCU (prism-sunucu, SURUM 2): /hesap/bagla (jeton Worker'da doğrulanır: src/kimlik.js Galaktik'ten; aud
-Apple = paket, Google = GOOGLE_ISTEMCILERI (index.js, BOŞ, kimlikler gelince yaz)), /hesap/esitle, /hesap/cik, /hesap/sil (+ /hesap/kim iç). Tablolar hesap (id "apple:sub",
+Apple = paket, Google = GOOGLE_ISTEMCILERI (index.js: iOS + Android kimliği)), /hesap/esitle, /hesap/cik, /hesap/sil (+ /hesap/kim iç). Tablolar hesap (id "apple:sub",
 kayit JSON, acik, yildiz), oturum (ozet = SHA-256(oturum), en çok 20/hesap). E-POSTA/AD SAKLANMAZ. Okuma özetinde `hesaplar`. Apple yetki iptali (hesap silinince) için
 APPLE_TEAM_ID/APPLE_KEY_ID/APPLE_PRIVATE_KEY gerekir: Deneme gizlilerinde YOK (Galaktik'te de boşmuş); Murat "Sign in with Apple" anahtarı açarsa eklenir, yoksa silme yine çalışır.
-Gizlilik sayfası güncellendi (bulut kaydı bölümü). YAPILACAK: Google kimlikleri, MAĞAZA DERLEMESİ (Murat onayı), App Store gizlilik etiketi (User ID + Gameplay Content, bağlı),
+Gizlilik sayfası güncellendi (bulut kaydı bölümü). YAPILACAK: MAĞAZA DERLEMESİ (Murat onayı), App Store gizlilik etiketi (User ID + Gameplay Content, bağlı),
 Play Veri güvenliği (hesap isteğe bağlı, silme var). Web denemesi: araclar/web-deneme/hesap-dene.cjs (globalThis.__denemeHesap). TELEFONDA DENENMEDİ.
 
 ## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
