@@ -82,3 +82,9 @@ kırp → 80 Hz yüksek geçiren → 5 kHz raf −6 dB → 9 kHz alçak geçiren
 ## 10. Adlandırma
 
 Dosya adı = oyundaki olay adı (assets/ses/<ad>.wav). Liste ve promptlar: araclar/ses-listesi.json.
+
+## Seçim ve kalite (17 Aralık 2026 eki)
+
+- Aday seçiminde ÖNCE ses düzeyi kapısı: özgün dosyanın tepesi −30 dB'den alçaksa aday ELENİR (ElevenLabs bazen neredeyse boş ses üretiyor; tiz ölçütü bunları "en yumuşak" sanıp seçiyordu: ilk sette seçim, çekiç, fındık, balon uçma, geçersiz hamle, limon böyle çıkmıştı).
+- KAYIPSIZ YOL: ElevenLabs'in ürettiği özgün mp3 (128 kbps) olduğu gibi indirilir (üretimin preview_url'si özgün baytlardır; sandbox/varlık önizlemesi YENİDEN sıkıştırır, kullanma), işlem `araclar/sesleri-kayipsiz.py` ile yerelde yapılır, oyuna 16 bit 44,1 kHz WAV girer. Araya ikinci bir mp3 adımı girmez.
+- Ses yüksekliği BS.1770 (100 ms blok, 75 ms adım, −70/−10 kapı), sınıf hedefleri yukarıdaki gibi.

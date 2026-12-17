@@ -54,7 +54,14 @@ her ses 2-3 aday (~12 kredi); seçim ElevenLabs sandbox'ında (5 kHz üstü ener
 Seçilenler 1 sn arayla tek mp3'te birleştirildi → Deneme prism-gorsel dalı adaylar/prism_sesler.png (aslında mp3, 402 sn); araclar/ses-kesitleri.txt (ad başlangıç uzunluk örnek),
 `python3 araclar/sesleri-yerlestir.py <tum.mp3> araclar/ses-kesitleri.txt` assets/ses'i baştan yazar (meyve_* sol/orta/sağ) + oyun/sesListesi.js. araclar/ses-listesi.json: ad, sınıf, prompt, aday üretim kimlikleri.
 ESKİ araclar/sesleri-isle.py ARTIK KULLANILMAZ (çalıştırılırsa yeni sesleri ezer). Oyun.js EK_SES / OLAY_SES her mekaniğe kendi sesini çalar (önceden ödünç sesler); açılış animasyonu 'acilis' ezgisi.
-Yeni ses eklenecekse: kitaptaki kalıpla üret, aynı ölçütle seç, kesitlere ekle. TELEFONDA DENENMEDİ.
+KAYIPSIZ YOL (17 Aralık, Murat "seslerin kalitesi artsın", "İsterim"): ilk set birleşik dosya yüzünden İKİ KEZ mp3'ten geçmişti. Artık ElevenLabs'in ÖZGÜN mp3'leri
+(üretimin preview_url'si = özgün baytlar, md5 doğrulandı; sandbox çıktısı/varlık önizlemesi yeniden sıkıştırır ya da küçük resim verir, KULLANMA) Deneme prism-gorsel dalına adresler.txt
+(ozgun_<ad> url) ile indirilir (adaylar/ozgun_*.png = mp3), `python3 araclar/sesleri-kayipsiz.py <klasör> araclar/ses-secilen.txt` (ad sınıf üretim kimliği) yerelde işler (ffmpeg+numpy+scipy,
+BS.1770 100 ms blok) ve assets/ses + sesListesi.js yazar; tepe <-30 dB olan özgün dosyada UYARI verir. sesleri-yerlestir.py + ses-kesitleri.txt ESKİ yol.
+HATA BULUNDU VE DÜZELDİ: tiz ölçütü neredeyse boş üretimleri seçmişti (ilk sette secim, cekic, findik, ip_kes oyunda fiilen SESSİZDİ; balon_uc, gecersiz, meyve_limon çok kısıktı);
+ses düzeyi kapısı (tepe ≥ -30 dB) eklendi, 6 ses duyulur adayla değişti. kum, ruzgar özgünleri kısık (-35 dB) ama yükseltildi; istenirse yeniden üretilir.
+zincir/yildiz artık pling'den yeniden örneklemeyle (perde + süre birlikte, faz yapaylığı yok).
+Yeni ses eklenecekse: kitaptaki kalıpla üret, aynı ölçütle seç, ses-secilen.txt'ye ekle, özgününü indir. TELEFONDA DENENMEDİ.
 
 ## AÇILIŞ ANİMASYONU (17 Aralık 2026, Murat "Yap")
 oyun/Acilis.js (App.js `acilis` durumu, her uygulama açılışında bir kez, en üst katman zIndex 100): zemin #d6e8ff (sistem açılış resmiyle aynı), arkada parıltı,
