@@ -1898,13 +1898,16 @@ export function Simge({ ad, boy = 24, stil }) {
   return <Image source={ARAYUZ_RESIM[ad]} style={[{ width: boy, height: boy }, stil]} resizeMode="contain" fadeDuration={0} />;
 }
 // Yeşil şeker düğmenin arkası (uçlar sabit oranlı, orta uzar)
-export function YesilArka() {
-  // Tek parça resim (parçalı uzatma telefonda dikiş gösteriyordu); düğme oranı resme yakın tutulur
+export function YesilArka({ g, y }) {
+  // Tek parça resim (parçalı uzatma telefonda dikiş gösteriyordu); düğme oranı resme yakın tutulur.
+  // Ölçü verilirse sayıyla çizilir: Android tablette '%100' ekran genişliğine taşıyordu (18 Aralık, emülatör).
+  if (g && y) return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={{ position: 'absolute', left: 0, top: 0, width: g, height: y }} />;
   return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={[TAM, { width: '100%', height: '100%' }]} />;
 }
 // Kartlardaki düğme: 'yesil' asıl iş (Başla, Sonraki, Oyna), 'tahta' ikincil (Kapat, Vazgeç, Tekrar, geri). Yazı kodda.
 export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', kucuk, stil }) {
   const yesil = tur === 'yesil';
+  const [olcu, setOlcu] = useState(null);
   const H = kucuk ? 54 : yesil ? 76 : 60;
   if (!RESIMLI_ARAYUZ)
     return (
@@ -1917,9 +1920,10 @@ export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', k
       accessibilityRole="button"
       accessibilityLabel={etiket}
       onPress={onPress}
+      onLayout={yesil ? (e) => { const { width, height } = e.nativeEvent.layout; if (!olcu || olcu.g !== width || olcu.y !== height) setOlcu({ g: width, y: height }); } : undefined}
       style={({ pressed }) => [{ minWidth: kucuk ? 120 : yesil ? 250 : 170, maxWidth: '100%', alignSelf: 'center', height: H, marginTop: 16, paddingHorizontal: H * 0.42, paddingBottom: yesil ? H * 0.08 : 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }, stil, pressed && { transform: [{ scale: 0.95 }] }]}
     >
-      {yesil ? <YesilArka /> : <DugmeArka uc={(H * 66) / 120} />}
+      {yesil ? (olcu ? <YesilArka g={olcu.g} y={olcu.y} /> : null) : <DugmeArka uc={(H * 66) / 120} />}
       {simge && <Image source={ARAYUZ_RESIM[simge]} style={{ width: H * 0.42, height: H * 0.42, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />}
       <View style={{ alignItems: 'center', flexShrink: 1 }}>
         <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={oy({ color: '#ffffff', fontSize: kucuk ? 17 : yesil ? 24 : 19, textShadowColor: yesil ? 'rgba(20,90,10,0.7)' : '#6a3208', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>

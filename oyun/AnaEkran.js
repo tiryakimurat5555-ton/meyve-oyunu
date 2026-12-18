@@ -167,7 +167,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             onPress={() => oyna(siradaki)}
             style={({ pressed }) => [RESIMLI_ARAYUZ ? ast.oynaResim : [st.dugme, ast.oyna], pressed && { transform: [{ scale: 0.95 }] }]}
           >
-            {RESIMLI_ARAYUZ && <YesilArka />}
+            {RESIMLI_ARAYUZ && <YesilArka g={ast.oynaResim.width} y={ast.oynaResim.height} />}
             <Text style={ast.oynaYazi}>Oyna</Text>
             <Text style={ast.oynaAlt}>Seviye {siradaki}</Text>
           </Pressable>
