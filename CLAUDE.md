@@ -132,6 +132,15 @@ kendi turunu oynar (App.js turBasladi; EXPO_PUBLIC_DENEME_SEVIYELER), her adımd
 görüntüler 1-3 adım GECİKMELİ (adlar kayık; adım 4,5+12 sn beklese de). Tur ~2 saat. Sonuç 18 Aralık: SE'de ayarlar/tahta/raf sığıyor, Pro Max'te Apple+Google düğmeleri, harita, kartlar düzgün; çökme yok
 (hata kaydında yalnız simülatörün ses aygıtı hataları).
 
+## EMÜLATÖR VİDEO DENEMESİ (18 Aralık 2026, Murat: "video kaydı almalıydın, kaydırmalı, haritaya bakmalı, meyveleri kaydırıp animasyonlara bakmalıydın")
+.github/workflows/emulator-video.yml → araclar/emulator/video.sh: GERÇEK dokunma (input motionevent DOWN/UP, her dokunuştan sonra kanıt görüntüsü dokunus_NN_ad.png) ve kaydırma,
+adb screenrecord (720x1600, 175 sn parçalar) → `emulator-video` dalı (mp4 + png). Ölçüler 720 genişliğe göre ×1,5 (Pixel 6). araclar/emulator/hamle.py: ekran görüntüsünden meyveleri
+HSV rengiyle tanıyıp geçerli takas bulur (tahta ilk hücre 90,660 adım 127,5 cihaz px; seviye 1/9 düzeni); iş akışı opencv-python-headless kurar (ilk turda yoktu: kaydırma olmadı).
+Açılıştan sonra 20 sn bekle (14 sn'de dokunuşlar boşa gitti). Kare kare inceleme: ffmpeg fps=1 + yan yana sayfa. Sonuç: ayarlar (titreşim, ses sürgüsü), günlük Aç, harita kaydırma,
+Diyar seç → 125. diyar, seviye 1/9 parmakla hamle (meyveler düşüyor, Nice!), bot seviyeleri (uzay, tren, yılan, çift; +5 hamle sayacı sayarak artıyor) düzgün; çökme yok.
+Emülatörde dokunuşa tepki 3-10 sn gecikmeli (yazılımsal GPU; animasyonların hepsi useNativeDriver: true) — gerçek Android'de ayrıca bakılmalı. Harita teması resmi yavaş cihazda
+~2 sn ortalama renkle (düz zeytin yeşili) görünüp sonra geliyor.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
