@@ -1,0 +1,262 @@
+[
+ {
+  "kaynak": {
+   "en": "oyun_9_007",
+   "tr": "oyun_1_016",
+   "es": "oyun_31_025",
+   "pt": "oyun_9_023",
+   "de": "oyun_1_001",
+   "fr": "oyun_1_037"
+  },
+  "y0": 90,
+  "zemin": "pembe",
+  "meyveler": [
+   [
+    "cilek",
+    -75,
+    330,
+    230,
+    18
+   ],
+   [
+    "limon",
+    905,
+    1560,
+    230,
+    -14
+   ]
+  ],
+  "baslik": {
+   "en": "Burst sparkling crystal fruits!",
+   "tr": "Parıl parıl kristal meyveleri patlat!",
+   "es": "¡Explota frutas de cristal brillantes!",
+   "pt": "Estoure frutas de cristal brilhantes!",
+   "de": "Lass funkelnde Kristallfrüchte platzen!",
+   "fr": "Éclate des fruits de cristal étincelants !"
+  }
+ },
+ {
+  "kaynak": {
+   "en": "oyun_9_017",
+   "tr": "oyun_1_055",
+   "es": "oyun_1_025",
+   "pt": "oyun_1_040",
+   "de": "oyun_9_017",
+   "fr": "oyun_1_043"
+  },
+  "y0": 90,
+  "zemin": "lila",
+  "meyveler": [
+   [
+    "uzum",
+    905,
+    340,
+    230,
+    -16
+   ],
+   [
+    "portakal",
+    -75,
+    1580,
+    230,
+    12
+   ]
+  ],
+  "baslik": {
+   "en": "Create dazzling combos!",
+   "tr": "Göz kamaştıran kombolar yap!",
+   "es": "¡Crea combos deslumbrantes!",
+   "pt": "Crie combos deslumbrantes!",
+   "de": "Zaubere glänzende Kombos!",
+   "fr": "Crée des combos éblouissants !"
+  }
+ },
+ {
+  "kaynak": "harita_2",
+  "y0": 480,
+  "zemin": "nane",
+  "meyveler": [
+   [
+    "elma",
+    -75,
+    360,
+    220,
+    14
+   ],
+   [
+    "cilek",
+    905,
+    1600,
+    220,
+    -10
+   ]
+  ],
+  "baslik": {
+   "en": "12,800 levels to explore!",
+   "tr": "Keşfedilecek 12.800 seviye!",
+   "es": "¡12.800 niveles por descubrir!",
+   "pt": "12.800 fases para explorar!",
+   "de": "12.800 Level warten auf dich!",
+   "fr": "12 800 niveaux à explorer !"
+  }
+ },
+ {
+  "kaynak": "tanitim_241",
+  "y0": 170,
+  "zemin": "gece",
+  "meyveler": [
+   [
+    "erik",
+    905,
+    330,
+    220,
+    -14
+   ],
+   [
+    "uzum",
+    -75,
+    1600,
+    220,
+    12
+   ]
+  ],
+  "baslik": {
+   "en": "A new surprise in every episode",
+   "tr": "Her bölümde yeni bir sürpriz",
+   "es": "Una sorpresa nueva en cada episodio",
+   "pt": "Uma surpresa nova em cada episódio",
+   "de": "Jede Episode eine neue Überraschung",
+   "fr": "Une nouvelle surprise à chaque épisode"
+  }
+ },
+ {
+  "kaynak": {
+   "en": "oyun_31_010",
+   "tr": "oyun_31_012",
+   "es": "oyun_31_007",
+   "pt": "oyun_31_019",
+   "de": "oyun_31_005",
+   "fr": "oyun_31_017"
+  },
+  "y0": 90,
+  "zemin": "mavi",
+  "meyveler": [
+   [
+    "limon",
+    -75,
+    350,
+    220,
+    14
+   ],
+   [
+    "erik",
+    905,
+    1590,
+    220,
+    -12
+   ]
+  ],
+  "baslik": {
+   "en": "Discover magical gardens",
+   "tr": "Büyülü bahçeleri keşfet",
+   "es": "Descubre jardines mágicos",
+   "pt": "Descubra jardins mágicos",
+   "de": "Entdecke magische Gärten",
+   "fr": "Découvre des jardins magiques"
+  }
+ },
+ {
+  "kaynak": {
+   "en": "oyun_9_021",
+   "tr": "oyun_1_038",
+   "es": "oyun_1_030",
+   "pt": "oyun_1_036",
+   "de": "oyun_1_046",
+   "fr": "oyun_1_048"
+  },
+  "y0": 120,
+  "zemin": "altin",
+  "meyveler": [
+   [
+    "portakal",
+    905,
+    340,
+    230,
+    -14
+   ],
+   [
+    "cilek",
+    -75,
+    1590,
+    230,
+    12
+   ]
+  ],
+  "baslik": {
+   "en": "Collect all the stars!",
+   "tr": "Bütün yıldızları topla!",
+   "es": "¡Consigue todas las estrellas!",
+   "pt": "Ganhe todas as estrelas!",
+   "de": "Sammle alle Sterne!",
+   "fr": "Gagne toutes les étoiles !"
+  }
+ },
+ {
+  "kaynak": "gunluk_2",
+  "y0": 90,
+  "zemin": "pembe",
+  "meyveler": [
+   [
+    "elma",
+    905,
+    340,
+    220,
+    -12
+   ],
+   [
+    "uzum",
+    -75,
+    1600,
+    220,
+    14
+   ]
+  ],
+  "baslik": {
+   "en": "Daily rewards and treasure chests",
+   "tr": "Her gün ödül, hazine sandıkları",
+   "es": "Premios diarios y cofres del tesoro",
+   "pt": "Prêmios diários e baús do tesouro",
+   "de": "Tägliche Belohnungen und Schatztruhen",
+   "fr": "Récompenses quotidiennes et coffres au trésor"
+  }
+ },
+ {
+  "kaynak": "ana_2",
+  "y0": 220,
+  "zemin": "nane",
+  "meyveler": [
+   [
+    "cilek",
+    -75,
+    340,
+    220,
+    14
+   ],
+   [
+    "limon",
+    905,
+    1600,
+    220,
+    -12
+   ]
+  ],
+  "baslik": {
+   "en": "Play anytime, even offline!",
+   "tr": "İstediğin zaman oyna, internetsiz de!",
+   "es": "¡Juega cuando quieras, incluso sin conexión!",
+   "pt": "Jogue quando quiser, até sem internet!",
+   "de": "Spiel jederzeit, auch offline!",
+   "fr": "Joue quand tu veux, même hors ligne !"
+  }
+ }
+]
