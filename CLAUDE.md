@@ -149,6 +149,20 @@ BULUNAN HATA: yeşil düğme resmi (YesilArka, width/height '%100') Android tabl
 YesilArka'ya g/y sayıları verir, ana ekran Oyna 236x110 sabit (c8de374; Android telefon + tablet emülatöründe doğrulandı). ios-sim-dene girdisi cihazlar: se max ipad ipadk.
 Büyük iPad simülatöründe ilk dakikalarda ana ekran (springboard) görünüyor: yavaş ilk açılış, çökme yok.
 
+## DİLLER (18 Aralık 2026, Murat: "5 dili de ekle eksiksiz")
+Türkçe + İngilizce, İspanyolca, Portekizce (Brezilya), Almanca, Fransızca. oyun/dil.js: t('Türkçe metin', {değişken}) — ANAHTAR TÜRKÇE METNİN KENDİSİ; K('...') veri tablolarında
+yalnız işaret (çeviri kullanılırken t ile). Sözlük oyun/diller/: arayuz, oyun, nesne, hedef, tanitim1-3, bolum.js biçimi { 'anahtar': [en, es, pt, de, fr] }; {n}'li anahtarda öğe
+[tekil, çoğul] olabilir (fr/pt 0-1 tekil). diller/tr.js yalnız dilden bağımsız kalıpları Türkçe sıraya çevirir ('{ad}: {n} kaldı' → '{n} {ad} kaldı', '{h}daki'). ilkBuyuk/ilkKucuk
+(Almancada adlar büyük kalır), liste() "a, b ve c". Dil seçimi: ayar.dil ('oto' = telefonun dili: Hermes Intl / iOS SettingsManager / Android I18nManager, desteklenmeyen dilde en);
+App.js dilAyarla + dilDinle, içerik <React.Fragment key={dilK}> ile yeniden kurulur. Ayarlar'da 🌐 Dil satırı → DilPaneli ("Telefonun dili" + 6 dil, onay işareti); kısa ekranda (EY<760) ayarlar kartı
+sıkışık kip. Bölüm adları seviyeKaynagi.bolumAdi/adCevir (çift "A + B" ikisi ayrı çevrilir, şenlik "Ad N", "N Bin Meyve Şenliği" → '{sayi} Meyve Şenliği'), tanıtım tanitimAl(seviye)
+(TANITIM başlığı "Yeni: " olmadan anahtar). Kelime bahçesi kelimeleri her dilde aynı uzunlukta karşılık (dil.js KELIMELER). Övgüler (Nice!, Garden Party!) her dilde İngilizce kalır.
+YENİ YAZI EKLERKEN: t() ile sar, `bun araclar/dil-denetle.mjs` çalıştır (eksik/fazla anahtar, değişken uyuşmazlığı, sarılmamış Türkçe), 5 dile çevir. Fonksiyon içinde `t` adlı yerel
+değişken TANIMLAMA (t() gölgelenir: Paneller'de TDZ hatası, Oyun cozumle döngüsünde t dizisi olmuştu). Web denemesi araclar/web-deneme/dil-dene.cjs (6 dil × telefon/SE, Türkçe kalan etiket sayar).
+iOS: app.json infoPlist CFBundleLocalizations (Apple düğmesinin dili) YALNIZ YENİ MAĞAZA DERLEMESİYLE. Mağaza metinleri magaza/play/liste/{en-US,tr-TR,es-ES,es-419,pt-BR,de-DE,fr-FR}.txt
+(güncellendi: 12.800 seviye, can var, bulut kaydı); Deneme prism play.mjs listeAdres artık bu dilleri yükler (ekran/<dil>/ varsa o klasör). Mağaza ekran görüntüleri ESKİ ve Türkçe.
+App Store sayfası henüz doldurulmadı (yerelleştirme o zaman). TELEFONDA DENENMEDİ.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
