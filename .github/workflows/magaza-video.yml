@@ -8,6 +8,10 @@ on:
         description: 'Dil kodu'
         required: false
         default: 'en'
+      betik:
+        description: 'Betik (video-magaza / video-vitrin)'
+        required: false
+        default: 'video-magaza'
       k:
         description: 'Yavaşlatma katsayısı'
         required: false
@@ -68,14 +72,14 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: bash araclar/emulator/video-magaza.sh android/app/build/outputs/apk/release/app-release.apk ${{ github.event.inputs.dil || 'en' }} ${{ github.event.inputs.k || '6' }}
+          script: bash araclar/emulator/${{ github.event.inputs.betik || 'video-magaza' }}.sh android/app/build/outputs/apk/release/app-release.apk ${{ github.event.inputs.dil || 'en' }} ${{ github.event.inputs.k || '6' }}
       - name: Dala gonder
         if: always()
         run: |
           cd vid
-          git init -q -b magaza-video-${{ github.event.inputs.dil || 'en' }}
+          git init -q -b magaza-video-${{ github.event.inputs.dil || 'en' }}-${{ github.event.inputs.betik || 'video-magaza' }}
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add -A
           git commit -qm "Magaza video ${GITHUB_SHA}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" magaza-video-${{ github.event.inputs.dil || 'en' }}
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" magaza-video-${{ github.event.inputs.dil || 'en' }}-${{ github.event.inputs.betik || 'video-magaza' }}

@@ -26,6 +26,7 @@ import { AyarlarPaneli, CanYokPaneli, GUNLUK_ODUL } from './oyun/Paneller';
 import { HesapPaneli } from './oyun/HesapPaneli';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
+import { vitrinTahtasi } from './oyun/vitrin';
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
 import { t, dilAyarla, dilDinle, dilKodu } from './oyun/dil';
@@ -284,6 +285,11 @@ export default function App() {
   denemeRef.current = (url) => {
     const d = /prismorchard:\/\/dil\/([a-z]+)/i.exec(url || '');
     if (d) { ayarDegistir({ dil: d[1] }); return; }
+    // Mağaza videosu: hazır tahta + elle hamle (yalnız deneme paketi)
+    const v = /prismorchard:\/\/vitrin\/([a-z]+)/i.exec(url || '');
+    if (v && DENEME) { globalThis.__denemeTahta = vitrinTahtasi(v[1]); setAcilis(false); oyna(9, 'ana'); return; }
+    const hm = /prismorchard:\/\/hamle\/(\d)(\d)(\d)(\d)/i.exec(url || '');
+    if (hm && DENEME) { const o = globalThis.__denemeOyun; if (o) o.hamleYap([+hm[1], +hm[2]], [+hm[3], +hm[4]]); return; }
     const m = /prismorchard:\/\/(seviye|ekran)\/([a-z0-9]+)/i.exec(url || '');
     if (!m || !ilerleme) return;
     setAcilis(false);
@@ -292,7 +298,7 @@ export default function App() {
     setHesapAcik(false);
     if (['basla', 'durakla', 'devam'].includes(m[2])) { setDenemeIstek((d) => ({ ad: m[2], n: ((d && d.n) || 0) + 1 })); return; }
     if (m[2] === 'bot') { setBot(true); return; }
-    if (m[1] === 'seviye') { oyna(Number(m[2]), 'ana'); return; }
+    if (m[1] === 'seviye') { globalThis.__denemeTahta = null; oyna(Number(m[2]), 'ana'); return; }
     if (m[2] === 'ayarlar') { setEkran({ ad: 'ana' }); setAyarAcik(true); return; }
     if (m[2] === 'hesap') { setEkran({ ad: 'ana' }); setAyarAcik(true); setHesapAcik(true); return; }
     setEkran({ ad: m[2] });
