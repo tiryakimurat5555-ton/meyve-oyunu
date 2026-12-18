@@ -1,0 +1,9 @@
+13:00:16 parça v_gc 4.8M
+13:03:51 parça v_gg 23M
+13:07:25 parça v_bb 20M
+13:10:59 parça v_cb 19M
+13:14:31 parça v_gb 14M
+13:18:09 parça s1_a 16M
+13:21:16 parça s1_b 24M
+13:24:22 parça s1_c 13M
+13:24:22 bitti
