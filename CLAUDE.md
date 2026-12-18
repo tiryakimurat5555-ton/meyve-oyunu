@@ -586,6 +586,7 @@ App Store sayfası henüz doldurulmadı (yerelleştirme o zaman). TELEFONDA DENE
   akış csKqxNdVJHGnAhNOObTv. ovgu_nice/great/amazing/fantastic (coşku zincirle artar), ovgu_garden (şenlik), ovgu_level (kazanınca,
   kazandin'dan 250 ms sonra). Zincir sesi hamlenin bütün zinciri bitince en yüksek aşama için bir kez (hamleSonrasi); hedef tamamsa
   yalnız Garden Party. Hafif kristal yankı sesleri-isle.py'de. VoiceOver için ayrı ayar YOK (Murat: doğrudan çalsın).
+  SEYREKLEŞTİRME (18 Aralık, Murat: hızlı oynayanda "Nice" çok sık): Oyun.js ovguSoyle — yazı her zincirde; ses Nice en az 12 sn arayla + %35 olasılık, Great en az 6 sn, Amazing/Fantastic her zaman (aynı aşama 3 sn içinde tekrarlanmaz). Garden Party ve ovgu_level değişmedi.
 - 31-50. BÖLÜM SESLERİ (27 Kasım, Murat istedi; ben seçtim): 27 ses (can_cal, dev_catla, dev_kir, kurdele, kristal_kir, yagmur, salyangoz_adim/_bitis,
   kazan_dol/_tasma, tren_ilerle/_vardi, lav_yay, lav_sogu, tas_kir, hayalet, boya, panayir (atempo 2 ile hızlandırıldı), isik, ayna_don, sincap, findik,
   yildiz_dus, toz, cark, sandik, kum). Promptlar ses-tema.md sonunda. Oyun.js: ekA efektleri EK_SES listesiyle (adımda en çok 2 ses), ekKurallar olayları OLAY_SES.

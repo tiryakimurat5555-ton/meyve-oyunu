@@ -93,6 +93,19 @@ import {
 const OVGU = ['', '', 'Nice!', 'Great!', 'Amazing!', 'Fantastic!'];
 // Övgü seslendirmeleri (aynı sıra); hamlenin bütün zinciri bitince en yüksek aşamanınki bir kez söylenir
 const OVGU_SES = ['', '', 'ovgu_nice', 'ovgu_great', 'ovgu_amazing', 'ovgu_fantastic'];
+// Övgü seslendirmesi seyrek (18 Aralık 2026, Murat: hızlı oynayan gören oyuncuda "Nice" çok sık tekrarlanıyordu).
+// Yazı (Nice! vb.) her zincirde çıkar; ses: Nice en az 12 sn arayla ve yaklaşık her 3 fırsatta bir, Great en az 6 sn arayla,
+// Amazing/Fantastic her zaman (aynısı 3 sn içinde tekrarlanmaz). Son söylenen her türlü övgü sesi sayılır.
+let sonOvgu = { zaman: 0, asama: 0 };
+function ovguSoyle(asama) {
+  const simdi = Date.now();
+  const gecen = simdi - sonOvgu.zaman;
+  if (asama <= 2 && (gecen < 12000 || Math.random() > 0.35)) return;
+  if (asama === 3 && gecen < 6000) return;
+  if (asama >= 4 && asama <= sonOvgu.asama && gecen < 3000) return;
+  sonOvgu = { zaman: simdi, asama };
+  cal(OVGU_SES[asama]);
+}
 const IPUCU_SURE = 5000;
 const GUC_SEVIYE = 5; // güçlendiriciler bu seviyeden itibaren açılır
 const EK_HAMLE = 5; // kaybedince bir kez verilen ek hamle
@@ -2207,7 +2220,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         }
       }
     }
-    if (sonuc.zincir >= 2) cal(OVGU_SES[Math.min(OVGU_SES.length - 1, sonuc.zincir)]);
+    if (sonuc.zincir >= 2) ovguSoyle(Math.min(OVGU_SES.length - 1, sonuc.zincir));
     if (hamleRef.current <= 0) {
       await bekle(300);
       if (!ekHamleRef.current) teklifGoster();
