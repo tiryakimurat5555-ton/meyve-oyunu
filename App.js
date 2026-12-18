@@ -1,3 +1,4 @@
+import './oyun/yavas';
 // Meyve Oyunu (geçici ad). Ekranlar: ana ekran, harita, günlük ödül ve oyun. İlerleme, güçlendiriciler ve ayarlar telefonda saklanır.
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, AppState, Linking, View } from 'react-native';
