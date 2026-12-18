@@ -1,0 +1,255 @@
+06:29:14 dokunuş 1 ayarlar (590,1410)
+06:29:28 dokunuş 2 titresim1 (590,735)
+06:29:36 dokunuş 3 titresim2 (590,735)
+06:29:45 dokunuş 4 kapat (360,1130)
+06:29:50 dokunuş 5 gunluk (360,1410)
+06:29:56 dokunuş 6 ac (360,1470)
+06:30:08 dokunuş 7 geri (60,200)
+06:30:13 video 1_ana_ayarlar_gunluk 4.7M
+06:30:18 dokunuş 8 harita (130,1415)
+06:30:42 dokunuş 9 diyarsec (650,230)
+06:30:55 dokunuş 10 diyar (360,800)
+06:31:13 dokunuş 11 haritageri (60,140)
+06:31:16 video 2_harita 5.7M
+l ü ç l ç ç ü p
+e p p ç l ü ü p
+e l p e ü ü ç e
+ç ü ç l p l l e
+e l p l e e p ç
+ü l p e ç e e ç
+ü ü ç e e ü e l
+p ç e ç e p l e
+06:31:32 kaydırma 600 1297 600 1425
+l ü ç ü p l ? p
+e p p l ç ç ? p
+e l p ç l ü ? e
+ç ü ç e ü ü ç e
+e l p l p l l ç
+ü l p l e e p ç
+ü ü ç e ç ü e l
+p ç e ç e p l e
+06:31:41 kaydırma 345 1425 345 1552
+l e ü p ü l ç p
+e ü l l p ç e p
+e p ç ü ç ü p e
+ç l p l l ü ç e
+e ü p ç ü l l ç
+ü l ç e p e p ç
+ü l p l e ü e l
+p ü p l ç p l e
+06:31:50 kaydırma 90 1552 217 1552
+ç e ü p ü l ç p
+ç ü l l p ç e p
+e p ç ü ç ü p e
+l l p l l ü ç e
+e ü p ç ü l l ç
+e l ç e p e p ç
+ç l p l e ü e l
+e p p l ç p l e
+06:31:59 kaydırma 90 1425 90 1552
+ü e ü p ü l ç p
+l ü l l p ç e p
+p p ç ü ç ü p e
+ç l p l l ü ç e
+ç ü p ç ü l l ç
+e l ç e p e p ç
+l l p l e ü e l
+ç p p l ç p l e
+06:32:08 kaydırma 345 1425 472 1425
+p l e p ü l ç p
+ü e ü l p ç e p
+l ü l ü ç ü p e
+p p ç l l ü ç e
+ç l p ç ü l l ç
+ç ü p e p e p ç
+e l ç p e ü e l
+ç p p l ç p l e
+06:32:18 kaydırma 345 1425 472 1425
+p l l p ü l ç p
+ü e ü l p ç e p
+l ü e ü ç ü p e
+p p ç l l ü ç e
+ç l e ç ü l l ç
+ç ü ü e p e p ç
+e l l ç e ü e l
+ç p ç l ç p l e
+06:32:27 kaydırma 90 1425 90 1552
+p l l p ü l ç p
+ç e ü l p ç e p
+p ü e ü ç ü p e
+p p ç l l ü ç e
+ü l e ç ü l l ç
+l ü ü e p e p ç
+p l l ç e ü e l
+e p ç l ç p l e
+06:32:36 kaydırma 472 1425 472 1552
+p l l l ü l l p
+ç l p l l l ç p
+p e l p ç ç e e
+p ü ü l p ü p e
+ü p e ü ç ü ç ç
+l l ç l ü e p ç
+p ü e ç p ü e l
+e p ü e e p l e
+06:32:43 kaydırma 600 660 600 787
+p ü ç l l ç l p
+ç l p ç ü l ç p
+p e l p ç ç e e
+p ü ü l p ü p e
+ü p e ü ç ü ç ç
+l l ç l ü e p ç
+p ü e ç p ü e l
+e p ü e e p l e
+06:32:52 kaydırma 600 1297 727 1297
+p ü ç l l ç l p
+ç l p ç ü l ç p
+p e l p ç ü e e
+p ü ü l p e p e
+ü p e ü p ? ? ?
+l l ç l e l p ç
+p ü e ç p ç e l
+e p ü e e p l e
+06:32:59 kaydırma 345 1425 345 1552
+p ü ç l l p p l
+ç l p ç l ç l p
+p e l p ü l ç p
+p ü ü l ç ü e e
+ü p e ü p e p e
+l l ç l e l p ç
+p ü e ç p ç e l
+e p ü e e p l e
+06:33:05 kaydırma 345 1425 345 1552
+06:33:20 video 3_seviye1_kaydirma 11M
+r ü ç e ü e p p
+ü l e e l p p l
+ü e ü p ü ç r e
+r ü e p ç e p p
+r e p r p l ü ü
+e p l l e ç e e
+ü p e l r r p ç
+r r ü p e e ç e
+06:33:36 kaydırma 855 1552 982 1552
+r ü ç e ü e l p
+ü l e e ü e p l
+ü e ü p l p l e
+r ü e p ü ç r p
+r e p r ç e p ü
+e p l l p l ü e
+ü p e l e ç e ç
+r r ü p r r p ç
+06:33:45 kaydırma 600 1297 727 1297
+r r l p e e l p
+ü ü l r ü e p l
+ü l ç e ü p l e
+r ü ü p l ç r p
+r e e p ü e p ü
+e p p r ç p ü e
+ü p e l e ç e ç
+r r ü p r r p ç
+06:33:54 kaydırma 345 1297 472 1297
+r r l l e e l p
+ü ü l e ü e p l
+ü l ç ü ü p l e
+r ü ü p l ç r p
+r e e r ü e p ü
+e p r e ç p ü e
+ü p e l e ç e ç
+r r ü p r r p ç
+06:34:03 kaydırma 472 1297 472 1425
+r r ? ü r e l p
+ü ü ? l e e p l
+ü l ? e ü p l e
+r ü ç ü ü ç r p
+r e ü p l e p ü
+e p e r ü p ü e
+ü p r l ç ç e ç
+r r ü p r r p ç
+06:34:12 kaydırma 345 1042 345 1170
+r ü p ç e e l p
+ü r e ü r e p l
+ü ü e l e p l e
+r l ü e ü ç r p
+r e ç p l e p ü
+e p e r ü p ü e
+ü p r l ç ç e ç
+r r ü p r r p ç
+06:34:21 kaydırma 345 1425 345 1552
+r p l ç e e l p
+r ü p ü r e p l
+ü r e l e p l e
+ü ü e e ü ç r p
+r l ü p l e p ü
+r e ç r ü p ü e
+e p e l ç ç e ç
+ü p ü p r r p ç
+06:34:30 kaydırma 855 1425 982 1425
+r p r ç p l ü p
+r ü l ç l e l l
+ü r p ü e e p e
+ü ü e l r p l p
+r l ü p ü ç r ü
+r e ç r l e p e
+e p e l ü p ü e
+ü p ü p r r p ç
+06:34:38 kaydırma 727 1425 855 1425
+r p r ç p l l p
+r ü l ç l e p l
+ü r p ü e e r e
+ü ü e l r p ü p
+r l ü p ü ç l ü
+r e ç r l e p e
+e p e l ü ü l e
+ü p ü p r r r ç
+06:34:44 kaydırma 217 1297 217 1425
+r p r ç e p p ç
+r ü l ç p p e p
+ü r p ü l e p e
+ü ü e l e e r p
+r l ü p r p ü ü
+r e ç r ü ç l e
+e p e l l e p e
+ü p ü p ü ü l ç
+06:34:53 kaydırma 345 1552 472 1552
+r p r l ç ü p ç
+r ü l ç e p e p
+ü r p ç ? ? ? e
+ü ü e ü l e r p
+r l ü l e e ü ü
+r e ç p r p l e
+e p e r ü ç p e
+ü p p l l e l ç
+06:35:00 kaydırma 345 1042 345 1170
+r p ü p p ç e ç
+r p r l e r ü ü
+ü ü l ç ç ü p p
+ü r p ç e p e e
+r l e l e e ü ü
+r e ç p r p l e
+e p e r ü ç p e
+ü p p l l e l ç
+06:35:09 kaydırma 727 1042 727 1170
+r p ü p l ü p ü
+r p r l p ç ç e
+ü ü l ç e r e ç
+ü r p ç ç e p p
+r l e l e p ü ü
+r e ç p r p l e
+e p e r ü ç p e
+ü p p l l e l ç
+06:35:18 kaydırma 727 1552 855 1552
+r p ü l p r p ü
+r p r p l ü ç e
+ü ü l l p ç e ç
+ü r p ç e r p p
+r l e ç ç e ü ü
+r e ç l e p l e
+e p e p r p p e
+ü p p r ü ç e ç
+06:35:26 kaydırma 855 1552 982 1552
+06:35:32 video 4_seviye9 12M
+06:38:13 video 5_bot_241 14M
+06:40:54 video 5_bot_411 15M
+06:43:35 video 5_bot_801 15M
+06:46:17 video 5_bot_1101 14M
+06:46:17 bitti
+commit a8f221c28dfafa54bffb27f6dd56fa0f340c4264
