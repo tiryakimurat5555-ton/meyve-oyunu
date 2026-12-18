@@ -9,7 +9,7 @@ import { BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIk
 
 // Bot düğmesi deneme süresince her yerde (TestFlight / Play kapalı test dahil) görünür (17 Aralık, Murat: sesleri dinlemek için).
 // MAĞAZADA HERKESE AÇILMADAN ÖNCE false yapılmalı.
-const BOT_GORUNUR = true;
+const BOT_GORUNUR = process.env.EXPO_PUBLIC_MAGAZA !== '1';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { Raf } from './arayuz';
 import { sahneSirasi, tanitimAl } from './seviyeKaynagi';

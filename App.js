@@ -125,6 +125,15 @@ export default function App() {
           yuklenen.acik = seviyeSayisi();
           yuklenen.guc = { ...yuklenen.guc, cekic: 9, karistir: 9, hamle3: 9 };
           yuklenen.can = { n: 999, zaman: null, sinirsiz: 0 };
+          // Mağaza ekran görüntüsü paketi: gerçek bir oyuncunun ilerlemesi gibi görünsün (6. bölümde, yıldızlı geçmiş, günlük ödül 4. gün)
+          if (process.env.EXPO_PUBLIC_MAGAZA === '1') {
+            yuklenen.acik = 58;
+            yuklenen.yildiz = {};
+            for (let i = 1; i < 58; i++) yuklenen.yildiz[i] = i % 7 === 3 ? 2 : 3;
+            yuklenen.guc = { cekic: 3, karistir: 2, hamle3: 4 };
+            yuklenen.can = { n: 5, zaman: null, sinirsiz: 0 };
+            yuklenen.gunluk = { son: dun(), seri: 3 };
+          }
         }
         setIlerleme(yuklenen);
       })
@@ -272,6 +281,8 @@ export default function App() {
   const denemeRef = useRef(null);
   const [denemeIstek, setDenemeIstek] = useState(null);
   denemeRef.current = (url) => {
+    const d = /prismorchard:\/\/dil\/([a-z]+)/i.exec(url || '');
+    if (d) { ayarDegistir({ dil: d[1] }); return; }
     const m = /prismorchard:\/\/(seviye|ekran)\/([a-z0-9]+)/i.exec(url || '');
     if (!m || !ilerleme) return;
     setAcilis(false);
