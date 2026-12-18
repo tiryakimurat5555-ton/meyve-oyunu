@@ -55,6 +55,9 @@ jobs:
           ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64 --no-daemon
           ls -la app/build/outputs/apk/release/
 
+      - name: Python paketleri
+        run: pip install --quiet opencv-python-headless numpy
+
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
