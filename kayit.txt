@@ -1,0 +1,11 @@
+12:14:04 parça 1_acilis_ana 8.8M
+12:17:26 parça 2_harita 8.5M
+12:21:07 parça 3_seviye9a 17M
+12:24:17 parça 4_seviye9b 18M
+12:27:27 parça 5_seviye9c 13M
+12:30:51 parça 6_uzay 15M
+12:33:54 parça 7_kis 16M
+12:37:05 parça 8_kis_b 18M
+12:40:02 parça 9_gunluk 1.4M
+12:43:06 parça 10_cift 15M
+12:43:06 bitti
