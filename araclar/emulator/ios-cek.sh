@@ -14,8 +14,13 @@ not "çalışma ortamı $RT"
 xcrun simctl list devicetypes | grep -i iphone >> "$KAYIT"
 tipBul() { for d in "$@"; do t=$(xcrun simctl list devicetypes | grep -E "^$d \(" | tail -1 | grep -o 'com.apple.CoreSimulator.SimDeviceType[^)]*'); [ -n "$t" ] && { echo "$t"; return; }; done; }
 
-for K in se max; do
-  if [ $K = se ]; then TIP=$(tipBul "iPhone SE \(3rd generation\)" "iPhone 16e" "iPhone 17e" "iPhone 13 mini"); else TIP=$(tipBul "iPhone 17 Pro Max" "iPhone 16 Pro Max" "iPhone 15 Pro Max"); fi
+for K in ${CIHAZLAR:-se max}; do
+  case $K in
+    se) TIP=$(tipBul "iPhone SE \(3rd generation\)" "iPhone 16e" "iPhone 17e" "iPhone 13 mini") ;;
+    max) TIP=$(tipBul "iPhone 17 Pro Max" "iPhone 16 Pro Max" "iPhone 15 Pro Max") ;;
+    ipad) TIP=$(tipBul "iPad Pro 13-inch \(M5\)" "iPad Pro 13-inch \(M4\)" "iPad Air 13-inch \(M3\)" "iPad Air 13-inch \(M2\)" "iPad \(A16\)") ;;
+    ipadk) TIP=$(tipBul "iPad mini \(A17 Pro\)" "iPad \(A16\)" "iPad \(10th generation\)") ;;
+  esac
   [ -z "$TIP" ] && { not "CİHAZ YOK: $K"; continue; }
   U=$(xcrun simctl create "deneme-$K" "$TIP" "$RT" 2>&1) || { not "OLUŞTURULAMADI $K: $U"; continue; }
   not "$K: $TIP $U"

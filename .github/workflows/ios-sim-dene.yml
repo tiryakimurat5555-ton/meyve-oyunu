@@ -13,6 +13,10 @@ on:
         description: Xcode sürümü
         required: false
         default: '26.3'
+      cihazlar:
+        description: 'Cihazlar (se, max, ipad, ipadk)'
+        required: false
+        default: 'se max'
       seviyeler:
         description: Seviye listesi (boşluklu)
         required: false
@@ -59,7 +63,7 @@ jobs:
       - name: Ekranlari cek
         run: |
           APP=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -1)
-          bash araclar/emulator/ios-cek.sh "$APP"
+          CIHAZLAR='${{ inputs.cihazlar }}' bash araclar/emulator/ios-cek.sh "$APP"
       - name: Dala gonder
         if: always()
         run: |
