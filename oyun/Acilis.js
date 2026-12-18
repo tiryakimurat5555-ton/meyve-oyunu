@@ -5,6 +5,7 @@ import React, { useEffect, useRef } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { ARAYUZ_RESIM, MEYVELER, oy } from './gorsel';
 import { cal } from './ses';
+import { t } from './dil';
 
 const SURE = 2800;
 const ZEMIN = '#d6e8ff';
@@ -76,7 +77,7 @@ export default function Acilis({ bitti, hazir = true }) {
         accessible
         accessibilityRole="header"
         accessibilityLabel="Prism Orchard"
-        accessibilityActions={[{ name: 'activate', label: 'Geç' }]}
+        accessibilityActions={[{ name: 'activate', label: t('Geç') }]}
         onAccessibilityAction={bitir}
       >
         <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1 }}>

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, Text, View } from 'react-native';
 import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM } from './gorsel';
 import { cal } from './ses';
+import { t } from './dil';
 import {
   APPLE_VAR, GOOGLE_VAR, AppleModulu, SAGLAYICI_AD, appleJetonu, useGoogleJetonu, hesapBagla, hesapCik, hesapSil, hesapDinle, hesapDurumu,
 } from './hesap';
@@ -17,11 +18,11 @@ const duyur = (m) => {
 function sonKayitYazi(son) {
   if (!son) return '';
   const dk = Math.floor((Date.now() - son) / 60000);
-  if (dk < 1) return 'Son kayıt: az önce';
-  if (dk < 60) return `Son kayıt: ${dk} dakika önce`;
+  if (dk < 1) return t('Son kayıt: az önce');
+  if (dk < 60) return t('Son kayıt: {n} dakika önce', { n: dk });
   const sa = Math.floor(dk / 60);
-  if (sa < 24) return `Son kayıt: ${sa} saat önce`;
-  return `Son kayıt: ${Math.floor(sa / 24)} gün önce`;
+  if (sa < 24) return t('Son kayıt: {n} saat önce', { n: sa });
+  return t('Son kayıt: {n} gün önce', { n: Math.floor(sa / 24) });
 }
 
 // Google'ın beyaz düğmesi (marka kuralı: beyaz zemin, renkli G, "Google ile devam et")
@@ -30,14 +31,14 @@ function GoogleDugme({ jetonGeldi, hataOldu, mesgul }) {
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel="Google ile devam et"
+      accessibilityLabel={t('Google ile devam et')}
       accessibilityState={{ disabled: !g.hazir || mesgul }}
       disabled={!g.hazir || mesgul}
       onPress={() => g.baslat()}
       style={({ pressed }) => [hst.google, pressed && { transform: [{ scale: 0.96 }] }, (!g.hazir || mesgul) && { opacity: 0.6 }]}
     >
       <Image source={ARAYUZ_RESIM.googleG} style={{ width: 22, height: 22, marginRight: 12 }} resizeMode="contain" fadeDuration={0} />
-      <Text style={hst.googleYazi}>Google ile devam et</Text>
+      <Text style={hst.googleYazi} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Google ile devam et')}</Text>
     </Pressable>
   );
 }
@@ -106,13 +107,13 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
       const s = await hesapBagla(saglayici, jeton, ilerleme);
       birlesikGeldi(s.kayit, s);
       const m = s.bulut && s.bulut.acik > (ilerleme.acik || 1)
-        ? `Hesap bağlandı. Buluttaki ilerlemen yüklendi: Seviye ${s.kayit.acik}.`
-        : 'Hesap bağlandı. İlerlemen artık bulutta saklanıyor.';
+        ? t('Hesap bağlandı. Buluttaki ilerlemen yüklendi: Seviye {n}.', { n: s.kayit.acik })
+        : t('Hesap bağlandı. İlerlemen artık bulutta saklanıyor.');
       setBilgi(m);
       cal('yildiz_3');
       duyur(m);
     } catch (e) {
-      hataGoster((e && e.message) || 'Bağlanılamadı.');
+      hataGoster((e && e.message) || t('Bağlanılamadı.'));
       return;
     }
     setMesgul(false);
@@ -124,7 +125,7 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
       const a = await appleJetonu();
       if (a) await bagla('apple', a.jeton);
     } catch (e) {
-      hataGoster((e && e.message) || 'Apple ile bağlanılamadı.');
+      hataGoster((e && e.message) || t('Apple ile bağlanılamadı.'));
     }
   };
 
@@ -136,18 +137,18 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
       setMesgul(false);
       setSilOnay(false);
       if (tamam) {
-        const m = 'Hesabın ve buluttaki kaydın silindi. Bu telefondaki ilerlemen duruyor.';
+        const m = t('Hesabın ve buluttaki kaydın silindi. Bu telefondaki ilerlemen duruyor.');
         setBilgi(m);
         duyur(m);
       }
     } catch (e) {
-      hataGoster((e && e.message) || 'Silinemedi.');
+      hataGoster((e && e.message) || t('Silinemedi.'));
     }
   };
 
   const cik = async () => {
     await hesapCik();
-    const m = 'Bağlantı kesildi. Buluttaki kaydın duruyor; aynı hesapla yeniden bağlanabilirsin.';
+    const m = t('Bağlantı kesildi. Buluttaki kaydın duruyor; aynı hesapla yeniden bağlanabilirsin.');
     setBilgi(m);
     duyur(m);
   };
@@ -155,37 +156,37 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart>
-        <Text style={st.kartBaslik} accessibilityRole="header">Bulut Kaydı</Text>
+        <Text style={st.kartBaslik} accessibilityRole="header">{t('Bulut Kaydı')}</Text>
         <SuzulenBulut />
         {!durum ? (
           <>
-            <Text style={hst.metin}>Hesabını bağla, ilerlemen kaybolmasın. Telefonun değişse de kaldığın yerden devam et.</Text>
+            <Text style={hst.metin}>{t('Hesabını bağla, ilerlemen kaybolmasın. Telefonun değişse de kaldığın yerden devam et.')}</Text>
             {APPLE_VAR && <AppleDugme onPress={appleIle} mesgul={mesgul} />}
             {GOOGLE_VAR && <GoogleDugme jetonGeldi={(j) => bagla('google', j)} hataOldu={hataGoster} mesgul={mesgul} />}
           </>
         ) : silOnay ? (
           <>
-            <Text style={hst.metin}>Hesabın ve buluttaki kaydın silinsin mi? Bu telefondaki ilerlemen silinmez.</Text>
-            <SekerDugme tur="tahta" etiket="Evet, sil" yazi="Evet, sil" onPress={sil} stil={{ minWidth: 200 }} />
-            <SekerDugme tur="tahta" kucuk etiket="Vazgeç" yazi="Vazgeç" onPress={() => setSilOnay(false)} />
+            <Text style={hst.metin}>{t('Hesabın ve buluttaki kaydın silinsin mi? Bu telefondaki ilerlemen silinmez.')}</Text>
+            <SekerDugme tur="tahta" etiket={t('Evet, sil')} yazi={t('Evet, sil')} onPress={sil} stil={{ minWidth: 200 }} />
+            <SekerDugme tur="tahta" kucuk etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={() => setSilOnay(false)} />
           </>
         ) : (
           <>
-            <View style={hst.bagliSatir} accessible accessibilityLabel={`${SAGLAYICI_AD[durum.saglayici]} hesabına bağlı. ${sonKayitYazi(durum.son)}`}>
+            <View style={hst.bagliSatir} accessible accessibilityLabel={`${t('{ad} hesabına bağlı', { ad: SAGLAYICI_AD[durum.saglayici] })}. ${sonKayitYazi(durum.son)}`}>
               <Image source={ARAYUZ_RESIM.onay} style={{ width: 30, height: 30, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />
-              <Text style={hst.bagli}>{SAGLAYICI_AD[durum.saglayici]} hesabına bağlı</Text>
+              <Text style={hst.bagli}>{t('{ad} hesabına bağlı', { ad: SAGLAYICI_AD[durum.saglayici] })}</Text>
             </View>
             {!!durum.son && <Text style={hst.son} importantForAccessibility="no" accessibilityElementsHidden>{sonKayitYazi(durum.son)}</Text>}
-            <SekerDugme tur="tahta" kucuk etiket="Bağlantıyı kes" yazi="Bağlantıyı kes" onPress={cik} stil={{ minWidth: 200 }} />
-            <Pressable accessibilityRole="button" accessibilityLabel="Hesabımı sil" onPress={() => setSilOnay(true)} hitSlop={8} style={{ marginTop: 12, padding: 4 }}>
-              <Text style={hst.silYazi}>Hesabımı sil</Text>
+            <SekerDugme tur="tahta" kucuk etiket={t('Bağlantıyı kes')} yazi={t('Bağlantıyı kes')} onPress={cik} stil={{ minWidth: 200 }} />
+            <Pressable accessibilityRole="button" accessibilityLabel={t('Hesabımı sil')} onPress={() => setSilOnay(true)} hitSlop={8} style={{ marginTop: 12, padding: 4 }}>
+              <Text style={hst.silYazi}>{t('Hesabımı sil')}</Text>
             </Pressable>
           </>
         )}
-        {mesgul && <ActivityIndicator color="#8a5a2a" style={{ marginTop: 12 }} accessibilityLabel="Bekleniyor" />}
+        {mesgul && <ActivityIndicator color="#8a5a2a" style={{ marginTop: 12 }} accessibilityLabel={t('Bekleniyor')} />}
         {!!hata && <Text style={hst.hata}>{hata}</Text>}
         {!!bilgi && !hata && <Text style={hst.bilgi}>{bilgi}</Text>}
-        <SekerDugme etiket="Kapat" yazi="Kapat" onPress={kapat} />
+        <SekerDugme etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
       </GirisKart>
     </View>
   );

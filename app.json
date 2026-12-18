@@ -12,7 +12,18 @@
       "config": {
         "usesNonExemptEncryption": false
       },
-      "usesAppleSignIn": true
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "CFBundleLocalizations": [
+          "tr",
+          "en",
+          "es",
+          "pt-BR",
+          "de",
+          "fr"
+        ],
+        "CFBundleAllowMixedLocalizations": true
+      }
     },
     "android": {
       "package": "com.murat5561.prismorchard",

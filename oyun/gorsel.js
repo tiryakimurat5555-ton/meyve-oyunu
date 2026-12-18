@@ -1309,7 +1309,7 @@ export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
   return <Text style={{ fontSize: boy, color: dolu ? renk : '#d3dbe3', lineHeight: boy * 1.15, textShadowColor: dolu ? '#c26a00' : 'transparent', textShadowRadius: 1, textShadowOffset: { width: 1, height: 1 } }}>★</Text>;
 }
 
-export function GirisKart({ children }) {
+export function GirisKart({ children, stil }) {
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -1317,7 +1317,7 @@ export function GirisKart({ children }) {
   }, []);
   return (
     <Animated.View
-      style={[st.kart, resimli && st.kartResim, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
+      style={[st.kart, resimli && st.kartResim, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
       {resimli && <PanoArka tur="krem" kose={40} />}
       {children}

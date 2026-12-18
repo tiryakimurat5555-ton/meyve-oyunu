@@ -2,6 +2,7 @@
 // (seviye başlarken düşülür, kazanınca geri verilir), her 30 dakikada bir can dolar, ilk 20 seviye can harcamaz.
 // Kayıt: ilerleme.can = { n, zaman, sinirsiz } — zaman: can 5'in altına indiğinde sayacın başladığı an (ms), sinirsiz: sınırsız canın bittiği an (ms).
 // Ödüllerle 5'in üstüne çıkılabilir; sayaç yalnız 5'in altındayken işler.
+import { t } from './dil';
 export const CAN_EN_COK = 5;
 export const CAN_SURE = 30 * 60 * 1000;
 export const CANSIZ_SEVIYE = 20;
@@ -66,15 +67,15 @@ export function sureYazi(ms) {
 }
 export function sureSoz(ms) {
   const dk = Math.max(1, Math.ceil(ms / 60000));
-  if (dk < 60) return `${dk} dakika`;
+  if (dk < 60) return t('{n} dakika', { n: dk });
   const sa = Math.floor(dk / 60);
   const k = dk % 60;
-  return k ? `${sa} saat ${k} dakika` : `${sa} saat`;
+  return k ? t('{n} saat', { n: sa }) + ' ' + t('{n} dakika', { n: k }) : t('{n} saat', { n: sa });
 }
 
 // Ekran okuyucu için can durumu cümlesi
 export function canSoz(d) {
-  if (d.sinirsiz) return `Sınırsız can, ${sureSoz(d.sinirsiz - Date.now())} kaldı`;
-  if (d.n >= CAN_EN_COK) return `Can ${d.n}, dolu`;
-  return `Can ${d.n}, sonraki can ${sureSoz(d.sonraki)} sonra`;
+  if (d.sinirsiz) return t('Sınırsız can, {sure} kaldı', { sure: sureSoz(d.sinirsiz - Date.now()) });
+  if (d.n >= CAN_EN_COK) return t('Can {n}, dolu', { n: d.n });
+  return t('Can {n}, sonraki can {sure} sonra', { n: d.n, sure: sureSoz(d.sonraki) });
 }

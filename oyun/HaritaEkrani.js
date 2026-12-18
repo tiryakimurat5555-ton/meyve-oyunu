@@ -8,7 +8,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { seviyeSayisi, bolumListesi, seviyeNolari } from './seviyeKaynagi';
+import { seviyeSayisi, bolumListesi, seviyeNolari, bolumAdi } from './seviyeKaynagi';
+import { t } from './dil';
 import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, DugmeArka, TahtaDaire, Simge , SekerDugme, HARITA_ZEMIN } from './gorsel';
 import { geceMi, gokRenk, haritaTemasi, sahneKucuk } from './sahne';
 import { Tabela } from './arayuz';
@@ -85,25 +86,25 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
       <View style={[hst.ust, RESIMLI_ARAYUZ && hst.ustResim, { paddingTop: ek.top + 8, paddingBottom: 6 }]} onLayout={(e) => setUstBaslik(Math.round(e.nativeEvent.layout.height))}>
         <View style={hst.ustSatir}>
           {RESIMLI_ARAYUZ ? (
-            <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [pressed && { transform: [{ scale: 0.92 }] }]}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('Geri, ana ekran')} onPress={geri} hitSlop={10} style={({ pressed }) => [pressed && { transform: [{ scale: 0.92 }] }]}>
               <TahtaDaire boy={48}>
                 <Simge ad="geri" boy={28} />
               </TahtaDaire>
             </Pressable>
           ) : (
-            <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [hst.geri, pressed && { opacity: 0.6 }]}>
-              <Text style={hst.geriYazi}>‹ Geri</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('Geri, ana ekran')} onPress={geri} hitSlop={10} style={({ pressed }) => [hst.geri, pressed && { opacity: 0.6 }]}>
+              <Text style={hst.geriYazi}>‹ {t('Geri')}</Text>
             </Pressable>
           )}
           {RESIMLI_ARAYUZ ? (
-            <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel="Harita" />
+            <View style={{ flex: 1 }} accessible accessibilityRole="header" accessibilityLabel={t('Harita')} />
           ) : (
             <Text style={hst.baslik} accessibilityRole="header">
-              Harita
+              {t('Harita')}
             </Text>
           )}
           {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} stil={{ paddingHorizontal: 6, marginRight: 4 }} />}
-          <View style={[hst.yildiz, RESIMLI_ARAYUZ && { backgroundColor: 'transparent', borderWidth: 0, paddingHorizontal: 12, paddingVertical: 7 }]} accessible accessibilityLabel={`Toplam ${toplamYildiz} yıldız`}>
+          <View style={[hst.yildiz, RESIMLI_ARAYUZ && { backgroundColor: 'transparent', borderWidth: 0, paddingHorizontal: 12, paddingVertical: 7 }]} accessible accessibilityLabel={t('Toplam {n} yıldız', { n: toplamYildiz })}>
             {RESIMLI_ARAYUZ && <PanoArka tur="altin" kose={12} />}
             <Yildiz dolu boy={18} />
             <Text style={hst.yildizYazi}>{toplamYildiz}</Text>
@@ -111,23 +112,23 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
         </View>
         {d && (
           <View style={hst.ustSatir}>
-            <View accessible accessibilityRole="header" accessibilityLabel={`${d.no}. Diyar, seviye ${d.ilk} ile ${d.son} arası, ${diyarlar.length} diyardan ${d.no}.`} style={[{ flexShrink: 1 }, RESIMLI_ARAYUZ && { paddingHorizontal: 16, paddingVertical: 8 }]}>
+            <View accessible accessibilityRole="header" accessibilityLabel={`${t('{n}. Diyar', { n: d.no })}, ${t('seviye {a} ile {b} arası', { a: d.ilk, b: d.son })}, ${t('{t} diyardan {n}.', { t: diyarlar.length, n: d.no })}`} style={[{ flexShrink: 1 }, RESIMLI_ARAYUZ && { paddingHorizontal: 16, paddingVertical: 8 }]}>
               {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
-              <Text style={hst.diyarAd}>{d.no}. Diyar</Text>
+              <Text style={hst.diyarAd}>{t('{n}. Diyar', { n: d.no })}</Text>
               <Text style={hst.diyarAlt}>
-                Seviye {d.ilk}–{d.son}
+                {t('Seviye {a}–{b}', { a: d.ilk, b: d.son })}
               </Text>
             </View>
             {diyarlar.length > 1 && (
               RESIMLI_ARAYUZ ? (
-                <Pressable accessibilityRole="button" accessibilityLabel="Diyar seç" onPress={() => setSecici(true)} hitSlop={8} style={({ pressed }) => [pressed && { transform: [{ scale: 0.92 }] }]}>
+                <Pressable accessibilityRole="button" accessibilityLabel={t('Diyar seç')} onPress={() => setSecici(true)} hitSlop={8} style={({ pressed }) => [pressed && { transform: [{ scale: 0.92 }] }]}>
                   <TahtaDaire boy={52}>
                     <Simge ad="harita" boy={34} />
                   </TahtaDaire>
                 </Pressable>
               ) : (
-                <Pressable accessibilityRole="button" accessibilityLabel="Diyar seç" onPress={() => setSecici(true)} hitSlop={8} style={({ pressed }) => [hst.sec, pressed && { opacity: 0.6 }]}>
-                  <Text style={hst.secYazi}>🗺 Diyar seç</Text>
+                <Pressable accessibilityRole="button" accessibilityLabel={t('Diyar seç')} onPress={() => setSecici(true)} hitSlop={8} style={({ pressed }) => [hst.sec, pressed && { opacity: 0.6 }]}>
+                  <Text style={hst.secYazi}>🗺 {t('Diyar seç')}</Text>
                 </Pressable>
               )
             )}
@@ -204,7 +205,7 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
         <DiyarDugmesi d={sonraki} yon="sonraki" acik={sonraki.ilk <= ilerleme.acik} onPress={() => git(1)} EG={EG} renk={ustRenk} tema={ustTema} />
       ) : (
         <View style={{ width: EG, height: DUGME_Y, alignItems: 'center', justifyContent: 'center', backgroundColor: ustRenk }}>
-          <Text style={hst.yakinda}>Yeni seviyeler yakında</Text>
+          <Text style={hst.yakinda}>{t('Yeni seviyeler yakında')}</Text>
         </View>
       )}
       {bantlar.map((bt, i) => (
@@ -229,9 +230,9 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
 
 function DiyarDugmesi({ d, yon, acik, onPress, EG, renk, tema }) {
   const yazi = RESIMLI_ARAYUZ
-    ? `${yon === 'onceki' ? '▼' : '▲'} ${d.no}. Diyar`
-    : yon === 'onceki' ? `▼ Önceki diyar: ${d.no}. Diyar` : acik ? `▲ Sonraki diyar: ${d.no}. Diyar` : `🔒 Sonraki diyar: ${d.no}. Diyar`;
-  const etiket = `${yon === 'onceki' ? 'Önceki' : 'Sonraki'} diyar, ${d.no}. Diyar, seviye ${d.ilk} ile ${d.son} arası${acik ? '' : ', kilitli'}`;
+    ? `${yon === 'onceki' ? '▼' : '▲'} ${t('{n}. Diyar', { n: d.no })}`
+    : `${yon === 'onceki' ? '▼' : acik ? '▲' : '🔒'} ${yon === 'onceki' ? t('Önceki diyar: {ad}', { ad: t('{n}. Diyar', { n: d.no }) }) : t('Sonraki diyar: {ad}', { ad: t('{n}. Diyar', { n: d.no }) })}`;
+  const etiket = `${yon === 'onceki' ? t('Önceki diyar') : t('Sonraki diyar')}, ${t('{n}. Diyar', { n: d.no })}, ${t('seviye {a} ile {b} arası', { a: d.ilk, b: d.son })}${acik ? '' : ', ' + t('kilitli')}`;
   return (
     <View style={{ width: EG, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: renk, overflow: 'hidden' }}>
       {RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={64} tema={tema} />}
@@ -268,15 +269,15 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart>
         <Text style={st.kartBaslik} accessibilityRole="header">
-          Diyar seç
+          {t('Diyar seç')}
         </Text>
         <ScrollView ref={kayma} style={{ maxHeight: listeY, minWidth: 280, marginTop: 10 }}>
           {diyarlar.map((d, i) => {
             const durum = diyarDurumu(d, ilerleme.acik);
             const yildiz = diyarYildizi(d, ilerleme.yildiz);
             const enCok = diyarSeviye(d) * 3;
-            const durumYazi = durum === 'tamam' ? 'tamamlandı' : durum === 'burada' ? 'sıradaki seviye burada' : 'kilitli';
-            const etiket = `${d.no}. Diyar, seviye ${d.ilk} ile ${d.son} arası, ${durumYazi}${durum !== 'kilitli' ? `, ${yildiz} yıldız` : ''}${i === di ? ', şu an gösterilen' : ''}`;
+            const durumYazi = durum === 'tamam' ? t('tamamlandı') : durum === 'burada' ? t('sıradaki seviye burada') : t('kilitli');
+            const etiket = `${t('{n}. Diyar', { n: d.no })}, ${t('seviye {a} ile {b} arası', { a: d.ilk, b: d.son })}, ${durumYazi}${durum !== 'kilitli' ? ', ' + t('{n} yıldız', { n: yildiz }) : ''}${i === di ? ', ' + t('şu an gösterilen') : ''}`;
             return (
               <Pressable
                 key={d.no}
@@ -297,16 +298,16 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
                   {RESIMLI_ARAYUZ ? (
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                       {durum === 'burada' ? <Yildiz dolu boy={20} /> : <Simge ad={durum === 'kilitli' ? 'kilit' : 'onay'} boy={22} />}
-                      <Text style={[hst.satirAd, { marginLeft: 6 }]}>{d.no}. Diyar</Text>
+                      <Text style={[hst.satirAd, { marginLeft: 6 }]}>{t('{n}. Diyar', { n: d.no })}</Text>
                     </View>
                   ) : (
                     <Text style={hst.satirAd}>
                       {durum === 'kilitli' ? '🔒 ' : durum === 'tamam' ? '✅ ' : '⭐ '}
-                      {d.no}. Diyar
+                      {t('{n}. Diyar', { n: d.no })}
                     </Text>
                   )}
                   <Text style={hst.satirAlt}>
-                    Seviye {d.ilk}–{d.son}
+                    {t('Seviye {a}–{b}', { a: d.ilk, b: d.son })}
                   </Text>
                 </View>
                 {durum !== 'kilitli' && (
@@ -321,7 +322,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
             );
           })}
         </ScrollView>
-        <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
+        <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
       </GirisKart>
     </View>
   );
@@ -348,7 +349,7 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk
   for (let k = noktalar.length - 1; k >= 0; k--) if (!bos(noktalar[k])) noktalar.splice(k, 1);
   // Kilitli bölüm VoiceOver'da tek öğe: "…, kilitli" (gören oyuncu taşları ve yolu yine görür)
   const vo = bt.kilitli
-    ? { accessible: true, accessibilityRole: 'header', accessibilityLabel: `${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası, kilitli` }
+    ? { accessible: true, accessibilityRole: 'header', accessibilityLabel: `${bolumAdi(bt.b)}, ${t('seviye {a} ile {b} arası', { a: bt.b.ilk, b: bt.b.son })}, ${t('kilitli')}` }
     : {};
   const gizle = bt.kilitli ? { importantForAccessibility: 'no-hide-descendants', accessibilityElementsHidden: true } : {};
   return (
@@ -366,9 +367,9 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk
       <View style={{ width: genislik, height: bt.yukseklik }} {...gizle}>
         {/* Tabela yolun başında (bandın altında). VoiceOver ekranı yukarıdan okur: bölüm başlığı bandın tepesinde görünmez bir öğe */}
         <View style={{ position: 'absolute', bottom: 14, left: 0, right: 0, alignItems: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-          <Tabela ad={bt.b.ad} renk={bt.b.renk} />
+          <Tabela ad={bolumAdi(bt.b)} renk={bt.b.renk} />
         </View>
-        {!bt.kilitli && <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 18 }} accessible accessibilityRole="header" accessibilityLabel={`${bt.b.ad}, seviye ${bt.b.ilk} ile ${bt.b.son} arası`} />}
+        {!bt.kilitli && <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 18 }} accessible accessibilityRole="header" accessibilityLabel={`${bolumAdi(bt.b)}, ${t('seviye {a} ile {b} arası', { a: bt.b.ilk, b: bt.b.son })}`} />}
         {noktalar.map((n, i) => (
           <View key={i} style={{ position: 'absolute', left: n.x - 6, top: n.y - 6, width: 12, height: 12, borderRadius: 6, backgroundColor: n.acik ? '#fff4d0' : 'rgba(255,255,255,0.45)', borderWidth: 2, borderColor: n.acik ? '#e0a040' : 'rgba(120,140,160,0.4)' }} />
         ))}
@@ -419,7 +420,7 @@ function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
     d.start();
     return () => d.stop();
   }, [siradaki]);
-  const etiket = acik ? `Seviye ${p.no}${yildiz ? `, ${yildiz} yıldız` : siradaki ? ', sıradaki' : ''}` : `Seviye ${p.no}, kilitli`;
+  const etiket = acik ? `${t('Seviye {n}', { n: p.no })}${yildiz ? ', ' + t('{n} yıldız', { n: yildiz }) : siradaki ? ', ' + t('sıradaki') : ''}` : `${t('Seviye {n}', { n: p.no })}, ${t('kilitli')}`;
   return (
     <Pressable
       accessibilityRole="button"

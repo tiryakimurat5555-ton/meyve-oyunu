@@ -6,6 +6,7 @@ import { SEVIYELER, TANITIM } from './seviyeler';
 import { BOLUMLER as ELLE_BOLUMLER } from './bolumler';
 import { CIFT_BOLUMLERI } from './ciftBolumleri';
 import * as C from './cift';
+import { t as ce, dilKodu } from './dil';
 
 const ELLE = new Map(SEVIYELER.map((s) => [s.no, s]));
 const RENK_YEDEK = '#7ab04a';
@@ -34,16 +35,13 @@ function kur() {
     const bb = ELLE_BOLUMLER[b - 1];
     const ilk = (t.bolum - 1) * 10 + 1;
     const ad = t.ad || `${ba ? ba.ad : a} + ${bb ? bb.ad : b}`;
-    // Giriş kartı tanıtımı (bölümün ilk seviyesinde): şenlik ya da iki tanıdık bahçe bir arada
-    const tanitim = t.senlik
-      ? { baslik: ad, metin: 'Şenlik bölümü! Her seviyede başka iki bahçe buluşuyor. Bildiğin bütün kurallar burada; hedefe bak, hangi bahçelerin geldiğini gör ve tadını çıkar.' }
-      : {
-          baslik: `İki bahçe bir arada: ${ad}`,
-          metin: `Bu bölümde ${ba ? ba.ad : a} ile ${bb ? bb.ad : b} bölümlerinden tanıdığın kurallar birlikte. İkisinin hedefleri de aynı tahtada; birinin yardımıyla öbürünü çöz.`,
-          yeniler: [bolumYenisi(a), bolumYenisi(b)],
-        };
+    // Giriş kartı tanıtımı (bölümün ilk seviyesinde): şenlik ya da iki tanıdık bahçe bir arada.
+    // Yazısı kullanılırken seçili dilde kurulur (tanitimAl).
+    const parcalar = t.ad ? null : [ba ? ba.ad : String(a), bb ? bb.ad : String(b)];
+    const tanitim = t.senlik ? { senlik: true, ad } : { parcalar, yeniler: [bolumYenisi(a), bolumYenisi(b)] };
     return {
       ad,
+      parcalar,
       ilk,
       son: ilk + t.s.length - 1,
       renk: t.renk || (ba && ba.renk) || RENK_YEDEK,
@@ -99,3 +97,44 @@ export function seviyeAl(no) {
 export const sahneSirasi = (seviye, bolumNo) => (seviye && seviye.sahne != null ? seviye.sahne : bolumNo(seviye.no));
 
 export { TANITIM };
+
+// ---------- Dil (18 Aralık 2026) ----------
+// Bölüm adı seçili dilde: elle bölüm adı sözlükten, çift bölümü iki adın çevirisi, şenlik "Ad N" ya da "N Bin Meyve Şenliği"
+const BIN = { Bin: 1, İki: 2, Üç: 3, Dört: 4, Beş: 5, Altı: 6, Yedi: 7, Sekiz: 8, Dokuz: 9, On: 10, 'On Bir': 11, 'On İki': 12 };
+function sayiYaz(n) {
+  const ayrac = { tr: '.', en: ',', es: '.', pt: '.', de: '.', fr: '\u202f' }[dilKodu()] || ',';
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ayrac);
+}
+export function adCevir(ad) {
+  if (!ad || dilKodu() === 'tr') return ad;
+  const bin = ad.match(/^(.+?) Bin Meyve Şenliği$/);
+  if (bin && BIN[bin[1]]) return ce('{sayi} Meyve Şenliği', { sayi: sayiYaz(BIN[bin[1]] * 1000) });
+  if (ad === 'Bin Meyve Şenliği') return ce('{sayi} Meyve Şenliği', { sayi: sayiYaz(1000) });
+  const no = ad.match(/^(.+) (\d+)$/);
+  if (no) return `${ce(no[1])} ${no[2]}`;
+  return ce(ad);
+}
+export function bolumAdi(b) {
+  if (!b) return '';
+  if (b.parcalar) return b.parcalar.map(adCevir).join(' + ');
+  return adCevir(b.ad);
+}
+// Seviyenin giriş kartındaki tanıtım (başlık + metin) seçili dilde; yoksa null
+export function tanitimAl(seviye) {
+  const x = seviye.tanitim;
+  if (x && x.senlik)
+    return { baslik: adCevir(x.ad), metin: ce('Şenlik bölümü! Her seviyede başka iki bahçe buluşuyor. Bildiğin bütün kurallar burada; hedefe bak, hangi bahçelerin geldiğini gör ve tadını çıkar.') };
+  if (x && x.parcalar) {
+    const [a, b] = x.parcalar.map(adCevir);
+    return {
+      baslik: ce('İki bahçe bir arada: {ad}', { ad: `${a} + ${b}` }),
+      metin: ce('Bu bölümde {a} ile {b} bölümlerinden tanıdığın kurallar birlikte. İkisinin hedefleri de aynı tahtada; birinin yardımıyla öbürünü çöz.', { a, b }),
+      yeniler: x.yeniler,
+    };
+  }
+  const y = seviye.yeni && TANITIM[seviye.yeni];
+  if (!y) return null;
+  // TANITIM başlıkları "Yeni: Ad" biçiminde; sözlük anahtarı yalnız ad
+  const kisa = ce(y.baslik.replace(/^Yeni:\s*/, ''));
+  return { baslik: ce('Yeni: {ad}', { ad: kisa }), kisa, yeni: true, metin: ce(y.metin) };
+}

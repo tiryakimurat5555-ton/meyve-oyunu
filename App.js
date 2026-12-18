@@ -27,9 +27,12 @@ import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
+import { t, dilAyarla, dilDinle, dilKodu } from './oyun/dil';
 const KAYIT = 'meyve-ilerleme-v1';
 const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
 const AYAR_KAYIT = 'meyve-ayar-v1';
+// Dil: önce telefonun dili (açılış animasyonu sürerken), kayıtlı seçim gelince o (18 Aralık 2026)
+dilAyarla('oto');
 // muzikDuzey / sesDuzey: Ayarlar sürgüleri (0-1); ses / muzik eski aç-kapa anahtarlarıydı (17 Aralık'tan beri sürgü 0 = kapalı)
 const AYAR_BOS = { ses: true, titresim: true, muzik: true, muzikDuzey: 0.6, sesDuzey: 1 };
 function ayarUygula(a) {
@@ -38,6 +41,7 @@ function ayarUygula(a) {
   titresimAyari(a.titresim);
   muzikAyari(a.muzik !== false);
   muzikDuzeyi(a.muzikDuzey);
+  dilAyarla(a.dil || 'oto');
 }
 // guc: güçlendiriciler (başlangıç hediyesi her birinden 2); gunluk: son alınan gün ve kaçıncı gün; bolumOdul: verilen bölüm ödülleri
 const BOS = { acik: 1, yildiz: {}, enIyi: {}, guc: { cekic: 2, karistir: 2, hamle3: 2 }, gunluk: { son: null, seri: 0 }, bolumOdul: {}, can: BOS_CAN };
@@ -80,6 +84,8 @@ export default function App() {
   const [canYok, setCanYok] = useState(null);
   // Açılış animasyonu (her uygulama açılışında bir kez)
   const [acilis, setAcilis] = useState(true);
+  const [dilK, setDilK] = useState(dilKodu());
+  useEffect(() => dilDinle(setDilK), []);
   // Bu denemede can harcandı mı (kazanınca geri verilir)
   const harcanan = useRef(null);
 
@@ -376,7 +382,7 @@ export default function App() {
         gucHarca={gucHarca}
         basladi={() => seviyeBasladi(seviye.no)}
         bolumOdulVar={seviye.no % 10 === 0 && !ilerleme.bolumOdul[seviye.no]}
-        geriAd={ekran.nereden === 'harita' ? 'Harita' : 'Ana ekran'}
+        geriAd={ekran.nereden === 'harita' ? t('Harita') : t('Ana ekran')}
         denemeIstek={denemeIstek}
       />
     );
@@ -385,8 +391,10 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
-      {icerik}
-      {canKarti}
+      <React.Fragment key={dilK}>
+        {icerik}
+        {canKarti}
+      </React.Fragment>
       {acilis && <Acilis hazir={yaziHazir} bitti={() => setAcilis(false)} />}
     </SafeAreaProvider>
   );

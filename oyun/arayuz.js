@@ -176,9 +176,9 @@ export function YuvarlakZemin({ boy, renk = '#ffffff', children }) {
 export function Tabela({ ad, renk }) {
   return (
     <View style={{ alignItems: 'center' }}>
-      <View style={{ backgroundColor: '#c8884a', borderRadius: 10, borderWidth: 3, borderColor: '#7a4a1c', paddingVertical: 6, paddingHorizontal: 16 }}>
+      <View style={{ backgroundColor: '#c8884a', borderRadius: 10, borderWidth: 3, borderColor: '#7a4a1c', paddingVertical: 6, paddingHorizontal: 16, maxWidth: 330 }}>
         <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 5, backgroundColor: renk, borderTopLeftRadius: 7, borderTopRightRadius: 7 }} />
-        <Text style={oy({ fontSize: 19, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(90,40,5,0.6)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{ad}</Text>
+        <Text style={oy({ fontSize: 19, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(90,40,5,0.6)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 }, textAlign: 'center' })} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>{ad}</Text>
       </View>
       <View style={{ flexDirection: 'row', width: 90, justifyContent: 'space-between' }}>
         <View style={{ width: 6, height: 16, backgroundColor: '#7a4a1c' }} />

@@ -10,6 +10,7 @@ import { requireOptionalNativeModule } from 'expo-modules-core';
 import { kurulumKimligi, SUNUCU_ADRES } from './sunucu';
 import { kayitTemizle } from './kayitBirlestir';
 import { GOOGLE_ANDROID_ISTEMCI, GOOGLE_IOS_ISTEMCI } from './girisAyarlari';
+import { t, K } from './dil';
 
 const HESAP_KAYIT = 'meyve-hesap-v1';
 const yerelVar = (ad) => {
@@ -90,8 +91,15 @@ class HesapHatasi extends Error {
 // Tarayıcı denemesinde (araclar/web-deneme) sunucuya hiçbir şey gönderilmez
 const KAPALI = Platform.OS === 'web' || typeof document !== 'undefined';
 
+// Sunucunun Türkçe hata iletileri (prism-sunucu index.js / kimlik.js) seçili dile; parantezli teknik ek atılır
+K('Giriş sağlayıcısına ulaşılamadı'); K('Giriş doğrulanamadı'); K('Geçersiz giriş yöntemi'); K('Girişin süresi dolmuş, tekrar dene');
+K('Bu Apple hesabı bağlı hesap değil'); K('geçersiz'); K('oturum yok'); K('yok'); K('sunucu'); K('izin yok');
+function sunucuHatasi(m) {
+  return t(m.replace(/\s*\([^)]*\)\s*$/, ''));
+}
+
 async function istek(yol, govde) {
-  if (KAPALI) throw new HesapHatasi('Tarayıcı denemesi: sunucuya gönderilmez.', 0);
+  if (KAPALI) throw new HesapHatasi(t('Tarayıcı denemesi: sunucuya gönderilmez.'), 0);
   const kontrol = typeof AbortController !== 'undefined' ? new AbortController() : null;
   const zaman = kontrol ? setTimeout(() => kontrol.abort(), 20000) : null;
   let r;
@@ -103,7 +111,7 @@ async function istek(yol, govde) {
       signal: kontrol ? kontrol.signal : undefined,
     });
   } catch {
-    throw new HesapHatasi('İnternet bağlantısı yok gibi görünüyor. Biraz sonra tekrar dene.', 0);
+    throw new HesapHatasi(t('İnternet bağlantısı yok gibi görünüyor. Biraz sonra tekrar dene.'), 0);
   } finally {
     if (zaman) clearTimeout(zaman);
   }
@@ -111,7 +119,7 @@ async function istek(yol, govde) {
   try {
     v = await r.json();
   } catch {}
-  if (!r.ok) throw new HesapHatasi(v.hata ? String(v.hata) : 'Sunucuya ulaşılamadı. Biraz sonra tekrar dene.', r.status);
+  if (!r.ok) throw new HesapHatasi(v.hata ? sunucuHatasi(String(v.hata)) : t('Sunucuya ulaşılamadı. Biraz sonra tekrar dene.'), r.status);
   return v;
 }
 
@@ -121,12 +129,12 @@ export async function appleJetonu() {
   try {
     // E-posta yalnızca özeti (SHA-256) saklansın diye istenir: e-postayla gelen silme isteğinde hesabı bulmak için
     const s = await Apple.signInAsync({ requestedScopes: [Apple.AppleAuthenticationScope.EMAIL] });
-    if (!s.identityToken) throw new HesapHatasi('Apple ile bağlanılamadı.');
+    if (!s.identityToken) throw new HesapHatasi(t('Apple ile bağlanılamadı.'));
     return { jeton: s.identityToken, kod: s.authorizationCode };
   } catch (e) {
     if (e && (e.code === 'ERR_REQUEST_CANCELED' || e.code === 'ERR_CANCELED')) return null;
     if (e instanceof HesapHatasi) throw e;
-    throw new HesapHatasi('Apple ile bağlanılamadı.');
+    throw new HesapHatasi(t('Apple ile bağlanılamadı.'));
   }
 }
 
@@ -142,8 +150,8 @@ export function useGoogleJetonu(jetonGeldi, hataOldu) {
     if (yanit.type === 'success') {
       const jeton = (yanit.params && yanit.params.id_token) || (yanit.authentication && yanit.authentication.idToken);
       if (jeton) jetonGeldi(jeton);
-      else hataOldu('Google ile bağlanılamadı.');
-    } else if (yanit.type === 'error') hataOldu('Google ile bağlanılamadı.');
+      else hataOldu(t('Google ile bağlanılamadı.'));
+    } else if (yanit.type === 'error') hataOldu(t('Google ile bağlanılamadı.'));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [yanit]);
   return { hazir: !!istekNesnesi, baslat: () => baslat() };

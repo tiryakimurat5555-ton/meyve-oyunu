@@ -2,13 +2,15 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi } from './seviyeKaynagi';
+import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviyeKaynagi';
+import { t } from './dil';
 import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
-import { CanGostergesi } from './Paneller';
+import { CanGostergesi, gucSoz } from './Paneller';
 
 const GUC_SEVIYE = 5;
+
 
 // Logonun üstündeki meyveler sırayla hafifçe zıplar
 function ZiplayanMeyve({ m, i, boy }) {
@@ -111,7 +113,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
       {/* Üst bilgi: yıldız ve güçlendiriciler */}
       <View style={{ marginTop: ek.top + 14, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
         {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} />}
-        <View style={[ast.rozet, RESIMLI_ARAYUZ && ast.rozetResim]} accessible accessibilityLabel={`Toplam ${toplamYildiz} yıldız`}>
+        <View style={[ast.rozet, RESIMLI_ARAYUZ && ast.rozetResim]} accessible accessibilityLabel={t('Toplam {n} yıldız', { n: toplamYildiz })}>
           {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
           <Yildiz dolu boy={22} />
           <Text style={ast.rozetYazi}>
@@ -122,7 +124,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           <View
             style={[ast.rozet, RESIMLI_ARAYUZ && ast.rozetResim]}
             accessible
-            accessibilityLabel={`Güçlendiricilerin: ${ilerleme.guc.cekic || 0} çekiç, ${ilerleme.guc.karistir || 0} karıştır, ${ilerleme.guc.hamle3 || 0} artı 3 hamle`}
+            accessibilityLabel={gucSoz(ilerleme.guc)}
           >
             {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
             {['cekic', 'karistir', 'hamle3'].map((k) => (
@@ -154,35 +156,35 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
         {RESIMLI_ARAYUZ ? (
           <View style={{ marginTop: 6, height: 42, paddingHorizontal: 26, justifyContent: 'center', alignSelf: 'center' }}>
             <DugmeArka uc={24} />
-            <Text numberOfLines={1} style={oy({ fontSize: 17, color: '#ffffff', textShadowColor: '#6b3a12', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 }, marginTop: -3 })}>{bolumBul(siradaki).ad}</Text>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={oy({ maxWidth: EG - 80, fontSize: 17, color: '#ffffff', textShadowColor: '#6b3a12', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 }, marginTop: -3 })}>{bolumAdi(bolumBul(siradaki))}</Text>
           </View>
         ) : (
-          <Text style={[ast.bolum, yaziRengi]}>{bolumBul(siradaki).ad}</Text>
+          <Text style={[ast.bolum, yaziRengi]}>{bolumAdi(bolumBul(siradaki))}</Text>
         )}
 
         <Animated.View style={{ marginTop: 22, transform: [{ scale: nefes.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Oyna, seviye ${siradaki}`}
+            accessibilityLabel={t('Oyna, seviye {n}', { n: siradaki })}
             onPress={() => oyna(siradaki)}
             style={({ pressed }) => [RESIMLI_ARAYUZ ? ast.oynaResim : [st.dugme, ast.oyna], pressed && { transform: [{ scale: 0.95 }] }]}
           >
             {RESIMLI_ARAYUZ && <YesilArka g={ast.oynaResim.width} y={ast.oynaResim.height} />}
-            <Text style={ast.oynaYazi}>Oyna</Text>
-            <Text style={ast.oynaAlt}>Seviye {siradaki}</Text>
+            <Text style={ast.oynaYazi} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{t('Oyna')}</Text>
+            <Text style={ast.oynaAlt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{t('Seviye {n}', { n: siradaki })}</Text>
           </Pressable>
         </Animated.View>
       </View>
 
       {/* Alttaki üç yuvarlak düğme: Harita, Günlük ödül (ortada), Ayarlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', marginBottom: ek.bottom + 28 }}>
-        <AltDugme boy={dugmeBoy} yazi="Harita" etiket="Harita, bütün seviyeler" onPress={haritaAc} gece={gece}>
+        <AltDugme boy={dugmeBoy} yazi={t('Harita')} etiket={t('Harita, bütün seviyeler')} onPress={haritaAc} gece={gece}>
           <HaritaSimge boy={dugmeBoy * 0.62} />
         </AltDugme>
         <AltDugme
           boy={dugmeBoy * 1.15}
-          yazi="Günlük ödül"
-          etiket={!gucAcik ? `Günlük ödül, seviye ${GUC_SEVIYE}'te açılır` : gunlukVar ? 'Günlük ödül, bugünün ödülü hazır' : 'Günlük ödül, bugünkü alındı'}
+          yazi={t('Günlük ödül')}
+          etiket={!gucAcik ? t('Günlük ödül, seviye {n} ile açılır', { n: GUC_SEVIYE }) : gunlukVar ? t('Günlük ödül, bugünün ödülü hazır') : t('Günlük ödül, bugünkü alındı')}
           onPress={gucAcik ? gunlukAc : null}
           kilitli={!gucAcik}
           renk="#fff4cc"
@@ -195,7 +197,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             </Animated.View>
           )}
         </AltDugme>
-        <AltDugme boy={dugmeBoy} yazi="Ayarlar" etiket="Ayarlar" onPress={ayarlarAc} gece={gece}>
+        <AltDugme boy={dugmeBoy} yazi={t('Ayarlar')} etiket={t('Ayarlar')} onPress={ayarlarAc} gece={gece}>
           {RESIMLI_ARAYUZ ? <Simge ad="disli" boy={dugmeBoy * 0.62} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>⚙️</Text>}
         </AltDugme>
       </View>

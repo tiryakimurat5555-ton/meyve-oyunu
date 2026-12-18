@@ -12,12 +12,14 @@ import { BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIk
 const BOT_GORUNUR = true;
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { Raf } from './arayuz';
-import { sahneSirasi } from './seviyeKaynagi';
+import { sahneSirasi, tanitimAl } from './seviyeKaynagi';
 import { TANITIM, hedefTamam, yildizHesapla } from './seviyeler';
+import { t, K, ilkBuyuk, ilkKucuk, liste, kelimeCevir } from './dil';
+const kelime = () => kelimeCevir(M.etkinKelime());
 
 function yildizSoz(seviye, puan, tamam) {
   const n = !tamam ? 0 : puan >= seviye.yildiz[1] ? 3 : puan >= seviye.yildiz[0] ? 2 : 1;
-  return n ? `${n} yıldız` : 'henüz yıldız yok';
+  return n ? t('{n} yıldız', { n }) : t('henüz yıldız yok');
 }
 import { cal, meyveSesi, titret } from './ses';
 import {
@@ -98,215 +100,226 @@ const SENLIK_EN_FAZLA = 15;
 const BOT_ARA = 150; // bot denetim aralığı (ms)
 // Gören oyuncu temposu: tahta durulduktan sonra 1,6-3,2 sn düşünüp oynar
 const BOT_DUSUN_EN_AZ = 1600, BOT_DUSUN_EN_COK = 3200;
-const OZEL_AD = { satir: 'satır temizler', sutun: 'sütun temizler', bomba: 'bomba', gokkusagi: '' };
 
 let sonKimlik = 0;
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 const oynat = (anim) => new Promise((r) => anim.start(() => r()));
 const anahtar = (r, c) => r * M.SUTUN + c;
 
-const sifat = (n) => M.RENK_SIFAT[n] || '';
-const kucukAd = (tur) => (MEYVELER[tur] ? MEYVELER[tur].isim.toLocaleLowerCase('tr') : '');
+// ---------- Ekran okuyucu adları ve duyurular (seçili dilde; anahtar Türkçe metin, oyun/dil.js) ----------
+const sifat = (n) => (M.RENK_SIFAT[n] ? t(M.RENK_SIFAT[n]) : '');
+const meyveAd = (tur) => (MEYVELER[tur] ? t(MEYVELER[tur].isim) : '');
+const kucukAd = (tur) => ilkKucuk(meyveAd(tur));
+const hucreSoz = (r, c) => t('{r}. satır {c}. sütun', { r: r + 1, c: c + 1 });
+const yonSoz = (i) => t(M.FR_AD[i] || M.FR_AD[0]);
+// Sayılı meyve: "3 çilek" (tekil/çoğul sözlükte)
+const SAYILI_MEYVE = [K('{n} çilek'), K('{n} limon'), K('{n} üzüm'), K('{n} portakal'), K('{n} elma'), K('{n} erik')];
+const sayiliMeyve = (n, tur) => (SAYILI_MEYVE[tur] ? t(SAYILI_MEYVE[tur], { n }) : String(n));
 function yeniAd(p) {
   const e = p.ek || '';
   if (p.tur === M.DEV) {
     const b = M.dvBilgi(e);
-    return `Dev ${kucukAd(b.tur)}, ${b.kat} vuruş kaldı`;
+    return t('Dev {meyve}, {n} vuruş kaldı', { meyve: kucukAd(b.tur), n: b.kat });
   }
-  if (p.tur === M.CAN) return 'Çan';
-  if (p.tur === M.SALYANGOZ) return 'Salyangoz';
-  if (p.tur === M.KAZAN) return `Kazan, ${M.kzDeger(e)} / ${M.KAZAN_DOLU} dolu`;
-  if (p.tur === M.VAGON) return 'Vagon';
-  if (p.tur === M.BOYA) return `${sifat(M.byTur(e)).replace(/^./, (h) => h.toLocaleUpperCase('tr'))} boya kovası`;
-  if (p.tur === M.AYNA_T) return e === 'ayA' ? 'Ayna, sağa yatık' : 'Ayna, sola yatık';
-  if (p.tur === M.SINCAP) return 'Sincap';
-  if (p.tur === M.FINDIK) return 'Fındık';
-  if (p.tur === M.HAYALET) return 'Görünmez hayalet';
-  if (p.tur === M.KAVANOZ) return 'Bal kavanozu';
-  if (p.tur === M.KAPALI) return 'Kapalı bölüm';
-  if (p.tur === M.BASINC) return 'Basınç taşı';
-  if (p.tur === M.POMPA) return 'Su pompası';
-  if (p.tur === M.TIRTIL) return e === 'tr1' ? 'Koza' : 'Tırtıl';
+  if (p.tur === M.CAN) return t('Çan');
+  if (p.tur === M.SALYANGOZ) return t('Salyangoz');
+  if (p.tur === M.KAZAN) return t('Kazan, {n} / {d} dolu', { n: M.kzDeger(e), d: M.KAZAN_DOLU });
+  if (p.tur === M.VAGON) return t('Vagon');
+  if (p.tur === M.BOYA) return t('{renk} boya kovası', { renk: sifat(M.byTur(e)) });
+  if (p.tur === M.AYNA_T) return e === 'ayA' ? t('Ayna, sağa yatık') : t('Ayna, sola yatık');
+  if (p.tur === M.SINCAP) return t('Sincap');
+  if (p.tur === M.FINDIK) return t('Fındık');
+  if (p.tur === M.HAYALET) return t('Görünmez hayalet');
+  if (p.tur === M.KAVANOZ) return t('Bal kavanozu');
+  if (p.tur === M.KAPALI) return t('Kapalı bölüm');
+  if (p.tur === M.BASINC) return t('Basınç taşı');
+  if (p.tur === M.POMPA) return t('Su pompası');
+  if (p.tur === M.TIRTIL) return e === 'tr1' ? t('Koza') : t('Tırtıl');
   if (p.tur === M.MIKNATIS) {
     const b = M.mkBilgi(e);
-    return `${sifat(b.tur).replace(/^./, (h) => h.toLocaleUpperCase('tr'))} mıknatıs, ${b.n} / ${M.MIKNATIS_DOLU} dolu`;
+    return t('{renk} mıknatıs, {n} / {d} dolu', { renk: sifat(b.tur), n: b.n, d: M.MIKNATIS_DOLU });
   }
-  if (p.tur === M.KARINCA) return 'Karınca';
-  if (p.tur === M.KOMUR) return p.kat >= 2 ? 'Kömür, 2 kat' : 'Çatlak kömür';
-  if (p.tur === M.PARATONER) return M.ptDeger(e) ? `Paratoner, ${M.ptDeger(e)} dolu` : 'Paratoner, boş';
-  if (p.tur === M.AYI) return 'Uykucu ayı';
-  if (p.tur === M.ORUMCEK) return 'Örümcek';
+  if (p.tur === M.KARINCA) return t('Karınca');
+  if (p.tur === M.KOMUR) return p.kat >= 2 ? t('Kömür, 2 kat') : t('Çatlak kömür');
+  if (p.tur === M.PARATONER) return M.ptDeger(e) ? t('Paratoner, {n} dolu', { n: M.ptDeger(e) }) : t('Paratoner, boş');
+  if (p.tur === M.AYI) return t('Uykucu ayı');
+  if (p.tur === M.ORUMCEK) return t('Örümcek');
   if (p.tur === M.KART) {
     const k = M.kartBilgi(e);
-    return k.acik ? `Açık kart, ${M.KART_RESIM[k.resim]}` : 'Kapalı kart';
+    return k.acik ? t('Açık kart, {resim}', { resim: t(M.KART_RESIM[k.resim]) }) : t('Kapalı kart');
   }
   if (p.tur === M.HAYVAN) {
     const b = M.cfBilgi(e);
-    return `${M.HAYVAN_AD[b.tur].replace(/^./, (h) => h.toLocaleUpperCase('tr'))}, ${kucukAd(b.tur)} seviyor, doymasına ${M.HAYVAN_DOY - b.n} kaldı`;
+    return t('{hayvan}, {meyve} seviyor, doymasına {n} kaldı', { hayvan: ilkBuyuk(t(M.HAYVAN_AD[b.tur])), meyve: kucukAd(b.tur), n: M.HAYVAN_DOY - b.n });
   }
-  if (p.tur === M.FISEK) return 'Havai fişek';
-  if (p.tur === M.LABUT) return 'Labut';
-  if (p.tur === M.TOP) return 'Bowling topu';
-  if (p.tur === M.EJDERHA) return 'Ejderha yavrusu';
-  if (p.tur === M.BORU) return e === 'bry' ? 'Yatay boru' : 'Dikey boru';
+  if (p.tur === M.FISEK) return t('Havai fişek');
+  if (p.tur === M.LABUT) return t('Labut');
+  if (p.tur === M.TOP) return t('Bowling topu');
+  if (p.tur === M.EJDERHA) return t('Ejderha yavrusu');
+  if (p.tur === M.BORU) return e === 'bry' ? t('Yatay boru') : t('Dikey boru');
   if (p.tur === M.FIDAN) {
     const n = Number(e.slice(2)) || 0;
-    return n >= 3 ? 'Ağaç' : `${['Filiz', 'Fidan', 'Büyük fidan'][n]}, ağaç olmasına ${3 - n} eşleşme kaldı`;
+    return n >= 3 ? t('Ağaç') : t('{ad}, ağaç olmasına {n} eşleşme kaldı', { ad: t(['Filiz', 'Fidan', 'Büyük fidan'][n]), n: 3 - n });
   }
-  if (p.tur === M.FIRILDAK) return `Fırıldak, ${M.FR_AD[Number(e.slice(2)) || 0]} bakıyor`;
-  if (p.tur === M.YILAN) return M.ylBilgi(e).k === 0 ? 'Yılanın başı' : 'Yılanın gövdesi';
-  if (p.tur === M.KARADELIK) return `Kara delik, büyüklüğü ${M.kbDeger(e)}`;
-  if (p.tur === M.MATRUSKA) return `${['', 'Küçük', 'Ortanca', 'Büyük'][Number(e.slice(2)) || 1]} matruşka`;
+  if (p.tur === M.FIRILDAK) return t('Fırıldak, {yon} bakıyor', { yon: yonSoz(Number(e.slice(2)) || 0) });
+  if (p.tur === M.YILAN) return M.ylBilgi(e).k === 0 ? t('Yılanın başı') : t('Yılanın gövdesi');
+  if (p.tur === M.KARADELIK) return t('Kara delik, büyüklüğü {n}', { n: M.kbDeger(e) });
+  if (p.tur === M.MATRUSKA) return t(['', 'Küçük matruşka', 'Ortanca matruşka', 'Büyük matruşka'][Number(e.slice(2)) || 1]);
   if (p.tur === M.AMPUL) {
     const b = M.elBilgi(e);
-    return `${b.id + 1}. devrenin ampulü, ${b.k ? 'yandı' : 'sönük'}`;
+    return t(b.k ? '{n}. devrenin ampulü, yandı' : '{n}. devrenin ampulü, sönük', { n: b.id + 1 });
   }
-  if (p.tur === M.SAPKA) return 'Sihirli şapka';
-  if (p.tur === M.BILARDO) return 'Bilardo topu';
+  if (p.tur === M.SAPKA) return t('Sihirli şapka');
+  if (p.tur === M.BILARDO) return t('Bilardo topu');
   if (p.tur === M.RKAPI) {
     const b = M.rkBilgi(e);
-    return `${sifat(b.tur).replace(/^./, (h) => h.toLocaleUpperCase('tr'))} kapı, ${b.n} ${kucukAd(b.tur)} daha patlat`;
+    return t('{renk} kapı, {meyve} daha patlat', { renk: sifat(b.tur), meyve: sayiliMeyve(b.n, b.tur) });
   }
-  if (p.tur === M.CAMUR) return 'Çamur';
-  if (p.tur === M.TAVUK) return 'Tavuk';
-  if (p.tur === M.KILIT) return 'Zincir kilidi';
+  if (p.tur === M.CAMUR) return t('Çamur');
+  if (p.tur === M.TAVUK) return t('Tavuk');
+  if (p.tur === M.KILIT) return t('Zincir kilidi');
   if (p.tur === M.SAKSAGAN) {
     const n = Number(e.slice(3)) || 0;
-    return n ? `Saksağan, ${n} özel meyve çaldı` : 'Saksağan';
+    return n ? t('Saksağan, {n} özel meyve çaldı', { n }) : t('Saksağan');
   }
   if (p.tur === M.DONDURMA) {
     const d = e.slice(2);
-    return d ? `Dondurma külahı, en üstte ${sifat(Number(d[0]))} top, ${d.length} top kaldı` : 'Dondurma külahı';
+    return d ? t('Dondurma külahı, en üstte {renk} top, {n} top kaldı', { renk: sifat(Number(d[0])), n: d.length }) : t('Dondurma külahı');
   }
-  if (p.tur === M.ROBOT) return `Robot, ${M.FR_AD[Number(e.slice(2)) || 0]} bakıyor`;
-  if (p.tur === M.YUMAK) return 'Yün yumağı';
-  if (p.tur === M.SAATBOMBA) return `Saatli bomba, ${Number(e.slice(2)) || 0} hamle kaldı`;
-  if (p.tur === M.YAPBOZ) return `Yapboz parçası, ${Number(e.slice(2)) + 1}. sütuna ait`;
-  if (p.tur === M.MUM) return e === 'mm1' ? 'Yanan mum' : 'Sönük mum';
-  if (p.tur === M.MISIR) return `Mısır, ${['soğuk', 'ılık', 'sıcak'][Number(e.slice(2)) || 0]}`;
+  if (p.tur === M.ROBOT) return t('Robot, {yon} bakıyor', { yon: yonSoz(Number(e.slice(2)) || 0) });
+  if (p.tur === M.YUMAK) return t('Yün yumağı');
+  if (p.tur === M.SAATBOMBA) return t('Saatli bomba, {n} hamle kaldı', { n: Number(e.slice(2)) || 0 });
+  if (p.tur === M.YAPBOZ) return t('Yapboz parçası, {n}. sütuna ait', { n: Number(e.slice(2)) + 1 });
+  if (p.tur === M.MUM) return e === 'mm1' ? t('Yanan mum') : t('Sönük mum');
+  if (p.tur === M.MISIR) return t(['Mısır, soğuk', 'Mısır, ılık', 'Mısır, sıcak'][Number(e.slice(2)) || 0]);
   if (p.tur === M.PRIZMA) {
     const b = M.pzBit(e);
-    const eksik = M.RENK_SIFAT.slice(0, M.prizmaRenkSayisi()).filter((_, i) => !(b & (1 << i)));
-    return eksik.length ? `Prizma, eksik renkler: ${eksik.join(', ')}` : 'Prizma, bütün renkler tamam';
+    const eksik = M.RENK_SIFAT.slice(0, M.prizmaRenkSayisi()).map((r) => t(r)).filter((_, i) => !(b & (1 << i)));
+    return eksik.length ? t('Prizma, eksik renkler: {liste}', { liste: eksik.join(', ') }) : t('Prizma, bütün renkler tamam');
   }
   return null;
 }
 function ekOn(p, ad) {
   const e = p.ek || '';
-  const k = ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (M.krMi(e)) return `${sifat(Number(e.slice(2))).replace(/^./, (h) => h.toLocaleUpperCase('tr'))} kristalli ${k}`;
-  if (M.kdMi(e)) return `Kurdeleli ${k}`;
-  if (e === 'lav') return `Lavlı ${k}`;
-  if (e === 'tas') return `Taşlaşmış ${k}`;
-  if (e === 'hy1') return `Hayalet ${k}`;
-  if (e === 'su') return `Su altında ${k}`;
-  if (e === 'ag') return `Ağlı ${k}`;
-  if (e === 'blk') return `Balık, ${k}`;
-  if (e === 'ab') return `Ateşböcekli ${k}`;
-  if (e === 'kos') return `Köstebek çıktı, ${k}`;
-  if (e === 'kpk') return `Köpüklü ${k}`;
-  if (e === 'ip') return `İpli ${k}`;
-  if (e.startsWith('zn')) return `Zincirli ${k}`;
+  const k = ilkKucuk(ad);
+  if (M.krMi(e)) return t('{renk} kristalli {ad}', { renk: sifat(Number(e.slice(2))), ad: k });
+  if (M.kdMi(e)) return t('Kurdeleli {ad}', { ad: k });
+  if (e === 'lav') return t('Lavlı {ad}', { ad: k });
+  if (e === 'tas') return t('Taşlaşmış {ad}', { ad: k });
+  if (e === 'hy1') return t('Hayalet {ad}', { ad: k });
+  if (e === 'su') return t('Su altında {ad}', { ad: k });
+  if (e === 'ag') return t('Ağlı {ad}', { ad: k });
+  if (e === 'blk') return t('Balık, {ad}', { ad: k });
+  if (e === 'ab') return t('Ateşböcekli {ad}', { ad: k });
+  if (e === 'kos') return t('Köstebek çıktı, {ad}', { ad: k });
+  if (e === 'kpk') return t('Köpüklü {ad}', { ad: k });
+  if (e === 'ip') return t('İpli {ad}', { ad: k });
+  if (e.startsWith('zn')) return t('Zincirli {ad}', { ad: k });
   return ad;
 }
 export function parcaAdi(p) {
   if (p && M.yeniTurMi(p.tur)) return yeniAd(p);
-  if (p && p.ek && MEYVELER[p.tur]) return ekOn(p, eskiParcaAdi(p));
-  return eskiParcaAdi(p);
+  if (p && p.ek && MEYVELER[p.tur]) return ilkBuyuk(ekOn(p, eskiParcaAdi(p)));
+  return ilkBuyuk(eskiParcaAdi(p));
 }
+const OZEL_AD = { satir: K('{meyve} satır temizler'), sutun: K('{meyve} sütun temizler'), bomba: K('{meyve} bomba') };
 function eskiParcaAdi(p) {
-  if (!p || p.tur === M.DELIK) return 'Boş';
-  if (p.tur === M.KASA) return p.kat >= 2 ? 'İki katlı kasa' : 'Kasa';
-  if (M.ficiMi(p.tur)) return (p.tur === M.FICI_ODUL ? 'Ödüllü fıçı' : 'Fıçı') + ', ' + p.kat + ' kat';
-  if (p.tur === M.TOHUM) return 'Tohum';
-  if (p.tur === M.CIVCIV) return 'Civciv';
-  if (p.tur === M.ANAHTAR) return 'Anahtar';
-  if (p.tur === M.BALON) return 'Balon';
-  if (p.tur === M.FENER) return 'Sönük fener';
-  if (p.tur === M.KOVAN) return 'Arı kovanı';
-  if (p.tur === M.DOMINO) return p.dom === 'domd' ? 'Dikey domino' : 'Yatay domino';
-  if (p.tur === M.KARTOPU) return ['Küçük', 'Orta', 'Büyük'][Math.min(3, p.kt || 1) - 1] + ' kartopu';
-  if (p.tur === M.ISTIRIDYE) return p.ist ? 'Açık istiridye' : 'Kapalı istiridye';
-  if (p.tur === M.KURBAGA) return `Kurbağa, ${p.kurb || 0} meyve yedi, doymasına ${M.KURBAGA_DOY - (p.kurb || 0)} kaldı`;
-  if (p.kafes) return 'Kafesli ' + MEYVELER[p.tur].isim.toLocaleLowerCase('tr');
-  if (p.tur === M.YUMURTA) return p.kat >= 2 ? 'Yumurta, 2 kat' : 'Çatlak yumurta';
-  if (p.sis) return 'Sisli';
-  if (p.buz) return 'Buzlu ' + MEYVELER[p.tur].isim.toLocaleLowerCase('tr');
-  if (p.sarmasik) return 'Sarmaşıklı ' + MEYVELER[p.tur].isim.toLocaleLowerCase('tr');
-  if (p.mantar) return 'Mantarlı ' + MEYVELER[p.tur].isim.toLocaleLowerCase('tr');
-  if (p.ozel === 'gokkusagi' || !MEYVELER[p.tur]) return 'Gökkuşağı';
-  return (p.buk ? 'Bukalemun ' + MEYVELER[p.tur].isim.toLocaleLowerCase('tr') : MEYVELER[p.tur].isim) + (p.ozel ? ' ' + OZEL_AD[p.ozel] : '') + (p.saat ? `, saatli, ${p.saat} hamle` : '');
+  if (!p || p.tur === M.DELIK) return t('Boş');
+  if (p.tur === M.KASA) return p.kat >= 2 ? t('İki katlı kasa') : t('Kasa');
+  if (M.ficiMi(p.tur)) return t(p.tur === M.FICI_ODUL ? 'Ödüllü fıçı, {n} kat' : 'Fıçı, {n} kat', { n: p.kat });
+  if (p.tur === M.TOHUM) return t('Tohum');
+  if (p.tur === M.CIVCIV) return t('Civciv');
+  if (p.tur === M.ANAHTAR) return t('Anahtar');
+  if (p.tur === M.BALON) return t('Balon');
+  if (p.tur === M.FENER) return t('Sönük fener');
+  if (p.tur === M.KOVAN) return t('Arı kovanı');
+  if (p.tur === M.DOMINO) return p.dom === 'domd' ? t('Dikey domino') : t('Yatay domino');
+  if (p.tur === M.KARTOPU) return t(['Küçük kartopu', 'Orta kartopu', 'Büyük kartopu'][Math.min(3, p.kt || 1) - 1]);
+  if (p.tur === M.ISTIRIDYE) return p.ist ? t('Açık istiridye') : t('Kapalı istiridye');
+  if (p.tur === M.KURBAGA) return t('Kurbağa, {n} meyve yedi, doymasına {k} kaldı', { n: p.kurb || 0, k: M.KURBAGA_DOY - (p.kurb || 0) });
+  if (p.kafes) return t('Kafesli {meyve}', { meyve: kucukAd(p.tur) });
+  if (p.tur === M.YUMURTA) return p.kat >= 2 ? t('Yumurta, 2 kat') : t('Çatlak yumurta');
+  if (p.sis) return t('Sisli');
+  if (p.buz) return t('Buzlu {meyve}', { meyve: kucukAd(p.tur) });
+  if (p.sarmasik) return t('Sarmaşıklı {meyve}', { meyve: kucukAd(p.tur) });
+  if (p.mantar) return t('Mantarlı {meyve}', { meyve: kucukAd(p.tur) });
+  if (p.ozel === 'gokkusagi' || !MEYVELER[p.tur]) return t('Gökkuşağı');
+  let ad = p.buk ? t('Bukalemun {meyve}', { meyve: kucukAd(p.tur) }) : meyveAd(p.tur);
+  if (p.ozel && OZEL_AD[p.ozel]) ad = t(OZEL_AD[p.ozel], { meyve: ad });
+  if (p.saat) ad = t('{ad}, saatli, {n} hamle', { ad, n: p.saat });
+  return ad;
 }
 
 // Yeni kuralların duyuruları
 function ekOlayMetni(o) {
-  if (o.tip === 'hayalet') return 'Hayaletler yer değiştirdi';
-  if (o.tip === 'lavYay') return `Lav yayıldı, ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütun`;
-  if (o.tip === 'sincap') return `Sincap bir meyveyi fındığa çevirdi, ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütun`;
-  if (o.tip === 'vagon') return 'Tren ilerledi';
-  if (o.tip === 'vagonVardi') return 'Vagon istasyona vardı!';
-  if (o.tip === 'panayir') return o.sonuc === 'ozel' ? 'Panayır çarkı döndü: iki meyve özel meyve oldu!' : o.sonuc === 'buz' ? 'Panayır çarkı döndü: iki meyve buzlandı' : 'Panayır çarkı döndü: 300 puan!';
-  if (o.tip === 'yildiz') return `Kuyruklu yıldız ${o.c + 1}. sütuna düştü`;
-  if (o.tip === 'isik') return `Işık ${o.n} buzu eritti`;
-  if (o.tip === 'suYukseldi') return 'Su bir kare yükseldi';
-  if (o.tip === 'suBekle') return `Su ${o.satir + 1}. satırda, ${o.kalan} hamle sonra yükselecek`;
-  if (o.tip === 'suBasti') return 'Su tahtayı bastı!';
-  if (o.tip === 'tirtil') return 'Tırtıl bir kare indi';
-  if (o.tip === 'yaprakYendi') return 'Tırtıl yaprağı yedi, bir hamle gitti';
-  if (o.tip === 'miknatis') return `Mıknatıs bir meyve yuttu, ${o.n} / ${M.MIKNATIS_DOLU} dolu`;
-  if (o.tip === 'miknatisPatladi') return 'Mıknatıs doldu ve patladı!';
-  if (o.tip === 'cekim') return 'Mıknatıs bir meyveyi çekti';
-  if (o.tip === 'karinca') return 'Karıncalar ilerledi';
-  if (o.tip === 'karincaVardi') return 'Karınca yuvaya vardı!';
-  if (o.tip === 'simsek') return `Şimşek çaktı, ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütundaki meyve kömür oldu`;
-  if (o.tip === 'simsekParatoner') return `Şimşek paratonere düştü, ${o.c + 1}. sütun temizlendi`;
-  if (o.tip === 'ag') return `Örümcek ağ ördü, ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütun`;
-  if (o.tip === 'kostebek') return `Köstebek çıktı: ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütun`;
-  if (o.tip === 'agac') return 'Ağaç bir özel meyve döktü';
-  if (o.tip === 'firildak') return `Fırıldak döndü, artık ${M.FR_AD[o.yon] || ''} bakıyor`;
-  if (o.tip === 'gunduz') return o.gunduz ? 'Gündüz oldu, güneş çiçekleri açtı' : 'Gece oldu, ay çiçekleri açtı';
-  if (o.tip === 'hazineIpucu') return `Hazine: ${o.soz}`;
-  if (o.tip === 'kartCift') return `İki ${M.KART_RESIM[o.resim]} kartı eşleşti!`;
-  if (o.tip === 'kartKapandi') return `${M.KART_RESIM[o.resim].replace(/^./, (h) => h.toLocaleUpperCase('tr'))} kartı kapandı`;
-  if (o.tip === 'yanki') return o.n > 1 ? `${o.n} yankı patladı` : 'Yankı patladı';
-  if (o.tip === 'yilan') return 'Yılan ilerledi';
-  if (o.tip === 'yilanUzadi') return `Yılan bir meyve yedi, ${o.n} parça oldu`;
-  if (o.tip === 'tavuk') return 'Tavuklar kaçtı';
-  if (o.tip === 'yumak') return 'Yumak yuvarlandı, ip sardı';
-  if (o.tip === 'yapboz') return 'Yapboz parçası kendi sütununa doğru kaydı';
-  if (o.tip === 'bombaUyari') return `Dikkat, ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütundaki bomba ${o.n} hamle sonra patlayacak`;
-  if (o.tip === 'bombaPatladi') return 'Bomba patladı, çevresi taşa döndü';
-  if (o.tip === 'goktasiIsaret') return `Göktaşı geliyor: ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütun, iki hamle içinde orada eşleşme yap`;
-  if (o.tip === 'goktasiDustu') return 'Göktaşı düştü, kare taşa döndü';
-  if (o.tip === 'mumSondu') return `Rüzgâr bir mumu söndürdü, ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütun`;
-  if (o.tip === 'yasak') return `Yasak renk artık ${kucukAd(o.tur)}`;
-  if (o.tip === 'saksagan') return `Saksağan ${o.hucre[0] + 1}. satır ${o.hucre[1] + 1}. sütundaki özel ${kucukAd(o.tur)} meyvesini çaldı`;
-  if (o.tip === 'batti') return `${o.n} meyve bataklığa battı, çamur oldu`;
-  if (o.tip === 'karadelik') return o.n > 1 ? `${o.n} kara delik büyüdü` : 'Kara delik büyüdü';
+  const h = o.hucre ? hucreSoz(o.hucre[0], o.hucre[1]) : '';
+  if (o.tip === 'hayalet') return t('Hayaletler yer değiştirdi');
+  if (o.tip === 'lavYay') return t('Lav yayıldı, {h}', { h });
+  if (o.tip === 'sincap') return t('Sincap bir meyveyi fındığa çevirdi, {h}', { h });
+  if (o.tip === 'vagon') return t('Tren ilerledi');
+  if (o.tip === 'vagonVardi') return t('Vagon istasyona vardı!');
+  if (o.tip === 'panayir') return o.sonuc === 'ozel' ? t('Panayır çarkı döndü: iki meyve özel meyve oldu!') : o.sonuc === 'buz' ? t('Panayır çarkı döndü: iki meyve buzlandı') : t('Panayır çarkı döndü: 300 puan!');
+  if (o.tip === 'yildiz') return t('Kuyruklu yıldız {n}. sütuna düştü', { n: o.c + 1 });
+  if (o.tip === 'isik') return t('Işık {n} buzu eritti', { n: o.n });
+  if (o.tip === 'suYukseldi') return t('Su bir kare yükseldi');
+  if (o.tip === 'suBekle') return t('Su {s}. satırda, {n} hamle sonra yükselecek', { s: o.satir + 1, n: o.kalan });
+  if (o.tip === 'suBasti') return t('Su tahtayı bastı!');
+  if (o.tip === 'tirtil') return t('Tırtıl bir kare indi');
+  if (o.tip === 'yaprakYendi') return t('Tırtıl yaprağı yedi, bir hamle gitti');
+  if (o.tip === 'miknatis') return t('Mıknatıs bir meyve yuttu, {n} / {d} dolu', { n: o.n, d: M.MIKNATIS_DOLU });
+  if (o.tip === 'miknatisPatladi') return t('Mıknatıs doldu ve patladı!');
+  if (o.tip === 'cekim') return t('Mıknatıs bir meyveyi çekti');
+  if (o.tip === 'karinca') return t('Karıncalar ilerledi');
+  if (o.tip === 'karincaVardi') return t('Karınca yuvaya vardı!');
+  if (o.tip === 'simsek') return t('Şimşek çaktı, {h} kömür oldu', { h });
+  if (o.tip === 'simsekParatoner') return t('Şimşek paratonere düştü, {n}. sütun temizlendi', { n: o.c + 1 });
+  if (o.tip === 'ag') return t('Örümcek ağ ördü, {h}', { h });
+  if (o.tip === 'kostebek') return t('Köstebek çıktı: {h}', { h });
+  if (o.tip === 'agac') return t('Ağaç bir özel meyve döktü');
+  if (o.tip === 'firildak') return t('Fırıldak döndü, artık {yon} bakıyor', { yon: yonSoz(o.yon) });
+  if (o.tip === 'gunduz') return o.gunduz ? t('Gündüz oldu, güneş çiçekleri açtı') : t('Gece oldu, ay çiçekleri açtı');
+  if (o.tip === 'hazineIpucu') return t('Hazine: {soz}', { soz: t(o.soz) });
+  if (o.tip === 'kartCift') return t('İki {resim} kartı eşleşti!', { resim: t(M.KART_RESIM[o.resim]) });
+  if (o.tip === 'kartKapandi') return t('{resim} kartı kapandı', { resim: ilkBuyuk(t(M.KART_RESIM[o.resim])) });
+  if (o.tip === 'yanki') return o.n > 1 ? t('{n} yankı patladı', { n: o.n }) : t('Yankı patladı');
+  if (o.tip === 'yilan') return t('Yılan ilerledi');
+  if (o.tip === 'yilanUzadi') return t('Yılan bir meyve yedi, {n} parça oldu', { n: o.n });
+  if (o.tip === 'tavuk') return t('Tavuklar kaçtı');
+  if (o.tip === 'yumak') return t('Yumak yuvarlandı, ip sardı');
+  if (o.tip === 'yapboz') return t('Yapboz parçası kendi sütununa doğru kaydı');
+  if (o.tip === 'bombaUyari') return t('Dikkat, {h} bomba {n} hamle sonra patlayacak', { h, n: o.n });
+  if (o.tip === 'bombaPatladi') return t('Bomba patladı, çevresi taşa döndü');
+  if (o.tip === 'goktasiIsaret') return t('Göktaşı geliyor: {h}, iki hamle içinde orada eşleşme yap', { h });
+  if (o.tip === 'goktasiDustu') return t('Göktaşı düştü, kare taşa döndü');
+  if (o.tip === 'mumSondu') return t('Rüzgâr bir mumu söndürdü, {h}', { h });
+  if (o.tip === 'yasak') return t('Yasak renk artık {meyve}', { meyve: kucukAd(o.tur) });
+  if (o.tip === 'saksagan') return t('Saksağan {h} özel {meyve} meyvesini çaldı', { h, meyve: kucukAd(o.tur) });
+  if (o.tip === 'batti') return t('{n} meyve bataklığa battı, çamur oldu', { n: o.n });
+  if (o.tip === 'karadelik') return o.n > 1 ? t('{n} kara delik büyüdü', { n: o.n }) : t('Kara delik büyüdü');
   return '';
 }
 
-// Taşıyıcı bant satırı (rüzgâr) için hücre etiketine ek
+// Taşıyıcı bant satırı (rüzgâr) ve öteki kare özellikleri: hücre etiketine ek
 function bantYaziKur(seviye) {
   return (r, c) => {
     const b = (seviye.bant || []).find((x) => x.satir === r);
-    let y = b ? `, rüzgâr ${b.yon > 0 ? 'sağa' : 'sola'}` : '';
-    if ((seviye.carklar || []).some(([a, d]) => r >= a && r <= a + 1 && c >= d && c <= d + 1)) y += ', değirmen çarkı';
-    if ((seviye.bulutlar || []).includes(c) && r === 0) y += ', üstünde yağmur bulutu';
-    if (seviye.ray != null && r === seviye.ray) y += ', tren rayı';
-    if (seviye.terazi) y += c < 4 ? ', sol kefe' : ', sağ kefe';
-    if (M.pistMi(r, c)) y += ', buz pisti';
-    (seviye.portallar || []).forEach((pp, i) => pp.forEach(([a, b]) => { if (a === r && b === c) y += `, ${i + 1}. ışınlanma kapısı`; }));
-    if ((seviye.oltalar || []).includes(c) && r === 0) y += ', olta sütunu';
+    let y = b ? ', ' + t(b.yon > 0 ? 'rüzgâr sağa' : 'rüzgâr sola') : '';
+    if ((seviye.carklar || []).some(([a, d]) => r >= a && r <= a + 1 && c >= d && c <= d + 1)) y += ', ' + t('değirmen çarkı');
+    if ((seviye.bulutlar || []).includes(c) && r === 0) y += ', ' + t('üstünde yağmur bulutu');
+    if (seviye.ray != null && r === seviye.ray) y += ', ' + t('tren rayı');
+    if (seviye.terazi) y += ', ' + t(c < 4 ? 'sol kefe' : 'sağ kefe');
+    if (M.pistMi(r, c)) y += ', ' + t('buz pisti');
+    (seviye.portallar || []).forEach((pp, i) => pp.forEach(([a, b]) => { if (a === r && b === c) y += ', ' + t('{n}. ışınlanma kapısı', { n: i + 1 }); }));
+    if ((seviye.oltalar || []).includes(c) && r === 0) y += ', ' + t('olta sütunu');
     if (seviye.yol) {
       const i = seviye.yol.findIndex(([a, b]) => a === r && b === c);
-      if (i === seviye.yol.length - 1) y += ', karınca yuvası';
-      else if (i >= 0) y += ', karınca yolu';
+      if (i === seviye.yol.length - 1) y += ', ' + t('karınca yuvası');
+      else if (i >= 0) y += ', ' + t('karınca yolu');
     }
-    if (r === 0 && (seviye.selale || []).some(([a]) => a === c)) y += `, şelale: ${MEYVELER[seviye.selale.find(([a]) => a === c)[1]].isim.toLocaleLowerCase('tr')} düşer`;
+    if (r === 0 && (seviye.selale || []).some(([a]) => a === c)) y += ', ' + t('şelale: {meyve} düşer', { meyve: kucukAd(seviye.selale.find(([a]) => a === c)[1]) });
     (seviye.kapilar || []).forEach((k, i) => {
-      if (k.giris[0] === r && k.giris[1] === c) y += `, ${i + 1}. akıntı kapısı girişi, meyveler ${k.cikis[1] + 1}. sütuna akar`;
-      if (k.cikis[0] === r && k.cikis[1] === c) y += `, ${i + 1}. akıntı kapısı çıkışı`;
+      if (k.giris[0] === r && k.giris[1] === c) y += ', ' + t('{n}. akıntı kapısı girişi, meyveler {s}. sütuna akar', { n: i + 1, s: k.cikis[1] + 1 });
+      if (k.cikis[0] === r && k.cikis[1] === c) y += ', ' + t('{n}. akıntı kapısı çıkışı', { n: i + 1 });
     });
     return y;
   };
@@ -316,37 +329,41 @@ function bantYaziKur(seviye) {
 function citYazi(z, r, c) {
   if (!z) return '';
   const y = [];
-  if (r > 0 && M.citArasi(z, [r - 1, c], [r, c])) y.push('üstünde');
-  if (r < M.SATIR - 1 && M.citArasi(z, [r, c], [r + 1, c])) y.push('altında');
-  if (c > 0 && M.citArasi(z, [r, c - 1], [r, c])) y.push('solunda');
-  if (c < M.SUTUN - 1 && M.citArasi(z, [r, c], [r, c + 1])) y.push('sağında');
-  return y.length ? `, ${y.join(', ')} çit` : '';
+  if (r > 0 && M.citArasi(z, [r - 1, c], [r, c])) y.push(t('üstünde'));
+  if (r < M.SATIR - 1 && M.citArasi(z, [r, c], [r + 1, c])) y.push(t('altında'));
+  if (c > 0 && M.citArasi(z, [r, c - 1], [r, c])) y.push(t('solunda'));
+  if (c < M.SUTUN - 1 && M.citArasi(z, [r, c], [r, c + 1])) y.push(t('sağında'));
+  return y.length ? ', ' + t('{yerler} çit', { yerler: y.join(', ') }) : '';
 }
 
 // Kar varsa durum başa gelir: "Karlı çilek", "İki kat karlı tohum"
-function karliAd(kat, ad) {
-  if (!kat) return ad;
-  if (kat === M.BAL) return 'Ballı ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (kat === M.KUM) return 'Kumlu ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (kat === M.KURU) return 'Kuru toprakta ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (kat === M.TOZ) return 'Yıldız tozlu ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (M.notaMi(kat)) return `${kat - M.NOTA + 1}. nota karosunda ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  if (kat === M.HAZINE) return ad;
-  if (M.okMu(kat)) return `${['Yukarı', 'Sağa', 'Aşağı', 'Sola'][kat - M.OKZ]} oklu ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  if (kat === M.GOKTAS) return `Göktaşı düşecek: ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  if (kat === M.BATAK) return 'Bataklıkta ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (M.harfMi(kat)) return `${M.etkinKelime()[kat - M.HARF] || ''} harfli ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  if (kat === M.KUMSAAT) return 'Kum saatli ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (M.citMi(kat)) return ad;
-  if (kat === M.RECEL) return 'Reçelli ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (kat === M.YANKI1 || kat === M.YANKI2) return `${ad}, yankı ${kat === M.YANKI1 ? 1 : 2} hamle sonra patlayacak`;
-  if (kat === M.YUVA) return 'Köstebek yuvasında ' + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (kat === M.GUNES) return `Güneş çiçeğinde${M.gunduzMu() ? '' : ', kapalı,'} ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  if (kat === M.AY) return `Ay çiçeğinde${M.gunduzMu() ? ', kapalı,' : ''} ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  if (M.kayaMi(kat)) return (kat === M.KAYA2 ? 'İki kat taşta ' : 'Taşta ') + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
-  if (M.mozaikMi(kat)) return `${M.RENK_SIFAT[kat - M.MOZAIK].replace(/^./, (h) => h.toLocaleUpperCase('tr'))} karoda ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  if (M.cicekMi(kat)) return `${MEYVELER[kat - M.CICEK].isim} çiçeğinde ${ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1)}`;
-  return (kat >= 2 ? 'İki kat karlı ' : 'Karlı ') + ad.charAt(0).toLocaleLowerCase('tr') + ad.slice(1);
+const OK_AD = [K('Yukarı oklu {ad}'), K('Sağa oklu {ad}'), K('Aşağı oklu {ad}'), K('Sola oklu {ad}')];
+function karliAd(kat, adB) {
+  if (!kat) return adB;
+  const ad = ilkKucuk(adB);
+  let s;
+  if (kat === M.BAL) s = t('Ballı {ad}', { ad });
+  else if (kat === M.KUM) s = t('Kumlu {ad}', { ad });
+  else if (kat === M.KURU) s = t('Kuru toprakta {ad}', { ad });
+  else if (kat === M.TOZ) s = t('Yıldız tozlu {ad}', { ad });
+  else if (M.notaMi(kat)) s = t('{n}. nota karosunda {ad}', { n: kat - M.NOTA + 1, ad });
+  else if (kat === M.HAZINE) return adB;
+  else if (M.okMu(kat)) s = t(OK_AD[kat - M.OKZ], { ad });
+  else if (kat === M.GOKTAS) s = t('Göktaşı düşecek: {ad}', { ad });
+  else if (kat === M.BATAK) s = t('Bataklıkta {ad}', { ad });
+  else if (M.harfMi(kat)) s = t('{harf} harfli {ad}', { harf: kelime()[kat - M.HARF] || '', ad });
+  else if (kat === M.KUMSAAT) s = t('Kum saatli {ad}', { ad });
+  else if (M.citMi(kat)) return adB;
+  else if (kat === M.RECEL) s = t('Reçelli {ad}', { ad });
+  else if (kat === M.YANKI1 || kat === M.YANKI2) return t('{ad}, yankı {n} hamle sonra patlayacak', { ad: adB, n: kat === M.YANKI1 ? 1 : 2 });
+  else if (kat === M.YUVA) s = t('Köstebek yuvasında {ad}', { ad });
+  else if (kat === M.GUNES) s = t(M.gunduzMu() ? 'Güneş çiçeğinde {ad}' : 'Güneş çiçeğinde, kapalı, {ad}', { ad });
+  else if (kat === M.AY) s = t(M.gunduzMu() ? 'Ay çiçeğinde, kapalı, {ad}' : 'Ay çiçeğinde {ad}', { ad });
+  else if (M.kayaMi(kat)) s = t(kat === M.KAYA2 ? 'İki kat taşta {ad}' : 'Taşta {ad}', { ad });
+  else if (M.mozaikMi(kat)) s = t('{renk} karoda {ad}', { renk: sifat(kat - M.MOZAIK), ad });
+  else if (M.cicekMi(kat)) s = t('{meyve} çiçeğinde {ad}', { meyve: kucukAd(kat - M.CICEK), ad });
+  else s = t(kat >= 2 ? 'İki kat karlı {ad}' : 'Karlı {ad}', { ad });
+  return ilkBuyuk(s);
 }
 
 // Yeni mekanik tanıtımında gösterilen büyük resim (görenler resimden anlar; metnin ilk cümlesi yazılır, ekran okuyucu tamamını duyar)
@@ -467,10 +484,10 @@ function ilkCumle(m) {
 }
 
 // Sipariş (Hasat Pazarı) yardımcıları
-const OZEL_SIPARIS = { cizgili: { ad: 'çizgili meyve', simge: '〰️' }, bomba: { ad: 'bomba', simge: '💣' }, gokkusagi: { ad: 'gökkuşağı', simge: '🌈' } };
+const OZEL_SIPARIS = { cizgili: { ad: K('{n} çizgili meyve'), simge: '〰️' }, bomba: { ad: K('{n} bomba'), simge: '💣' }, gokkusagi: { ad: K('{n} gökkuşağı'), simge: '🌈' } };
 function siparisAdi(s, n) {
-  if (s.ozel) return `${n} ${OZEL_SIPARIS[s.ozel].ad}`;
-  return `${n} ${MEYVELER[s.tur].isim.toLocaleLowerCase('tr')}`;
+  if (s.ozel) return t(OZEL_SIPARIS[s.ozel].ad, { n });
+  return sayiliMeyve(n, s.tur);
 }
 function SiparisSimge({ s, boy }) {
   if (s.ozel && RESIMLI_ARAYUZ) {
@@ -484,161 +501,136 @@ function SiparisSimge({ s, boy }) {
 // Yeni bölümlerin hedefleri tek tabloda: hedef anlatımı, kalan, olay duyurusu ve simge
 // kalanAnahtar: yayılabilen engeller için tahtada kalan sayısı (toplanan[k + 'Kalan'])
 const EK_HEDEF = [
-  { k: 'dev', hedef: (n) => `${n} dev meyveyi kır (yanında eşleşme yap, ${M.DEV_KAT} vuruşta kırılır)`, ad: 'dev meyve', olay: (n) => (n > 1 ? `${n} dev meyve kırıldı!` : 'Dev meyve kırıldı!'), Ikon: DevIkon },
-  { k: 'kurdele', hedef: (n) => `${n} kurdeleli meyveyi patlat (biri patlayınca eşi de patlar)`, ad: 'kurdeleli meyve', olay: (n) => `${n} kurdeleli meyve patladı`, Ikon: KurdeleIkon },
-  { k: 'kristal', hedef: (n) => `${n} kristali kır (yalnız kendi rengindeki eşleşme kırar)`, ad: 'kristal', olay: (n) => `${n} kristal kırıldı`, Ikon: KristalIkon },
-  { k: 'can', hedef: (n) => `${n} çanı çaldır (yanında eşleşme yap)`, ad: 'çan', olay: (n) => (n > 1 ? `${n} çan çaldı` : 'Çan çaldı'), Ikon: CanIkon },
-  { k: 'toprak', kalanAnahtar: true, hedef: () => 'bütün kuru toprağı sula (bulutlu sütunlarda eşleşme yap)', ad: 'kuru toprak', olay: (n) => `Yağmur yağdı, ${n} toprak sulandı`, Ikon: ToprakIkon },
-  { k: 'salyangoz', hedef: (n) => `${n} salyangozu sağ kenara ulaştır (yanında eşleşme yap)`, ad: 'salyangoz', olay: (n) => (n > 1 ? `${n} salyangoz bitişe vardı` : 'Salyangoz bitişe vardı!'), Ikon: SalyangozIkon },
-  { k: 'kazan', hedef: (n) => `kazanı ${n} kez doldur (yanında eşleşme yap)`, ad: 'kazan dolumu', olay: (n) => 'Kazan doldu, özel meyveler saçtı!', Ikon: KazanIkon },
-  { k: 'vagon', hedef: (n) => `${n} vagonu istasyona ulaştır (önündeki engelleri temizle)`, ad: 'vagon', olay: (n) => 'Vagon istasyona vardı!', Ikon: VagonIkon },
-  { k: 'lav', kalanAnahtar: true, hedef: () => 'bütün lavı ve taşı temizle', ad: 'lav', olay: (n) => `${n} lav soğudu ya da kırıldı`, Ikon: LavIkon },
-  { k: 'hayalet', hedef: (n) => `${n} hayalet meyveyi patlat (yalnız görünürken eşleşir)`, ad: 'hayalet', olay: (n) => `${n} hayalet patladı`, Ikon: HayaletIkon },
-  { k: 'boya', hedef: (n) => `${n} boya kovasını patlat (yanında eşleşme yap)`, ad: 'boya kovası', olay: (n) => 'Boya kovası patladı, çevre boyandı!', Ikon: BoyaIkon },
-  { k: 'findik', hedef: (n) => `${n} fındığı en alta indir`, ad: 'fındık', olay: (n) => (n > 1 ? `${n} fındık toplandı` : 'Fındık toplandı'), Ikon: FindikIkon },
-  { k: 'toz', hedef: (n) => `${n} yıldız tozunu topla`, ad: 'yıldız tozu', olay: (n) => `${n} yıldız tozu toplandı`, Ikon: TozIkon },
-  { k: 'sol', hedef: (n) => `sol kefede ${n} meyve patlat`, ad: 'sol kefe', olay: () => '', Ikon: SolIkon },
-  { k: 'sag', hedef: (n) => `sağ kefede ${n} meyve patlat`, ad: 'sağ kefe', olay: () => '', Ikon: SagIkon },
-  { k: 'sandik', kalanAnahtar: true, hedef: (n) => `kumun altındaki ${n} sandığı bul (kumlu karelerde eşleşme yap)`, ad: 'sandık', olay: (n) => (n > 1 ? `${n} sandık bulundu!` : 'Sandık bulundu!'), Ikon: SandikIkon },
-  { k: 'un', hedef: (n) => `${n} çuval un topla (değirmen çarkının üstündeki meyveleri patlat)`, ad: 'çuval un', olay: (n) => `${n} çuval un`, Ikon: UnIkon },
-  { k: 'istiridye', hedef: (n) => `${n} istiridyeden inci al (açıkken yanında eşleşme yap)`, ad: 'istiridye', olay: (n) => (n > 1 ? `${n} inci alındı` : 'İnci alındı'), Ikon: IstiridyeIkon },
-  { k: 'kartopu', hedef: (n) => `${n} kartopunu en alta yuvarla`, ad: 'kartopu', olay: (n) => (n > 1 ? `${n} kartopu patladı` : 'Kartopu patladı'), Ikon: KartopuIkon },
-  { k: 'domino', hedef: (n) => `${n} dominoyu devir`, ad: 'domino', olay: (n) => `${n} domino devrildi`, Ikon: DominoIkon },
-  { k: 'fener', hedef: (n) => `${n} feneri özel meyveyle yak`, ad: 'fener', olay: (n) => (n > 1 ? `${n} fener yandı` : 'Fener yandı'), Ikon: FenerIkon },
-  { k: 'kurbaga', hedef: (n) => `${n} kurbağayı doyur (her biri ${M.KURBAGA_DOY} meyve yiyince doyar)`, ad: 'kurbağa', olay: (n) => (n > 1 ? `${n} kurbağa doydu` : 'Kurbağa doydu'), Ikon: KurbagaIkon },
-  { k: 'bal', kalanAnahtar: true, hedef: () => 'bütün bal lekelerini temizle', ad: 'bal', olay: (n) => `${n} bal temizlendi`, Ikon: BalIkon },
-  { k: 'balon', hedef: (n) => `${n} balonu en üste çıkarıp uçur`, ad: 'balon', olay: (n) => (n > 1 ? `${n} balon uçtu` : 'Balon uçtu'), Ikon: BalonIkon },
-  { k: 'bukalemun', hedef: (n) => `${n} bukalemun meyveyi patlat`, ad: 'bukalemun', olay: (n) => `${n} bukalemun patladı`, Ikon: BukalemunIkon },
-  { k: 'kafes', hedef: (n) => `anahtarı en alta indirip ${n} kafesi aç`, ad: 'kafes', olay: (n) => `Anahtar geldi, ${n} kafes açıldı`, Ikon: KafesIkon },
-  { k: 'civciv', hedef: (n) => `${n} yumurtayı kır, civcivleri en alta indir`, ad: 'civciv', olay: (n) => (n > 1 ? `${n} civciv yuvaya uçtu` : 'Civciv yuvaya uçtu'), Ikon: CivcivIkon },
-  { k: 'mantar', kalanAnahtar: true, hedef: () => 'bütün mantarları temizle', ad: 'mantar', olay: (n) => `${n} mantar temizlendi`, Ikon: MantarIkon },
-  { k: 'saat', hedef: (n) => `${n} saatli meyveyi süresi dolmadan patlat`, ad: 'saatli meyve', olay: (n) => `${n} saatli meyve patladı`, Ikon: SaatIkon },
-  { k: 'cicek', hedef: (n) => `${n} çiçeği tozlat`, ad: 'çiçek', olay: (n) => `${n} çiçek tozlandı`, Ikon: CicekIkon },
-  { k: 'pompa', hedef: (n) => `pompayı ${n} kez çalıştır (yanında eşleşme yap); su üstten ikinci satıra ulaşmasın`, ad: 'pompa', olay: (n) => 'Pompa çalıştı, su boşaldı', Ikon: PompaIkon },
-  { k: 'kelebek', hedef: (n) => `${n} tırtılı kelebeğe çevir (yanında iki kez eşleşme yap)`, ad: 'kelebek', olay: (n) => (n > 1 ? `${n} kelebek uçtu` : 'Kelebek uçtu!'), Ikon: KelebekIkon },
-  { k: 'kapi', hedef: (n) => `${n} basınç taşını çökert, kapalı bölümleri aç`, ad: 'basınç taşı', olay: (n) => 'Gizli kapı açıldı!', Ikon: KapiIkon },
-  { k: 'mozaik', hedef: (n) => `${n} mozaik karoyu boya (karonun rengindeki meyveyi üstünde ya da yanında eşleştir)`, ad: 'karo', olay: (n) => `${n} karo boyandı`, Ikon: MozaikIkon },
-  { k: 'miknatis', hedef: (n) => `${n} mıknatısı doldur (${M.MIKNATIS_DOLU} dolumda patlar)`, ad: 'mıknatıs', olay: (n) => 'Mıknatıs patladı!', Ikon: MiknatisIkon },
-  { k: 'kaya', hedef: (n) => `${n} kat taşı aşındır (taşın üstündeki meyveleri patlat)`, ad: 'taş', olay: (n) => `${n} kat taş aşındı`, Ikon: KayaIkon },
-  { k: 'karinca', hedef: (n) => `${n} karıncayı yuvaya ulaştır (yollarındaki engelleri temizle)`, ad: 'karınca', olay: (n) => 'Karınca yuvaya vardı!', Ikon: KarincaIkon },
-  { k: 'komur', hedef: (n) => `${n} kömürü kır (yanında iki kez eşleşme yap)`, ad: 'kömür', olay: (n) => `${n} kömür kırıldı`, Ikon: KomurIkon },
-  { k: 'ag', kalanAnahtar: true, hedef: () => 'bütün örümcek ağlarını yırt (yanında eşleşme yap)', ad: 'ağ', olay: (n) => `${n} ağ yırtıldı`, Ikon: AgIkon },
-  { k: 'orumcek', hedef: (n) => `${n} örümceği kaçır (yanında eşleşme yap)`, ad: 'örümcek', olay: (n) => 'Örümcek kaçtı!', Ikon: OrumcekIkon },
-  { k: 'nota', hedef: (n) => `${n} notayı sırayla çal (nota karolarında önce 1, sonra 2, 3, 4 numarada meyve patlat)`, ad: 'nota', olay: (n) => (n > 1 ? `${n} nota çaldı` : 'Nota çaldı'), Ikon: NotaIkon },
-  { k: 'hazine', hedef: (n) => `${n} gizli hazineyi bul (sıcak dendikçe yaklaşıyorsun)`, ad: 'hazine', olay: (n) => 'Hazine bulundu!', Ikon: HazineIkon },
-  { k: 'kostebek', hedef: (n) => `${n} köstebek yakala (çıktığı yerde yanında eşleşme yap)`, ad: 'köstebek', olay: (n) => 'Köstebek yakalandı!', Ikon: KostebekIkon },
-  { k: 'boru', hedef: (n) => `${n} boru hattını bağla (bir sıradaki bütün borular yatay olsun)`, ad: 'boru hattı', olay: (n) => 'Su aktı, sıra temizlendi!', Ikon: BoruIkon },
-  { k: 'agac', hedef: (n) => `${n} filizi ağaca dönüştür (yanında üç kez eşleşme yap)`, ad: 'ağaç', olay: (n) => 'Filiz ağaç oldu!', Ikon: AgacIkon },
-  { k: 'firildak', hedef: (n) => `fırıldağı ${n} kez çalıştır (yanında eşleşme yap)`, ad: 'fırıldak', olay: (n) => 'Fırıldak sırayı temizledi', Ikon: FirildakIkon },
-  { k: 'gunes', hedef: (n) => `gündüz ${n} güneş çiçeği topla`, ad: 'güneş çiçeği', olay: (n) => `${n} güneş çiçeği toplandı`, Ikon: GunesIkon },
-  { k: 'ay', hedef: (n) => `gece ${n} ay çiçeği topla`, ad: 'ay çiçeği', olay: (n) => `${n} ay çiçeği toplandı`, Ikon: AyIkon },
-  { k: 'kart', hedef: (n) => `${n} çift kartı eşleştir (kartın yanında eşleşme yap, açılsın; aynı resimli iki kart açık kalınca toplanır)`, ad: 'kart çifti', olay: (n) => 'Kart çifti toplandı!', Ikon: KartIkon },
-  { k: 'hayvan', hedef: (n) => `${n} hayvanı doyur (yanında sevdiği meyveyi iki kez eşleştir)`, ad: 'hayvan', olay: (n) => 'Hayvan doydu!', Ikon: HayvanIkon },
-  { k: 'recel', kalanAnahtar: true, hedef: () => 'bütün tahtayı reçelle (reçelli kareye değen eşleşme reçeli yayar)', ad: 'reçelsiz kare', olay: (n) => `${n} kare reçellendi`, Ikon: RecelIkon },
-  { k: 'fisek', hedef: (n) => `${n} havai fişeği ateşle (yanında eşleşme yap)`, ad: 'havai fişek', olay: (n) => 'Havai fişek patladı!', Ikon: FisekIkon },
-  { k: 'balik', hedef: (n) => `${n} balık tut (balık olta sütunundayken yanında eşleşme yap)`, ad: 'balık', olay: (n) => 'Balık tutuldu!', Ikon: BalikIkon },
-  { k: 'labut', hedef: (n) => `${n} labutu devir (topun ya da labutun yanında eşleşme yap)`, ad: 'labut', olay: (n) => `${n} labut devrildi`, Ikon: LabutIkon },
-  { k: 'yilan', hedef: (n) => `${n} yılanı kaçır (yanında eşleşme yap, kuyruğu kısalsın)`, ad: 'yılan', olay: (n) => 'Yılan kaçtı!', Ikon: YilanIkon },
-  { k: 'karadelik', hedef: (n) => `${n} kara deliği kapat (yanında eşleşme yap, özel meyve iki kat küçültür)`, ad: 'kara delik', olay: (n) => 'Kara delik kapandı!', Ikon: KaraDelikIkon },
-  { k: 'matruska', hedef: (n) => `${n} matruşkanın hepsini aç (yanında üç kez eşleşme yap)`, ad: 'matruşka', olay: (n) => 'En küçük matruşka açıldı, özel meyve çıktı!', Ikon: MatruskaIkon },
-  { k: 'devre', hedef: (n) => `${n} devreyi yak (devredeki her ampulün yanında eşleşme yap)`, ad: 'devre', olay: (n) => 'Devre yandı!', Ikon: DevreIkon },
-  { k: 'sihir', hedef: (n) => `sihirli şapkayı ${n} kez çalıştır (yanında eşleşme yap)`, ad: 'şapka numarası', olay: (n) => '', Ikon: SihirIkon },
-  { k: 'cit', hedef: (n) => `${n} çiti kır (çitin yanında eşleşme yap)`, ad: 'çit', olay: (n) => `${n} çit kırıldı`, Ikon: CitIkon },
-  { k: 'prizma', hedef: (n) => `${n} prizmayı yak (yanında her renkten eşleşme yap)`, ad: 'prizma', olay: (n) => 'Prizma ışığı gökkuşağına böldü!', Ikon: PrizmaIkon },
-  { k: 'bilardo', hedef: (n) => `${n} bilardo topunu yuvarla (yanında eşleşme yap)`, ad: 'bilardo topu', olay: (n) => 'Bilardo topu yuvarlandı!', Ikon: BilardoIkon },
-  { k: 'kopuk', hedef: (n) => `${n} köpüklü meyveyi patlat (köpük yanındaki köpüklülere sıçrar)`, ad: 'köpük', olay: (n) => `${n} köpük patladı`, Ikon: KopukIkon },
-  { k: 'renkkapi', hedef: (n) => `${n} renkli kapıyı aç (kapının renginden meyve patlat)`, ad: 'renkli kapı', olay: (n) => 'Renkli kapı açıldı!', Ikon: RenkKapiIkon },
-  { k: 'bataklik', hedef: (n) => `${n} bataklık karesini kurut (üstünde ya da yanında eşleşme yap)`, ad: 'bataklık', olay: (n) => `${n} bataklık kurudu`, Ikon: BataklikIkon },
-  { k: 'tavuk', hedef: (n) => `${n} tavuğu yakala (yanında eşleşme yap)`, ad: 'tavuk', olay: (n) => 'Tavuk yakalandı!', Ikon: TavukIkon },
-  { k: 'zincir', hedef: (n) => `${n} zinciri çöz (kilidin yanında eşleşme yap)`, ad: 'zincir', olay: (n) => 'Zincir çözüldü!', Ikon: ZincirIkon },
-  { k: 'saksagan', hedef: (n) => `${n} saksağanı kaçır (yanında eşleşme yap)`, ad: 'saksağan', olay: (n) => 'Saksağan kaçtı!', Ikon: SaksaganIkon },
-  { k: 'misir', hedef: (n) => `${n} mısırı patlat (yanında üç kez eşleşme yap)`, ad: 'mısır', olay: (n) => (n > 1 ? `${n} mısır patladı` : 'Mısır patladı!'), Ikon: MisirIkon },
-  { k: 'kelime', hedef: (n) => `${M.etkinKelime()} kelimesinin harflerini sırayla patlat`, ad: 'harf', olay: (n) => '', Ikon: KelimeIkon },
-  { k: 'dondurma', hedef: (n) => `${n} dondurma külahını bitir (yanında en üstteki topun renginde eşleşme yap)`, ad: 'dondurma', olay: (n) => 'Dondurma külahı bitti!', Ikon: DondurmaIkon },
-  { k: 'ok', hedef: (n) => `${n} oku kır (okun karesinde ya da yanında eşleşme yap)`, ad: 'ok', olay: (n) => `${n} ok kırıldı`, Ikon: OkIkon },
-  { k: 'yumak', hedef: (n) => `${n} yün yumağını yakala (yanında eşleşme yap)`, ad: 'yumak', olay: (n) => 'Yumak yakalandı!', Ikon: YumakIkon },
-  { k: 'saatbomba', hedef: (n) => `${n} saatli bombanın fitilini söndür (patlamadan yanında eşleşme yap)`, ad: 'bomba', olay: (n) => 'Bombanın fitili söndü!', Ikon: SaatBombaIkon },
-  { k: 'yapboz', hedef: (n) => `${n} yapboz parçasını kendi sütununun dibine indir`, ad: 'yapboz parçası', olay: (n) => 'Yapboz parçası yerine oturdu!', Ikon: YapbozIkon },
-  { k: 'goktasi', hedef: (n) => `${n} göktaşını kristale çevir (işaretli karede zamanında eşleşme yap)`, ad: 'göktaşı', olay: (n) => 'Göktaşı kristale döndü!', Ikon: GoktasiIkon },
-  { k: 'mum', hedef: () => 'bütün mumları aynı anda yak (yanında eşleşme yap)', ad: 'mum', olay: () => 'Bütün mumlar yandı!', Ikon: MumIkon },
-  { k: 'kavanoz', hedef: (n) => `${n} bal kavanozunu en alta, ayıya indir`, ad: 'bal kavanozu', olay: (n) => (n > 1 ? `${n} kavanoz ayıya ulaştı` : 'Kavanoz ayıya ulaştı'), Ikon: KavanozIkon },
+  { k: 'dev', hedef: (n) => t('{n} dev meyveyi kır (yanında eşleşme yap, {k} vuruşta kırılır)', { n, k: M.DEV_KAT }), ad: K('dev meyve'), olay: (n) => (n > 1 ? t('{n} dev meyve kırıldı!', { n }) : t('Dev meyve kırıldı!')), Ikon: DevIkon },
+  { k: 'kurdele', hedef: (n) => t('{n} kurdeleli meyveyi patlat (biri patlayınca eşi de patlar)', { n }), ad: K('kurdeleli meyve'), olay: (n) => t('{n} kurdeleli meyve patladı', { n }), Ikon: KurdeleIkon },
+  { k: 'kristal', hedef: (n) => t('{n} kristali kır (yalnız kendi rengindeki eşleşme kırar)', { n }), ad: K('kristal'), olay: (n) => t('{n} kristal kırıldı', { n }), Ikon: KristalIkon },
+  { k: 'can', hedef: (n) => t('{n} çanı çaldır (yanında eşleşme yap)', { n }), ad: K('çan'), olay: (n) => (n > 1 ? t('{n} çan çaldı', { n }) : t('Çan çaldı')), Ikon: CanIkon },
+  { k: 'toprak', kalanAnahtar: true, hedef: () => t('bütün kuru toprağı sula (bulutlu sütunlarda eşleşme yap)'), ad: K('kuru toprak'), olay: (n) => t('Yağmur yağdı, {n} toprak sulandı', { n }), Ikon: ToprakIkon },
+  { k: 'salyangoz', hedef: (n) => t('{n} salyangozu sağ kenara ulaştır (yanında eşleşme yap)', { n }), ad: K('salyangoz'), olay: (n) => (n > 1 ? t('{n} salyangoz bitişe vardı', { n }) : t('Salyangoz bitişe vardı!')), Ikon: SalyangozIkon },
+  { k: 'kazan', hedef: (n) => t('kazanı {n} kez doldur (yanında eşleşme yap)', { n }), ad: K('kazan dolumu'), olay: (n) => t('Kazan doldu, özel meyveler saçtı!'), Ikon: KazanIkon },
+  { k: 'vagon', hedef: (n) => t('{n} vagonu istasyona ulaştır (önündeki engelleri temizle)', { n }), ad: K('vagon'), olay: (n) => t('Vagon istasyona vardı!'), Ikon: VagonIkon },
+  { k: 'lav', kalanAnahtar: true, hedef: () => t('bütün lavı ve taşı temizle'), ad: K('lav'), olay: (n) => t('{n} lav soğudu ya da kırıldı', { n }), Ikon: LavIkon },
+  { k: 'hayalet', hedef: (n) => t('{n} hayalet meyveyi patlat (yalnız görünürken eşleşir)', { n }), ad: K('hayalet'), olay: (n) => t('{n} hayalet patladı', { n }), Ikon: HayaletIkon },
+  { k: 'boya', hedef: (n) => t('{n} boya kovasını patlat (yanında eşleşme yap)', { n }), ad: K('boya kovası'), olay: (n) => t('Boya kovası patladı, çevre boyandı!'), Ikon: BoyaIkon },
+  { k: 'findik', hedef: (n) => t('{n} fındığı en alta indir', { n }), ad: K('fındık'), olay: (n) => (n > 1 ? t('{n} fındık toplandı', { n }) : t('Fındık toplandı')), Ikon: FindikIkon },
+  { k: 'toz', hedef: (n) => t('{n} yıldız tozunu topla', { n }), ad: K('yıldız tozu'), olay: (n) => t('{n} yıldız tozu toplandı', { n }), Ikon: TozIkon },
+  { k: 'sol', hedef: (n) => t('sol kefede {n} meyve patlat', { n }), ad: K('sol kefe'), olay: () => '', Ikon: SolIkon },
+  { k: 'sag', hedef: (n) => t('sağ kefede {n} meyve patlat', { n }), ad: K('sağ kefe'), olay: () => '', Ikon: SagIkon },
+  { k: 'sandik', kalanAnahtar: true, hedef: (n) => t('kumun altındaki {n} sandığı bul (kumlu karelerde eşleşme yap)', { n }), ad: K('sandık'), olay: (n) => (n > 1 ? t('{n} sandık bulundu!', { n }) : t('Sandık bulundu!')), Ikon: SandikIkon },
+  { k: 'un', hedef: (n) => t('{n} çuval un topla (değirmen çarkının üstündeki meyveleri patlat)', { n }), ad: K('çuval un'), olay: (n) => t('{n} çuval un', { n }), Ikon: UnIkon },
+  { k: 'istiridye', hedef: (n) => t('{n} istiridyeden inci al (açıkken yanında eşleşme yap)', { n }), ad: K('istiridye'), olay: (n) => (n > 1 ? t('{n} inci alındı', { n }) : t('İnci alındı')), Ikon: IstiridyeIkon },
+  { k: 'kartopu', hedef: (n) => t('{n} kartopunu en alta yuvarla', { n }), ad: K('kartopu'), olay: (n) => (n > 1 ? t('{n} kartopu patladı', { n }) : t('Kartopu patladı')), Ikon: KartopuIkon },
+  { k: 'domino', hedef: (n) => t('{n} dominoyu devir', { n }), ad: K('domino'), olay: (n) => t('{n} domino devrildi', { n }), Ikon: DominoIkon },
+  { k: 'fener', hedef: (n) => t('{n} feneri özel meyveyle yak', { n }), ad: K('fener'), olay: (n) => (n > 1 ? t('{n} fener yandı', { n }) : t('Fener yandı')), Ikon: FenerIkon },
+  { k: 'kurbaga', hedef: (n) => t('{n} kurbağayı doyur (her biri {k} meyve yiyince doyar)', { n, k: M.KURBAGA_DOY }), ad: K('kurbağa'), olay: (n) => (n > 1 ? t('{n} kurbağa doydu', { n }) : t('Kurbağa doydu')), Ikon: KurbagaIkon },
+  { k: 'bal', kalanAnahtar: true, hedef: () => t('bütün bal lekelerini temizle'), ad: K('bal'), olay: (n) => t('{n} bal temizlendi', { n }), Ikon: BalIkon },
+  { k: 'balon', hedef: (n) => t('{n} balonu en üste çıkarıp uçur', { n }), ad: K('balon'), olay: (n) => (n > 1 ? t('{n} balon uçtu', { n }) : t('Balon uçtu')), Ikon: BalonIkon },
+  { k: 'bukalemun', hedef: (n) => t('{n} bukalemun meyveyi patlat', { n }), ad: K('bukalemun'), olay: (n) => t('{n} bukalemun patladı', { n }), Ikon: BukalemunIkon },
+  { k: 'kafes', hedef: (n) => t('anahtarı en alta indirip {n} kafesi aç', { n }), ad: K('kafes'), olay: (n) => t('Anahtar geldi, {n} kafes açıldı', { n }), Ikon: KafesIkon },
+  { k: 'civciv', hedef: (n) => t('{n} yumurtayı kır, civcivleri en alta indir', { n }), ad: K('civciv'), olay: (n) => (n > 1 ? t('{n} civciv yuvaya uçtu', { n }) : t('Civciv yuvaya uçtu')), Ikon: CivcivIkon },
+  { k: 'mantar', kalanAnahtar: true, hedef: () => t('bütün mantarları temizle'), ad: K('mantar'), olay: (n) => t('{n} mantar temizlendi', { n }), Ikon: MantarIkon },
+  { k: 'saat', hedef: (n) => t('{n} saatli meyveyi süresi dolmadan patlat', { n }), ad: K('saatli meyve'), olay: (n) => t('{n} saatli meyve patladı', { n }), Ikon: SaatIkon },
+  { k: 'cicek', hedef: (n) => t('{n} çiçeği tozlat', { n }), ad: K('çiçek'), olay: (n) => t('{n} çiçek tozlandı', { n }), Ikon: CicekIkon },
+  { k: 'pompa', hedef: (n) => t('pompayı {n} kez çalıştır (yanında eşleşme yap); su üstten ikinci satıra ulaşmasın', { n }), ad: K('pompa'), olay: (n) => t('Pompa çalıştı, su boşaldı'), Ikon: PompaIkon },
+  { k: 'kelebek', hedef: (n) => t('{n} tırtılı kelebeğe çevir (yanında iki kez eşleşme yap)', { n }), ad: K('kelebek'), olay: (n) => (n > 1 ? t('{n} kelebek uçtu', { n }) : t('Kelebek uçtu!')), Ikon: KelebekIkon },
+  { k: 'kapi', hedef: (n) => t('{n} basınç taşını çökert, kapalı bölümleri aç', { n }), ad: K('basınç taşı'), olay: (n) => t('Gizli kapı açıldı!'), Ikon: KapiIkon },
+  { k: 'mozaik', hedef: (n) => t('{n} mozaik karoyu boya (karonun rengindeki meyveyi üstünde ya da yanında eşleştir)', { n }), ad: K('karo'), olay: (n) => t('{n} karo boyandı', { n }), Ikon: MozaikIkon },
+  { k: 'miknatis', hedef: (n) => t('{n} mıknatısı doldur ({k} dolumda patlar)', { n, k: M.MIKNATIS_DOLU }), ad: K('mıknatıs'), olay: (n) => t('Mıknatıs patladı!'), Ikon: MiknatisIkon },
+  { k: 'kaya', hedef: (n) => t('{n} kat taşı aşındır (taşın üstündeki meyveleri patlat)', { n }), ad: K('taş'), olay: (n) => t('{n} kat taş aşındı', { n }), Ikon: KayaIkon },
+  { k: 'karinca', hedef: (n) => t('{n} karıncayı yuvaya ulaştır (yollarındaki engelleri temizle)', { n }), ad: K('karınca'), olay: (n) => t('Karınca yuvaya vardı!'), Ikon: KarincaIkon },
+  { k: 'komur', hedef: (n) => t('{n} kömürü kır (yanında iki kez eşleşme yap)', { n }), ad: K('kömür'), olay: (n) => t('{n} kömür kırıldı', { n }), Ikon: KomurIkon },
+  { k: 'ag', kalanAnahtar: true, hedef: () => t('bütün örümcek ağlarını yırt (yanında eşleşme yap)'), ad: K('ağ'), olay: (n) => t('{n} ağ yırtıldı', { n }), Ikon: AgIkon },
+  { k: 'orumcek', hedef: (n) => t('{n} örümceği kaçır (yanında eşleşme yap)', { n }), ad: K('örümcek'), olay: (n) => t('Örümcek kaçtı!'), Ikon: OrumcekIkon },
+  { k: 'nota', hedef: (n) => t('{n} notayı sırayla çal (nota karolarında önce 1, sonra 2, 3, 4 numarada meyve patlat)', { n }), ad: K('nota'), olay: (n) => (n > 1 ? t('{n} nota çaldı', { n }) : t('Nota çaldı')), Ikon: NotaIkon },
+  { k: 'hazine', hedef: (n) => t('{n} gizli hazineyi bul (sıcak dendikçe yaklaşıyorsun)', { n }), ad: K('hazine'), olay: (n) => t('Hazine bulundu!'), Ikon: HazineIkon },
+  { k: 'kostebek', hedef: (n) => t('{n} köstebek yakala (çıktığı yerde yanında eşleşme yap)', { n }), ad: K('köstebek'), olay: (n) => t('Köstebek yakalandı!'), Ikon: KostebekIkon },
+  { k: 'boru', hedef: (n) => t('{n} boru hattını bağla (bir sıradaki bütün borular yatay olsun)', { n }), ad: K('boru hattı'), olay: (n) => t('Su aktı, sıra temizlendi!'), Ikon: BoruIkon },
+  { k: 'agac', hedef: (n) => t('{n} filizi ağaca dönüştür (yanında üç kez eşleşme yap)', { n }), ad: K('ağaç'), olay: (n) => t('Filiz ağaç oldu!'), Ikon: AgacIkon },
+  { k: 'firildak', hedef: (n) => t('fırıldağı {n} kez çalıştır (yanında eşleşme yap)', { n }), ad: K('fırıldak'), olay: (n) => t('Fırıldak sırayı temizledi'), Ikon: FirildakIkon },
+  { k: 'gunes', hedef: (n) => t('gündüz {n} güneş çiçeği topla', { n }), ad: K('güneş çiçeği'), olay: (n) => t('{n} güneş çiçeği toplandı', { n }), Ikon: GunesIkon },
+  { k: 'ay', hedef: (n) => t('gece {n} ay çiçeği topla', { n }), ad: K('ay çiçeği'), olay: (n) => t('{n} ay çiçeği toplandı', { n }), Ikon: AyIkon },
+  { k: 'kart', hedef: (n) => t('{n} çift kartı eşleştir (kartın yanında eşleşme yap, açılsın; aynı resimli iki kart açık kalınca toplanır)', { n }), ad: K('kart çifti'), olay: (n) => t('Kart çifti toplandı!'), Ikon: KartIkon },
+  { k: 'hayvan', hedef: (n) => t('{n} hayvanı doyur (yanında sevdiği meyveyi iki kez eşleştir)', { n }), ad: K('hayvan'), olay: (n) => t('Hayvan doydu!'), Ikon: HayvanIkon },
+  { k: 'recel', kalanAnahtar: true, hedef: () => t('bütün tahtayı reçelle (reçelli kareye değen eşleşme reçeli yayar)'), ad: K('reçelsiz kare'), olay: (n) => t('{n} kare reçellendi', { n }), Ikon: RecelIkon },
+  { k: 'fisek', hedef: (n) => t('{n} havai fişeği ateşle (yanında eşleşme yap)', { n }), ad: K('havai fişek'), olay: (n) => t('Havai fişek patladı!'), Ikon: FisekIkon },
+  { k: 'balik', hedef: (n) => t('{n} balık tut (balık olta sütunundayken yanında eşleşme yap)', { n }), ad: K('balık'), olay: (n) => t('Balık tutuldu!'), Ikon: BalikIkon },
+  { k: 'labut', hedef: (n) => t('{n} labutu devir (topun ya da labutun yanında eşleşme yap)', { n }), ad: K('labut'), olay: (n) => t('{n} labut devrildi', { n }), Ikon: LabutIkon },
+  { k: 'yilan', hedef: (n) => t('{n} yılanı kaçır (yanında eşleşme yap, kuyruğu kısalsın)', { n }), ad: K('yılan'), olay: (n) => t('Yılan kaçtı!'), Ikon: YilanIkon },
+  { k: 'karadelik', hedef: (n) => t('{n} kara deliği kapat (yanında eşleşme yap, özel meyve iki kat küçültür)', { n }), ad: K('kara delik'), olay: (n) => t('Kara delik kapandı!'), Ikon: KaraDelikIkon },
+  { k: 'matruska', hedef: (n) => t('{n} matruşkanın hepsini aç (yanında üç kez eşleşme yap)', { n }), ad: K('matruşka'), olay: (n) => t('En küçük matruşka açıldı, özel meyve çıktı!'), Ikon: MatruskaIkon },
+  { k: 'devre', hedef: (n) => t('{n} devreyi yak (devredeki her ampulün yanında eşleşme yap)', { n }), ad: K('devre'), olay: (n) => t('Devre yandı!'), Ikon: DevreIkon },
+  { k: 'sihir', hedef: (n) => t('sihirli şapkayı {n} kez çalıştır (yanında eşleşme yap)', { n }), ad: K('şapka numarası'), olay: (n) => '', Ikon: SihirIkon },
+  { k: 'cit', hedef: (n) => t('{n} çiti kır (çitin yanında eşleşme yap)', { n }), ad: K('çit'), olay: (n) => t('{n} çit kırıldı', { n }), Ikon: CitIkon },
+  { k: 'prizma', hedef: (n) => t('{n} prizmayı yak (yanında her renkten eşleşme yap)', { n }), ad: K('prizma'), olay: (n) => t('Prizma ışığı gökkuşağına böldü!'), Ikon: PrizmaIkon },
+  { k: 'bilardo', hedef: (n) => t('{n} bilardo topunu yuvarla (yanında eşleşme yap)', { n }), ad: K('bilardo topu'), olay: (n) => t('Bilardo topu yuvarlandı!'), Ikon: BilardoIkon },
+  { k: 'kopuk', hedef: (n) => t('{n} köpüklü meyveyi patlat (köpük yanındaki köpüklülere sıçrar)', { n }), ad: K('köpük'), olay: (n) => t('{n} köpük patladı', { n }), Ikon: KopukIkon },
+  { k: 'renkkapi', hedef: (n) => t('{n} renkli kapıyı aç (kapının renginden meyve patlat)', { n }), ad: K('renkli kapı'), olay: (n) => t('Renkli kapı açıldı!'), Ikon: RenkKapiIkon },
+  { k: 'bataklik', hedef: (n) => t('{n} bataklık karesini kurut (üstünde ya da yanında eşleşme yap)', { n }), ad: K('bataklık'), olay: (n) => t('{n} bataklık kurudu', { n }), Ikon: BataklikIkon },
+  { k: 'tavuk', hedef: (n) => t('{n} tavuğu yakala (yanında eşleşme yap)', { n }), ad: K('tavuk'), olay: (n) => t('Tavuk yakalandı!'), Ikon: TavukIkon },
+  { k: 'zincir', hedef: (n) => t('{n} zinciri çöz (kilidin yanında eşleşme yap)', { n }), ad: K('zincir'), olay: (n) => t('Zincir çözüldü!'), Ikon: ZincirIkon },
+  { k: 'saksagan', hedef: (n) => t('{n} saksağanı kaçır (yanında eşleşme yap)', { n }), ad: K('saksağan'), olay: (n) => t('Saksağan kaçtı!'), Ikon: SaksaganIkon },
+  { k: 'misir', hedef: (n) => t('{n} mısırı patlat (yanında üç kez eşleşme yap)', { n }), ad: K('mısır'), olay: (n) => (n > 1 ? t('{n} mısır patladı', { n }) : t('Mısır patladı!')), Ikon: MisirIkon },
+  { k: 'kelime', hedef: (n) => t('{k} kelimesinin harflerini sırayla patlat', { k: kelime() }), ad: K('harf'), olay: (n) => '', Ikon: KelimeIkon },
+  { k: 'dondurma', hedef: (n) => t('{n} dondurma külahını bitir (yanında en üstteki topun renginde eşleşme yap)', { n }), ad: K('dondurma'), olay: (n) => t('Dondurma külahı bitti!'), Ikon: DondurmaIkon },
+  { k: 'ok', hedef: (n) => t('{n} oku kır (okun karesinde ya da yanında eşleşme yap)', { n }), ad: K('ok'), olay: (n) => t('{n} ok kırıldı', { n }), Ikon: OkIkon },
+  { k: 'yumak', hedef: (n) => t('{n} yün yumağını yakala (yanında eşleşme yap)', { n }), ad: K('yumak'), olay: (n) => t('Yumak yakalandı!'), Ikon: YumakIkon },
+  { k: 'saatbomba', hedef: (n) => t('{n} saatli bombanın fitilini söndür (patlamadan yanında eşleşme yap)', { n }), ad: K('bomba'), olay: (n) => t('Bombanın fitili söndü!'), Ikon: SaatBombaIkon },
+  { k: 'yapboz', hedef: (n) => t('{n} yapboz parçasını kendi sütununun dibine indir', { n }), ad: K('yapboz parçası'), olay: (n) => t('Yapboz parçası yerine oturdu!'), Ikon: YapbozIkon },
+  { k: 'goktasi', hedef: (n) => t('{n} göktaşını kristale çevir (işaretli karede zamanında eşleşme yap)', { n }), ad: K('göktaşı'), olay: (n) => t('Göktaşı kristale döndü!'), Ikon: GoktasiIkon },
+  { k: 'mum', hedef: () => t('bütün mumları aynı anda yak (yanında eşleşme yap)'), ad: K('mum'), olay: () => t('Bütün mumlar yandı!'), Ikon: MumIkon },
+  { k: 'kavanoz', hedef: (n) => t('{n} bal kavanozunu en alta, ayıya indir', { n }), ad: K('bal kavanozu'), olay: (n) => (n > 1 ? t('{n} kavanoz ayıya ulaştı', { n }) : t('Kavanoz ayıya ulaştı')), Ikon: KavanozIkon },
 ];
 
 // Hedefin kısa anlatımı ("10 çilek topla", "1500 puana ulaş")
 export function hedefMetni(seviye) {
   const h = seviye.hedef;
-  if (h.puan) return `${h.puan} puana ulaş`;
+  if (h.puan) return t('{n} puana ulaş', { n: h.puan });
   const parca = [];
-  if (h.buz) parca.push(`${h.buz} buzu kır`);
-  if (h.kasa) parca.push(`${h.kasa} kasayı kır`);
-  if (h.fici) parca.push(`${h.fici} fıçıyı kır`);
-  if (h.kar) parca.push(`${h.kar} kat karı erit`);
-  if (h.tohum) parca.push(`${h.tohum} tohumu en alta indir`);
-  if (h.sarmasik) parca.push('bütün sarmaşıkları kes');
-  if (h.sis) parca.push(`${h.sis} sisi dağıt`);
+  if (h.buz) parca.push(t('{n} buzu kır', { n: h.buz }));
+  if (h.kasa) parca.push(t('{n} kasayı kır', { n: h.kasa }));
+  if (h.fici) parca.push(t('{n} fıçıyı kır', { n: h.fici }));
+  if (h.kar) parca.push(t('{n} kat karı erit', { n: h.kar }));
+  if (h.tohum) parca.push(t('{n} tohumu en alta indir', { n: h.tohum }));
+  if (h.sarmasik) parca.push(t('bütün sarmaşıkları kes'));
+  if (h.sis) parca.push(t('{n} sisi dağıt', { n: h.sis }));
   for (const e of EK_HEDEF) if (h[e.k]) parca.push(e.hedef(h[e.k]));
-  if (h.siparis) parca.push(`${h.siparis} müşterinin siparişini sırayla hazırla. İlk sipariş: ${siparisAdi(seviye.siparisler[0], seviye.siparisler[0].n)}`);
-  const p = Object.entries(h.topla || {}).map(([tur, n]) => `${n} ${MEYVELER[tur].isim.toLocaleLowerCase('tr')}`);
-  if (p.length) parca.push((p.length > 1 ? p.slice(0, -1).join(', ') + ' ve ' + p[p.length - 1] : p[0]) + ' topla');
-  const m = parca.length > 1 ? parca.slice(0, -1).join(', ') + ' ve ' + parca[parca.length - 1] : parca[0];
-  return m.charAt(0).toLocaleUpperCase('tr') + m.slice(1);
+  if (h.siparis) parca.push(t('{n} müşterinin siparişini sırayla hazırla. İlk sipariş: {ilk}', { n: h.siparis, ilk: siparisAdi(seviye.siparisler[0], seviye.siparisler[0].n) }));
+  const p = Object.entries(h.topla || {}).map(([tur, n]) => sayiliMeyve(n, Number(tur)));
+  if (p.length) parca.push(t('{liste} topla', { liste: liste(p) }));
+  return ilkBuyuk(liste(parca));
 }
 
-// Kalan hedef ("7 çilek kaldı, elma tamam")
+// Kalan hedef ("7 çilek kaldı, elma tamam"); kalıp dilden bağımsız: "{ad}: {n} kaldı" (Türkçede "{n} {ad} kaldı")
+const kalanSoz = (ad, k) => (k ? t('{ad}: {n} kaldı', { ad, n: k }) : t('{ad} tamam', { ad }));
 function kalanMetni(seviye, toplanan, puan) {
   const h = seviye.hedef;
-  if (h.puan) return puan >= h.puan ? 'Puan hedefi tamam' : `${h.puan - puan} puan kaldı`;
+  if (h.puan) return puan >= h.puan ? t('Puan hedefi tamam') : t('{n} puan kaldı', { n: h.puan - puan });
   const l = [];
-  if (h.buz) {
-    const k = Math.max(0, h.buz - (toplanan.buz || 0));
-    l.push(k ? `${k} buz kaldı` : 'buz tamam');
-  }
-  if (h.kasa) {
-    const k = Math.max(0, h.kasa - (toplanan.kasa || 0));
-    l.push(k ? `${k} kasa kaldı` : 'kasa tamam');
-  }
-  if (h.fici) {
-    const k = Math.max(0, h.fici - (toplanan.fici || 0));
-    l.push(k ? `${k} fıçı kaldı` : 'fıçı tamam');
-  }
-  if (h.kar) {
-    const k = Math.max(0, h.kar - (toplanan.kar || 0));
-    l.push(k ? `${k} kar kaldı` : 'kar tamam');
-  }
-  if (h.sarmasik) {
-    const k = toplanan.sarmasikKalan == null ? h.sarmasik : toplanan.sarmasikKalan;
-    l.push(k ? `${k} sarmaşık kaldı` : 'sarmaşık tamam');
-  }
-  if (h.sis) {
-    const k = Math.max(0, h.sis - (toplanan.sis || 0));
-    l.push(k ? `${k} sis kaldı` : 'sis tamam');
-  }
-  if (h.tohum) {
-    const k = Math.max(0, h.tohum - (toplanan.tohum || 0));
-    l.push(k ? `${k} tohum kaldı` : 'tohum tamam');
-  }
+  if (h.buz) l.push(kalanSoz(t('buz'), Math.max(0, h.buz - (toplanan.buz || 0))));
+  if (h.kasa) l.push(kalanSoz(t('kasa'), Math.max(0, h.kasa - (toplanan.kasa || 0))));
+  if (h.fici) l.push(kalanSoz(t('fıçı'), Math.max(0, h.fici - (toplanan.fici || 0))));
+  if (h.kar) l.push(kalanSoz(t('kar'), Math.max(0, h.kar - (toplanan.kar || 0))));
+  if (h.sarmasik) l.push(kalanSoz(t('sarmaşık'), toplanan.sarmasikKalan == null ? h.sarmasik : toplanan.sarmasikKalan));
+  if (h.sis) l.push(kalanSoz(t('sis'), Math.max(0, h.sis - (toplanan.sis || 0))));
+  if (h.tohum) l.push(kalanSoz(t('tohum'), Math.max(0, h.tohum - (toplanan.tohum || 0))));
   if (h.siparis) {
     const yapilan = toplanan.siparis || 0;
     const s = seviye.siparisler[yapilan];
-    l.push(s ? `${yapilan + 1}. sipariş: ${siparisAdi(s, Math.max(0, s.n - (toplanan.siparisAdim || 0)))} kaldı` : 'siparişler tamam');
+    l.push(s ? t('{n}. sipariş: {kalan} kaldı', { n: yapilan + 1, kalan: siparisAdi(s, Math.max(0, s.n - (toplanan.siparisAdim || 0))) }) : t('siparişler tamam'));
   }
   for (const e of EK_HEDEF)
     if (h[e.k]) {
       const k = e.kalanAnahtar ? (toplanan[e.k + 'Kalan'] == null ? h[e.k] : toplanan[e.k + 'Kalan']) : Math.max(0, h[e.k] - (toplanan[e.k] || 0));
-      l.push(k ? `${k} ${e.ad} kaldı` : `${e.ad} tamam`);
+      l.push(kalanSoz(t(e.ad), k));
     }
-  for (const [tur, n] of Object.entries(h.topla || {})) {
-    const k = Math.max(0, n - (toplanan[tur] || 0));
-    const ad = MEYVELER[tur].isim.toLocaleLowerCase('tr');
-    l.push(k ? `${k} ${ad} kaldı` : `${ad} tamam`);
-  }
+  for (const [tur, n] of Object.entries(h.topla || {})) l.push(kalanSoz(kucukAd(Number(tur)), Math.max(0, n - (toplanan[tur] || 0))));
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = 'Ana ekran', basladi, denemeIstek }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
-  const tanitim = seviye.tanitim || (seviye.yeni && TANITIM[seviye.yeni]) || null;
+  const tanitim = tanitimAl(seviye);
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const TAHTA = Math.floor(Math.min(EG - 20, EY * 0.58, 560));
@@ -923,7 +915,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       mesgul.current = false;
       ipucuKur();
     });
-    duyur(`Seviye ${seviye.no} başladı. ${hedefMetni(seviye)}. ${seviye.hamle} hamle.`);
+    duyur(t('Seviye {n} başladı.', { n: seviye.no }) + ` ${hedefMetni(seviye)}. ` + t('{n} hamle', { n: seviye.hamle }) + '.');
   };
 
   // ---------- ipucu ----------
@@ -945,7 +937,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     ipucuParcalar.current = ps;
     if (soyle) {
       cal('pling', 0.6);
-      duyur(`İpucu: ${h[0][0] + 1}. satır ${h[0][1] + 1}. sütundaki ${parcaAdi(ps[0])} ile ${h[1][0] + 1}. satır ${h[1][1] + 1}. sütundaki ${parcaAdi(ps[1])} yer değiştir`);
+      duyur(t('İpucu: {h1} {a} ile {h2} {b} yer değiştir', { h1: hucreSoz(h[0][0], h[0][1]), a: parcaAdi(ps[0]), h2: hucreSoz(h[1][0], h[1][1]), b: parcaAdi(ps[1]) }));
     }
     const nabiz = (p) => Animated.sequence([1.16, 1, 1.16, 1].map((v) => Animated.timing(p.olcek, { toValue: v, duration: 220, useNativeDriver: true })));
     Animated.parallel(ps.map(nabiz)).start(() => {
@@ -1060,9 +1052,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const sayacToplam = { buz: 0, kasa: 0, kar: 0, tohum: 0, sarmasik: 0, fici: 0, sis: 0 };
     let ekler = ekHucre;
     for (;;) {
-      const t = turIzgarasi();
+      const tz = turIzgarasi();
       const oz = ozIzgarasi();
-      const adim = M.cozumAdimi(t, oz, { hamle: zincir === 0 ? hamleHucre : null, ek: ekler, izinli: seviye.ozel, engel: engelIzgarasi() });
+      const adim = M.cozumAdimi(tz, oz, { hamle: zincir === 0 ? hamleHucre : null, ek: ekler, izinli: seviye.ozel, engel: engelIzgarasi() });
       ekler = [];
       if (M.adimBos(adim)) break;
       zincir++;
@@ -1544,28 +1536,28 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         if (ekA.sayac.slyAdim && !ef.has('salyangoz')) ef.add('slyAdim');
         // Her olay türünün kendi sesi; aynı adımda en çok iki ses (önemli olan önce)
         const EK_SES = [['dev', 'dev_kir'], ['can', 'can_cal'], ['kazan', 'kazan_tasma'], ['salyangoz', 'salyangoz_bitis'], ['devCatla', 'dev_catla'], ['kristal', 'kristal_kir'], ['boya', 'boya'], ['yagmur', 'yagmur'], ['lav', 'lav_sogu'], ['tas', 'tas_kir'], ['ayna', 'ayna_don'], ['findik', 'sincap'], ['kazanDol', 'kazan_dol'], ['slyAdim', 'salyangoz_adim'], ['ayi', 'ayi_uyan'], ['miknatis', 'miknatis_patla'], ['kapi', 'gizli_kapi'], ['kelebek', 'kelebek'], ['pompa', 'pompa'], ['koza', 'koza_ac'], ['mozaik', 'mozaik'], ['kaya', 'tas_kir'], ['su', 'su_bosalt'], ['paratoner', 'paratoner'], ['hazine', 'sandik'], ['boru', 'boru_akis'], ['agac', 'agac_meyve'], ['ates', 'lav_sogu'], ['orumcek', 'orumcek'], ['kostebek', 'kostebek'], ['firildak', 'firildak'], ['ag', 'ag_kes'], ['fidan', 'fidan_buyu'], ['gunes', 'gunes_dogus'], ['ay', 'ay_dogus'], ['hayvan', 'hayvan_doy'], ['hayvanYe', 'hayvan_ye'], ['fisek', 'fisek'], ['labut', 'labut'], ['top', 'top_yuvarlan'], ['balik', 'balik'], ['recel', 'recel'], ['kart', 'kart_cevir'], ['prizma', 'prizma'], ['devre', 'ampul'], ['yilan', 'yilan_kac'], ['karadelik', 'karadelik'], ['matruskaSon', 'matruska_ac'], ['tavsan', 'tavsan'], ['guvercin', 'guvercin'], ['konfeti', 'konfeti'], ['kumsaati', 'kum_saati'], ['isinlanma', 'isinlanma'], ['ampul', 'ampul'], ['yilanKisa', 'yilan_kisa'], ['kbKucul', 'karadelik_kucul'], ['matruska', 'matruska_ac'], ['pzRenk', 'kristal_kir'], ['cit', 'cit_kir'], ['bilardo', 'bilardo'], ['renkkapi', 'renk_kapi'], ['zincir', 'zincir_kir'], ['saksagan', 'saksagan'], ['tavuk', 'tavuk'], ['misir', 'misir'], ['kopuk', 'kopuk'], ['bataklik', 'bataklik'], ['msIsin', 'misir'], ['dondurma', 'dondurma'], ['mumTamam', 'mum_yak'], ['goktasi', 'goktasi'], ['saatbomba', 'saatli_bomba'], ['yumak', 'yumak'], ['robot', 'robot'], ['ddTop', 'dondurma'], ['mumYak', 'mum_yak'], ['ok', 'ok_kir'], ['ip', 'ip_kes']];
-        for (const x of ekA.efekt) if (x.tip === 'kart') ekDuyuru.current.push(`Kart açıldı: ${M.KART_RESIM[x.resim]}`);
+        for (const x of ekA.efekt) if (x.tip === 'kart') ekDuyuru.current.push(t('Kart açıldı: {resim}', { resim: t(M.KART_RESIM[x.resim]) }));
         for (const x of ekA.efekt) {
-          if (x.tip === 'tavsan') ekDuyuru.current.push('Şapkadan tavşan çıktı, çevresindeki meyveleri yedi!');
-          else if (x.tip === 'guvercin') ekDuyuru.current.push('Şapkadan güvercin çıktı, engellere uçtu!');
-          else if (x.tip === 'konfeti') ekDuyuru.current.push('Şapkadan konfeti çıktı, iki meyve özel oldu!');
-          else if (x.tip === 'yilanKisa') ekDuyuru.current.push(`Yılanın kuyruğu kısaldı, ${x.n} parça kaldı`);
-          else if (x.tip === 'kbKucul') ekDuyuru.current.push('Kara delik küçüldü');
-          else if (x.tip === 'matruska') ekDuyuru.current.push(`Matruşka açıldı, içinden ${x.n === 2 ? 'ortanca' : 'küçük'} bebek çıktı`);
-          else if (x.tip === 'ampul') ekDuyuru.current.push('Ampul yandı');
-          else if (x.tip === 'ddTop') ekDuyuru.current.push(x.kalan ? `Dondurma topu gitti, sıradaki ${sifat(Number(x.kalan[0]))}` : 'Dondurma topu gitti');
-          else if (x.tip === 'mumYak') ekDuyuru.current.push('Mum yandı');
-          else if (x.tip === 'robot') ekDuyuru.current.push('Robot yürüdü');
-          else if (x.tip === 'msIsin') ekDuyuru.current.push(x.n === 1 ? 'Mısır ısındı' : 'Mısır çok sıcak, patlamak üzere');
-          else if (x.tip === 'saksagan') ekDuyuru.current.push(x.n ? `Saksağan kaçtı, çaldığı ${x.n} özel meyveyi bıraktı` : 'Saksağan kaçtı');
-          else if (x.tip === 'harf') ekDuyuru.current.push(`${M.etkinKelime()[x.i] || ''} harfi tamam${M.etkinKelime()[x.i + 1] ? `, sıradaki ${M.etkinKelime()[x.i + 1]}` : ''}`);
-          else if (x.tip === 'isinlanma') ekDuyuru.current.push(`Işınlandı: ${x.r + 1}. satır ${x.c + 1}. sütun`);
+          if (x.tip === 'tavsan') ekDuyuru.current.push(t('Şapkadan tavşan çıktı, çevresindeki meyveleri yedi!'));
+          else if (x.tip === 'guvercin') ekDuyuru.current.push(t('Şapkadan güvercin çıktı, engellere uçtu!'));
+          else if (x.tip === 'konfeti') ekDuyuru.current.push(t('Şapkadan konfeti çıktı, iki meyve özel oldu!'));
+          else if (x.tip === 'yilanKisa') ekDuyuru.current.push(t('Yılanın kuyruğu kısaldı, {n} parça kaldı', { n: x.n }));
+          else if (x.tip === 'kbKucul') ekDuyuru.current.push(t('Kara delik küçüldü'));
+          else if (x.tip === 'matruska') ekDuyuru.current.push(t(x.n === 2 ? 'Matruşka açıldı, içinden ortanca bebek çıktı' : 'Matruşka açıldı, içinden küçük bebek çıktı'));
+          else if (x.tip === 'ampul') ekDuyuru.current.push(t('Ampul yandı'));
+          else if (x.tip === 'ddTop') ekDuyuru.current.push(x.kalan ? t('Dondurma topu gitti, sıradaki {renk}', { renk: sifat(Number(x.kalan[0])) }) : t('Dondurma topu gitti'));
+          else if (x.tip === 'mumYak') ekDuyuru.current.push(t('Mum yandı'));
+          else if (x.tip === 'robot') ekDuyuru.current.push(t('Robot yürüdü'));
+          else if (x.tip === 'msIsin') ekDuyuru.current.push(t(x.n === 1 ? 'Mısır ısındı' : 'Mısır çok sıcak, patlamak üzere'));
+          else if (x.tip === 'saksagan') ekDuyuru.current.push(x.n ? t('Saksağan kaçtı, çaldığı {n} özel meyveyi bıraktı', { n: x.n }) : t('Saksağan kaçtı'));
+          else if (x.tip === 'harf') ekDuyuru.current.push(t('{harf} harfi tamam', { harf: kelime()[x.i] || '' }) + (kelime()[x.i + 1] ? ', ' + t('sıradaki {harf}', { harf: kelime()[x.i + 1] }) : ''));
+          else if (x.tip === 'isinlanma') ekDuyuru.current.push(t('Işınlandı: {h}', { h: hucreSoz(x.r, x.c) }));
         }
-        if (ekA.sayac.pzRenk) ekDuyuru.current.push(`Prizmaya ${ekA.sayac.pzRenk} renk eklendi`);
+        if (ekA.sayac.pzRenk) ekDuyuru.current.push(t('Prizmaya {n} renk eklendi', { n: ekA.sayac.pzRenk }));
         if (ekA.sayac.kumsaati) {
           hamleRef.current += ekA.sayac.kumsaati * M.KUM_HAMLE;
           setHamle(hamleRef.current);
-          ekDuyuru.current.push(`Kum saati: ${ekA.sayac.kumsaati * M.KUM_HAMLE} hamle kazandın!`);
+          ekDuyuru.current.push(t('Kum saati: {n} hamle kazandın!', { n: ekA.sayac.kumsaati * M.KUM_HAMLE }));
         }
         const harf = ekA.efekt.find((x) => x.tip === 'harf');
         if (harf) cal('zincir_' + Math.min(6, harf.i + 1));
@@ -1614,7 +1606,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   }
 
   // ---------- karıştır (hamle kalmazsa) ----------
-  const karistir = async (mesaj = 'Hamle kalmadı, meyveler karıştırıldı') => {
+  const karistir = async (mesaj = t('Hamle kalmadı, meyveler karıştırıldı')) => {
     cal('karistir');
     // Buzlu meyveler ve kasalar yerinde kalır; yalnız hareketli parçalar karışır
     const hepsi = [];
@@ -1682,11 +1674,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       cal('kazandin');
       setTimeout(() => cal('ovgu_level'), 250);
       titret('basari');
-      duyur(`Seviye ${seviye.no} tamam! ${yildiz} yıldız. Puanın ${p}.${rekor ? ' Yeni rekor!' : ''}${bolumOdulu ? ' Bölüm tamamlandı! Her güçlendiriciden 1 tane ve 1 can kazandın.' : ''}`);
+      duyur(t('Seviye {n} tamam!', { n: seviye.no }) + ' ' + t('{n} yıldız', { n: yildiz }) + '. ' + t('Puanın {n}.', { n: p }) + (rekor ? ' ' + t('Yeni rekor!') : '') + (bolumOdulu ? ' ' + t('Bölüm tamamlandı! Her güçlendiriciden 1 tane ve 1 can kazandın.') : ''));
     } else {
       cal('kaybettin');
       titret('hata');
-      duyur(`${kayipNeden.current || 'Hamleler bitti'}. ${kalanMetni(seviye, toplananRef.current, p)}. Tekrar dene.`);
+      duyur(`${t(kayipNeden.current || 'Hamleler bitti')}. ${kalanMetni(seviye, toplananRef.current, p)}. ${t('Tekrar dene.')}`);
     }
   };
 
@@ -1695,7 +1687,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     setAsama('senlik');
     setOvgu({ id: ++sonKimlik, metin: 'Garden Party!' });
     cal('ovgu_garden');
-    duyur('Hedef tamam! Kalan hamleler şenliğe dönüşüyor.');
+    duyur(t('Hedef tamam! Kalan hamleler şenliğe dönüşüyor.'));
     await bekle(700);
     const donusecek = Math.min(SENLIK_EN_FAZLA, hamleRef.current);
     const hucreler = [];
@@ -1736,7 +1728,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     setAsama('teklif');
     cal('gecersiz', 0.7);
     titret('hata');
-    duyur(`Hamleler bitti. ${kalanMetni(seviye, toplananRef.current, puanRef.current)}. ${EK_HAMLE} hamle daha ister misin?`);
+    duyur(`${t('Hamleler bitti')}. ${kalanMetni(seviye, toplananRef.current, puanRef.current)}. ${t('{n} hamle daha ister misin?', { n: EK_HAMLE })}`);
   };
   const ekHamleAl = async () => {
     if (ekHamleRef.current || asamaRef.current !== 'teklif') return;
@@ -1746,7 +1738,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     setAsama('oyun');
     cal('ozel_olustu');
     titret('basari');
-    duyur(`${EK_HAMLE} hamle eklendi`);
+    duyur(t('{n} hamle eklendi', { n: EK_HAMLE }));
     if (!hamleVar()) await karistir();
     mesgul.current = false;
     yenile();
@@ -1759,7 +1751,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   };
 
   // ---------- güçlendiriciler ----------
-  const GUC_AD = { cekic: 'Çekiç', karistir: 'Karıştır', hamle3: 'Artı 3 hamle' };
+  const GUC_AD = { cekic: K('Çekiç kalmadı'), karistir: K('Karıştır kalmadı'), hamle3: K('Artı 3 hamle kalmadı') };
   const gucModuAyarla = (m) => {
     gucModuRef.current = m;
     setGucModu(m);
@@ -1769,13 +1761,13 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     if (mesgul.current) return;
     if (gucModuRef.current === 'cekic' && ad === 'cekic') {
       gucModuAyarla(null);
-      duyur('Çekiç bırakıldı');
+      duyur(t('Çekiç bırakıldı'));
       return;
     }
     if (!(gucRef.current[ad] > 0)) {
       cal('gecersiz');
       titret('hata');
-      duyur(`${GUC_AD[ad]} kalmadı`);
+      duyur(t(GUC_AD[ad]));
       return;
     }
     if (ad === 'cekic') {
@@ -1784,7 +1776,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       gucModuAyarla('cekic');
       cal('secim');
       titret('hafif');
-      duyur('Çekiç hazır. Kırmak istediğin parçaya dokun.');
+      duyur(t('Çekiç hazır. Kırmak istediğin parçaya dokun.'));
       return;
     }
     gucModuAyarla(null);
@@ -1793,7 +1785,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       mesgul.current = true;
       ipucuDurdur();
       seciliAyarla(null);
-      await karistir('Meyveler karıştırıldı');
+      await karistir(t('Meyveler karıştırıldı'));
       mesgul.current = false;
       yenile();
       ipucuKur();
@@ -1802,7 +1794,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       setHamle(hamleRef.current);
       cal('ozel_olustu');
       titret('basari');
-      duyur(`3 hamle eklendi. ${hamleRef.current} hamle`);
+      duyur(t('{n} hamle eklendi', { n: 3 }) + '. ' + t('{n} hamle', { n: hamleRef.current }));
     }
   };
   const cekicVur = async (h) => {
@@ -1811,14 +1803,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     if (p.kafes) {
       cal('kafes');
       titret('hata');
-      duyur('Kafes çekiçle kırılmaz, anahtarı en alta indir');
+      duyur(t('Kafes çekiçle kırılmaz, anahtarı en alta indir'));
       salla(p).start();
       return;
     }
     if (M.inenMi(p.tur)) {
       cal('gecersiz');
       titret('hata');
-      duyur(p.tur === M.KARTOPU ? 'Kartopu kırılamaz, onu en alt sıraya indir' : p.tur === M.ANAHTAR ? 'Anahtar kırılamaz, onu en alt sıraya indir' : p.tur === M.CIVCIV ? 'Civciv kırılamaz, onu en alt sıraya indir' : 'Tohum kırılamaz, onu en alt sıraya indir');
+      duyur(t(p.tur === M.KARTOPU ? 'Kartopu kırılamaz, onu en alt sıraya indir' : p.tur === M.ANAHTAR ? 'Anahtar kırılamaz, onu en alt sıraya indir' : p.tur === M.CIVCIV ? 'Civciv kırılamaz, onu en alt sıraya indir' : 'Tohum kırılamaz, onu en alt sıraya indir'));
       salla(p).start();
       return;
     }
@@ -1975,7 +1967,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       setHamle(hamleRef.current);
       titret('hata');
       cal('gecersiz');
-      ekDuyuru.current.push('Yasak renk! Bir hamle gitti');
+      ekDuyuru.current.push(t('Yasak renk! Bir hamle gitti'));
     }
     // Ayna: oyuncunun hamlesinin aynası (öbür yarıda) eşleşme oluşturuyorsa kendiliğinden yapılır
     let aynaYapildi = false;
@@ -2140,10 +2132,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         yenile();
       }
     }
-    const p = Object.entries(sonuc.patlayan).map(([tur, n]) => `${n} ${MEYVELER[tur].isim}`);
-    const o = sonuc.olusanlar.map((x) => (x.ozel === 'gokkusagi' ? 'Gökkuşağı oluştu' : `${MEYVELER[x.tur].isim} ${OZEL_AD[x.ozel]} oluştu`));
+    const p = Object.entries(sonuc.patlayan).map(([tur, n]) => sayiliMeyve(n, Number(tur)));
+    const o = sonuc.olusanlar.map((x) => (x.ozel === 'gokkusagi' || !OZEL_AD[x.ozel] ? t('Gökkuşağı oluştu') : t('{ad} oluştu', { ad: t(OZEL_AD[x.ozel], { meyve: meyveAd(x.tur) }) })));
     duyur(
-      [...ekDuyuru.current.splice(0), p.length ? p.join(', ') + ' patladı' : '', sonuc.buz ? `${sonuc.buz} buz kırıldı` : '', sonuc.kasa ? `${sonuc.kasa} kasa kırıldı` : '', sonuc.fici ? `${sonuc.fici} fıçı kırıldı` : '', sonuc.sarmasik ? `${sonuc.sarmasik} sarmaşık kesildi` : '', sonuc.sis ? `${sonuc.sis} sis dağıldı` : '', ...EK_HEDEF.map((e) => (sonuc[e.k] ? e.olay(sonuc[e.k]) : '')), sonuc.ayi ? 'Ayı uyandı ve üç kasa devirdi!' : '', sonuc.koza ? (sonuc.koza > 1 ? `${sonuc.koza} tırtıl koza oldu` : 'Tırtıl koza oldu') : '', sonuc.kar ? `${sonuc.kar} kat kar eridi` : '', sonuc.tohum ? (sonuc.tohum > 1 ? `${sonuc.tohum} tohum çiçek açtı` : 'Tohum çiçek açtı') : '', ...o, sonuc.zincir >= 2 ? `${sonuc.zincir} zincir` : '', bukDegisti ? 'Bukalemunlar renk değiştirdi' : '', ...ekOlay.map(ekOlayMetni), carkDondu ? 'Çarklar döndü' : seviye.carklar && !cekicle && carkSayac.current % M.CARK_ARALIK ? 'Çarklar bir hamle sonra dönecek' : '', aynaYapildi ? 'Ayna hamlesi yapıldı' : '', istiridyeAcik != null ? (istiridyeAcik ? `İstiridyeler döndü, ${istiridyeAcik} tanesi açık` : 'İstiridyelerin hepsi kapalı') : '', yonDegisti ? `Yerçekimi döndü, meyveler artık ${M.YON_AD[yonDegisti]} düşüyor` : '', siparisBitti ? (siparisBitti === 'son' ? 'Son sipariş tamam!' : `Sipariş tamam! Sıradaki: ${siparisAdi(siparisBitti, siparisBitti.n)}`) : '', seviye.hedef.mantar && !cekicle && toplananRef.current.mantarKalan > 0 && (mantarSayac.current + 1) % M.MANTAR_ARALIK ? `Mantarlar ${M.MANTAR_ARALIK - ((mantarSayac.current + 1) % M.MANTAR_ARALIK)} hamle sonra çoğalacak` : '', saatDoldu ? 'Saat doldu!' : enAzSaat != null && enAzSaat <= 3 ? `Dikkat, saatli meyvede ${enAzSaat} hamle kaldı` : '', kalanMetni(seviye, toplananRef.current, puanRef.current), `${hamleRef.current} hamle`]
+      [...ekDuyuru.current.splice(0), p.length ? t('{liste} patladı', { liste: p.join(', ') }) : '', sonuc.buz ? t('{n} buz kırıldı', { n: sonuc.buz }) : '', sonuc.kasa ? t('{n} kasa kırıldı', { n: sonuc.kasa }) : '', sonuc.fici ? t('{n} fıçı kırıldı', { n: sonuc.fici }) : '', sonuc.sarmasik ? t('{n} sarmaşık kesildi', { n: sonuc.sarmasik }) : '', sonuc.sis ? t('{n} sis dağıldı', { n: sonuc.sis }) : '', ...EK_HEDEF.map((e) => (sonuc[e.k] ? e.olay(sonuc[e.k]) : '')), sonuc.ayi ? t('Ayı uyandı ve üç kasa devirdi!') : '', sonuc.koza ? (sonuc.koza > 1 ? t('{n} tırtıl koza oldu', { n: sonuc.koza }) : t('Tırtıl koza oldu')) : '', sonuc.kar ? t('{n} kat kar eridi', { n: sonuc.kar }) : '', sonuc.tohum ? (sonuc.tohum > 1 ? t('{n} tohum çiçek açtı', { n: sonuc.tohum }) : t('Tohum çiçek açtı')) : '', ...o, sonuc.zincir >= 2 ? t('{n} zincir', { n: sonuc.zincir }) : '', bukDegisti ? t('Bukalemunlar renk değiştirdi') : '', ...ekOlay.map(ekOlayMetni), carkDondu ? t('Çarklar döndü') : seviye.carklar && !cekicle && carkSayac.current % M.CARK_ARALIK ? t('Çarklar bir hamle sonra dönecek') : '', aynaYapildi ? t('Ayna hamlesi yapıldı') : '', istiridyeAcik != null ? (istiridyeAcik ? t('İstiridyeler döndü, {n} tanesi açık', { n: istiridyeAcik }) : t('İstiridyelerin hepsi kapalı')) : '', yonDegisti ? t('Yerçekimi döndü, meyveler artık {yon} düşüyor', { yon: t(M.YON_AD[yonDegisti]) }) : '', siparisBitti ? (siparisBitti === 'son' ? t('Son sipariş tamam!') : t('Sipariş tamam! Sıradaki: {ad}', { ad: siparisAdi(siparisBitti, siparisBitti.n) })) : '', seviye.hedef.mantar && !cekicle && toplananRef.current.mantarKalan > 0 && (mantarSayac.current + 1) % M.MANTAR_ARALIK ? t('Mantarlar {n} hamle sonra çoğalacak', { n: M.MANTAR_ARALIK - ((mantarSayac.current + 1) % M.MANTAR_ARALIK) }) : '', saatDoldu ? t('Saat doldu!') : enAzSaat != null && enAzSaat <= 3 ? t('Dikkat, saatli meyvede {n} hamle kaldı', { n: enAzSaat }) : '', kalanMetni(seviye, toplananRef.current, puanRef.current), t('{n} hamle', { n: hamleRef.current })]
         .filter(Boolean)
         .join('. ')
     );
@@ -2155,7 +2147,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       // Süresi dolan saatli meyve ya da tahtayı basan su: seviye kaybedilir (+5 hamle teklifi yok)
       titret('hata');
       sars(6);
-      kayipNeden.current = ekKayip === 'su' ? 'Su tahtayı bastı' : 'Saat doldu';
+      kayipNeden.current = ekKayip === 'su' ? K('Su tahtayı bastı') : K('Saat doldu');
       await bekle(700);
       sonucuGoster(false);
       return;
@@ -2177,7 +2169,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         );
         sarmasikGuncelle();
         yenile();
-        duyur(`Sarmaşık yayıldı, ${y.hucre[0] + 1}. satır ${y.hucre[1] + 1}. sütun`);
+        duyur(t('Sarmaşık yayıldı, {h}', { h: hucreSoz(y.hucre[0], y.hucre[1]) }));
       }
     }
     // Bal: hamlede hiç bal silinmediyse yanındaki bir kareye yayılır
@@ -2189,7 +2181,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         cal('bal_yay');
         sarmasikGuncelle();
         yenile();
-        duyur(`Bal yayıldı, ${y.hucre[0] + 1}. satır ${y.hucre[1] + 1}. sütun`);
+        duyur(t('Bal yayıldı, {h}', { h: hucreSoz(y.hucre[0], y.hucre[1]) }));
       }
     }
     // Mantar: her 3 çekiçsiz hamlede bir yayılır
@@ -2211,7 +2203,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
           );
           sarmasikGuncelle();
           yenile();
-          duyur(`Mantar çoğaldı, ${y.hucre[0] + 1}. satır ${y.hucre[1] + 1}. sütun`);
+          duyur(t('Mantar çoğaldı, {h}', { h: hucreSoz(y.hucre[0], y.hucre[1]) }));
         }
       }
     }
@@ -2242,7 +2234,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       cal('gecersiz');
       titret('hata');
       const k = kilitli(pa) ? pa : pb;
-      duyur(k.tur === M.DELIK ? 'Orası boş, meyve gidemez' : k.tur === M.BALON ? 'Balon yer değiştiremez, yanında eşleşme yap' : k.tur === M.ISTIRIDYE ? 'İstiridye yer değiştiremez, açıkken yanında eşleşme yap' : k.tur === M.FENER ? 'Fener yer değiştiremez, özel meyveyle yak' : k.tur === M.KOVAN ? 'Kovan yer değiştiremez, yanında eşleşme yap, arı çıksın' : k.tur === M.DOMINO ? 'Domino yer değiştiremez, yanında eşleşme yap, devrilsin' : k.tur === M.KASA ? 'Kasa yer değiştiremez' : M.ficiMi(k.tur) ? 'Fıçı yer değiştiremez' : k.sarmasik ? 'Sarmaşıklı meyve yer değiştiremez' : k.sis ? 'Sisli kare yer değiştiremez' : k.mantar ? 'Mantarlı meyve yer değiştiremez' : k.kafes ? 'Kafesli meyve yer değiştiremez, anahtarı en alta indir' : k.buz ? 'Buzlu meyve yer değiştiremez' : 'Bu kare yer değiştiremez, yanında eşleşme yap');
+      duyur(t(k.tur === M.DELIK ? 'Orası boş, meyve gidemez' : k.tur === M.BALON ? 'Balon yer değiştiremez, yanında eşleşme yap' : k.tur === M.ISTIRIDYE ? 'İstiridye yer değiştiremez, açıkken yanında eşleşme yap' : k.tur === M.FENER ? 'Fener yer değiştiremez, özel meyveyle yak' : k.tur === M.KOVAN ? 'Kovan yer değiştiremez, yanında eşleşme yap, arı çıksın' : k.tur === M.DOMINO ? 'Domino yer değiştiremez, yanında eşleşme yap, devrilsin' : k.tur === M.KASA ? 'Kasa yer değiştiremez' : M.ficiMi(k.tur) ? 'Fıçı yer değiştiremez' : k.sarmasik ? 'Sarmaşıklı meyve yer değiştiremez' : k.sis ? 'Sisli kare yer değiştiremez' : k.mantar ? 'Mantarlı meyve yer değiştiremez' : k.kafes ? 'Kafesli meyve yer değiştiremez, anahtarı en alta indir' : k.buz ? 'Buzlu meyve yer değiştiremez' : 'Bu kare yer değiştiremez, yanında eşleşme yap'));
       await oynat(salla(k));
       mesgul.current = false;
       ipucuKur();
@@ -2253,7 +2245,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       seciliAyarla(null);
       cal('gecersiz');
       titret('hata');
-      duyur(M.citArasi(zemin.current, a, b) ? 'Aralarında çit var, yer değiştiremezler. Çitin yanında eşleşme yap, kırılsın' : 'Oklu kare yalnız okun gösterdiği yöne kaydırılır');
+      duyur(t(M.citArasi(zemin.current, a, b) ? 'Aralarında çit var, yer değiştiremezler. Çitin yanında eşleşme yap, kırılsın' : 'Oklu kare yalnız okun gösterdiği yöne kaydırılır'));
       await oynat(salla(pa));
       mesgul.current = false;
       ipucuKur();
@@ -2283,7 +2275,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         titret('hata');
         await oynat(Animated.parallel(parcalarH.map(([q, e]) => tasi(q, e[0], e[1], 200, Easing.out(Easing.back(1.4))))));
         izgara.current = eskiIz;
-        duyur('Eşleşme olmadı');
+        duyur(t('Eşleşme olmadı'));
         mesgul.current = false;
         yenile();
         ipucuKur();
@@ -2360,7 +2352,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       await oynat(Animated.parallel([tasi(pa, a[0], a[1], 170, Easing.out(Easing.back(1.6))), tasi(pb, b[0], b[1], 170, Easing.out(Easing.back(1.6)))]));
       izgara.current[a[0]][a[1]] = pa.id;
       izgara.current[b[0]][b[1]] = pb.id;
-      duyur('Eşleşme olmadı');
+      duyur(t('Eşleşme olmadı'));
       mesgul.current = false;
       yenile();
       ipucuKur();
@@ -2387,7 +2379,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const s = seciliRef.current;
     const p = parcaAt(h[0], h[1]);
     if (!p || p.tur === M.DELIK) {
-      duyur('Boş kare');
+      duyur(t('Boş kare'));
       return;
     }
     if (!s) {
@@ -2395,12 +2387,12 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       cal('secim');
       titret('hafif');
       zipla(p, 0.2).start();
-      duyur(`${parcaAdi(p)} seçildi`);
+      duyur(t('{ad} seçildi', { ad: parcaAdi(p) }));
       return;
     }
     if (s[0] === h[0] && s[1] === h[1]) {
       seciliAyarla(null);
-      duyur('Seçim kaldırıldı');
+      duyur(t('Seçim kaldırıldı'));
       return;
     }
     if (M.komsuMu(s, h)) {
@@ -2410,7 +2402,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     seciliAyarla(h);
     cal('secim');
     zipla(p, 0.2).start();
-    duyur(`${parcaAdi(p)} seçildi`);
+    duyur(t('{ad} seçildi', { ad: parcaAdi(p) }));
   };
 
   // ---------- kaydırma ----------
@@ -2460,18 +2452,18 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       <View style={yst.ustSatir}>
         {RESIMLI_ARAYUZ ? (
-          <Pressable accessibilityRole="button" accessibilityLabel="Duraklat" onPress={() => { cal('dugme'); setDurakli(true); }} hitSlop={10} style={({ pressed }) => [yst.duraklatDugme, pressed && { transform: [{ scale: 0.92 }] }]}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('Duraklat')} onPress={() => { cal('dugme'); setDurakli(true); }} hitSlop={10} style={({ pressed }) => [yst.duraklatDugme, pressed && { transform: [{ scale: 0.92 }] }]}>
             <Image source={ARAYUZ_RESIM.tahtaDaire} style={{ position: 'absolute', left: 0, top: 0, width: 52, height: 52 }} resizeMode="contain" fadeDuration={0} />
             <Image source={ARAYUZ_RESIM.duraklat} style={{ position: 'absolute', left: 14, top: 14, width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} />
           </Pressable>
         ) : (
-          <Pressable accessibilityRole="button" accessibilityLabel={`Geri, ${geriAd.toLocaleLowerCase('tr')}`} onPress={geri} hitSlop={10} style={({ pressed }) => [yst.geri, pressed && { opacity: 0.6 }]}>
-            <Text style={yst.geriYazi}>‹ Geri</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={`${t('Geri')}, ${ilkKucuk(geriAd)}`} onPress={geri} hitSlop={10} style={({ pressed }) => [yst.geri, pressed && { opacity: 0.6 }]}>
+            <Text style={yst.geriYazi}>‹ {t('Geri')}</Text>
           </Pressable>
         )}
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <Text style={[yst.seviyeBaslik, geceMi(sahneSirasi(seviye, bolumNo)) && yst.geceYazi]} accessibilityRole="header" accessibilityLabel={`Seviye ${seviye.no}${seviye.yercekimi ? `, yerçekimi ${M.YON_AD[yon]}` : ''}${seviye.gunduzGece ? (M.gunduzMu() ? ', gündüz' : ', gece') : ''}${seviye.yasaklar ? `, yasak renk ${kucukAd(M.yasakRenk())}` : ''}`}>
-          Seviye {seviye.no}
+        <Text style={[yst.seviyeBaslik, geceMi(sahneSirasi(seviye, bolumNo)) && yst.geceYazi]} accessibilityRole="header" accessibilityLabel={`${t('Seviye {n}', { n: seviye.no })}${seviye.yercekimi ? ', ' + t('yerçekimi {yon}', { yon: t(M.YON_AD[yon]) }) : ''}${seviye.gunduzGece ? ', ' + t(M.gunduzMu() ? 'gündüz' : 'gece') : ''}${seviye.yasaklar ? ', ' + t('yasak renk {meyve}', { meyve: kucukAd(M.yasakRenk()) }) : ''}`}>
+          {t('Seviye {n}', { n: seviye.no })}
           {!RESIMLI_ARAYUZ && seviye.yasaklar ? ` 🚫${MEYVELER[M.yasakRenk()] ? MEYVELER[M.yasakRenk()].isim : ''}` : ''}
           {!RESIMLI_ARAYUZ && seviye.yercekimi ? ` ${{ asagi: '⬇️', yukari: '⬆️', sol: '⬅️', sag: '➡️' }[yon]}` : ''}
         </Text>
@@ -2498,13 +2490,13 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       <View style={st.ust}>
         <HedefKutusu seviye={seviye} toplanan={toplanan} puan={puan} />
-        <Kutu baslik="Hamle" deger={hamle} etiket={`${hamle} hamle kaldı`} vurgu={hamle <= 5 && asama === 'oyun'} buyuk />
+        <Kutu baslik={t('Hamle')} deger={hamle} etiket={t('{n} hamle kaldı', { n: hamle })} vurgu={hamle <= 5 && asama === 'oyun'} buyuk />
         {RESIMLI_ARAYUZ ? (
-          <Kutu deger={puan} etiket={`Puan ${puan}, ${yildizSoz(seviye, puan, hedefTamam(seviye, toplanan, puan))}`}>
+          <Kutu deger={puan} etiket={`${t('Puan {n}', { n: puan })}, ${yildizSoz(seviye, puan, hedefTamam(seviye, toplanan, puan))}`}>
             <PuanCubugu puan={puan} esikler={seviye.yildiz} hedefTamam={hedefTamam(seviye, toplanan, puan)} />
           </Kutu>
         ) : (
-          <Kutu baslik="Puan" deger={puan} etiket={`Puan ${puan}`} />
+          <Kutu baslik={t('Puan')} deger={puan} etiket={t('Puan {n}', { n: puan })} />
         )}
       </View>
 
@@ -2569,7 +2561,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {seviye.karanlik ? (() => { const en = engelIzgarasi(); return en.map((s2, r) => s2.map((_, c) => (M.karanlikMi(en, r, c) ? <KaranlikKatman key={`kr${r}-${c}`} H={H} r={r} c={c} /> : null))); })() : null}
             {seviye.citler ? <CitCizgi zemin={zemin.current} H={H} /> : null}
             {seviye.portallar ? <PortalIsareti portallar={seviye.portallar} H={H} /> : null}
-            {zemin.current.map((satir, r) => satir.map((k, c) => (M.okMu(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={['↑', '→', '↓', '←'][k - M.OKZ]} renk="#2a6ad8" /> : k === M.GOKTAS ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi="☄" renk="#e0402a" /> : k === M.KUMSAAT ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi="⌛" renk="#c8962a" /> : M.harfMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={M.etkinKelime()[k - M.HARF] || ''} renk={k === M.enKucukHarf(zemin.current) ? '#e0402a' : '#3a6ac8'} /> : M.notaMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={`♪${k - M.NOTA + 1}`} renk="#7a5ad8" /> : k === M.GUNES || k === M.AY ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={k === M.GUNES ? '☀' : '☾'} renk={k === M.GUNES ? '#f0a000' : '#4a4ab0'} soluk={(k === M.GUNES) !== M.gunduzMu()} /> : null)))}
+            {zemin.current.map((satir, r) => satir.map((k, c) => (M.okMu(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={['↑', '→', '↓', '←'][k - M.OKZ]} renk="#2a6ad8" /> : k === M.GOKTAS ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi="☄" renk="#e0402a" /> : k === M.KUMSAAT ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi="⌛" renk="#c8962a" /> : M.harfMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={kelime()[k - M.HARF] || ''} renk={k === M.enKucukHarf(zemin.current) ? '#e0402a' : '#3a6ac8'} /> : M.notaMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={`♪${k - M.NOTA + 1}`} renk="#7a5ad8" /> : k === M.GUNES || k === M.AY ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={k === M.GUNES ? '☀' : '☾'} renk={k === M.GUNES ? '#f0a000' : '#4a4ab0'} soluk={(k === M.GUNES) !== M.gunduzMu()} /> : null)))}
             {zemin.current.map((satir, r) => satir.map((k, c) => (k > 0 && k !== M.KURU && k !== M.TOZ && k < M.KAYA1 ? (k === M.KUM ? <KumUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : k === M.BAL ? <BalUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : M.cicekMi(k) ? <CicekUst key={`u${r}-${c}`} H={H} tur={k - M.CICEK} r={r} c={c} /> : <KarUst key={`u${r}-${c}`} H={H} kat={k} r={r} c={c} />) : null)))}
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -2600,7 +2592,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                     key={`h${r}-${c}`}
                     accessible
                     accessibilityRole="button"
-                    accessibilityLabel={`${seviye.karanlik && p && M.karanlikMi(karanlikEngel, r, c) ? 'Karanlık' : karliAd(zemin.current[r][c], parcaAdi(p))}${sec ? ' seçili' : ''}, ${r + 1}. satır ${c + 1}. sütun${bantYazi(r, c)}${seviye.citler ? citYazi(zemin.current, r, c) : ''}${zemin.current[r][c] !== M.KUM && M.sandikHucreMi(r, c) ? ', sandık' : ''}`}
+                    accessibilityLabel={`${seviye.karanlik && p && M.karanlikMi(karanlikEngel, r, c) ? t('Karanlık') : karliAd(zemin.current[r][c], parcaAdi(p))}${sec ? ' ' + t('seçili') : ''}, ${hucreSoz(r, c)}${bantYazi(r, c)}${seviye.citler ? citYazi(zemin.current, r, c) : ''}${zemin.current[r][c] !== M.KUM && M.sandikHucreMi(r, c) ? ', ' + t('gömülü sandık') : ''}`}
                     onPress={() => hucreDokun([r, c])}
                     style={{ position: 'absolute', left: c * H, top: r * H, width: H, height: H }}
                   />
@@ -2622,19 +2614,19 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       {/* Bot (otomatik oyun) düğmesi: tahtanın altında (sağ üst köşede Expo Go'nun dişli düğmesi duruyor) */}
       {BOT_GORUNUR && (<Pressable
         accessibilityRole="switch"
-        accessibilityLabel="Otomatik oyun"
+        accessibilityLabel={t('Otomatik oyun')}
         accessibilityState={{ checked: !!bot }}
         onPress={() => botDegistir && botDegistir(!bot)}
         hitSlop={10}
         style={({ pressed }) => [yst.geri, yst.bot, bot && yst.botAcik, { marginTop: 2, paddingVertical: 5 }, pressed && { opacity: 0.6 }]}
       >
-        <Text style={[yst.geriYazi, bot && { color: '#ffffff' }]}>{bot ? 'Bot: Açık' : 'Bot: Kapalı'}</Text>
+        <Text style={[yst.geriYazi, bot && { color: '#ffffff' }]}>{bot ? t('Bot: Açık') : t('Bot: Kapalı')}</Text>
       </Pressable>)}
 
       {/* Görenlerin oyunlarındaki gibi: güçlendiriciler ekranın en altında, tahta rafın üstünde (İpucu düğmesi yok; ipucu kendiliğinden, 5 sn hamlesizlikte) */}
       <View style={{ flex: 1 }} />
       <View style={{ height: 22, justifyContent: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        <Text style={[yst.cekicYazi, !gucModu && { opacity: 0 }]}>Kırmak istediğin parçaya dokun</Text>
+        <Text style={[yst.cekicYazi, !gucModu && { opacity: 0 }]}>{t('Kırmak istediğin parçaya dokun')}</Text>
       </View>
       {seviye.no >= GUC_SEVIYE && (
         <View style={[yst.gucRaf, { width: Math.min(EG - 24, 420) }]}>
@@ -2642,9 +2634,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             <Raf genislik={Math.min(EG - 24, 420)} />
           </View>
           <View style={yst.gucSatir}>
-            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="cekic" simge="🔨" yazi="Çekiç" sayi={guc.cekic || 0} secili={gucModu === 'cekic'} etiket={`Çekiç, ${guc.cekic || 0} tane. Tek bir meyveyi, buzu ya da kasayı kırar`} onPress={() => gucBas('cekic')} />
-            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="karistir" simge="🔄" yazi="Karıştır" sayi={guc.karistir || 0} etiket={`Karıştır, ${guc.karistir || 0} tane. Meyveleri karıştırır`} onPress={() => gucBas('karistir')} />
-            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="hamle3" simgeYazi="+3" yazi="Hamle" sayi={guc.hamle3 || 0} etiket={`Artı 3 hamle, ${guc.hamle3 || 0} tane`} onPress={() => gucBas('hamle3')} />
+            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="cekic" simge="🔨" yazi={t('Çekiç')} sayi={guc.cekic || 0} secili={gucModu === 'cekic'} etiket={t('Çekiç, {n} tane. Tek bir meyveyi, buzu ya da kasayı kırar', { n: guc.cekic || 0 })} onPress={() => gucBas('cekic')} />
+            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="karistir" simge="🔄" yazi={t('Karıştır')} sayi={guc.karistir || 0} etiket={t('Karıştır, {n} tane. Meyveleri karıştırır', { n: guc.karistir || 0 })} onPress={() => gucBas('karistir')} />
+            <GucDugmesi gece={geceMi(sahneSirasi(seviye, bolumNo))} ad="hamle3" simgeYazi="+3" yazi={t('Hamle')} sayi={guc.hamle3 || 0} etiket={t('Artı 3 hamle, {n} tane', { n: guc.hamle3 || 0 })} onPress={() => gucBas('hamle3')} />
           </View>
         </View>
       )}
@@ -2653,16 +2645,16 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart>
             <Text style={st.kartBaslik} accessibilityRole="header">
-              Seviye {seviye.no}
+              {t('Seviye {n}', { n: seviye.no })}
             </Text>
             <HedefGorseli seviye={seviye} />
             {RESIMLI_ARAYUZ && !seviye.hedef.puan ? (
               // Görenler hedefi simgelerden okur; ekran okuyucu cümleyi yine duyar
-              <View accessible accessibilityLabel={`${hedefMetni(seviye)}, ${seviye.hamle} hamle`} style={{ width: 1, height: 1 }} />
+              <View accessible accessibilityLabel={`${hedefMetni(seviye)}, ${t('{n} hamle', { n: seviye.hamle })}`} style={{ width: 1, height: 1 }} />
             ) : (
               <>
                 <Text style={yst.kartHedef}>{hedefMetni(seviye)}</Text>
-                <Text style={st.kartAlt}>{seviye.hamle} hamle</Text>
+                <Text style={st.kartAlt}>{t('{n} hamle', { n: seviye.hamle })}</Text>
               </>
             )}
             {tanitim && RESIMLI_ARAYUZ ? (
@@ -2673,7 +2665,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                 <Text style={yst.tanitimMetin}>{tanitim.metin}</Text>
               </View>
             ) : null}
-            <SekerDugme etiket="Başla" yazi="Başla" onPress={() => {
+            <SekerDugme etiket={t('Başla')} yazi={t('Başla')} onPress={() => {
                 cal('dugme');
                 basla();
               }} />
@@ -2684,9 +2676,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       {durakli && (
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart>
-            <Text style={st.kartBaslik} accessibilityRole="header">Duraklatıldı</Text>
+            <Text style={st.kartBaslik} accessibilityRole="header">{t('Duraklatıldı')}</Text>
             <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
-            <SekerDugme etiket="Devam et" yazi="Devam et" simge="oynat" onPress={() => { cal('dugme'); setDurakli(false); }} />
+            <SekerDugme etiket={t('Devam et')} yazi={t('Devam et')} simge="oynat" onPress={() => { cal('dugme'); setDurakli(false); }} />
             <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge="ev" onPress={() => { cal('dugme_geri'); setDurakli(false); geri(); }} />
           </GirisKart>
         </View>
@@ -2696,12 +2688,12 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart>
             <Text style={st.kartBaslik} accessibilityRole="header">
-              Hamleler bitti
+              {t('Hamleler bitti')}
             </Text>
             <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
-            <Text style={[yst.kartHedef, { marginTop: 16 }]}>Biraz kaldı! {EK_HAMLE} hamle daha?</Text>
-            <SekerDugme etiket={`Artı ${EK_HAMLE} hamle, ücretsiz`} yazi={`+${EK_HAMLE} Hamle`} alt="Ücretsiz" simge="hamle3" onPress={ekHamleAl} />
-            <SekerDugme tur="tahta" etiket="Vazgeç" yazi="Vazgeç" onPress={() => {
+            <Text style={[yst.kartHedef, { marginTop: 16 }]}>{t('Biraz kaldı! {n} hamle daha?', { n: EK_HAMLE })}</Text>
+            <SekerDugme etiket={t('Artı {n} hamle, ücretsiz', { n: EK_HAMLE })} yazi={t('+{n} Hamle', { n: EK_HAMLE })} alt={t('Ücretsiz')} simge="hamle3" onPress={ekHamleAl} />
+            <SekerDugme tur="tahta" etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={() => {
                 cal('dugme_geri');
                 teklifiReddet();
               }} />
@@ -2713,7 +2705,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart>
             <Text style={st.kartBaslik} accessibilityRole="header">
-              {sonuc.basarili ? `Seviye ${seviye.no} tamam!` : sonuc.neden || 'Hamleler bitti'}
+              {sonuc.basarili ? t('Seviye {n} tamam!', { n: seviye.no }) : t(sonuc.neden || 'Hamleler bitti')}
             </Text>
             {sonuc.basarili ? (
               <SonucYildizlari sayi={sonuc.yildiz} />
@@ -2726,12 +2718,12 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               </>
             )}
             <Text style={st.kartPuan}>{sonuc.puan}</Text>
-            {sonuc.rekor && <Text style={st.kartAlt}>Yeni rekor!</Text>}
+            {sonuc.rekor && <Text style={st.kartAlt}>{t('Yeni rekor!')}</Text>}
             {sonuc.bolumOdulu && (
               <View style={yst.tanitim}>
-                <Text style={yst.tanitimBaslik}>Bölüm tamamlandı!</Text>
+                <Text style={yst.tanitimBaslik}>{t('Bölüm tamamlandı!')}</Text>
                 {RESIMLI_ARAYUZ ? (
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }} accessible accessibilityLabel="Ödül: 1 çekiç, 1 karıştır, 1 artı 3 hamle, 1 can">
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }} accessible accessibilityLabel={t('Ödül: {liste}', { liste: [t('{n} çekiç', { n: 1 }), t('{n} karıştır', { n: 1 }), t('{n} artı 3 hamle', { n: 1 }), t('{n} can', { n: 1 })].join(', ') })}>
                     {['cekic', 'karistir', 'hamle3', 'kalp'].map((k) => (
                       <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 6 }}>
                         <Image source={ARAYUZ_RESIM[k]} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
@@ -2740,22 +2732,22 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                     ))}
                   </View>
                 ) : (
-                  <Text style={yst.tanitimMetin}>Ödül: 🔨 1   🔄 1   +3 hamle 1   ❤️ 1</Text>
+                  <Text style={yst.tanitimMetin}>{t('Ödül: {liste}', { liste: '🔨 1   🔄 1   +3 1   ❤️ 1' })}</Text>
                 )}
               </View>
             )}
             {sonuc.basarili && sonrakiVar ? (
-              <SekerDugme etiket="Sonraki seviye" yazi="Sonraki seviye" simge="oynat" onPress={sonraki} />
+              <SekerDugme etiket={t('Sonraki seviye')} yazi={t('Sonraki seviye')} simge="oynat" onPress={sonraki} />
             ) : null}
             {RESIMLI_ARAYUZ ? (
               <View style={{ flexDirection: 'row' }}>
-                <SekerDugme tur="tahta" kucuk etiket={sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'} yazi={sonuc.basarili ? 'Tekrar' : 'Tekrar dene'} onPress={tekrar} stil={{ marginHorizontal: 5 }} />
+                <SekerDugme tur="tahta" kucuk etiket={sonuc.basarili ? t('Tekrar oyna') : t('Tekrar dene')} yazi={sonuc.basarili ? t('Tekrar') : t('Tekrar dene')} onPress={tekrar} stil={{ marginHorizontal: 5 }} />
                 <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge="ev" onPress={geri} stil={{ marginHorizontal: 5 }} />
               </View>
             ) : (
               <View style={{ flexDirection: 'row', marginTop: 12 }}>
-                <Pressable accessibilityRole="button" accessibilityLabel={sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'} onPress={tekrar} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
-                  <Text style={yst.ikinciYazi}>{sonuc.basarili ? 'Tekrar oyna' : 'Tekrar dene'}</Text>
+                <Pressable accessibilityRole="button" accessibilityLabel={sonuc.basarili ? t('Tekrar oyna') : t('Tekrar dene')} onPress={tekrar} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
+                  <Text style={yst.ikinciYazi}>{sonuc.basarili ? t('Tekrar oyna') : t('Tekrar dene')}</Text>
                 </Pressable>
                 <Pressable accessibilityRole="button" accessibilityLabel={geriAd} onPress={geri} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
                   <Text style={yst.ikinciYazi}>{geriAd}</Text>
@@ -2867,13 +2859,13 @@ function TanitimKutusu({ tanitim, resimler }) {
     d.start();
     return () => d.stop();
   }, []);
-  const baslik = tanitim.baslik.replace(/^Yeni:\s*/, '');
-  const yeni = /^Yeni:/.test(tanitim.baslik);
+  const baslik = tanitim.kisa || tanitim.baslik;
+  const yeni = !!tanitim.yeni;
   return (
     <View style={[yst.tanitim, { alignItems: 'center', paddingTop: 16 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
       {yeni && (
         <View style={{ position: 'absolute', top: -12, backgroundColor: '#e0402a', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 2, borderWidth: 2, borderColor: '#fff3c4' }}>
-          <Text style={oy({ color: '#ffffff', fontSize: 15 })}>YENİ!</Text>
+          <Text style={oy({ color: '#ffffff', fontSize: 15 })}>{t('YENİ!')}</Text>
         </View>
       )}
       {resim && (
@@ -2903,7 +2895,7 @@ function HedefSayi({ stil, deger }) {
 
 function HedefKutusu({ seviye, toplanan, puan }) {
   const h = seviye.hedef;
-  const etiket = 'Hedef: ' + kalanMetni(seviye, toplanan, puan);
+  const etiket = t('Hedef: {kalan}', { kalan: kalanMetni(seviye, toplanan, puan) });
   if (h.puan) {
     const oran = Math.min(1, puan / h.puan);
     return (
@@ -3117,7 +3109,7 @@ function SonucYildizlari({ sayi }) {
     };
   }, []);
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 10 }} accessible accessibilityLabel={`${sayi} yıldız`}>
+    <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 10 }} accessible accessibilityLabel={t('{n} yıldız', { n: sayi })}>
       {degerler.map((d, i) => (
         <Animated.View
           key={i}

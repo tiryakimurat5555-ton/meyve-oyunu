@@ -1,6 +1,6 @@
 // Ayarlar paneli (ekranın üstünde kart) ve günlük ödül tablosu. Günlük ödül sayfası GunlukEkrani.js'te.
 import React, { useEffect, useRef, useState } from 'react';
-import { Image, Linking, PanResponder, Pressable, Text, View } from 'react-native';
+import { Image, Linking, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
 import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3 } from './gorsel';
@@ -8,6 +8,7 @@ import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
 import { HESAP_VAR, SAGLAYICI_AD } from './hesap';
+import { t, K, DILLER, dilKodu, cihazDili } from './dil';
 
 // 7 günlük ödül döngüsü (Murat onayladı, 25 Kasım). Bir gün kaçırılırsa 1. günden başlar.
 // 27 Kasım: her güne 1 can, 7. güne 1 saat sınırsız can eklendi (can sistemi). sinirsiz = dakika.
@@ -21,12 +22,20 @@ export const GUNLUK_ODUL = [
   { cekic: 2, karistir: 2, hamle3: 2, sinirsiz: 60 },
 ];
 
-const AD = { cekic: 'çekiç', karistir: 'karıştır', hamle3: 'artı 3 hamle', can: 'can' };
+// Sayılı ödül adları (tekil/çoğul sözlükte)
+const AD = { cekic: K('{n} çekiç'), karistir: K('{n} karıştır'), hamle3: K('{n} artı 3 hamle'), can: K('{n} can') };
 
 export function odulMetni(odul) {
   return Object.entries(odul)
-    .map(([k, n]) => (k === 'sinirsiz' ? `${sureSoz(n * 60000)} sınırsız can` : `${n} ${AD[k]}`))
+    .map(([k, n]) => (k === 'sinirsiz' ? t('{sure} sınırsız can', { sure: sureSoz(n * 60000) }) : t(AD[k], { n })))
     .join(', ');
+}
+
+// Ekran okuyucu: "Güçlendiricilerin: 2 çekiç, 1 karıştır, 3 artı 3 hamle"
+export function gucSoz(g) {
+  return t('Güçlendiricilerin: {liste}', {
+    liste: [t('{n} çekiç', { n: g.cekic || 0 }), t('{n} karıştır', { n: g.karistir || 0 }), t('{n} artı 3 hamle', { n: g.hamle3 || 0 })].join(', '),
+  });
 }
 
 // Saniyede bir yenilenen can durumu
@@ -42,7 +51,7 @@ export function useCan(can) {
 // Kalp + can sayısı + sonraki cana kalan süre (ana ekran ve harita üstünde)
 export function CanGostergesi({ can, stil }) {
   const d = useCan(can);
-  const alt = d.sinirsiz ? sureYazi(d.sinirsiz - Date.now()) : d.n >= CAN_EN_COK ? 'Dolu' : sureYazi(d.sonraki);
+  const alt = d.sinirsiz ? sureYazi(d.sinirsiz - Date.now()) : d.n >= CAN_EN_COK ? t('Dolu') : sureYazi(d.sonraki);
   return (
     <View style={[pst.can, stil]} accessible accessibilityLabel={canSoz(d)}>
       <View style={{ width: 30, height: 30, alignItems: 'center', justifyContent: 'center' }}>
@@ -62,20 +71,20 @@ export function CanYokPaneli({ can, oyna, kapat }) {
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart>
         <Text style={st.kartBaslik} accessibilityRole="header">
-          {var_ ? 'Canın doldu!' : 'Canların bitti'}
+          {var_ ? t('Canın doldu!') : t('Canların bitti')}
         </Text>
         <View style={{ alignItems: 'center', marginTop: 10 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           {RESIMLI_ARAYUZ
             ? <Image source={ARAYUZ_RESIM[var_ ? 'kalp' : 'kalp_sure']} style={{ width: 110, height: 110 }} resizeMode="contain" fadeDuration={0} />
             : <GucSimge ad="can" boy={64} />}
         </View>
-        <Text style={pst.canMetin} accessible accessibilityLabel={var_ ? `${d.n} canın var, oynayabilirsin.` : `Sonraki can ${sureSoz(d.sonraki)} sonra gelecek. Canlar her 30 dakikada bir dolar.`}>
-          {var_ ? `${d.n} canın var, oynayabilirsin.` : `Sonraki can: ${sureYazi(d.sonraki)}\nCanlar her 30 dakikada bir dolar.`}
+        <Text style={pst.canMetin} accessible accessibilityLabel={var_ ? t('{n} canın var, oynayabilirsin.', { n: d.n }) : t('Sonraki can {sure} sonra gelecek.', { sure: sureSoz(d.sonraki) }) + ' ' + t('Canlar her 30 dakikada bir dolar.')}>
+          {var_ ? t('{n} canın var, oynayabilirsin.', { n: d.n }) : t('Sonraki can: {sure}', { sure: sureYazi(d.sonraki) }) + '\n' + t('Canlar her 30 dakikada bir dolar.')}
         </Text>
         {var_ && (
-          <SekerDugme etiket="Oyna" yazi="Oyna" onPress={oyna} />
+          <SekerDugme etiket={t('Oyna')} yazi={t('Oyna')} onPress={oyna} />
         )}
-        <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
+        <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
       </GirisKart>
     </View>
   );
@@ -117,10 +126,10 @@ function SimgeAnahtar({ ad, simge, acik, degistir }) {
 
 // Sürüm ve telefona gelen son güncellemenin tarihi (hangi sürümün yüklü olduğu görülsün)
 function surumYazisi() {
-  let s = 'Sürüm ' + UYGULAMA.expo.version;
-  const t = Updates.createdAt;
-  if (t && !Updates.isEmbeddedLaunch) {
-    const g = new Date(t);
+  let s = t('Sürüm {v}', { v: UYGULAMA.expo.version });
+  const zaman = Updates.createdAt;
+  if (zaman && !Updates.isEmbeddedLaunch) {
+    const g = new Date(zaman);
     const iki = (n) => String(n).padStart(2, '0');
     s += ` · ${iki(g.getDate())}.${iki(g.getMonth() + 1)}.${g.getFullYear()} ${iki(g.getHours())}:${iki(g.getMinutes())}`;
   }
@@ -171,7 +180,7 @@ function Surgu({ ad, deger, canli, degistir, genislik = 138 }) {
       accessible
       accessibilityRole="adjustable"
       accessibilityLabel={ad}
-      accessibilityValue={{ text: yuzde === 0 ? 'Kapalı' : `Yüzde ${yuzde}` }}
+      accessibilityValue={{ text: yuzde === 0 ? t('Kapalı') : t('Yüzde {n}', { n: yuzde }) }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => {
         const d = e.nativeEvent.actionName === 'increment' ? 0.1 : -0.1;
@@ -213,12 +222,14 @@ function ResimliAnahtar({ ad, acik, degistir }) {
 }
 
 // Bir ayar satırı: tahta dairede simge, ad, sağda denetim
-function AyarSatiri({ simge, ad, kapali, children }) {
+function AyarSatiri({ simge, emoji, ad, kapali, children, sik }) {
   return (
-    <View style={pst.ayarSatir}>
+    <View style={[pst.ayarSatir, sik && { paddingVertical: 2 }]}>
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <TahtaDaire boy={50}>
-          <Image source={ARAYUZ_RESIM[simge]} style={{ width: 30, height: 30, opacity: kapali ? 0.45 : 1 }} resizeMode="contain" fadeDuration={0} />
+          {emoji
+            ? <Text style={{ fontSize: 26, lineHeight: 32 }}>{emoji}</Text>
+            : <Image source={ARAYUZ_RESIM[simge]} style={{ width: 30, height: 30, opacity: kapali ? 0.45 : 1 }} resizeMode="contain" fadeDuration={0} />}
         </TahtaDaire>
       </View>
       <Text style={pst.ayarAd} importantForAccessibility="no" accessibilityElementsHidden numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{ad}</Text>
@@ -237,32 +248,90 @@ function KurdeleBaslik({ yazi }) {
   );
 }
 
+// Dil seçimi (18 Aralık 2026): "Telefonun dili" + 6 dil; seçilen satırda onay işareti
+const dilAdi = (k) => (DILLER.find((d) => d.kod === k) || DILLER[1]).ad;
+function DilPaneli({ secili, sec, kapat }) {
+  const satirlar = [{ kod: 'oto', ad: t('Telefonun dili'), alt: dilAdi(cihazDili()) }, ...DILLER];
+  return (
+    <View style={st.perde} accessibilityViewIsModal>
+      <View style={{ marginTop: 40 }}>
+        <GirisKart>
+          {RESIMLI_ARAYUZ ? <KurdeleBaslik yazi={t('Dil')} /> : <Text style={st.kartBaslik} accessibilityRole="header">{t('Dil')}</Text>}
+          <View style={[pst.ayarKutu, { paddingVertical: 2 }]}>
+            {satirlar.map((d, i) => {
+              const on = d.kod === secili;
+              return (
+                <React.Fragment key={d.kod}>
+                {i > 0 && <View style={pst.ayarCizgi} />}
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={d.alt ? `${d.ad}, ${d.alt}` : d.ad}
+                  accessibilityState={{ selected: on }}
+                  onPress={() => { cal('dugme'); sec(d.kod); }}
+                  style={({ pressed }) => [pst.dilSatir, pressed && { opacity: 0.6 }]}
+                >
+                  <View style={{ flex: 1 }}>
+                    <Text style={pst.dilAd} numberOfLines={1}>{d.ad}</Text>
+                    {d.alt ? <Text style={pst.dilAlt} numberOfLines={1}>{d.alt}</Text> : null}
+                  </View>
+                  {on && (RESIMLI_ARAYUZ
+                    ? <Image source={ARAYUZ_RESIM.onay} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
+                    : <Text style={pst.dilAd}>✓</Text>)}
+                </Pressable>
+                </React.Fragment>
+              );
+            })}
+          </View>
+          <SekerDugme tur="tahta" etiket={t('Geri')} yazi={t('Geri')} onPress={kapat} />
+        </GirisKart>
+      </View>
+    </View>
+  );
+}
+
 export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
+  const [dilAcik, setDilAcik] = useState(false);
+  // Kısa ekran (iPhone SE vb.): kart sığsın diye aralıklar daralır
+  const { height: EY } = useWindowDimensions();
+  const sik = EY < 760;
   const surum = surumYazisi();
+  const dilSecimi = ayar.dil || 'oto';
+  if (dilAcik) return <DilPaneli secili={dilSecimi} sec={(k) => { degistir({ dil: k }); setDilAcik(false); }} kapat={() => setDilAcik(false)} />;
+  const dilDugme = (
+    <SekerDugme
+      tur="tahta"
+      kucuk
+      etiket={t('Dil, {ad}. Değiştir', { ad: dilAdi(dilKodu()) })}
+      yazi={dilAdi(dilKodu())}
+      onPress={() => setDilAcik(true)}
+      stil={{ minWidth: 140, marginTop: 0 }}
+    />
+  );
   // Bulut kaydı (17 Aralık 2026): yalnızca Apple/Google girişi olan derlemede görünür
   const bulutDugme = HESAP_VAR && hesapAc ? (
     <SekerDugme
       tur="tahta"
       kucuk
       simge="bulut"
-      etiket={hesap ? `Bulut kaydı, ${SAGLAYICI_AD[hesap.saglayici]} hesabına bağlı` : 'Bulut kaydı, hesabını bağla'}
-      yazi={hesap ? 'Bulut kaydı ✓' : 'Bulut kaydı'}
+      etiket={hesap ? t('Bulut kaydı, {ad} hesabına bağlı', { ad: SAGLAYICI_AD[hesap.saglayici] }) : t('Bulut kaydı, hesabını bağla')}
+      yazi={hesap ? t('Bulut kaydı') + ' ✓' : t('Bulut kaydı')}
       onPress={hesapAc}
-      stil={{ minWidth: 270, marginTop: 10 }}
+      stil={{ minWidth: 270, marginTop: sik ? 4 : 10 }}
     />
   ) : null;
   if (!RESIMLI_ARAYUZ)
     return (
       <View style={st.perde} accessibilityViewIsModal>
         <GirisKart>
-          <Text style={st.kartBaslik} accessibilityRole="header">Ayarlar</Text>
+          <Text style={st.kartBaslik} accessibilityRole="header">{t('Ayarlar')}</Text>
           <View style={{ marginTop: 14, minWidth: 250 }}>
-            <Anahtar ad="Ses efektleri" acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
-            <Anahtar ad="Titreşim" acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
-            <Anahtar ad="Müzik" acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
+            <Anahtar ad={t('Ses efektleri')} acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
+            <Anahtar ad={t('Titreşim')} acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
+            <Anahtar ad={t('Müzik')} acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
           </View>
+          {dilDugme}
           {bulutDugme}
-          <SekerDugme tur="tahta" etiket="Kapat" yazi="Kapat" onPress={kapat} />
+          <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
         </GirisKart>
       </View>
     );
@@ -270,31 +339,35 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
   const efekt = ayar.sesDuzey == null ? 1 : ayar.sesDuzey;
   return (
     <View style={st.perde} accessibilityViewIsModal>
-      <View style={{ marginTop: 40 }}>
-        <GirisKart>
-          <KurdeleBaslik yazi="Ayarlar" />
-          <View style={pst.ayarKutu}>
-            <AyarSatiri simge="muzik" ad="Müzik" kapali={muzik <= 0}>
-              <Surgu ad="Müzik" deger={muzik} canli={muzikDuzeyi} degistir={(x) => degistir({ muzikDuzey: x })} />
+      <View style={{ marginTop: sik ? 46 : 40 }}>
+        <GirisKart stil={sik && { paddingVertical: 22 }}>
+          <KurdeleBaslik yazi={t('Ayarlar')} />
+          <View style={[pst.ayarKutu, sik && { paddingVertical: 0 }]}>
+            <AyarSatiri sik={sik} simge="muzik" ad={t('Müzik')} kapali={muzik <= 0}>
+              <Surgu ad={t('Müzik')} deger={muzik} canli={muzikDuzeyi} degistir={(x) => degistir({ muzikDuzey: x })} />
             </AyarSatiri>
             <View style={pst.ayarCizgi} />
-            <AyarSatiri simge="ses" ad="Sesler" kapali={efekt <= 0}>
-              <Surgu ad="Ses efektleri" deger={efekt} canli={sesDuzeyi} degistir={(x) => degistir({ sesDuzey: x })} />
+            <AyarSatiri sik={sik} simge="ses" ad={t('Sesler')} kapali={efekt <= 0}>
+              <Surgu ad={t('Ses efektleri')} deger={efekt} canli={sesDuzeyi} degistir={(x) => degistir({ sesDuzey: x })} />
             </AyarSatiri>
             <View style={pst.ayarCizgi} />
-            <AyarSatiri simge="titresim" ad="Titreşim" kapali={!ayar.titresim}>
+            <AyarSatiri sik={sik} simge="titresim" ad={t('Titreşim')} kapali={!ayar.titresim}>
               <View style={{ width: 150, alignItems: 'flex-end' }}>
-                <ResimliAnahtar ad="Titreşim" acik={!!ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
+                <ResimliAnahtar ad={t('Titreşim')} acik={!!ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
               </View>
+            </AyarSatiri>
+            <View style={pst.ayarCizgi} />
+            <AyarSatiri sik={sik} emoji="🌐" ad={t('Dil')}>
+              <View style={{ width: 150, alignItems: 'flex-end' }}>{dilDugme}</View>
             </AyarSatiri>
           </View>
           {bulutDugme}
           <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 2 }}>
-            <SekerDugme tur="tahta" kucuk simge="destek" etiket="Destek, e-posta gönder" yazi="Destek" onPress={() => { cal('dugme'); Linking.openURL(DESTEK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130 }} />
-            <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket="Gizlilik politikası" yazi="Gizlilik" onPress={() => { cal('dugme'); Linking.openURL(GIZLILIK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130 }} />
+            <SekerDugme tur="tahta" kucuk simge="destek" etiket={t('Destek, e-posta gönder')} yazi={t('Destek')} onPress={() => { cal('dugme'); Linking.openURL(DESTEK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />
+            <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Gizlilik politikası')} yazi={t('Gizlilik')} onPress={() => { cal('dugme'); Linking.openURL(GIZLILIK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />
           </View>
-          <SekerDugme etiket="Kapat" yazi="Kapat" onPress={kapat} />
-          <Text style={pst.surum} accessibilityLabel={surum}>{surum}</Text>
+          <SekerDugme etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={sik && { marginTop: 8 }} />
+          <Text style={[pst.surum, sik && { marginTop: 6 }]} accessibilityLabel={surum}>{surum}</Text>
         </GirisKart>
       </View>
     </View>
@@ -315,6 +388,9 @@ const pst = {
   anahtar: { width: 54, height: 32, borderRadius: 16, backgroundColor: '#cfd8e1', padding: 3, justifyContent: 'center' },
   anahtarAcik: { backgroundColor: '#2fae4f' },
   cizgi: { position: 'absolute', width: 7, height: 66, borderRadius: 4, backgroundColor: '#e0402f', borderWidth: 1.5, borderColor: '#ffffff', transform: [{ rotate: '45deg' }] },
+  dilSatir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7, paddingHorizontal: 8, width: 280, minHeight: 44 },
+  dilAd: oy({ fontSize: 20, color: '#5a2c0c' }),
+  dilAlt: oy({ fontSize: 13, color: '#9a7a5a' }),
   surum: oy({ marginTop: 14, fontSize: 13, color: '#9a7a5a', textAlign: 'center' }),
   top: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#ffffff' },
 };

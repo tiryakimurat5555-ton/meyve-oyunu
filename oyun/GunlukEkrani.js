@@ -5,10 +5,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'react-native';
 import { st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Simge, PanoArka } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
-import { GUNLUK_ODUL, odulMetni } from './Paneller';
+import { GUNLUK_ODUL, odulMetni, gucSoz } from './Paneller';
 import { GucSimge, Raf, Sandik, Sepet } from './arayuz';
+import { t, K } from './dil';
 
-const AD = { cekic: 'çekiç', karistir: 'karıştır', hamle3: 'artı 3 hamle', can: 'can' };
+const AD = { cekic: K('{n} çekiç'), karistir: K('{n} karıştır'), hamle3: K('{n} artı 3 hamle'), can: K('{n} can') };
 
 // durum: { gun: bugünün (ya da bugün alınan) günü 1-7, alinabilir: bugün henüz alınmadıysa true }
 export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
@@ -53,7 +54,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   }, [acildi]);
 
   const yarin = GUNLUK_ODUL[durum.gun % 7];
-  const yarinMetni = durum.gun === 7 ? 'Tebrikler! Yarın yeni hafta 1. günle başlıyor.' : `Yarın gel: ${durum.gun + 1}. gün, ${odulMetni(yarin)}`;
+  const yarinMetni = durum.gun === 7 ? t('Tebrikler! Yarın yeni hafta 1. günle başlıyor.') : t('Yarın gel: {n}. gün, {odul}', { n: durum.gun + 1, odul: odulMetni(yarin) });
 
   const ac = () => {
     if (acildi) return;
@@ -71,9 +72,9 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
     al();
     const sonra = Object.entries(odul)
       .filter(([ad]) => ad !== 'can' && ad !== 'sinirsiz')
-      .map(([ad, n]) => `${(guc[ad] || 0) + n} ${AD[ad]}`)
+      .map(([ad, n]) => t(AD[ad], { n: (guc[ad] || 0) + n }))
       .join(', ');
-    setTimeout(() => AccessibilityInfo.announceForAccessibility(`Sepet açıldı, ${odulMetni(odul)} kazandın. Artık ${sonra} var. ${yarinMetni}`), 400);
+    setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Sepet açıldı, {odul} kazandın. Artık {sonra} var.', { odul: odulMetni(odul), sonra }) + ' ' + yarinMetni), 400);
   };
 
   const gunDurumu = (i) => {
@@ -85,13 +86,13 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   const GunKutusu = ({ i, sandik }) => {
     const d = gunDurumu(i);
     const o = GUNLUK_ODUL[i];
-    const etiket = `${i + 1}. gün, ${d === 'bugun' ? 'bugün, açılmadı' : d === 'alindi' ? 'alındı' : 'henüz gelmedi'}, ${odulMetni(o)}`;
+    const etiket = `${t('{n}. gün', { n: i + 1 })}, ${d === 'bugun' ? t('bugün, açılmadı') : d === 'alindi' ? t('alındı') : t('henüz gelmedi')}, ${odulMetni(o)}`;
     const Ciz = sandik ? Sandik : Sepet;
     const boy = sandik ? sepetBoy * 1.3 : sepetBoy;
     const ic = <Ciz boy={boy} acik={d === 'alindi'} parlak={d === 'bugun'} />;
     return (
       <View style={{ alignItems: 'center', marginHorizontal: 7 }} accessible accessibilityLabel={etiket}>
-        <Text style={[gst.gunNo, d === 'bugun' && gst.gunBugun, gece && { color: '#ffffff' }, { marginBottom: boy * 0.1 }]}>{i + 1}. gün</Text>
+        <Text style={[gst.gunNo, d === 'bugun' && gst.gunBugun, gece && { color: '#ffffff' }, { marginBottom: boy * 0.1 }]} numberOfLines={1}>{t('{n}. gün', { n: i + 1 })}</Text>
         {d === 'bugun' ? <Animated.View style={{ transform: [{ translateY: zipla.interpolate({ inputRange: [0, 1], outputRange: [0, -10] }) }] }}>{ic}</Animated.View> : ic}
         {d === 'alindi' && RESIMLI_ARAYUZ && (
           <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', width: boy * 0.48, height: boy * 0.48, right: -boy * 0.06, bottom: 22 }} resizeMode="contain" fadeDuration={0} />
@@ -100,7 +101,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           {Object.entries(o).map(([ad, n]) => (
             <View key={ad} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
               <GucSimge ad={ad} boy={18} />
-              {ad === 'sinirsiz' ? <Text style={gst.carpi}>{n >= 60 ? `${n / 60} sa` : `${n} dk`}</Text> : n > 1 && <Text style={gst.carpi}>×{n}</Text>}
+              {ad === 'sinirsiz' ? <Text style={gst.carpi}>{n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })}</Text> : n > 1 && <Text style={gst.carpi}>×{n}</Text>}
             </View>
           ))}
           {d === 'alindi' && !RESIMLI_ARAYUZ && <Text style={gst.tik}>✓</Text>}
@@ -113,13 +114,13 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
     <View style={[st.kok, { justifyContent: 'flex-start' }]}>
       <Sahne bolum={bolumNo(siradaki)} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
       <View style={{ width: '100%', height: ustY, marginTop: ek.top + 4, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
-        <Pressable accessibilityRole="button" accessibilityLabel="Geri, ana ekran" onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12 }, RESIMLI_ARAYUZ ? null : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('Geri, ana ekran')} onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12 }, RESIMLI_ARAYUZ ? null : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>
           {RESIMLI_ARAYUZ ? (
             <TahtaDaire boy={48}>
               <Simge ad="geri" boy={28} />
             </TahtaDaire>
           ) : (
-            <Text style={gst.geriYazi}>‹ Geri</Text>
+            <Text style={gst.geriYazi}>‹ {t('Geri')}</Text>
           )}
         </Pressable>
         {RESIMLI_ARAYUZ ? (
@@ -127,19 +128,19 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
             <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: afisG, height: afisG * 325 / 720 }} resizeMode="stretch" fadeDuration={0} />
             <View style={{ width: afisG * 0.6, marginTop: -afisG * 0.09, alignItems: 'center' }}>
               <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={oy({ fontSize: Math.round(afisG * 0.1), color: '#7a3a0c', textAlign: 'center', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>
-                Günlük Ödül
+                {t('Günlük Ödül')}
               </Text>
             </View>
           </View>
         ) : (
           <Text style={[gst.baslik, gece && { color: '#ffffff', textShadowColor: '#1c2559' }]} accessibilityRole="header">
-            Günlük Ödül
+            {t('Günlük Ödül')}
           </Text>
         )}
       </View>
       <ScrollView contentContainerStyle={{ alignItems: 'center', paddingBottom: 12 }} style={{ width: '100%', flex: 1 }} onLayout={(e) => { alanY.current = e.nativeEvent.layout.height; olcekDenetle(); }} onContentSizeChange={(w, h) => { icerikY.current = h; olcekDenetle(); }}>
         {/* Güçlendirici sayacı: uçan ödüller buraya gider */}
-        <View style={[gst.sayac, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={`Güçlendiricilerin: ${guc.cekic || 0} çekiç, ${guc.karistir || 0} karıştır, ${guc.hamle3 || 0} artı 3 hamle`}>
+        <View style={[gst.sayac, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={gucSoz(guc)}>
           {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
           {['cekic', 'karistir', 'hamle3'].map((k) => (
             <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 7 }}>
@@ -170,13 +171,13 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
       </ScrollView>
       <View style={{ width: '100%', alignItems: 'center', paddingBottom: ek.bottom + 10 }}>
         {acildi ? (
-          <View style={[gst.not, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={(durum.alinabilir ? '' : 'Bugünün ödülü alındı. ') + yarinMetni}>
+          <View style={[gst.not, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={(durum.alinabilir ? '' : t('Bugünün ödülü alındı.') + ' ') + yarinMetni}>
             {RESIMLI_ARAYUZ && <PanoArka kose={18} />}
-            {!durum.alinabilir && <Text style={gst.notYazi}>Bugünün ödülü alındı.</Text>}
+            {!durum.alinabilir && <Text style={gst.notYazi}>{t('Bugünün ödülü alındı.')}</Text>}
             <Text style={gst.notYazi}>{yarinMetni}</Text>
           </View>
         ) : (
-          <SekerDugme etiket={`Aç, ${durum.gun}. günün sepeti`} yazi="Aç" onPress={ac} stil={[{ marginTop: 8 }, RESIMLI_ARAYUZ ? { width: 260 } : gst.ac]} />
+          <SekerDugme etiket={t('Aç, {n}. günün sepeti', { n: durum.gun })} yazi={t('Aç')} onPress={ac} stil={[{ marginTop: 8 }, RESIMLI_ARAYUZ ? { width: 260 } : gst.ac]} />
         )}
       </View>
 
