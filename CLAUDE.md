@@ -141,6 +141,14 @@ Diyar seç → 125. diyar, seviye 1/9 parmakla hamle (meyveler düşüyor, Nice!
 Emülatörde dokunuşa tepki 3-10 sn gecikmeli (yazılımsal GPU; animasyonların hepsi useNativeDriver: true) — gerçek Android'de ayrıca bakılmalı. Harita teması resmi yavaş cihazda
 ~2 sn ortalama renkle (düz zeytin yeşili) görünüp sonra geliyor.
 
+## TABLETLER (18 Aralık 2026, Murat: "Android ve Apple tabletlerde de düzgün çalışacak mı")
+iPad: app.json ios.supportsTablet true (tam ekran iPad uygulaması), dikey; tahta en çok 560 nokta (Oyun.js TAHTA), çevresi sahne. ANDROID 16+ TABLET (sw600dp): hedef API 36'da
+dikey kilit YOK SAYILIR, istisna oyun kategorisi → plugins/oyun-kategorisi.js (android:appCategory="game"; app.json plugins) — YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir.
+Emülatörde (pixel_tablet, API 36; emulator-dene girdileri cihaz/api) oyun dikey kalıp yanları siyah (letterbox) açıldı; ilk açılışta sistemin "See and do more" penceresi çıkar.
+BULUNAN HATA: yeşil düğme resmi (YesilArka, width/height '%100') Android tablette ve iPad'de düğmeden sağa taşıyordu (Başla, Kapat, Devam et) → SekerDugme onLayout ile ölçüp
+YesilArka'ya g/y sayıları verir, ana ekran Oyna 236x110 sabit (c8de374; Android telefon + tablet emülatöründe doğrulandı). ios-sim-dene girdisi cihazlar: se max ipad ipadk.
+Büyük iPad simülatöründe ilk dakikalarda ana ekran (springboard) görünüyor: yavaş ilk açılış, çökme yok.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
