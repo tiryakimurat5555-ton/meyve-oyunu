@@ -1,0 +1,7 @@
+Performing Streamed Install
+Success
+16:55:03 ana ekran
+16:55:59 BULUNAMADI: Diyar seç
+16:56:16 seviyeler bitti
+17:00:19 bitti; hata satırı: 0
+commit 31d2ef86dea67fa23a365e2255d08ac50dbf74ca
