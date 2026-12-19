@@ -675,6 +675,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const puanRef = useRef(0);
   const hamleRef = useRef(seviye.hamle);
   const toplananRef = useRef({});
+  // Başarım istatistiği (seviye boyunca): patlayan meyve, oluşan özel meyveler, birleşimler, Fantastic!, şenlik
+  const istRef = useRef({ meyve: 0, cizgili: 0, bomba: 0, gokkusagi: 0, birlesim: {}, fantastic: false, senlik: false });
   const seciliRef = useRef(null);
   const voRef = useRef(false);
   const bittiRef = useRef(false);
@@ -1680,7 +1682,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const bolumOdulu = basarili && bolumOdulVar;
     const kn = kayipNeden.current;
     bitince &&
-      bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
+      bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, ist: istRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
     setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current });
     setAsama('sonuc');
     if (basarili) {
@@ -1699,6 +1701,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const senlik = async () => {
     setAsama('senlik');
     setOvgu({ id: ++sonKimlik, metin: 'Garden Party!' });
+    istRef.current.senlik = true;
     cal('ovgu_garden');
     duyur(t('Hedef tamam! Kalan hamleler şenliğe dönüşüyor.'));
     await bekle(700);
@@ -2221,6 +2224,16 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       }
     }
     if (sonuc.zincir >= 2) ovguSoyle(Math.min(OVGU_SES.length - 1, sonuc.zincir));
+    {
+      const ist = istRef.current;
+      for (const n of Object.values(sonuc.patlayan || {})) ist.meyve += n || 0;
+      for (const o of sonuc.olusanlar || []) {
+        if (o.ozel === 'satir' || o.ozel === 'sutun') ist.cizgili++;
+        else if (o.ozel === 'bomba') ist.bomba++;
+        else if (o.ozel === 'gokkusagi') ist.gokkusagi++;
+      }
+      if (sonuc.zincir >= 5) ist.fantastic = true;
+    }
     if (hamleRef.current <= 0) {
       await bekle(300);
       if (!ekHamleRef.current) teklifGoster();
@@ -2268,6 +2281,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     ipucuDurdur();
     seciliAyarla(null);
     const bir = M.birlesim(turIzgarasi(), ozIzgarasi(), a, b);
+    if (bir) {
+      const tur = bir.etki === 'gokkusagi' ? (bir.donusum.length ? 'gokkusagi' : null) : bir.etki;
+      if (tur) istRef.current.birlesim[tur] = (istRef.current.birlesim[tur] || 0) + 1;
+    }
     for (const p of [pa, pb]) {
       p.zip.stopAnimation();
       p.zip.setValue(0);

@@ -42,6 +42,7 @@ const SURE = Number(process.env.SURE || 40);
           globalThis.__denemeTahta = { yalnizKanca: true };
           const d = new Date();
           localStorage.setItem('meyve-ilerleme-v1', JSON.stringify({ acik: a.no, yildiz: {}, enIyi: {}, guc: { cekic: 2, karistir: 2, hamle3: 2 }, gunluk: { son: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), seri: 1 } }));
+          localStorage.setItem('meyve-ayar-v1', JSON.stringify({ dil: 'tr' }));
         },
         { ek, no, oyun: OYUN }
       );

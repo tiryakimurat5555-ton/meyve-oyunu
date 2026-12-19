@@ -27,6 +27,7 @@ import { HesapPaneli } from './oyun/HesapPaneli';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
+import { basarimlariGuncelle, sayacEkle as basarimSay, seviyeIstatistigi } from './oyun/basarim';
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
 import { t, dilAyarla, dilDinle, dilKodu } from './oyun/dil';
@@ -168,6 +169,10 @@ export default function App() {
   // ---------- Bulut kaydı (17 Aralık 2026): hesap bağlıyken ilerleme sunucuya gönderilir ----------
   const ilerlemeRef = useRef(null);
   ilerlemeRef.current = ilerleme;
+  // Başarımlar: ilerleme değişince (seviye/yıldız başarımları) platforma bildirilir; deneme paketinde (bütün seviyeler açık) bildirilmez
+  useEffect(() => {
+    if (ilerleme && !DENEME) basarimlariGuncelle(ilerleme);
+  }, [ilerleme]);
   const [hesap, setHesap] = useState(null);
   const [hesapAcik, setHesapAcik] = useState(false);
   const bulutZaman = useRef(null);
@@ -175,6 +180,7 @@ export default function App() {
   // Sunucudan gelen (birleşik) kaydı telefondakiyle birleştirip yazar; bir şey değişmediyse dokunmaz
   const bulutUygula = (gelen) => {
     if (!gelen) return;
+    basarimSay({ 'max:bulut': 1 });
     setIlerleme((onceki) => {
       if (!onceki) return onceki;
       const birlesik = kayitBirlestir(onceki, gelen);
@@ -221,6 +227,7 @@ export default function App() {
     if (!d.alinabilir) return;
     const odul = GUNLUK_ODUL[d.gun - 1];
     kaydet((o) => ({ ...odulVer(o, odul), gunluk: { son: bugun(), seri: d.gun } }));
+    basarimSay({ gun: 1, 'max:seri': d.gun });
     cal('kazandin', 0.8);
     titret('basari');
   };
@@ -234,9 +241,11 @@ export default function App() {
     if (d.titresim) titret('orta');
   };
 
-  const seviyeBitti = ({ no, basarili, yildiz, puan, kalan, ek, neden }) => {
+  const seviyeBitti = ({ no, basarili, yildiz, puan, kalan, ek, neden, ist }) => {
     const s = surenSeviye.current;
     surenSeviye.current = null;
+    // Başarım sayaçları (bot oyunları sayılmaz)
+    if (!botRef.current && !(s && s.bot)) seviyeIstatistigi(ist, { basarili, kalan, ek });
     if (s && s.no === no && !s.bot && !botRef.current) {
       if (basarili) olay({ t: 'k', n: no, k: kalan || 0, y: yildiz || 0, e: ek ? 1 : 0, g: s.guc }, true);
       else olay({ t: 'y', n: no, r: neden || 'hamle', e: ek ? 1 : 0, g: s.guc }, true);
@@ -264,6 +273,7 @@ export default function App() {
 
   const gucHarca = (ad) => {
     if (surenSeviye.current) surenSeviye.current.guc++;
+    if (!botRef.current) basarimSay({ guc: 1 });
     return kaydetGuc(ad);
   };
   const kaydetGuc = (ad) => kaydet((o) => ({ ...o, guc: { ...o.guc, [ad]: Math.max(0, (o.guc[ad] || 0) - 1) } }));

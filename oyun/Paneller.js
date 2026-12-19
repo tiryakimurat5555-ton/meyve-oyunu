@@ -8,6 +8,7 @@ import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
 import { HESAP_VAR, SAGLAYICI_AD } from './hesap';
+import { BASARIM_VAR, basarimlariGoster } from './basarim';
 import { t, K, DILLER, dilKodu, cihazDili } from './dil';
 
 // 7 günlük ödül döngüsü (Murat onayladı, 25 Kasım). Bir gün kaçırılırsa 1. günden başlar.
@@ -316,9 +317,27 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       etiket={hesap ? t('Bulut kaydı, {ad} hesabına bağlı', { ad: SAGLAYICI_AD[hesap.saglayici] }) : t('Bulut kaydı, hesabını bağla')}
       yazi={hesap ? t('Bulut kaydı') + ' ✓' : t('Bulut kaydı')}
       onPress={hesapAc}
-      stil={{ minWidth: 270, marginTop: sik ? 4 : 10 }}
+      stil={BASARIM_VAR ? { marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 4 : 10 } : { minWidth: 270, marginTop: sik ? 4 : 10 }}
     />
   ) : null;
+  // Başarımlar (19 Aralık 2026): telefonun kendi Game Center / Play Games ekranı; yalnızca yerel modülü olan derlemede görünür
+  const basarimDugme = BASARIM_VAR ? (
+    <SekerDugme
+      tur="tahta"
+      kucuk
+      simge={ARAYUZ_RESIM.kupa ? 'kupa' : undefined}
+      etiket={t('Başarımlar')}
+      yazi={t('Başarımlar')}
+      onPress={() => { cal('dugme'); basarimlariGoster(); }}
+      stil={bulutDugme ? { marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 4 : 10 } : { minWidth: 270, marginTop: sik ? 4 : 10 }}
+    />
+  ) : null;
+  const hesapSatiri = bulutDugme && basarimDugme ? (
+    <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+      {bulutDugme}
+      {basarimDugme}
+    </View>
+  ) : bulutDugme || basarimDugme;
   if (!RESIMLI_ARAYUZ)
     return (
       <View style={st.perde} accessibilityViewIsModal>
@@ -330,7 +349,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
             <Anahtar ad={t('Müzik')} acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
           </View>
           {dilDugme}
-          {bulutDugme}
+          {hesapSatiri}
           <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
         </GirisKart>
       </View>
@@ -361,7 +380,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
               <View style={{ width: 150, alignItems: 'flex-end' }}>{dilDugme}</View>
             </AyarSatiri>
           </View>
-          {bulutDugme}
+          {hesapSatiri}
           <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 2 }}>
             <SekerDugme tur="tahta" kucuk simge="destek" etiket={t('Destek, e-posta gönder')} yazi={t('Destek')} onPress={() => { cal('dugme'); Linking.openURL(DESTEK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />
             <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Gizlilik politikası')} yazi={t('Gizlilik')} onPress={() => { cal('dugme'); Linking.openURL(GIZLILIK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />

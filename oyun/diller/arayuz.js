@@ -130,4 +130,5 @@ export default {
   "Günlük ödül, bugünün ödülü hazır": ["Daily reward, today's reward is ready", "Premio diario, el premio de hoy está listo", "Prêmio diário, o prêmio de hoje está pronto", "Tagesbelohnung, die heutige Belohnung wartet", "Récompense du jour, celle d'aujourd'hui est prête"],
   "Günlük ödül, bugünkü alındı": ["Daily reward, today's collected", "Premio diario, el de hoy ya está recogido", "Prêmio diário, o de hoje já foi recebido", "Tagesbelohnung, heute schon abgeholt", "Récompense du jour, celle d'aujourd'hui est récupérée"],
   " ve ": [" and ", " y ", " e ", " und ", " et "],
+  "Başarımlar": ["Achievements", "Logros", "Conquistas", "Erfolge", "Succès"],
 };
