@@ -169,7 +169,7 @@ fant (5'li zincir), senlik10, gun7 (seri), gun30, guc10/100, gizli 4 (sonhamle, 
 (bulut kaydına girmez). Oyun.js istRef (meyve, özel parçalar, birleşim, fantastic, şenlik) → bitince ist → App seviyeIstatistigi; bot oyunları sayılmaz. Bildirim yalnız artışta,
 1,5 sn toplu. Ayarlar: "Başarımlar" tahta düğme (kupa simgesi assets/arayuz/kupa.png), yalnız BASARIM_VAR iken (yerel modül + Android'de kimlikler).
 YEREL MODÜL modules/oyun-basarim (Expo otomatik bağlar): iOS GameKit (giriş, GKAchievement yüzde, GKAccessPoint başarımlar), Android play-services-games-v2 21.0.0
-(PlayGamesSdk ilk girişte; setStepsImmediate / unlockImmediate; res/values/oyun_basarim.xml game_services_project_id ŞU AN "0" → PGS proje kimliği gelince yazılacak).
+(PlayGamesSdk ilk girişte; setStepsImmediate / unlockImmediate; res/values/oyun_basarim.xml game_services_project_id 1024237471450 (PGS projesi 19 Aralık kuruldu, bulut projesi prism-orchard)).
 app.json ios.entitlements com.apple.developer.game-center. Basarim dalında; emülatör + iOS simülatör derlemesi geçti (19 Aralık). YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir.
 Metinler araclar/basarim/metinler.json (metinler_yap.py: 6 dil ad/açıklama, Apple puanı toplam 990/1000). Rozetler araclar/basarim/rozet/<k>.jpg 512 (rozet_kes.py; 6 sayfa
 3x3, ElevenLabs üretimleri rozet_promptlari.json'da; Deneme adaylar/rozet_b1-b6.png; gun7 = takvim yedeği). APPLE: Deneme prism-ios.yml islem=gc ref=<dal>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- Play Console > Play Games Hizmetleri > Yapılandırma'daki proje kimliği (gizli değil). Boşken JS girişi hiç denemez. -->
-  <string name="game_services_project_id" translatable="false">0</string>
+  <string name="game_services_project_id" translatable="false">1024237471450</string>
 </resources>
