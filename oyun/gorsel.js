@@ -1855,6 +1855,7 @@ export const ARAYUZ_RESIM = {
   geri: require('../assets/arayuz/geri.png'),
   onay: require('../assets/arayuz/onay.png'),
   googleG: require('../assets/arayuz/google_g.png'),
+  kupa: require('../assets/arayuz/kupa.png'),
   bulut: require('../assets/nesne/bulut.png'),
   kurdele: require('../assets/arayuz/baslik_kurdele.png'),
   surguTopuz: require('../assets/arayuz/surgu_topuz.png'),

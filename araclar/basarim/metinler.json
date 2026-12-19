@@ -1,0 +1,1152 @@
+[
+ {
+  "k": "sv5",
+  "puan": 5,
+  "gizli": false,
+  "tek": false,
+  "h": 5,
+  "ad": {
+   "tr": "İlk Filiz",
+   "en": "First Sprout",
+   "es": "Primer brote",
+   "pt": "Primeiro broto",
+   "de": "Erster Spross",
+   "fr": "Première pousse"
+  },
+  "aciklama": {
+   "tr": "5. seviyeyi geç.",
+   "en": "Complete level 5.",
+   "es": "Completa el nivel 5.",
+   "pt": "Conclua o nível 5.",
+   "de": "Schaffe Level 5.",
+   "fr": "Termine le niveau 5."
+  }
+ },
+ {
+  "k": "sv10",
+  "puan": 5,
+  "gizli": false,
+  "tek": false,
+  "h": 10,
+  "ad": {
+   "tr": "Saksıda Fide",
+   "en": "Potted Seedling",
+   "es": "Plántula en maceta",
+   "pt": "Muda no vaso",
+   "de": "Setzling im Topf",
+   "fr": "Semis en pot"
+  },
+  "aciklama": {
+   "tr": "10. seviyeyi geç.",
+   "en": "Complete level 10.",
+   "es": "Completa el nivel 10.",
+   "pt": "Conclua o nível 10.",
+   "de": "Schaffe Level 10.",
+   "fr": "Termine le niveau 10."
+  }
+ },
+ {
+  "k": "sv25",
+  "puan": 10,
+  "gizli": false,
+  "tek": false,
+  "h": 25,
+  "ad": {
+   "tr": "Hevesli Bahçıvan",
+   "en": "Eager Gardener",
+   "es": "Jardinero entusiasta",
+   "pt": "Jardineiro animado",
+   "de": "Eifriger Gärtner",
+   "fr": "Jardinier motivé"
+  },
+  "aciklama": {
+   "tr": "25. seviyeyi geç.",
+   "en": "Complete level 25.",
+   "es": "Completa el nivel 25.",
+   "pt": "Conclua o nível 25.",
+   "de": "Schaffe Level 25.",
+   "fr": "Termine le niveau 25."
+  }
+ },
+ {
+  "k": "sv50",
+  "puan": 10,
+  "gizli": false,
+  "tek": false,
+  "h": 50,
+  "ad": {
+   "tr": "Dolu Sepet",
+   "en": "Full Basket",
+   "es": "Cesta llena",
+   "pt": "Cesta cheia",
+   "de": "Voller Korb",
+   "fr": "Panier plein"
+  },
+  "aciklama": {
+   "tr": "50. seviyeyi geç.",
+   "en": "Complete level 50.",
+   "es": "Completa el nivel 50.",
+   "pt": "Conclua o nível 50.",
+   "de": "Schaffe Level 50.",
+   "fr": "Termine le niveau 50."
+  }
+ },
+ {
+  "k": "sv100",
+  "puan": 15,
+  "gizli": false,
+  "tek": false,
+  "h": 100,
+  "ad": {
+   "tr": "Bahçe Haritası",
+   "en": "Orchard Map",
+   "es": "Mapa del huerto",
+   "pt": "Mapa do pomar",
+   "de": "Obstgartenkarte",
+   "fr": "Carte du verger"
+  },
+  "aciklama": {
+   "tr": "100. seviyeyi geç.",
+   "en": "Complete level 100.",
+   "es": "Completa el nivel 100.",
+   "pt": "Conclua o nível 100.",
+   "de": "Schaffe Level 100.",
+   "fr": "Termine le niveau 100."
+  }
+ },
+ {
+  "k": "sv200",
+  "puan": 20,
+  "gizli": false,
+  "tek": false,
+  "h": 200,
+  "ad": {
+   "tr": "Kürek ve Tırmık",
+   "en": "Spade and Rake",
+   "es": "Pala y rastrillo",
+   "pt": "Pá e ancinho",
+   "de": "Spaten und Rechen",
+   "fr": "Bêche et râteau"
+  },
+  "aciklama": {
+   "tr": "200. seviyeyi geç.",
+   "en": "Complete level 200.",
+   "es": "Completa el nivel 200.",
+   "pt": "Conclua o nível 200.",
+   "de": "Schaffe Level 200.",
+   "fr": "Termine le niveau 200."
+  }
+ },
+ {
+  "k": "sv300",
+  "puan": 20,
+  "gizli": false,
+  "tek": false,
+  "h": 300,
+  "ad": {
+   "tr": "Kristal Kapı",
+   "en": "Crystal Gate",
+   "es": "Puerta de cristal",
+   "pt": "Portão de cristal",
+   "de": "Kristalltor",
+   "fr": "Portail de cristal"
+  },
+  "aciklama": {
+   "tr": "300. seviyeyi geç.",
+   "en": "Complete level 300.",
+   "es": "Completa el nivel 300.",
+   "pt": "Conclua o nível 300.",
+   "de": "Schaffe Level 300.",
+   "fr": "Termine le niveau 300."
+  }
+ },
+ {
+  "k": "sv500",
+  "puan": 25,
+  "gizli": false,
+  "tek": false,
+  "h": 500,
+  "ad": {
+   "tr": "Meyve Çelengi",
+   "en": "Fruit Wreath",
+   "es": "Corona de frutas",
+   "pt": "Guirlanda de frutas",
+   "de": "Früchtekranz",
+   "fr": "Couronne de fruits"
+  },
+  "aciklama": {
+   "tr": "500. seviyeyi geç.",
+   "en": "Complete level 500.",
+   "es": "Completa el nivel 500.",
+   "pt": "Conclua o nível 500.",
+   "de": "Schaffe Level 500.",
+   "fr": "Termine le niveau 500."
+  }
+ },
+ {
+  "k": "sv1000",
+  "puan": 30,
+  "gizli": false,
+  "tek": false,
+  "h": 1000,
+  "ad": {
+   "tr": "Bin Seviye",
+   "en": "A Thousand Levels",
+   "es": "Mil niveles",
+   "pt": "Mil níveis",
+   "de": "Tausend Level",
+   "fr": "Mille niveaux"
+  },
+  "aciklama": {
+   "tr": "1.000. seviyeyi geç.",
+   "en": "Complete level 1,000.",
+   "es": "Completa el nivel 1.000.",
+   "pt": "Conclua o nível 1.000.",
+   "de": "Schaffe Level 1.000.",
+   "fr": "Termine le niveau 1 000."
+  }
+ },
+ {
+  "k": "sv2000",
+  "puan": 35,
+  "gizli": false,
+  "tek": false,
+  "h": 2000,
+  "ad": {
+   "tr": "Bahçe Pusulası",
+   "en": "Orchard Compass",
+   "es": "Brújula del huerto",
+   "pt": "Bússola do pomar",
+   "de": "Gartenkompass",
+   "fr": "Boussole du verger"
+  },
+  "aciklama": {
+   "tr": "2.000. seviyeyi geç.",
+   "en": "Complete level 2,000.",
+   "es": "Completa el nivel 2.000.",
+   "pt": "Conclua o nível 2.000.",
+   "de": "Schaffe Level 2.000.",
+   "fr": "Termine le niveau 2 000."
+  }
+ },
+ {
+  "k": "sv3000",
+  "puan": 40,
+  "gizli": false,
+  "tek": false,
+  "h": 3000,
+  "ad": {
+   "tr": "Prizma Yolu",
+   "en": "Prism Path",
+   "es": "Senda del prisma",
+   "pt": "Trilha do prisma",
+   "de": "Prismaweg",
+   "fr": "Chemin du prisme"
+  },
+  "aciklama": {
+   "tr": "3.000. seviyeyi geç.",
+   "en": "Complete level 3,000.",
+   "es": "Completa el nivel 3.000.",
+   "pt": "Conclua o nível 3.000.",
+   "de": "Schaffe Level 3.000.",
+   "fr": "Termine le niveau 3 000."
+  }
+ },
+ {
+  "k": "sv5000",
+  "puan": 45,
+  "gizli": false,
+  "tek": false,
+  "h": 5000,
+  "ad": {
+   "tr": "Altın Ağaç",
+   "en": "Golden Tree",
+   "es": "Árbol dorado",
+   "pt": "Árvore dourada",
+   "de": "Goldener Baum",
+   "fr": "Arbre doré"
+  },
+  "aciklama": {
+   "tr": "5.000. seviyeyi geç.",
+   "en": "Complete level 5,000.",
+   "es": "Completa el nivel 5.000.",
+   "pt": "Conclua o nível 5.000.",
+   "de": "Schaffe Level 5.000.",
+   "fr": "Termine le niveau 5 000."
+  }
+ },
+ {
+  "k": "sv8000",
+  "puan": 50,
+  "gizli": false,
+  "tek": false,
+  "h": 8000,
+  "ad": {
+   "tr": "Bolluk Boynuzu",
+   "en": "Horn of Plenty",
+   "es": "Cuerno de la abundancia",
+   "pt": "Cornucópia",
+   "de": "Füllhorn",
+   "fr": "Corne d'abondance"
+  },
+  "aciklama": {
+   "tr": "8.000. seviyeyi geç.",
+   "en": "Complete level 8,000.",
+   "es": "Completa el nivel 8.000.",
+   "pt": "Conclua o nível 8.000.",
+   "de": "Schaffe Level 8.000.",
+   "fr": "Termine le niveau 8 000."
+  }
+ },
+ {
+  "k": "sv12800",
+  "puan": 80,
+  "gizli": false,
+  "tek": false,
+  "h": 12800,
+  "ad": {
+   "tr": "Prizma Bahçesinin Efendisi",
+   "en": "Master of the Orchard",
+   "es": "Maestro del huerto",
+   "pt": "Mestre do pomar",
+   "de": "Meister des Obstgartens",
+   "fr": "Maître du verger"
+  },
+  "aciklama": {
+   "tr": "12.800. seviyeyi geç.",
+   "en": "Complete level 12,800.",
+   "es": "Completa el nivel 12.800.",
+   "pt": "Conclua o nível 12.800.",
+   "de": "Schaffe Level 12.800.",
+   "fr": "Termine le niveau 12 800."
+  }
+ },
+ {
+  "k": "y25",
+  "puan": 5,
+  "gizli": false,
+  "tek": false,
+  "h": 25,
+  "ad": {
+   "tr": "Parlayan Yıldız",
+   "en": "Shining Star",
+   "es": "Estrella brillante",
+   "pt": "Estrela brilhante",
+   "de": "Leuchtender Stern",
+   "fr": "Étoile brillante"
+  },
+  "aciklama": {
+   "tr": "Toplam 25 yıldız topla.",
+   "en": "Collect 25 stars in total.",
+   "es": "Consigue 25 estrellas en total.",
+   "pt": "Ganhe 25 estrelas no total.",
+   "de": "Sammle insgesamt 25 Sterne.",
+   "fr": "Gagne 25 étoiles au total."
+  }
+ },
+ {
+  "k": "y100",
+  "puan": 10,
+  "gizli": false,
+  "tek": false,
+  "h": 100,
+  "ad": {
+   "tr": "Yıldız Sepeti",
+   "en": "Basket of Stars",
+   "es": "Cesta de estrellas",
+   "pt": "Cesta de estrelas",
+   "de": "Sternenkorb",
+   "fr": "Panier d'étoiles"
+  },
+  "aciklama": {
+   "tr": "Toplam 100 yıldız topla.",
+   "en": "Collect 100 stars in total.",
+   "es": "Consigue 100 estrellas en total.",
+   "pt": "Ganhe 100 estrelas no total.",
+   "de": "Sammle insgesamt 100 Sterne.",
+   "fr": "Gagne 100 étoiles au total."
+  }
+ },
+ {
+  "k": "y250",
+  "puan": 15,
+  "gizli": false,
+  "tek": false,
+  "h": 250,
+  "ad": {
+   "tr": "Yıldız Yağmuru",
+   "en": "Star Shower",
+   "es": "Lluvia de estrellas",
+   "pt": "Chuva de estrelas",
+   "de": "Sternenregen",
+   "fr": "Pluie d'étoiles"
+  },
+  "aciklama": {
+   "tr": "Toplam 250 yıldız topla.",
+   "en": "Collect 250 stars in total.",
+   "es": "Consigue 250 estrellas en total.",
+   "pt": "Ganhe 250 estrelas no total.",
+   "de": "Sammle insgesamt 250 Sterne.",
+   "fr": "Gagne 250 étoiles au total."
+  }
+ },
+ {
+  "k": "y500",
+  "puan": 20,
+  "gizli": false,
+  "tek": false,
+  "h": 500,
+  "ad": {
+   "tr": "Takımyıldızı",
+   "en": "Constellation",
+   "es": "Constelación",
+   "pt": "Constelação",
+   "de": "Sternbild",
+   "fr": "Constellation"
+  },
+  "aciklama": {
+   "tr": "Toplam 500 yıldız topla.",
+   "en": "Collect 500 stars in total.",
+   "es": "Consigue 500 estrellas en total.",
+   "pt": "Ganhe 500 estrelas no total.",
+   "de": "Sammle insgesamt 500 Sterne.",
+   "fr": "Gagne 500 étoiles au total."
+  }
+ },
+ {
+  "k": "y1000",
+  "puan": 25,
+  "gizli": false,
+  "tek": false,
+  "h": 1000,
+  "ad": {
+   "tr": "Bin Yıldız",
+   "en": "A Thousand Stars",
+   "es": "Mil estrellas",
+   "pt": "Mil estrelas",
+   "de": "Tausend Sterne",
+   "fr": "Mille étoiles"
+  },
+  "aciklama": {
+   "tr": "Toplam 1.000 yıldız topla.",
+   "en": "Collect 1,000 stars in total.",
+   "es": "Consigue 1.000 estrellas en total.",
+   "pt": "Ganhe 1.000 estrelas no total.",
+   "de": "Sammle insgesamt 1.000 Sterne.",
+   "fr": "Gagne 1 000 étoiles au total."
+  }
+ },
+ {
+  "k": "y2500",
+  "puan": 30,
+  "gizli": false,
+  "tek": false,
+  "h": 2500,
+  "ad": {
+   "tr": "Samanyolu",
+   "en": "Milky Way",
+   "es": "Vía Láctea",
+   "pt": "Via Láctea",
+   "de": "Milchstraße",
+   "fr": "Voie lactée"
+  },
+  "aciklama": {
+   "tr": "Toplam 2.500 yıldız topla.",
+   "en": "Collect 2,500 stars in total.",
+   "es": "Consigue 2.500 estrellas en total.",
+   "pt": "Ganhe 2.500 estrelas no total.",
+   "de": "Sammle insgesamt 2.500 Sterne.",
+   "fr": "Gagne 2 500 étoiles au total."
+  }
+ },
+ {
+  "k": "y5000",
+  "puan": 35,
+  "gizli": false,
+  "tek": false,
+  "h": 5000,
+  "ad": {
+   "tr": "Yıldız Bulutsusu",
+   "en": "Star Nebula",
+   "es": "Nebulosa estelar",
+   "pt": "Nebulosa estelar",
+   "de": "Sternennebel",
+   "fr": "Nébuleuse"
+  },
+  "aciklama": {
+   "tr": "Toplam 5.000 yıldız topla.",
+   "en": "Collect 5,000 stars in total.",
+   "es": "Consigue 5.000 estrellas en total.",
+   "pt": "Ganhe 5.000 estrelas no total.",
+   "de": "Sammle insgesamt 5.000 Sterne.",
+   "fr": "Gagne 5 000 étoiles au total."
+  }
+ },
+ {
+  "k": "y10000",
+  "puan": 45,
+  "gizli": false,
+  "tek": false,
+  "h": 10000,
+  "ad": {
+   "tr": "Yıldız Ağacı",
+   "en": "Tree of Stars",
+   "es": "Árbol de estrellas",
+   "pt": "Árvore de estrelas",
+   "de": "Sternenbaum",
+   "fr": "Arbre d'étoiles"
+  },
+  "aciklama": {
+   "tr": "Toplam 10.000 yıldız topla.",
+   "en": "Collect 10,000 stars in total.",
+   "es": "Consigue 10.000 estrellas en total.",
+   "pt": "Ganhe 10.000 estrelas no total.",
+   "de": "Sammle insgesamt 10.000 Sterne.",
+   "fr": "Gagne 10 000 étoiles au total."
+  }
+ },
+ {
+  "k": "u10",
+  "puan": 10,
+  "gizli": false,
+  "tek": false,
+  "h": 10,
+  "ad": {
+   "tr": "Üç Yıldız",
+   "en": "Three Stars",
+   "es": "Tres estrellas",
+   "pt": "Três estrelas",
+   "de": "Drei Sterne",
+   "fr": "Trois étoiles"
+  },
+  "aciklama": {
+   "tr": "10 seviyeyi 3 yıldızla bitir.",
+   "en": "Finish 10 levels with 3 stars.",
+   "es": "Termina 10 niveles con 3 estrellas.",
+   "pt": "Termine 10 níveis com 3 estrelas.",
+   "de": "Beende 10 Level mit 3 Sternen.",
+   "fr": "Termine 10 niveaux avec 3 étoiles."
+  }
+ },
+ {
+  "k": "u50",
+  "puan": 20,
+  "gizli": false,
+  "tek": false,
+  "h": 50,
+  "ad": {
+   "tr": "Defne Dalı",
+   "en": "Laurel Wreath",
+   "es": "Corona de laurel",
+   "pt": "Coroa de louros",
+   "de": "Lorbeerkranz",
+   "fr": "Couronne de laurier"
+  },
+  "aciklama": {
+   "tr": "50 seviyeyi 3 yıldızla bitir.",
+   "en": "Finish 50 levels with 3 stars.",
+   "es": "Termina 50 niveles con 3 estrellas.",
+   "pt": "Termine 50 níveis com 3 estrelas.",
+   "de": "Beende 50 Level mit 3 Sternen.",
+   "fr": "Termine 50 niveaux avec 3 étoiles."
+  }
+ },
+ {
+  "k": "u200",
+  "puan": 35,
+  "gizli": false,
+  "tek": false,
+  "h": 200,
+  "ad": {
+   "tr": "Kusursuz Hasat",
+   "en": "Perfect Harvest",
+   "es": "Cosecha perfecta",
+   "pt": "Colheita perfeita",
+   "de": "Perfekte Ernte",
+   "fr": "Récolte parfaite"
+  },
+  "aciklama": {
+   "tr": "200 seviyeyi 3 yıldızla bitir.",
+   "en": "Finish 200 levels with 3 stars.",
+   "es": "Termina 200 niveles con 3 estrellas.",
+   "pt": "Termine 200 níveis com 3 estrelas.",
+   "de": "Beende 200 Level mit 3 Sternen.",
+   "fr": "Termine 200 niveaux avec 3 étoiles."
+  }
+ },
+ {
+  "k": "oc1",
+  "puan": 5,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Çizgili Çilek",
+   "en": "Striped Strawberry",
+   "es": "Fresa rayada",
+   "pt": "Morango listrado",
+   "de": "Gestreifte Erdbeere",
+   "fr": "Fraise rayée"
+  },
+  "aciklama": {
+   "tr": "İlk çizgili meyveni yap (4 meyve eşleştir).",
+   "en": "Make your first striped fruit (match 4).",
+   "es": "Crea tu primera fruta rayada (combina 4).",
+   "pt": "Crie sua primeira fruta listrada (combine 4).",
+   "de": "Erschaffe deine erste gestreifte Frucht (4 in einer Reihe).",
+   "fr": "Crée ton premier fruit rayé (aligne 4 fruits)."
+  }
+ },
+ {
+  "k": "ob1",
+  "puan": 5,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Küçük Bomba",
+   "en": "Little Bomb",
+   "es": "Pequeña bomba",
+   "pt": "Bombinha",
+   "de": "Kleine Bombe",
+   "fr": "Petite bombe"
+  },
+  "aciklama": {
+   "tr": "İlk bomba meyveni yap (L ya da T şekli).",
+   "en": "Make your first bomb fruit (L or T shape).",
+   "es": "Crea tu primera fruta bomba (forma de L o T).",
+   "pt": "Crie sua primeira fruta-bomba (formato L ou T).",
+   "de": "Erschaffe deine erste Bombenfrucht (L- oder T-Form).",
+   "fr": "Crée ton premier fruit bombe (forme en L ou T)."
+  }
+ },
+ {
+  "k": "og1",
+  "puan": 10,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Gökkuşağı Küresi",
+   "en": "Rainbow Orb",
+   "es": "Orbe arcoíris",
+   "pt": "Orbe de arco-íris",
+   "de": "Regenbogenkugel",
+   "fr": "Orbe arc-en-ciel"
+  },
+  "aciklama": {
+   "tr": "İlk gökkuşağı küreni yap (5 meyve eşleştir).",
+   "en": "Make your first rainbow orb (match 5).",
+   "es": "Crea tu primer orbe arcoíris (combina 5).",
+   "pt": "Crie seu primeiro orbe de arco-íris (combine 5).",
+   "de": "Erschaffe deine erste Regenbogenkugel (5 in einer Reihe).",
+   "fr": "Crée ton premier orbe arc-en-ciel (aligne 5 fruits)."
+  }
+ },
+ {
+  "k": "oc100",
+  "puan": 15,
+  "gizli": false,
+  "tek": false,
+  "h": 100,
+  "ad": {
+   "tr": "Çizgi Ustası",
+   "en": "Stripe Master",
+   "es": "Maestro de rayas",
+   "pt": "Mestre das listras",
+   "de": "Streifenmeister",
+   "fr": "Maître des rayures"
+  },
+  "aciklama": {
+   "tr": "100 çizgili meyve yap.",
+   "en": "Make 100 striped fruits.",
+   "es": "Crea 100 frutas rayadas.",
+   "pt": "Crie 100 frutas listradas.",
+   "de": "Erschaffe 100 gestreifte Früchte.",
+   "fr": "Crée 100 fruits rayés."
+  }
+ },
+ {
+  "k": "ob50",
+  "puan": 15,
+  "gizli": false,
+  "tek": false,
+  "h": 50,
+  "ad": {
+   "tr": "Bomba Piramidi",
+   "en": "Bomb Pyramid",
+   "es": "Pirámide de bombas",
+   "pt": "Pirâmide de bombas",
+   "de": "Bombenpyramide",
+   "fr": "Pyramide de bombes"
+  },
+  "aciklama": {
+   "tr": "50 bomba meyve yap.",
+   "en": "Make 50 bomb fruits.",
+   "es": "Crea 50 frutas bomba.",
+   "pt": "Crie 50 frutas-bomba.",
+   "de": "Erschaffe 50 Bombenfrüchte.",
+   "fr": "Crée 50 fruits bombes."
+  }
+ },
+ {
+  "k": "og25",
+  "puan": 20,
+  "gizli": false,
+  "tek": false,
+  "h": 25,
+  "ad": {
+   "tr": "Gökkuşağı Avcısı",
+   "en": "Rainbow Catcher",
+   "es": "Cazador de arcoíris",
+   "pt": "Caçador de arco-íris",
+   "de": "Regenbogenfänger",
+   "fr": "Attrape-arc-en-ciel"
+  },
+  "aciklama": {
+   "tr": "25 gökkuşağı küresi yap.",
+   "en": "Make 25 rainbow orbs.",
+   "es": "Crea 25 orbes arcoíris.",
+   "pt": "Crie 25 orbes de arco-íris.",
+   "de": "Erschaffe 25 Regenbogenkugeln.",
+   "fr": "Crée 25 orbes arc-en-ciel."
+  }
+ },
+ {
+  "k": "barti",
+  "puan": 10,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Yıldız Çarpısı",
+   "en": "Star Cross",
+   "es": "Cruz estelar",
+   "pt": "Cruz estelar",
+   "de": "Sternenkreuz",
+   "fr": "Croix étoilée"
+  },
+  "aciklama": {
+   "tr": "İki çizgili meyveyi birleştir.",
+   "en": "Swap two striped fruits together.",
+   "es": "Combina dos frutas rayadas.",
+   "pt": "Combine duas frutas listradas.",
+   "de": "Kombiniere zwei gestreifte Früchte.",
+   "fr": "Combine deux fruits rayés."
+  }
+ },
+ {
+  "k": "bbomba",
+  "puan": 10,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Çifte Bomba",
+   "en": "Double Bomb",
+   "es": "Bomba doble",
+   "pt": "Bomba dupla",
+   "de": "Doppelbombe",
+   "fr": "Double bombe"
+  },
+  "aciklama": {
+   "tr": "İki bomba meyveyi birleştir.",
+   "en": "Swap two bomb fruits together.",
+   "es": "Combina dos frutas bomba.",
+   "pt": "Combine duas frutas-bomba.",
+   "de": "Kombiniere zwei Bombenfrüchte.",
+   "fr": "Combine deux fruits bombes."
+  }
+ },
+ {
+  "k": "barti3",
+  "puan": 10,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Işık Izgarası",
+   "en": "Grid of Light",
+   "es": "Rejilla de luz",
+   "pt": "Grade de luz",
+   "de": "Lichtgitter",
+   "fr": "Grille de lumière"
+  },
+  "aciklama": {
+   "tr": "Çizgili meyveyle bomba meyveyi birleştir.",
+   "en": "Swap a striped fruit with a bomb fruit.",
+   "es": "Combina una fruta rayada con una fruta bomba.",
+   "pt": "Combine uma fruta listrada com uma fruta-bomba.",
+   "de": "Kombiniere eine gestreifte Frucht mit einer Bombenfrucht.",
+   "fr": "Combine un fruit rayé avec un fruit bombe."
+  }
+ },
+ {
+  "k": "bgok",
+  "puan": 15,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Renk Fırtınası",
+   "en": "Color Storm",
+   "es": "Tormenta de color",
+   "pt": "Tempestade de cor",
+   "de": "Farbsturm",
+   "fr": "Tempête de couleurs"
+  },
+  "aciklama": {
+   "tr": "Gökkuşağı küresini özel bir meyveyle birleştir.",
+   "en": "Swap a rainbow orb with a special fruit.",
+   "es": "Combina un orbe arcoíris con una fruta especial.",
+   "pt": "Combine um orbe de arco-íris com uma fruta especial.",
+   "de": "Kombiniere eine Regenbogenkugel mit einer Spezialfrucht.",
+   "fr": "Combine un orbe arc-en-ciel avec un fruit spécial."
+  }
+ },
+ {
+  "k": "bhepsi",
+  "puan": 20,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Prizma Patlaması",
+   "en": "Prism Blast",
+   "es": "Explosión prismática",
+   "pt": "Explosão prismática",
+   "de": "Prismaexplosion",
+   "fr": "Explosion prismatique"
+  },
+  "aciklama": {
+   "tr": "İki gökkuşağı küresini birleştir.",
+   "en": "Swap two rainbow orbs together.",
+   "es": "Combina dos orbes arcoíris.",
+   "pt": "Combine dois orbes de arco-íris.",
+   "de": "Kombiniere zwei Regenbogenkugeln.",
+   "fr": "Combine deux orbes arc-en-ciel."
+  }
+ },
+ {
+  "k": "m1k",
+  "puan": 5,
+  "gizli": false,
+  "tek": false,
+  "h": 1000,
+  "ad": {
+   "tr": "Bin Meyve",
+   "en": "A Thousand Fruits",
+   "es": "Mil frutas",
+   "pt": "Mil frutas",
+   "de": "Tausend Früchte",
+   "fr": "Mille fruits"
+  },
+  "aciklama": {
+   "tr": "Toplam 1.000 meyve patlat.",
+   "en": "Pop 1,000 fruits in total.",
+   "es": "Explota 1.000 frutas en total.",
+   "pt": "Estoure 1.000 frutas no total.",
+   "de": "Lass insgesamt 1.000 Früchte platzen.",
+   "fr": "Fais éclater 1 000 fruits au total."
+  }
+ },
+ {
+  "k": "m10k",
+  "puan": 15,
+  "gizli": false,
+  "tek": false,
+  "h": 10000,
+  "ad": {
+   "tr": "Meyve Bahçesi",
+   "en": "Fruit Grove",
+   "es": "Arboleda frutal",
+   "pt": "Bosque de frutas",
+   "de": "Obsthain",
+   "fr": "Bosquet fruitier"
+  },
+  "aciklama": {
+   "tr": "Toplam 10.000 meyve patlat.",
+   "en": "Pop 10,000 fruits in total.",
+   "es": "Explota 10.000 frutas en total.",
+   "pt": "Estoure 10.000 frutas no total.",
+   "de": "Lass insgesamt 10.000 Früchte platzen.",
+   "fr": "Fais éclater 10 000 fruits au total."
+  }
+ },
+ {
+  "k": "m100k",
+  "puan": 25,
+  "gizli": false,
+  "tek": false,
+  "h": 100000,
+  "ad": {
+   "tr": "Hasat Pazarı",
+   "en": "Harvest Market",
+   "es": "Mercado de cosecha",
+   "pt": "Feira da colheita",
+   "de": "Erntemarkt",
+   "fr": "Marché des récoltes"
+  },
+  "aciklama": {
+   "tr": "Toplam 100.000 meyve patlat.",
+   "en": "Pop 100,000 fruits in total.",
+   "es": "Explota 100.000 frutas en total.",
+   "pt": "Estoure 100.000 frutas no total.",
+   "de": "Lass insgesamt 100.000 Früchte platzen.",
+   "fr": "Fais éclater 100 000 fruits au total."
+  }
+ },
+ {
+  "k": "m1m",
+  "puan": 40,
+  "gizli": false,
+  "tek": false,
+  "h": 1000000,
+  "ad": {
+   "tr": "Milyon Meyve",
+   "en": "A Million Fruits",
+   "es": "Un millón de frutas",
+   "pt": "Um milhão de frutas",
+   "de": "Eine Million Früchte",
+   "fr": "Un million de fruits"
+  },
+  "aciklama": {
+   "tr": "Toplam 1.000.000 meyve patlat.",
+   "en": "Pop 1,000,000 fruits in total.",
+   "es": "Explota 1.000.000 frutas en total.",
+   "pt": "Estoure 1.000.000 frutas no total.",
+   "de": "Lass insgesamt 1.000.000 Früchte platzen.",
+   "fr": "Fais éclater 1 000 000 fruits au total."
+  }
+ },
+ {
+  "k": "fant",
+  "puan": 15,
+  "gizli": false,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Fantastic!",
+   "en": "Fantastic!",
+   "es": "Fantastic!",
+   "pt": "Fantastic!",
+   "de": "Fantastic!",
+   "fr": "Fantastic!"
+  },
+  "aciklama": {
+   "tr": "Tek hamlede 5 zincirleme patlama yap.",
+   "en": "Set off a 5-step chain reaction in one move.",
+   "es": "Logra una reacción en cadena de 5 en un movimiento.",
+   "pt": "Faça uma reação em cadeia de 5 em uma jogada.",
+   "de": "Löse mit einem Zug eine 5-fache Kettenreaktion aus.",
+   "fr": "Déclenche une réaction en chaîne de 5 en un coup."
+  }
+ },
+ {
+  "k": "senlik10",
+  "puan": 15,
+  "gizli": false,
+  "tek": false,
+  "h": 10,
+  "ad": {
+   "tr": "Bahçe Şenliği",
+   "en": "Garden Party",
+   "es": "Fiesta en el jardín",
+   "pt": "Festa no jardim",
+   "de": "Gartenfest",
+   "fr": "Fête au jardin"
+  },
+  "aciklama": {
+   "tr": "10 seviyeyi Bahçe Şenliği ile bitir (kalan hamleler patlar).",
+   "en": "Finish 10 levels with a Garden Party (leftover moves explode).",
+   "es": "Termina 10 niveles con una Garden Party (los movimientos sobrantes explotan).",
+   "pt": "Termine 10 níveis com uma Garden Party (as jogadas restantes explodem).",
+   "de": "Beende 10 Level mit einer Garden Party (übrige Züge explodieren).",
+   "fr": "Termine 10 niveaux avec une Garden Party (les coups restants explosent)."
+  }
+ },
+ {
+  "k": "gun7",
+  "puan": 15,
+  "gizli": false,
+  "tek": true,
+  "h": 7,
+  "ad": {
+   "tr": "Haftanın Bahçıvanı",
+   "en": "Gardener of the Week",
+   "es": "Jardinero de la semana",
+   "pt": "Jardineiro da semana",
+   "de": "Gärtner der Woche",
+   "fr": "Jardinier de la semaine"
+  },
+  "aciklama": {
+   "tr": "Günlük ödülü 7 gün üst üste al.",
+   "en": "Claim the daily reward 7 days in a row.",
+   "es": "Reclama la recompensa diaria 7 días seguidos.",
+   "pt": "Resgate a recompensa diária 7 dias seguidos.",
+   "de": "Hole dir die tägliche Belohnung 7 Tage in Folge.",
+   "fr": "Récupère la récompense quotidienne 7 jours de suite."
+  }
+ },
+ {
+  "k": "gun30",
+  "puan": 20,
+  "gizli": false,
+  "tek": false,
+  "h": 30,
+  "ad": {
+   "tr": "Güneşli Bahçe",
+   "en": "Sunny Garden",
+   "es": "Jardín soleado",
+   "pt": "Jardim ensolarado",
+   "de": "Sonniger Garten",
+   "fr": "Jardin ensoleillé"
+  },
+  "aciklama": {
+   "tr": "Günlük ödülü toplam 30 kez al.",
+   "en": "Claim the daily reward 30 times.",
+   "es": "Reclama la recompensa diaria 30 veces.",
+   "pt": "Resgate a recompensa diária 30 vezes.",
+   "de": "Hole dir die tägliche Belohnung 30-mal.",
+   "fr": "Récupère la récompense quotidienne 30 fois."
+  }
+ },
+ {
+  "k": "guc10",
+  "puan": 10,
+  "gizli": false,
+  "tek": false,
+  "h": 10,
+  "ad": {
+   "tr": "Alet Sandığı",
+   "en": "Toolbox",
+   "es": "Caja de herramientas",
+   "pt": "Caixa de ferramentas",
+   "de": "Werkzeugkiste",
+   "fr": "Boîte à outils"
+  },
+  "aciklama": {
+   "tr": "10 güçlendirici kullan.",
+   "en": "Use 10 boosters.",
+   "es": "Usa 10 potenciadores.",
+   "pt": "Use 10 reforços.",
+   "de": "Setze 10 Booster ein.",
+   "fr": "Utilise 10 boosters."
+  }
+ },
+ {
+  "k": "guc100",
+  "puan": 20,
+  "gizli": false,
+  "tek": false,
+  "h": 100,
+  "ad": {
+   "tr": "Altın Çekiç",
+   "en": "Golden Hammer",
+   "es": "Martillo dorado",
+   "pt": "Martelo dourado",
+   "de": "Goldener Hammer",
+   "fr": "Marteau doré"
+  },
+  "aciklama": {
+   "tr": "100 güçlendirici kullan.",
+   "en": "Use 100 boosters.",
+   "es": "Usa 100 potenciadores.",
+   "pt": "Use 100 reforços.",
+   "de": "Setze 100 Booster ein.",
+   "fr": "Utilise 100 boosters."
+  }
+ },
+ {
+  "k": "sonhamle",
+  "puan": 10,
+  "gizli": true,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Son Kum Tanesi",
+   "en": "Last Grain of Sand",
+   "es": "Último grano de arena",
+   "pt": "Último grão de areia",
+   "de": "Letztes Sandkorn",
+   "fr": "Dernier grain de sable"
+  },
+  "aciklama": {
+   "tr": "Bir seviyeyi son hamlende kazan.",
+   "en": "Win a level with your very last move.",
+   "es": "Gana un nivel con tu último movimiento.",
+   "pt": "Vença um nível na última jogada.",
+   "de": "Gewinne ein Level mit deinem allerletzten Zug.",
+   "fr": "Gagne un niveau avec ton tout dernier coup."
+  }
+ },
+ {
+  "k": "ikinci",
+  "puan": 5,
+  "gizli": true,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "İkinci Şans",
+   "en": "Second Chance",
+   "es": "Segunda oportunidad",
+   "pt": "Segunda chance",
+   "de": "Zweite Chance",
+   "fr": "Seconde chance"
+  },
+  "aciklama": {
+   "tr": "Ek hamle alıp seviyeyi kurtar.",
+   "en": "Take extra moves and save the level.",
+   "es": "Consigue movimientos extra y salva el nivel.",
+   "pt": "Ganhe jogadas extras e salve o nível.",
+   "de": "Hole dir Extrazüge und rette das Level.",
+   "fr": "Obtiens des coups en plus et sauve le niveau."
+  }
+ },
+ {
+  "k": "gece",
+  "puan": 10,
+  "gizli": true,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Gece Kuşu",
+   "en": "Night Owl",
+   "es": "Ave nocturna",
+   "pt": "Coruja da noite",
+   "de": "Nachteule",
+   "fr": "Oiseau de nuit"
+  },
+  "aciklama": {
+   "tr": "Gece yarısından sonra (05.00'ten önce) bir seviye kazan.",
+   "en": "Win a level after midnight (before 5 a.m.).",
+   "es": "Gana un nivel después de medianoche (antes de las 5).",
+   "pt": "Vença um nível depois da meia-noite (antes das 5h).",
+   "de": "Gewinne ein Level nach Mitternacht (vor 5 Uhr).",
+   "fr": "Gagne un niveau après minuit (avant 5 h)."
+  }
+ },
+ {
+  "k": "bulut",
+  "puan": 10,
+  "gizli": true,
+  "tek": true,
+  "h": 1,
+  "ad": {
+   "tr": "Bulutta Güvende",
+   "en": "Safe in the Cloud",
+   "es": "A salvo en la nube",
+   "pt": "Seguro na nuvem",
+   "de": "Sicher in der Wolke",
+   "fr": "À l'abri dans le cloud"
+  },
+  "aciklama": {
+   "tr": "İlerlemeni bulut kaydına bağla.",
+   "en": "Link your progress to cloud save.",
+   "es": "Vincula tu progreso al guardado en la nube.",
+   "pt": "Vincule seu progresso ao salvamento na nuvem.",
+   "de": "Verknüpfe deinen Fortschritt mit dem Cloud-Speicher.",
+   "fr": "Lie ta progression à la sauvegarde dans le cloud."
+  }
+ }
+]
