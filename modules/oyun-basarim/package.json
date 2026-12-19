@@ -1,0 +1,7 @@
+{
+  "name": "oyun-basarim",
+  "version": "1.0.0",
+  "description": "Prism Orchard başarımları: iOS Game Center, Android Play Games v2",
+  "main": "index.js",
+  "private": true
+}
