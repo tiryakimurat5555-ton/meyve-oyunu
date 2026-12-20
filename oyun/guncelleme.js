@@ -1,6 +1,7 @@
 // Expo güncellemesi: açılışta ve uygulama öne her geldiğinde yeni sürüm var mı bakar, varsa indirir.
-// İnen sürüm, uygulama arka plana geçince sessizce yüklenir (oyuncu oyunun ortasında kesilmez);
-// böylece bir sonraki açılışta hep en yeni sürüm gelir (eskiden iki kez kapatıp açmak gerekiyordu).
+// İnen sürüm, uygulama arka plana geçince sessizce yüklenir; ama YALNIZ oyuncu ana ekrandayken (uygun() true).
+// Seviye ortasında / haritada arka plana geçen oyuncu döndüğünde kaldığı yerde devam eder (20 Aralık 2026);
+// yüklenmeyen sürüm zaten bir sonraki soğuk açılışta gelir (expo-updates indirileni kendisi kullanır).
 import { AppState } from 'react-native';
 import * as Updates from 'expo-updates';
 
@@ -22,12 +23,12 @@ async function bak() {
   bakiliyor = false;
 }
 
-export function guncellemeyiIzle() {
+export function guncellemeyiIzle(uygun = () => true) {
   if ((typeof __DEV__ !== 'undefined' && __DEV__) || !Updates.isEnabled) return () => {};
   bak();
   const abone = AppState.addEventListener('change', (durum) => {
     if (durum === 'active') bak();
-    else if (durum === 'background' && hazir) Updates.reloadAsync().catch(() => {});
+    else if (durum === 'background' && hazir && uygun()) Updates.reloadAsync().catch(() => {});
   });
   return () => abone.remove();
 }
