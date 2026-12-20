@@ -230,6 +230,17 @@ Reklam yapılamayan yerde (eski derleme, web, EXPO_PUBLIC_DENEME, Rusya) +5 eski
 (7) AYARLAR'A "GİZLİLİK SEÇENEKLERİ" DÜĞMESİ: UMP zorunlu tutuyor (AdsConsent.getPrivacyOptionsRequirementStatus REQUIRED iken göster, AdsConsent.showPrivacyOptionsForm aç); yalnız yeni derlemede.
 TELEFONDA DENENMEDİ.
 
+## ZORLUK EĞRİSİ (20 Aralık 2026, Murat: "ilk başlarda kolay olabilir ama gittikçe zorlaşmalı, yoksa oyuncunun hiç canı bitmez, reklam izlemez, arkadaş davet etmez")
+oyun/zorluk.js: ilk 50 seviyeye DOKUNULMAZ. zorMu(no): 51'den sonra her bölümün 8. seviyesi, 300'den sonra 10. seviyesi de ZOR SEVİYE (bot hedefi %55 → 3000. seviyede %47).
+hedefOran(no): normal seviyeler ortalama %84'ten (51) %72'ye (3000+) iner, bölüm içi RITIM (kolay başlar, sona sıkılaşır), sınır %62-92.
+araclar/zorlastir.mjs: her seviyede 3 tohum × 10 oyun; oran hedefin üstündeyse hedefi tutan EN AZ hamle (ikili arama; özgünün %55'i ve 10 hamlenin altına inmez); hedefin
+altındaysa dokunmaz (çok düşükse +2'şer, en çok +10); yıldızlar yeniden. Yalnız ZORLAŞTIRIR. Paralel: .github/workflows/zorlastir.yml (parca=150, ilk/son; ~15 dk) → main
+araclar/zorluk/z*.json → `bun araclar/zorlastir.mjs uygula araclar/zorluk/*.json` (seviyeler.js + ciftBolumleri.js). İŞARET: haritada mor taş (assets/tas/harita_tas_zor.png,
+numara beyaz), giriş kartında mor kurdele (assets/arayuz/baslik_kurdele_zor.png; GirisKart/KurdeleBaslik `zor`) + nabız atan "Zor seviye!"; VO taşta ", zor seviye".
+UYGULANDI (20 Aralık): 9912 seviye değişti (9204 çift + 708 elle); zor seviyeler bot %76 → %60 (hamle ~%74'ü; 10 hamle/%55 tabanı yüzünden hedefin biraz üstünde),
+normal %88 → %81 (hamle ~%79'u). HATA DÜZELDİ: araclar/bot.mjs duzenliTahta'yı seviyeKur'dan ÖNCE çağırıyordu (her ölçümün ilk oyunu önceki seviyenin hayvan/zincir/yılan
+listeleriyle kuruluyordu; hayvanlı seviyede çöküyordu); Oyun.js zaten doğru sıradaydı. Web denemesi araclar/web-deneme/zor-dene.cjs (locale tr-TR). Sonra gerçek veriyle (sunucu özeti: ilk kazanca deneme, takılan) ince ayar. TELEFONDA DENENMEDİ.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):
