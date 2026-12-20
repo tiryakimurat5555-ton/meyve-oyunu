@@ -12,7 +12,7 @@ export const REKLAM_ODULLU = {
     ios: '',
   },
   hamle: {
-    android: '',
+    android: 'ca-app-pub-3991418751573529/2064561444', // Hamle (5)
     ios: '',
   },
 };
