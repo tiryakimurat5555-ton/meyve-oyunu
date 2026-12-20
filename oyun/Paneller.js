@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Image, Linking, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
-import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3 } from './gorsel';
+import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka } from './gorsel';
 import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
@@ -54,7 +54,8 @@ export function CanGostergesi({ can, stil }) {
   const d = useCan(can);
   const alt = d.sinirsiz ? sureYazi(d.sinirsiz - Date.now()) : d.n >= CAN_EN_COK ? t('Dolu') : sureYazi(d.sonraki);
   return (
-    <View style={[pst.can, stil]} accessible accessibilityLabel={canSoz(d)}>
+    <View style={[pst.can, RESIMLI_ARAYUZ && pst.canResim, stil]} accessible accessibilityLabel={canSoz(d)}>
+      {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
       <View style={{ width: 30, height: 30, alignItems: 'center', justifyContent: 'center' }}>
         <GucSimge ad="can" boy={30} />
         <Text style={pst.canSayi}>{d.sinirsiz ? '∞' : d.n}</Text>
@@ -240,11 +241,11 @@ function AyarSatiri({ simge, emoji, ad, kapali, children, sik }) {
 }
 
 // Kartın tepesinde kurdele + başlık
-function KurdeleBaslik({ yazi }) {
+export function KurdeleBaslik({ yazi }) {
   return (
     <View style={{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignItems: 'center', justifyContent: 'center' }}>
       <Image source={ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text accessibilityRole="header" style={oy({ fontSize: 30, color: '#ffffff', marginTop: -10, textShadowColor: '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
@@ -399,6 +400,7 @@ const pst = {
   ayarAd: oy({ flex: 1, flexShrink: 1, fontSize: 19, color: '#5a2c0c', marginLeft: 10, marginRight: 4 }),
   ayarCizgi: { height: 1.5, backgroundColor: 'rgba(150,95,40,0.22)', marginHorizontal: 6 },
   can: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 18, paddingHorizontal: 10, paddingVertical: 3, margin: 4 },
+  canResim: { backgroundColor: 'transparent', paddingHorizontal: 14, paddingVertical: 8 },
   canSayi: oy({ position: 'absolute', fontSize: 13, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } }),
   canAlt: oy({ fontSize: 16, fontWeight: '900', color: '#5a2c0c', marginLeft: 5, minWidth: 44 }),
   canMetin: oy({ marginTop: 12, fontSize: 18, fontWeight: '800', color: '#5a2c0c', textAlign: 'center', lineHeight: 26 }),
