@@ -214,6 +214,7 @@ sonuç kartından çıkarken (Sonraki / Tekrar / geri) ve borç varken her `oyna
 İnternet denetimi Google'ın connectivitycheck.gstatic.com/generate_204 adresiyle (kendi sunucumuz DEĞİL: workers.dev bazı operatörlerde engelli). 20/30… seviye başlarken reklam önceden yüklenir.
 Reklam açıkken müzik susar (ses.js muzikDuraklat). Paket react-native-google-mobile-ads 17.4.0 (Galaktik'le aynı; Avrupa izin penceresi AdsConsent.gatherConsent, kişiselleştirilmiş izinli).
 YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir; eski derlemelerde borç sessizce silinir. Web denemesi araclar/web-deneme/reklam-dene.cjs (__denemeReklam / __denemeInternet taklidi).
+ANDROID AdMob (20 Aralık, Murat): uygulama ca-app-pub-3991418751573529~5326662374 (mağazada yayında değil diye elle eklendi; yayınlanınca AdMob'da Play'e bağlanacak), Geçiş birimi "Seviye arasi" ca-app-pub-3991418751573529/4751947306 → app.json + reklamAyarlari.js YAZILDI. iOS kimlikleri BEKLENİYOR.
 MAĞAZA DERLEMESİNDEN ÖNCE YAPILACAK: (1) Murat AdMob'da (aynı hesap pub-3991418751573529, İKİNCİ HESAP AÇMA) Prism Orchard için Android + iOS uygulaması ve birer "Geçiş" (interstitial)
 birimi açar → app.json eklentisindeki DENEME uygulama kimlikleri (ca-app-pub-3940256099942544~…) ve oyun/reklamAyarlari.js REKLAM_BIRIM değişir (boşsa Google deneme birimi);
 (2) Play Console reklam beyanı "Evet" + reklam kimliği beyanı, Veri güvenliği CSV'ye cihaz kimliği/reklam (Galaktik'teki gibi); (3) App Store gizlilik etiketine Device ID + Advertising Data;
