@@ -102,12 +102,12 @@ export function CanYokPaneli({ can, oyna, kapat, canKazan }) {
   const [durum, setDurum] = useState(null); // null | 'yukle' | hata metni
   const reklamli = !var_ && !!canKazan && odulluVarMi();
   useEffect(() => {
-    if (reklamli) odulluOnYukle();
+    if (reklamli) odulluOnYukle('can');
   }, [reklamli]);
   const reklamIzle = async () => {
     if (durum === 'yukle') return;
     setDurum('yukle');
-    const s = await odulluGoster();
+    const s = await odulluGoster('can');
     if (s === 'kazanildi') {
       setDurum(null);
       cal('ozel_olustu');

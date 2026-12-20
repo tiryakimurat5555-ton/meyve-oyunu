@@ -163,12 +163,12 @@ export function odulluVarMi() {
   return reklamVarMi() && !DENEME_PAKETI;
 }
 
-let hazirOdullu = null; // { reklam, yuklendi, hata, bekleyen, odul }
-function odulluYukle() {
+const hazirOdullu = {}; // tür ('can' | 'hamle') → { reklam, yuklendi, hata, bekleyen, odul }
+function odulluYukle(tur) {
   if (!odulluVarMi() || !mod) return null;
-  if (hazirOdullu && !hazirOdullu.hata) return hazirOdullu;
+  if (hazirOdullu[tur] && !hazirOdullu[tur].hata) return hazirOdullu[tur];
   const { RewardedAd, RewardedAdEventType, AdEventType } = mod;
-  const birim = (REKLAM_ODULLU && REKLAM_ODULLU[Platform.OS]) || DENEME_ODULLU[Platform.OS];
+  const birim = (REKLAM_ODULLU[tur] && REKLAM_ODULLU[tur][Platform.OS]) || DENEME_ODULLU[Platform.OS];
   const k = { reklam: null, yuklendi: false, hata: false, bekleyen: [], odul: false };
   const bitir = (v) => k.bekleyen.splice(0).forEach((f) => f(v));
   try {
@@ -200,25 +200,26 @@ function odulluYukle() {
   } catch (e) {
     k.hata = true;
   }
-  hazirOdullu = k;
+  hazirOdullu[tur] = k;
   return k;
 }
 
 // Hamleler azalınca / can bitince önceden yükle (düğmeye basınca beklemesin)
-export function odulluOnYukle() {
+export function odulluOnYukle(tur) {
   try {
-    odulluYukle();
+    odulluYukle(tur);
   } catch (e) {}
 }
 
 // Ödüllü reklam göster. Sonuç: 'kazanildi' (sonuna kadar izlendi) | 'kapandi' (erken kapatıldı) | 'internet' | 'yok' (reklam dolmadı)
-export async function odulluGoster() {
-  if (globalThis.__denemeOdullu) return globalThis.__denemeOdullu();
+// tur: 'can' (+1 can) | 'hamle' (+5 hamle): AdMob'da ayrı birimler (raporlar ayrı görünsün)
+export async function odulluGoster(tur) {
+  if (globalThis.__denemeOdullu) return globalThis.__denemeOdullu(tur);
   if (!odulluVarMi()) return 'yok';
   if (!(await internetVarMi())) return 'internet';
-  const k = odulluYukle();
+  const k = odulluYukle(tur);
   if (!k || k.hata) {
-    hazirOdullu = null;
+    hazirOdullu[tur] = null;
     return 'yok';
   }
   const yuklendi = k.yuklendi
@@ -228,7 +229,7 @@ export async function odulluGoster() {
         setTimeout(() => coz(false), 12000);
       });
   if (!yuklendi) {
-    hazirOdullu = null;
+    hazirOdullu[tur] = null;
     return 'yok';
   }
   const { AdEventType } = mod;
@@ -238,7 +239,7 @@ export async function odulluGoster() {
       if (bitti) return;
       bitti = true;
       muzikDuraklat(false);
-      hazirOdullu = null;
+      hazirOdullu[tur] = null;
       coz(s);
     };
     try {

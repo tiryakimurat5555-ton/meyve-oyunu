@@ -1744,7 +1744,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const teklifGoster = () => {
     ipucuDurdur();
     setOdulDurum(null);
-    if (odulluVarMi()) odulluOnYukle();
+    if (odulluVarMi()) odulluOnYukle('hamle');
     setAsama('teklif');
     cal('gecersiz', 0.7);
     titret('hata');
@@ -1770,7 +1770,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     if (!odulluVarMi() || botRef.current) return ekHamleAl();
     setOdulDurum('yukle');
     duyur(t('Reklam yükleniyor'));
-    const s = await odulluGoster();
+    const s = await odulluGoster('hamle');
     if (asamaRef.current !== 'teklif') return;
     if (s === 'kazanildi') {
       setOdulDurum(null);
