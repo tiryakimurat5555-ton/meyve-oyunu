@@ -243,6 +243,17 @@ listeleriyle kuruluyordu; hayvanlı seviyede çöküyordu); Oyun.js zaten doğru
 zor %61 → %47, normal >300 %80 → %67, normal ≤300 %85 → %78 (hamle ~%80'i). 2946 seviye 8 hamle TABANINDA ve bot yine %70-90 geçiyor: bunlar hedefi küçük seviyeler,
 daha da zorlaşmaları için hamle değil HEDEF (toplanacak sayı) artmalı (yapılmadı, Murat'a önerildi). Web denemesi araclar/web-deneme/zor-dene.cjs (locale tr-TR). Sonra gerçek veriyle (sunucu özeti: ilk kazanca deneme, takılan) ince ayar. TELEFONDA DENENMEDİ.
 
+## HEDEF KIVAMI (20 Aralık 2026, Murat: "Gerçek oyun hedefleri kıvamına getir. Güzel bir algoritma oluştur")
+Zorluk artık hamleyi kısarak değil HEDEFİ büyüterek: oyun/kivam.js. kivamHamle(no, zor): normal 51'de 16, 300'de 20, 3000'de 28 (+3 zor, ±2 çeşit). kivamHarfi: seviyede buz/kar/kasa/sis
+varsa o, yoksa buz. kivamAdaylari: '.' kareler, listelerde anılanlar (hayvan, zincir, nota…; dev/çark 2x2, ray/ışık satırı) hariç, SİMETRİK çiftler (r,c)+(r,7-c), orta satırlar (2-5) önce,
+kümeleşerek (yakınlık sırası, seviye no tohumlu, deterministik). kivamTavan: oynanır karelerin en çok %55'i engelli. kivamUygula(sv, [harf, çift]) düzen + hedef (duzenSayilari) yeniden.
+VERİ: çift tarifinde 7. öğe [harf, çift]; elle seviyede `kivam: ['b', n]` alanı (seviyeKaynagi.seviyeAl bir kez uygular, ELLE map'te yeni nesne; cift.js TEMEL_ALAN'da 'kivam' →
+bağışçı/katalog değişmez, bağışçılar HAM düzenle). araclar/kivam.mjs: M hamlede hedefOran'a inen EN AZ ek çift (ikili arama), engelsiz zaten zorsa hamle M'ye doğru açılır, tavanda kolaysa
+hamle aşağı; çok düştüyse +4'e kadar hamle; oran <%20 ise dokunmaz. Paralel .github/workflows/kivam.yml (150 parça, ~80 dk) → araclar/kivam/z*.json → `bun araclar/kivam.mjs uygula araclar/kivam/*.json`.
+UYGULANDI (20 Aralık): 12203 seviye (11364 çift + 839 elle); ort. hamle normal 12,9 → 18,2 (+19,5 engel), zor 12,2 → 15,4 (+16,9 engel); bot oranı normal %69 → %53, zor %48 → %33;
+harf b 8383, s 1887, k 1434, g 125; 374 seviye engelsiz (yalnız hamle). Doğrulama: 12 örnekte uygulanan seviye = ölçülen oran birebir; seviyeDenetle 12.750 seviyede hatasız.
+Web: 6701 (34 buz, 17 hamle), 6708 zor (32 kasa duvarı, 24 hamle) düzgün. TELEFONDA DENENMEDİ.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):

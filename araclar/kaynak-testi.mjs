@@ -17,7 +17,7 @@ const DENEME = Number(process.env.DENEME ?? 6);
 
 // 1) Oyundaki kaynak: elle seviyeler aynı nesne, sayılar tutarlı
 const n0 = K.seviyeSayisi();
-for (const s of SEVIYELER) if (K.seviyeAl(s.no) !== s) sorun(`seviye ${s.no} elle seviyeyle aynı değil`);
+for (const s of SEVIYELER) if (!s.kivam && K.seviyeAl(s.no) !== s) sorun(`seviye ${s.no} elle seviyeyle aynı değil`);
 if (K.seviyeAl(n0 + 1) !== null) sorun('son seviyeden sonrası boş olmalı');
 for (let n = 1; n <= n0; n++) if (!K.seviyeVarMi(n)) sorun(`seviye ${n} yok (bölümler arasında boşluk)`);
 console.log(`Oyunda ${n0} seviye, ${K.bolumListesi().length} bölüm.`);

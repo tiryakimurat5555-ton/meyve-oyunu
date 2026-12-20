@@ -6,7 +6,7 @@ import * as M from './mantik.js';
 
 // ---------------- Mekanik kataloğu ----------------
 // Bir seviyenin özellikleri: 'd:<düzen harfi>', 'a:<seviye alanı>', 'h:<hedef anahtarı>' (topla ve puan dışında).
-const TEMEL_ALAN = new Set(['no', 'hamle', 'tur', 'hedef', 'yildiz', 'ozel', 'yeni', 'duzen']);
+const TEMEL_ALAN = new Set(['no', 'hamle', 'tur', 'hedef', 'yildiz', 'ozel', 'yeni', 'duzen', 'kivam']);
 export function ozellikler(sv) {
   const f = new Set();
   if (sv.duzen) for (const s of sv.duzen) for (const h of s) if (h !== '.') f.add('d:' + h);
