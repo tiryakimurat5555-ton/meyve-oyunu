@@ -239,7 +239,9 @@ araclar/zorluk/z*.json → `bun araclar/zorlastir.mjs uygula araclar/zorluk/*.js
 numara beyaz), giriş kartında mor kurdele (assets/arayuz/baslik_kurdele_zor.png; GirisKart/KurdeleBaslik `zor`) + nabız atan "Zor seviye!"; VO taşta ", zor seviye".
 UYGULANDI (20 Aralık): 9912 seviye değişti (9204 çift + 708 elle); zor seviyeler bot %76 → %60 (hamle ~%74'ü; 10 hamle/%55 tabanı yüzünden hedefin biraz üstünde),
 normal %88 → %81 (hamle ~%79'u). HATA DÜZELDİ: araclar/bot.mjs duzenliTahta'yı seviyeKur'dan ÖNCE çağırıyordu (her ölçümün ilk oyunu önceki seviyenin hayvan/zincir/yılan
-listeleriyle kuruluyordu; hayvanlı seviyede çöküyordu); Oyun.js zaten doğru sıradaydı. Web denemesi araclar/web-deneme/zor-dene.cjs (locale tr-TR). Sonra gerçek veriyle (sunucu özeti: ilk kazanca deneme, takılan) ince ayar. TELEFONDA DENENMEDİ.
+listeleriyle kuruluyordu; hayvanlı seviyede çöküyordu); Oyun.js zaten doğru sıradaydı. 2. TUR (20 Aralık, Murat "Zorlaştır"): hedefler normal 51-300 %70→%66, 300+ %62→%55, zor %40→%35; taban şimdikinin %40'ı / en az 8 hamle. 11699 seviye değişti:
+zor %61 → %47, normal >300 %80 → %67, normal ≤300 %85 → %78 (hamle ~%80'i). 2946 seviye 8 hamle TABANINDA ve bot yine %70-90 geçiyor: bunlar hedefi küçük seviyeler,
+daha da zorlaşmaları için hamle değil HEDEF (toplanacak sayı) artmalı (yapılmadı, Murat'a önerildi). Web denemesi araclar/web-deneme/zor-dene.cjs (locale tr-TR). Sonra gerçek veriyle (sunucu özeti: ilk kazanca deneme, takılan) ince ayar. TELEFONDA DENENMEDİ.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
