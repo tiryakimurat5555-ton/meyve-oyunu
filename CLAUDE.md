@@ -206,6 +206,20 @@ Paketler expo-application ~58.1.2, expo-clipboard ~58.0.4: KODU OTOMATİK TANIMA
 Web denemesi araclar/web-deneme/davet-dene.cjs (taklit sunucu; web taklidinde yeşil düğmenin simgesi resmin altında kalıyor, telefonda değil). Mağaza formlarında (Veri güvenliği) davet için yeni veri türü yok
 (rastgele kimlik zaten beyanlı). 20 Aralık Murat'ın iPhone'unda: hediye düğmesi ve panel açıldı, sunucudan kod geldi (7G23BH); başlık iki satıra bölünüp sola yaslanıyordu → Ayarlar/Dil gibi pembe KurdeleBaslik (Paneller.js'ten dışa açık; yazı uzunluğuna göre 30/25/21 px), kod kutusu altın pano; ana ekrandaki can rozeti beyaz haptan krem tahta panoya (öteki rozetlerle aynı). Aynı gün bütün kartlar (Bulut Kaydı, Can bitti/doldu, Duraklatıldı, Diyar seç, seviye giriş/teklif/sonuç) GirisKart baslik → kurdele; kurallar GÖRSEL TUTARLILIK KURALLARI'nda. Arkadaşla uçtan uca ödül henüz denenmedi.
 
+## GEÇİŞ REKLAMI + İNTERNET KURALI (20 Aralık 2026, Murat: "her onuncu seviyenin sonunda otomatik açılan reklam"; seçimler: reklam noktasında dursun, yalnız ilk geçişte, 20. seviyeden)
+Oyun İNTERNETSİZ OYNANIR. 20, 30, 40… seviye İLK KEZ kazanılınca (bot/deneme paketi hariç) ilerlemeye `reklam: <seviye>` borcu yazılır (App.js seviyeBitti, reklamSeviyesi);
+sonuç kartından çıkarken (Sonraki / Tekrar / geri) ve borç varken her `oyna` öncesi App.js `reklamliGec` → oyun/reklam.js `reklamGoster()`: 'gosterildi' → borç silinir;
+'internet' (internet yok) → Paneller `InternetYokPaneli` (kurdele "İnternet gerekli", assets/arayuz/internet_yok.png, Yeniden dene / Ana ekran): REKLAM İZLENMEDEN İLERLENMEZ;
+'yok' (yerel modül yok = eski derleme, reklam dolmadı/12 sn, izin yok, Rusya saat dilimi) → oyuncu TAKILMAZ, borç silinir. Yüklenirken ReklamBekleme (koyu perde + gösterge).
+İnternet denetimi Google'ın connectivitycheck.gstatic.com/generate_204 adresiyle (kendi sunucumuz DEĞİL: workers.dev bazı operatörlerde engelli). 20/30… seviye başlarken reklam önceden yüklenir.
+Reklam açıkken müzik susar (ses.js muzikDuraklat). Paket react-native-google-mobile-ads 17.4.0 (Galaktik'le aynı; Avrupa izin penceresi AdsConsent.gatherConsent, kişiselleştirilmiş izinli).
+YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir; eski derlemelerde borç sessizce silinir. Web denemesi araclar/web-deneme/reklam-dene.cjs (__denemeReklam / __denemeInternet taklidi).
+MAĞAZA DERLEMESİNDEN ÖNCE YAPILACAK: (1) Murat AdMob'da (aynı hesap pub-3991418751573529, İKİNCİ HESAP AÇMA) Prism Orchard için Android + iOS uygulaması ve birer "Geçiş" (interstitial)
+birimi açar → app.json eklentisindeki DENEME uygulama kimlikleri (ca-app-pub-3940256099942544~…) ve oyun/reklamAyarlari.js REKLAM_BIRIM değişir (boşsa Google deneme birimi);
+(2) Play Console reklam beyanı "Evet" + reklam kimliği beyanı, Veri güvenliği CSV'ye cihaz kimliği/reklam (Galaktik'teki gibi); (3) App Store gizlilik etiketine Device ID + Advertising Data;
+(4) gizlilik sayfasına reklam bölümü; (5) app-ads.txt: mağaza sayfasındaki web sitesinin kökünde (Galaktik'in sitesinde aynı yayıncı satırı var; Prism'in Play/App Store web sitesi oraya çevrilebilir).
+TELEFONDA DENENMEDİ.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):

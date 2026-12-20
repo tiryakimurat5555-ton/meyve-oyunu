@@ -136,9 +136,15 @@ function sesYumusat(p, hedef, ms, bitince) {
 function muzikHedef() {
   return Date.now() < kisik ? muzikDuzey() * 0.25 : muzikDuzey();
 }
+// Tam ekran reklam açıkken müzik susar (reklam.js)
+let muzikDurak = false;
+export function muzikDuraklat(d) {
+  muzikDurak = !!d;
+  muzikUygula();
+}
 function muzikUygula() {
   if (!hazir) return;
-  const ad = muzikAcik && muzikSurgu > 0.001 ? muzikIstenen : null;
+  const ad = muzikAcik && muzikSurgu > 0.001 && !muzikDurak ? muzikIstenen : null;
   if (muzikSimdiki && muzikSimdiki.ad === ad) {
     try { if (!muzikSimdiki.p.playing) muzikSimdiki.p.play(); } catch (e) {}
     return;

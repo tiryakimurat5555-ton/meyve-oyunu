@@ -478,10 +478,12 @@ const BackHandler = { addEventListener: () => ({ remove() {} }) };
 const Keyboard = { dismiss() {}, addListener: () => ({ remove() {} }) };
 const Vibration = { vibrate() {} };
 const Linking = { openURL: async () => {}, sendIntent: async (a) => { window.__intent = a; }, openSettings: async () => {}, getInitialURL: async () => null, addEventListener: () => ({ remove() {} }) };
+const TurboModuleRegistry = { get: (ad) => (ad === 'RNGoogleMobileAdsModule' && globalThis.__denemeReklam ? {} : null) };
+const NativeModules = {};
 const Share = { sharedAction: 'sharedAction', share: async (a) => { window.__paylasim = a; return { action: 'sharedAction' }; } };
 const I18nManager = { isRTL: false };
 const PixelRatio = { get: () => 2, roundToNearestPixel: (x) => x };
 function KeyboardAvoidingView(p) { return <View {...p} />; }
 function SafeAreaView(p) { return <View {...p} />; }
 
-export { Share, findNodeHandle, FlatList, Image, ActivityIndicator, BackHandler, Keyboard, Vibration, Linking, I18nManager, PixelRatio, KeyboardAvoidingView, SafeAreaView, View, Text, Pressable, StyleSheet, Animated, Easing, Modal, ScrollView, Switch, AccessibilityInfo, useWindowDimensions, PanResponder, AppState, Platform, TextInput, Dimensions };
+export { TurboModuleRegistry, NativeModules, Share, findNodeHandle, FlatList, Image, ActivityIndicator, BackHandler, Keyboard, Vibration, Linking, I18nManager, PixelRatio, KeyboardAvoidingView, SafeAreaView, View, Text, Pressable, StyleSheet, Animated, Easing, Modal, ScrollView, Switch, AccessibilityInfo, useWindowDimensions, PanResponder, AppState, Platform, TextInput, Dimensions };

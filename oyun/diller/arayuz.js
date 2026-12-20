@@ -163,4 +163,7 @@ export default {
   "Davet Ödülü": ["Invite Reward", "Premio de invitación", "Prêmio de convite", "Einladungsbelohnung", "Récompense d’invitation"],
   "Arkadaş Daveti": ["Friend Invite", "Invitación de amigo", "Convite de amigo", "Freundeseinladung", "Invitation d’ami"],
   "Tamam": ["OK", "Aceptar", "OK", "OK", "OK"],
+  "Reklam yükleniyor": ["Loading ad", "Cargando anuncio", "Carregando anúncio", "Werbung wird geladen", "Chargement de la publicité"],
+  "İnternet gerekli": ["Internet needed", "Se necesita Internet", "Internet necessária", "Internet nötig", "Internet requis"],
+  "Devam etmek için internete bağlan. Bağlanınca kısa bir reklam açılacak, sonra oyuna kaldığın yerden devam edersin.": ["Connect to the internet to continue. A short ad will play, then you can carry on right where you left off.", "Conéctate a Internet para continuar. Se mostrará un anuncio corto y luego seguirás donde lo dejaste.", "Conecte-se à internet para continuar. Um anúncio curto vai aparecer e depois você continua de onde parou.", "Verbinde dich mit dem Internet, um weiterzuspielen. Nach einer kurzen Werbung geht es genau dort weiter, wo du warst.", "Connecte-toi à Internet pour continuer. Une courte publicité s’affichera, puis tu reprendras là où tu t’étais arrêté."],
 };

@@ -1,6 +1,6 @@
 // Ayarlar paneli (ekranın üstünde kart) ve günlük ödül tablosu. Günlük ödül sayfası GunlukEkrani.js'te.
 import React, { useEffect, useRef, useState } from 'react';
-import { Image, Linking, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Image, Linking, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
 import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik } from './gorsel';
@@ -62,6 +62,33 @@ export function CanGostergesi({ can, stil }) {
         <Text style={pst.canSayi}>{d.sinirsiz ? '∞' : d.n}</Text>
       </View>
       <Text style={pst.canAlt}>{alt}</Text>
+    </View>
+  );
+}
+
+// Geçiş reklamı yüklenirken (20 Aralık 2026): koyu perde + dönen gösterge (kısa sürer)
+export function ReklamBekleme() {
+  return (
+    <View style={[st.perde, { backgroundColor: 'rgba(20,40,60,0.7)' }]} accessibilityViewIsModal>
+      <ActivityIndicator size="large" color="#ffffff" accessibilityLabel={t('Reklam yükleniyor')} />
+    </View>
+  );
+}
+
+// Reklam borcu varken internet yoksa (20 Aralık 2026, Murat): oyun internetsiz oynanır, 20/30/40… seviyelerden sonra reklam için internet gerekir
+export function InternetYokPaneli({ dene, kapat }) {
+  return (
+    <View style={st.perde} accessibilityViewIsModal>
+      <GirisKart baslik={t('İnternet gerekli')}>
+        {RESIMLI_ARAYUZ && ARAYUZ_RESIM.internetYok && (
+          <View style={{ alignItems: 'center', marginTop: 6 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+            <Image source={ARAYUZ_RESIM.internetYok} style={{ width: 120, height: 120 }} resizeMode="contain" fadeDuration={0} />
+          </View>
+        )}
+        <Text style={pst.canMetin}>{t('Devam etmek için internete bağlan. Bağlanınca kısa bir reklam açılacak, sonra oyuna kaldığın yerden devam edersin.')}</Text>
+        <SekerDugme etiket={t('Yeniden dene')} yazi={t('Yeniden dene')} onPress={dene} />
+        <SekerDugme tur="tahta" etiket={t('Ana ekran')} yazi={t('Ana ekran')} simge="ev" onPress={kapat} />
+      </GirisKart>
     </View>
   );
 }

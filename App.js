@@ -22,9 +22,10 @@ const tikla = (f, ses = 'dugme') => (...a) => {
 import { st } from './oyun/gorsel';
 import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
-import { AyarlarPaneli, CanYokPaneli, GUNLUK_ODUL } from './oyun/Paneller';
+import { AyarlarPaneli, CanYokPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme } from './oyun/Paneller';
 import { HesapPaneli } from './oyun/HesapPaneli';
 import { DavetPaneli, DavetBilgiKarti } from './oyun/DavetPaneli';
+import { reklamGoster, reklamOnYukle, reklamSeviyesi } from './oyun/reklam';
 import { DAVET_SEVIYE, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
@@ -321,9 +322,12 @@ export default function App() {
     // Kazanınca seviye başında düşülen can geri verilir
     const iade = harcanan.current === no;
     harcanan.current = null;
+    // Geçiş reklamı borcu (20 Aralık 2026, Murat): 20, 30, 40… ilk kez kazanılınca; sonuç kartından çıkarken ödenir (bot ve deneme paketi hariç)
+    const reklamBorcu = !DENEME && !(s && s.bot) && !botRef.current && reklamSeviyesi(no);
     kaydet((onceki) => {
       const yeni = {
         ...onceki,
+        ...(reklamBorcu && !onceki.yildiz[no] ? { reklam: no } : {}),
         acik: Math.max(onceki.acik, Math.min(seviyeSayisi(), no + 1)),
         yildiz: { ...onceki.yildiz, [no]: Math.max(onceki.yildiz[no] || 0, yildiz) },
         enIyi: { ...onceki.enIyi, [no]: Math.max(onceki.enIyi[no] || 0, puan) },
@@ -347,7 +351,28 @@ export default function App() {
 
   // nereden: oyundan geri dönülecek ekran (ana ya da harita)
   // Can yoksa (21. seviyeden sonra) oyun yerine can kartı açılır
-  const oyna = (no, nereden) => {
+  // ---------- Geçiş reklamı kapısı: borç varken seviyeye ya da menüye geçmeden önce reklam ----------
+  const [reklamKapi, setReklamKapi] = useState(null); // null | { asama: 'yukle' | 'internet', devam }
+  const reklamliGec = (devam) => {
+    const il = ilerlemeRef.current;
+    if (!il || !il.reklam) return devam();
+    setReklamKapi({ asama: 'yukle', devam });
+    reklamGoster().then((r) => {
+      if (r === 'internet') {
+        setReklamKapi({ asama: 'internet', devam });
+        cal('gecersiz', 0.7);
+        return;
+      }
+      kaydet((o) => {
+        const { reklam, ...geri } = o;
+        return geri;
+      });
+      setReklamKapi(null);
+      devam();
+    });
+  };
+  const oyna = (no, nereden) => reklamliGec(() => oynaAsil(no, nereden));
+  const oynaAsil = (no, nereden) => {
     if (canGerekli(no) && ilerleme && !oynanabilir(ilerleme.can)) {
       setCanYok({ no, nereden: nereden || ekran.nereden || (ekran.ad === 'harita' ? 'harita' : 'ana') });
       cal('gecersiz', 0.7);
@@ -417,6 +442,7 @@ export default function App() {
   // Seviye başladı (Başla düğmesi): can düşülür; ortada çıkılırsa ya da kaybedilirse geri gelmez
   const seviyeBasladi = (no) => {
     surenSeviye.current = { no, guc: 0, bot: botRef.current };
+    if (!DENEME && !botRef.current && reklamSeviyesi(no) && !(ilerleme.yildiz || {})[no]) reklamOnYukle();
     if (!botRef.current) olay({ t: 'b', n: no });
     if (!canGerekli(no)) return;
     harcanan.current = canHarca(ilerleme.can).harcandi ? no : null;
@@ -463,7 +489,7 @@ export default function App() {
         bitince={seviyeBitti}
         geri={tikla(() => {
           seviyedenCik();
-          setEkran({ ad: ekran.nereden || 'ana' });
+          reklamliGec(() => setEkran({ ad: ekran.nereden || 'ana' }));
         }, 'dugme_geri')}
         sonraki={tikla(() => {
           seviyedenCik();
@@ -491,6 +517,16 @@ export default function App() {
       <React.Fragment key={dilK}>
         {icerik}
         {canKarti}
+        {reklamKapi && reklamKapi.asama === 'yukle' && <ReklamBekleme />}
+        {reklamKapi && reklamKapi.asama === 'internet' && (
+          <InternetYokPaneli
+            dene={tikla(() => reklamliGec(reklamKapi.devam))}
+            kapat={tikla(() => {
+              setReklamKapi(null);
+              setEkran({ ad: 'ana' });
+            }, 'dugme_geri')}
+          />
+        )}
         {davetBilgileri.length > 0 && ekran.ad !== 'oyun' && !acilis && (
           <DavetBilgiKarti key={davetBilgileri.length} bilgi={davetBilgileri[0]} kapat={tikla(() => setDavetBilgileri((l) => l.slice(1)))} />
         )}
