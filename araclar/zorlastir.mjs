@@ -1,6 +1,6 @@
 // ZORLAŞTIRMA (20 Aralık 2026): 51. seviyeden sonra her seviyenin hamlesini oyun/zorluk.js hedefOran'a göre botla yeniden ayarlar.
 // Yalnız ZORLAŞTIRIR: botun geçme oranı hedefin üstündeyse, oranı hedefin altına düşürmeyen EN AZ hamle ikili aramayla bulunur.
-// Hamle özgünün %55'inin ve 10'un altına inmez. Zaten hedefin altındaysa dokunulmaz (oran TABAN'ın altındaysa 2'şer hamle eklenir, en çok +10). Yıldız eşikleri yeni hamleye göre yeniden hesaplanır.
+// Hamle şimdikinin %40'ının ve 8'in altına inmez. Zaten hedefin altındaysa dokunulmaz (oran TABAN'ın altındaysa 2'şer hamle eklenir, en çok +10). Yıldız eşikleri yeni hamleye göre yeniden hesaplanır.
 // Kullanım: PARCA=0/120 bun araclar/zorlastir.mjs > /tmp/z0.json   (çıktı {no: [hamle, 2★, 3★, eskiHamle, eskiOran, yeniOran]})
 //           ILK=51 SON=12800 ile aralık; OYUN (tohum başına oyun, varsayılan 10, 3 tohum)
 //           bun araclar/zorlastir.mjs uygula /tmp/z*.json   (oyun/seviyeler.js ve oyun/ciftBolumleri.js'e yazar)
@@ -39,7 +39,7 @@ function ayarla(no) {
   const sv = K.seviyeAl(no);
   if (!sv) return null;
   const hedef = hedefOran(no);
-  const taban = zorMu(no) ? 0.35 : 0.55;
+  const taban = zorMu(no) ? 0.25 : 0.40;
   const h0 = sv.hamle;
   const r0 = dene(sv, h0);
   let hamle = h0;
@@ -48,8 +48,8 @@ function ayarla(no) {
     // İkili arama: hi her zaman hedefi tutar
     let hi = h0;
     let hiR = r0;
-    // Taban: özgün hamlenin %55'i ve en az 10 hamle (çok kısa seviyeler oyuncuya cimri gelir)
-    let lo = Math.min(h0, Math.max(10, Math.ceil(h0 * 0.55))) - 1;
+    // Taban: şimdiki hamlenin %40'ı ve en az 8 hamle (2. tur, 20 Aralık)
+    let lo = Math.min(h0, Math.max(8, Math.ceil(h0 * 0.40))) - 1;
     while (hi - lo > 1) {
       const mid = Math.floor((lo + hi) / 2);
       const m = dene(sv, mid);
