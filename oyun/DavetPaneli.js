@@ -93,7 +93,7 @@ export function DavetPaneli({ ilerleme, odulGeldi, kapat }) {
     <View style={st.perde} accessibilityViewIsModal>
       <ScrollView style={{ alignSelf: 'stretch', flex: 1 }} contentContainerStyle={{ flexGrow: 1, flexShrink: 0, justifyContent: 'center', alignItems: 'center', paddingVertical: 12 }} keyboardShouldPersistTaps="handled">
       <GirisKart>
-        <Text style={st.kartBaslik} accessibilityRole="header">{t('Arkadaşını Davet Et')}</Text>
+        <Text style={[st.kartBaslik, dst.baslik]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} accessibilityRole="header">{t('Arkadaşını Davet Et')}</Text>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={ARAYUZ_RESIM.davetDostlar} boy={sik ? 64 : 112} />}
         <Text style={[dst.metin, sik && { fontSize: 15, lineHeight: 20 }]}>{t('Arkadaşın senin bağlantınla oyunu indirip {n}. seviyeyi geçince ikiniz de 2 saat sınırsız can kazanırsınız.', { n: DAVET_SEVIYE })}</Text>
         {kod ? (
@@ -169,7 +169,7 @@ export function DavetBilgiKarti({ bilgi, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart>
-        <Text style={st.kartBaslik} accessibilityRole="header">{odul ? t('Davet Ödülü') : t('Arkadaş Daveti')}</Text>
+        <Text style={[st.kartBaslik, dst.baslik]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} accessibilityRole="header">{odul ? t('Davet Ödülü') : t('Arkadaş Daveti')}</Text>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={odul ? ARAYUZ_RESIM.kalpSonsuz : bilgi.tur === 'hata' ? ARAYUZ_RESIM.davetZarf : ARAYUZ_RESIM.davetDostlar} boy={odul ? 120 : 104} />}
         <Text style={dst.metin}>{metin}</Text>
         <SekerDugme etiket={t('Tamam')} yazi={t('Tamam')} onPress={kapat} />
@@ -179,6 +179,7 @@ export function DavetBilgiKarti({ bilgi, kapat }) {
 }
 
 const dst = {
+  baslik: { textAlign: 'center', alignSelf: 'stretch' },
   metin: oy({ marginTop: 8, fontSize: 17, color: '#5a2c0c', textAlign: 'center', lineHeight: 24, maxWidth: 300 }),
   kodKutu: { marginTop: 12, paddingHorizontal: 26, paddingVertical: 10, alignItems: 'center', backgroundColor: RESIMLI_ARAYUZ ? 'transparent' : '#fff8e6', borderRadius: 16 },
   kodBaslik: oy({ fontSize: 14, color: '#9a7a5a' }),

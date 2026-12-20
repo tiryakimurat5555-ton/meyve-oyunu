@@ -189,7 +189,7 @@ davetYenile → odulVer {sinirsiz: dk} + kart kuyruğu (oyun ekranında beklenir
 Resimler assets/arayuz/davet_hediye, davet_dostlar, davet_zarf, kalp_sonsuz (ElevenLabs sayfa davet_1, düğüm JUFulRq0n5YNvJx8MnH0, üretim igWB9jgjMIeheAT77XUJ; Deneme adaylar/davet_1.png).
 Paketler expo-application ~58.1.2, expo-clipboard ~58.0.4: KODU OTOMATİK TANIMA YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir (OTA'da düğme, panel, elle kod, ödüller çalışır). Gizlilik sayfasına davet bölümü eklendi.
 Web denemesi araclar/web-deneme/davet-dene.cjs (taklit sunucu; web taklidinde yeşil düğmenin simgesi resmin altında kalıyor, telefonda değil). Mağaza formlarında (Veri güvenliği) davet için yeni veri türü yok
-(rastgele kimlik zaten beyanlı). TELEFONDA DENENMEDİ.
+(rastgele kimlik zaten beyanlı). 20 Aralık Murat'ın iPhone'unda: hediye düğmesi ve panel açıldı, sunucudan kod geldi (7G23BH); başlık iki satıra bölünüp sola yaslanıyordu → tek satır, ortalı, sığmazsa küçülür. Arkadaşla uçtan uca ödül henüz denenmedi.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
