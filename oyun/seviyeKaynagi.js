@@ -6,12 +6,13 @@ import { SEVIYELER, TANITIM } from './seviyeler';
 import { BOLUMLER as ELLE_BOLUMLER } from './bolumler';
 import { CIFT_BOLUMLERI } from './ciftBolumleri';
 import * as C from './cift';
+import { kivamUygula } from './kivam';
 import { t as ce, dilKodu } from './dil';
 
 const ELLE = new Map(SEVIYELER.map((s) => [s.no, s]));
 const RENK_YEDEK = '#7ab04a';
 
-// Çift bölümü tarifi: { bolum: bölüm no, cift: [A, B] (mekanik = ilk getirdiği bölüm no), s: [[a, b, hamle, y2, y3, tur], ...] }
+// Çift bölümü tarifi: { bolum: bölüm no, cift: [A, B] (mekanik = ilk getirdiği bölüm no), s: [[a, b, hamle, y2, y3, tur, kivam?], ...] }
 // Şenlik bölümü: { bolum, senlik: true, ad, sahne, renk, ciftler: [[A, B]...], s: [...] } (her seviye başka bir çiftten)
 // Bölüm no'su n olan bölüm (n-1)*10+1 ... n*10 seviyelerini kapsar (her bölüm 10 seviye).
 let ekBolumler = CIFT_BOLUMLERI;
@@ -78,14 +79,25 @@ export const seviyeNolari = (b) => {
 };
 
 // Seviye no → seviye nesnesi (yoksa null)
+const kivamli = new Set(); // hedef kıvamı uygulanmış elle seviyeler
 export function seviyeAl(no) {
-  if (ELLE.has(no)) return ELLE.get(no);
+  if (ELLE.has(no)) {
+    let sv = ELLE.get(no);
+    // Hedef kıvamı (kivam.js): elle seviyede `kivam: [harf, çift sayısı]` → ek engeller bir kez eklenir
+    if (sv.kivam && !kivamli.has(no)) {
+      sv = kivamUygula(sv, sv.kivam);
+      ELLE.set(no, sv);
+      kivamli.add(no);
+    }
+    return sv;
+  }
   if (kurulan.has(no)) return kurulan.get(no);
   const t = tarifler.get(no);
   if (!t) return null;
   if (!katalog) katalog = C.mekanikKatalogu(SEVIYELER, ELLE_BOLUMLER);
-  const [a, b, hamle, y2, y3, tur] = t.x;
-  const sv = C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, SEVIYELER, katalog);
+  const [a, b, hamle, y2, y3, tur, kv] = t.x;
+  let sv = C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, SEVIYELER, katalog);
+  if (kv) sv = kivamUygula(sv, kv); // 7. öğe: hedef kıvamı [harf, çift sayısı]
   sv.sahne = t.bolum.sahne;
   if (no === t.bolum.ilk) sv.tanitim = t.bolum.tanitim;
   sv.bolumAd = t.bolum.ad;
