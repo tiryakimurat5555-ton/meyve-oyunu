@@ -138,7 +138,7 @@ export async function ilkAcilisKodu(yeni) {
 export async function davetPaylas() {
   const d = durum;
   if (!d || !d.kod) return false;
-  const mesaj = t('Prism Orchard\'da benimle oyna! Bu bağlantıdan indir; 10. seviyeyi geçince ikimiz de 2 saat sınırsız can kazanalım: {adres} (Davet kodum: {kod})', { adres: d.adres, kod: d.kod });
+  const mesaj = t("Prism Orchard'a davetlisin! 🍓\n\nKristal meyvelerle dolu bu eşleştirme oyununda 12.800 seviye seni bekliyor.\n\n🎁 Davet ödülü: 10. seviyeyi geçtiğinde ikimiz de 2 saat sınırsız can kazanıyoruz.\n\nİndir: {adres}\nDavet kodu: {kod}", { adres: d.adres, kod: d.kod });
   try {
     const r = await Share.share(Platform.OS === 'ios' ? { message: mesaj } : { message: mesaj, title: 'Prism Orchard' });
     return r && r.action === Share.sharedAction;
