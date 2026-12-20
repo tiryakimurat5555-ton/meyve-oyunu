@@ -197,4 +197,16 @@ export default {
   "Işınlandı: {h}": ["Teleported: {h}", "Teletransportado: {h}", "Teletransportado: {h}", "Teleportiert: {h}", "Téléporté : {h}"],
   "Prizmaya {n} renk eklendi": [["{n} color added to the prism", "{n} colors added to the prism"], ["Se añadió {n} color al prisma", "Se añadieron {n} colores al prisma"], ["{n} cor adicionada ao prisma", "{n} cores adicionadas ao prisma"], ["{n} Farbe zum Prisma hinzugefügt", "{n} Farben zum Prisma hinzugefügt"], ["{n} couleur ajoutée au prisme", "{n} couleurs ajoutées au prisme"]],
   "Kum saati: {n} hamle kazandın!": [["Hourglass: you won {n} move!", "Hourglass: you won {n} moves!"], ["Reloj de arena: ¡ganaste {n} movimiento!", "Reloj de arena: ¡ganaste {n} movimientos!"], ["Ampulheta: você ganhou {n} jogada!", "Ampulheta: você ganhou {n} jogadas!"], ["Sanduhr: Du hast {n} Zug gewonnen!", "Sanduhr: Du hast {n} Züge gewonnen!"], ["Sablier : tu gagnes {n} coup !", "Sablier : tu gagnes {n} coups !"]],
+  // Kazanma serisi + seviye öncesi güçlendiriciler (20 Aralık 2026)
+  "Kazanma serisi": ["Win streak", "Racha de victorias", "Sequência de vitórias", "Siegesserie", "Série de victoires"],
+  "Kazanma serisi {n}. Bu seviyeye {liste} ile başlıyorsun.": ["Win streak {n}. You start this level with {liste}.", "Racha de victorias {n}. Empiezas este nivel con {liste}.", "Sequência de vitórias {n}. Você começa esta fase com {liste}.", "Siegesserie {n}. Du startest dieses Level mit {liste}.", "Série de victoires {n}. Tu commences ce niveau avec {liste}."],
+  "Kazanma serisi. Bu seviyeyi kazanırsan sonrakine çizgili meyveyle başlarsın.": ["Win streak. Win this level to start the next one with a striped fruit.", "Racha de victorias. Si ganas este nivel, empezarás el siguiente con una fruta rayada.", "Sequência de vitórias. Vença esta fase para começar a próxima com uma fruta listrada.", "Siegesserie. Gewinne dieses Level, um das nächste mit einer gestreiften Frucht zu starten.", "Série de victoires. Gagne ce niveau pour commencer le suivant avec un fruit rayé."],
+  "Başlangıç özel meyveleri: {liste}": ["Starting special fruits: {liste}", "Frutas especiales iniciales: {liste}", "Frutas especiais iniciais: {liste}", "Spezialfrüchte zum Start: {liste}", "Fruits spéciaux de départ : {liste}"],
+  "Çizgiliyle başla": ["Start with striped", "Empezar con rayada", "Começar com listrada", "Mit Streifen starten", "Commencer avec rayé"],
+  "Bombayla başla": ["Start with bomb", "Empezar con bomba", "Começar com bomba", "Mit Bombe starten", "Commencer avec bombe"],
+  "Bu deneme için hazır": ["Ready for this try", "Listo para este intento", "Pronto para esta tentativa", "Bereit für diesen Versuch", "Prêt pour cet essai"],
+  "bu deneme için hazır": ["ready for this try", "listo para este intento", "pronto para esta tentativa", "bereit für diesen Versuch", "prêt pour cet essai"],
+  "reklam izleyerek": ["by watching an ad", "viendo un anuncio", "assistindo a um anúncio", "durch eine Werbung", "en regardant une pub"],
+  "{n} tane": [["{n} left", "{n} left"], ["{n} disponible", "{n} disponibles"], ["{n} disponível", "{n} disponíveis"], ["{n} übrig", "{n} übrig"], ["{n} disponible", "{n} disponibles"]],
+  "Reklam": ["Ad", "Anuncio", "Anúncio", "Werbung", "Pub"],
 };

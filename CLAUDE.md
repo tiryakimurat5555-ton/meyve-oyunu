@@ -234,6 +234,19 @@ Reklam yapılamayan yerde (eski derleme, web, EXPO_PUBLIC_DENEME, Rusya) +5 eski
 (7) AYARLAR'A "GİZLİLİK SEÇENEKLERİ" DÜĞMESİ: UMP zorunlu tutuyor (AdsConsent.getPrivacyOptionsRequirementStatus REQUIRED iken göster, AdsConsent.showPrivacyOptionsForm aç); yalnız yeni derlemede.
 TELEFONDA DENENMEDİ.
 
+## KAZANMA SERİSİ + SEVİYE ÖNCESİ GÜÇLENDİRİCİLER (20 Aralık 2026, Murat: "İki ve üçü yap şimdi. Oyunun dengesini bozmayacaksa")
+oyun/seri.js. SERİ: yalnız SIRADAKİ seviyede (no === acik, no ≥ 21, bot değil) sayılır; kazanınca ilerleme.seri+1, kaybedince ya da seviyeden ortada çıkınca 0
+(App seviyeBitti / seviyedenCik, surenSeviye.seri); tekrar oynanan eski seviyeler seriyi etkilemez. Ödül (seriOdulu): 1 → 1 çizgili, 2 → 2 çizgili, 3+ → 2 çizgili + 1 bomba;
+ZOR SEVİYEDE BOMBA YOK (en çok 2 çizgili). Giriş kartında SeriCubugu (altın/krem pano, 3 basamak: çizgili, çizgili, bomba simgesi; yananlar bu seviyeye gelen ödül).
+SEVİYE ÖNCESİ GÜÇLENDİRİCİ: guc.basCizgili / guc.basBomba; giriş kartında BasSecici (TahtaDaire + parça simgesi + krem pano sayı rozeti, seçilince onay), hak Başla'da harcanır
+(gucHarca). Seviye 25'ten (BAS_SEVIYE) görünür. Kaynaklar: 25. seviyeye ulaşınca bir kez 2'şer (ilerleme.basHediye; eski oyuncuya açılışta), bölüm sonu ödülüne +1 (tek onlukta çizgili,
+çift onlukta bomba), hakkı yokken TAKILDIĞI seviyede (ilerleme.takildi = son kaybedilen sıradaki seviye) ödüllü reklamla o deneme için bir tane (AdMob 'hamle' birimi kullanılır;
+web/eski derlemede reklam seçeneği yok). Başla'dan sonra meyveler düşünce mantik.baslangicOzelleri (ortaya yakın sade meyveler, aynı satır/sütunda iki özel yok) parlayarak dönüşür
+(Oyun baslangicUygula, ses ozel_olustu, VO "Başlangıç özel meyveleri: ..."). Bulut kaydı (kayitBirlestir, istemci + sunucu SURUM 4) basCizgili/basBomba'yı korur; seri/takildi yerel.
+DENGE (araclar/seri-olc.mjs, ~200 örnek seviye, 20 oyun): bot geçme normal 300+ %59 → 1 çizgili %63, 2 çizgili %67, 2 çizgili+bomba %70, iki güçlendirici %68, hepsi %73;
+zor %40 → %44 / %48 / (%55, verilmiyor) ; iki güçlendirici %51. Seri kayıpta sıfırlandığı için ortalama etki ~+4-5 puan; güçlendiriciler sınırlı (≈10 seviyede 1).
+Web: araclar/web-deneme/seri-dene.cjs (57 normal seri 3, 58 zor, SE, 22 seri 0; tahtada 3 çizgili + 2 bomba doğrulandı). OTA ile gelir (reklam seçeneği yeni derlemede). TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

@@ -23,6 +23,7 @@ function yildizSoz(seviye, puan, tamam) {
 }
 import { cal, meyveSesi, titret } from './ses';
 import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
+import { BAS_GUC, SERI_EN_COK, seriOdulu } from './seri';
 import { zorMu } from './zorluk';
 import {
   BuzIkon,
@@ -89,7 +90,10 @@ import {
   Hap3,
   OZEL_RESIM,
   TAS_RESIM,
+  BombaHale,
+  TahtaDaire,
 } from './gorsel';
+const liste2 = (a) => liste(a.filter(Boolean));
 
 // Zincir yazıları İngilizce (Murat: global oyun). VoiceOver'a okunmaz; duyurular Türkçe kalır.
 const OVGU = ['', '', 'Nice!', 'Great!', 'Amazing!', 'Fantastic!'];
@@ -642,7 +646,7 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
@@ -839,6 +843,30 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     Animated.timing(flas, { toValue: 0, duration: 380, easing: Easing.out(Easing.quad), useNativeDriver: true }).start();
   };
 
+  // Seviye öncesi güçlendirici seçimi: { basCizgili: true, reklam: { basCizgili: true } }
+  const [basSecim, setBasSecim] = useState({});
+  const [basReklam, setBasReklam] = useState(null); // null | 'yukle' | hata metni
+  const basDokun = async (ad) => {
+    if (basSecim[ad]) {
+      cal('dugme_geri');
+      return setBasSecim((s) => ({ ...s, [ad]: false }));
+    }
+    if ((guc[ad] || 0) > 0 || (basSecim.reklam && basSecim.reklam[ad])) {
+      cal('secim');
+      return setBasSecim((s) => ({ ...s, [ad]: true }));
+    }
+    // Hakkı yok: yalnız takıldığı seviyede, reklam yapılabiliyorsa, denemede bir kez
+    if (!takildi || !odulluVarMi() || basReklam === 'yukle' || Object.keys(basSecim.reklam || {}).length) return cal('gecersiz', 0.6);
+    cal('dugme');
+    setBasReklam('yukle');
+    const s = await odulluGoster('hamle');
+    if (s === 'kazanildi') {
+      setBasReklam(null);
+      setBasSecim((x) => ({ ...x, [ad]: true, reklam: { [ad]: true } }));
+      duyur(t('Bu deneme için hazır'));
+    } else setBasReklam(s === 'kapandi' ? null : odulluHataMetni(s));
+  };
+
   const seciliAyarla = (h) => {
     seciliRef.current = h;
     setSecili(h);
@@ -925,15 +953,44 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
   const basla = () => {
     if (basladi) basladi();
+    // Başlangıç özel meyveleri: kazanma serisi ödülü + seçilen seviye öncesi güçlendiriciler
+    const liste = seri != null ? seriOdulu(seri, zorMu(seviye.no)) : [];
+    for (const [ad, ozel] of BAS_GUC)
+      if (basSecim[ad]) {
+        if (!basSecim.reklam || !basSecim.reklam[ad]) gucHarca && gucHarca(ad);
+        liste.push(ozel);
+      }
     setAsama('oyun');
     cal('karistir', 0.6);
     const sozler = [];
     for (let r = 0; r < M.SATIR; r++) for (let c = 0; c < M.SUTUN; c++) sozler.push(dusur(parcaAt(r, c), r, c, 4, (M.SATIR - 1 - r) * 55 + c * 22));
-    Promise.all(sozler).then(() => {
+    Promise.all(sozler).then(async () => {
+      if (liste.length) await baslangicUygula(liste);
       mesgul.current = false;
       ipucuKur();
     });
     duyur(t('Seviye {n} başladı.', { n: seviye.no }) + ` ${hedefMetni(seviye)}. ` + t('{n} hamle', { n: seviye.hamle }) + '.');
+  };
+  // Başlangıç özel meyveleri tahtaya parlayarak konur (şenlikteki dönüşüm gibi)
+  const baslangicUygula = async (liste) => {
+    await bekle(250);
+    const oz = ozIzgarasi().map((s) => s.slice());
+    const secilen = M.baslangicOzelleri(turIzgarasi(), oz, engelIzgarasi(), liste);
+    let ciz = 0;
+    let bom = 0;
+    for (const [r, c, ozel] of secilen) {
+      const p = parcaAt(r, c);
+      if (!p) continue;
+      p.ozel = ozel;
+      if (ozel === 'bomba') bom++;
+      else ciz++;
+      efektEkle({ tip: 'donusum', r, c });
+      parlayarakDonustur(p).start();
+      cal('ozel_olustu', 0.7);
+      yenile();
+      await bekle(260);
+    }
+    if (ciz || bom) duyur(t('Başlangıç özel meyveleri: {liste}', { liste: liste2([ciz ? t('{n} çizgili meyve', { n: ciz }) : null, bom ? t('{n} bomba', { n: bom }) : null]) }));
   };
 
   // ---------- ipucu ----------
@@ -2706,6 +2763,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                 <Text style={st.kartAlt}>{t('{n} hamle', { n: seviye.hamle })}</Text>
               </>
             )}
+            {seri != null && <SeriCubugu seri={seri} zor={zorMu(seviye.no)} />}
+            {basAcik && <BasSecici guc={guc} secim={basSecim} dokun={basDokun} takildi={takildi && odulluVarMi()} yukleniyor={basReklam === 'yukle'} />}
+            {basReklam && basReklam !== 'yukle' ? <Text style={[st.kartAlt, { marginTop: 4, textAlign: 'center' }]}>{basReklam}</Text> : null}
             {tanitim && RESIMLI_ARAYUZ ? (
               <TanitimKutusu tanitim={tanitim} resimler={(seviye.tanitim ? seviye.tanitim.yeniler || [] : [seviye.yeni]).map(tanitimResmi).filter(Boolean)} />
             ) : tanitim ? (
@@ -2866,6 +2926,80 @@ function CerceveSusu() {
 }
 
 // Güçlendirici / ipucu düğmesi: yuvarlak, altında adı, köşesinde kaç tane kaldığı
+// Başlangıç özel meyvesi simgesi: tahtadaki parçalarla aynı görünüm (çizgili çilek / bombalı portakal)
+function BaslangicSimge({ ozel, boy = 40, soluk }) {
+  return (
+    <View style={{ width: boy, height: boy, opacity: soluk ? 0.35 : 1 }}>
+      {ozel === 'bomba' && RESIMLI_ARAYUZ ? <BombaHale H={boy} renk={MEYVELER[3].renk} /> : null}
+      <Image source={ozel === 'bomba' ? MEYVELER[3].resim : MEYVELER[0].satir} style={{ position: 'absolute', left: boy * 0.08, top: boy * 0.08, width: boy * 0.84, height: boy * 0.84 }} resizeMode="contain" fadeDuration={0} />
+    </View>
+  );
+}
+// Kazanma serisi (giriş kartı): üç basamak; yanan basamaklar bu seviyeye hazır gelen özel meyveler
+function SeriCubugu({ seri, zor }) {
+  const basamak = ['cizgili', 'cizgili', 'bomba'];
+  const n = Math.min(SERI_EN_COK, seri);
+  const odul = seriOdulu(seri, zor);
+  const ciz = odul.filter((x) => x === 'cizgili').length;
+  const bom = odul.length - ciz;
+  const etiket = n
+    ? t('Kazanma serisi {n}. Bu seviyeye {liste} ile başlıyorsun.', { n: seri, liste: liste2([ciz ? t('{n} çizgili meyve', { n: ciz }) : null, bom ? t('{n} bomba', { n: bom }) : null]) })
+    : t('Kazanma serisi. Bu seviyeyi kazanırsan sonrakine çizgili meyveyle başlarsın.');
+  return (
+    <View style={yst.seriKutu} accessible accessibilityLabel={etiket}>
+      <PanoArka tur={n ? 'altin' : 'krem'} />
+      <Text style={yst.seriYazi} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Kazanma serisi')}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {basamak.map((o, i) => (
+          <View key={i} style={{ marginHorizontal: 2 }}>
+            <BaslangicSimge ozel={o} boy={34} soluk={i >= n || (o === 'bomba' && zor)} />
+          </View>
+        ))}
+      </View>
+    </View>
+  );
+}
+// Seviye öncesi güçlendiriciler: dokununca seçilir (hak Başla'da harcanır); hakkı yoksa takıldığı seviyede reklamla
+function BasSecici({ guc, secim, dokun, takildi, yukleniyor }) {
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
+      {BAS_GUC.map(([ad, ozel]) => {
+        const sayi = guc[ad] || 0;
+        const secili = !!secim[ad];
+        const reklamli = !!(secim.reklam && secim.reklam[ad]);
+        const reklamla = !sayi && !reklamli && takildi;
+        const ozelAd = ozel === 'bomba' ? t('Bombayla başla') : t('Çizgiliyle başla');
+        const etiket = `${ozelAd}, ${reklamli ? t('bu deneme için hazır') : reklamla ? t('reklam izleyerek') : t('{n} tane', { n: sayi })}`;
+        return (
+          <Pressable
+            key={ad}
+            accessibilityRole="button"
+            accessibilityLabel={etiket}
+            accessibilityState={{ selected: secili, disabled: !sayi && !reklamli && !reklamla }}
+            onPress={() => dokun(ad)}
+            hitSlop={6}
+            style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 12 }, pressed && { transform: [{ scale: 0.92 }] }]}
+          >
+            <View style={[{ transform: [{ scale: secili ? 1.1 : 1 }] }, !sayi && !reklamli && !reklamla && { opacity: 0.45 }]}>
+              <TahtaDaire boy={62}>
+                <BaslangicSimge ozel={ozel} boy={40} />
+              </TahtaDaire>
+              {secili && <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', right: -6, top: -6, width: 26, height: 26 }} resizeMode="contain" fadeDuration={0} />}
+              {yukleniyor && reklamla ? (
+                <View style={[TAM, { alignItems: 'center', justifyContent: 'center' }]}><ActivityIndicator color="#ffffff" /></View>
+              ) : null}
+              <View style={yst.basRozet}>
+                <PanoArka tur={reklamla ? 'altin' : 'krem'} kose={10} />
+                <Text style={yst.basRozetYazi}>{reklamli ? '✓' : reklamla ? t('Reklam') : String(sayi)}</Text>
+              </View>
+            </View>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress, gece }) {
   const resim = RESIMLI_ARAYUZ && ARAYUZ_RESIM[ad];
   const bos = sayi === 0;
@@ -3216,6 +3350,10 @@ const yst = {
   gucDaireResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0 },
   gucSeciliResim: { backgroundColor: 'rgba(255,122,61,0.35)', borderRadius: 31 },
   gucSimgeYazi: { fontSize: 21, fontWeight: '900', color: '#2fae4f' },
+  seriKutu: { marginTop: 8, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 6, minWidth: 250, justifyContent: 'space-between' },
+  seriYazi: oy({ fontSize: 16, color: '#5a2c0c', marginRight: 8, flexShrink: 1 }),
+  basRozet: { position: 'absolute', right: -10, bottom: -6, minWidth: 30, height: 24, paddingHorizontal: 7, alignItems: 'center', justifyContent: 'center' },
+  basRozetYazi: oy({ fontSize: 13, color: '#5a2c0c' }),
   gucRozet: { position: 'absolute', right: -7, bottom: -5, minWidth: 22, height: 22, borderRadius: 11, backgroundColor: '#ff7a3d', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderWidth: 2, borderColor: '#ffffff' },
   gucRozetYazi: oy({ color: '#ffffff', fontSize: 13, fontWeight: '900' }),
   gucAd: { marginTop: 4, fontSize: 12, fontWeight: '800', color: '#24384a', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } },

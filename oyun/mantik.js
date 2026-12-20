@@ -2991,3 +2991,25 @@ export function ekKurallar(durum, seviye, ctx, rnd = Math.random) {
 // Oyun ekranı için: parçada ham olarak tutulan yeni engeller (p.ek)
 export const yeniEngelMi = (e) => str(e) && (dvMi(e) || kdMi(e) || krMi(e) || e.startsWith('kz') || e.startsWith('by') || e === 'ayA' || e === 'ayB' || e === 'lav' || e === 'tas' || e === 'hy1' || hy0Mi(e) || e === 'can' || e === 'sly' || e === 'sn' || e === 'vg' || e === 'su' || e === 'pmp' || e === 'bs' || e === 'krn' || e === 'ayi' || e.startsWith('tr') || e.startsWith('mk') || e.startsWith('pt') || e === 'ag' || e === 'kos' || e === 'org' || e === 'bry' || e === 'brd' || e === 'ejd' || e.startsWith('fd') || e.startsWith('fr') || e.startsWith('hk') || e.startsWith('cf') || e === 'fsk' || e === 'lbt' || e === 'top' || e === 'blk' || e === 'ab' || e === 'spk' || e.startsWith('yl') || e.startsWith('kb') || e.startsWith('mt') || e.startsWith('el') || e.startsWith('pz') || e === 'bil' || e === 'tvk' || e === 'kpk' || e.startsWith('rk') || e.startsWith('zn') || e.startsWith('kl') || e.startsWith('ssk') || e.startsWith('ms') || e.startsWith('dd') || e.startsWith('rb') || e === 'ym' || e === 'ip' || e.startsWith('sb') || e.startsWith('yp') || e.startsWith('mm'));
 export const yeniTurMi = (v) => (v >= DEV && v <= HAYALET) || (v >= KAVANOZ && v <= MUM && v !== 50 && v !== 51 && v !== 60);
+
+// Başlangıç özel meyveleri (20 Aralık 2026: kazanma serisi + seviye öncesi güçlendiriciler).
+// liste: ['satir'|'sutun'|'cizgili'|'bomba'...]; yalnız sade, engelsiz, özelsiz renkli meyveler dönüşür (renk değişmez, eşleşme oluşmaz).
+// Döner: [[r, c, ozel], ...] (oz yerinde değişir). Oyun.js aynı seçimi animasyonla uygular, bot da bunu kullanır.
+export function baslangicOzelleri(t, oz, engel, liste, rnd = Math.random) {
+  const adaylar = [];
+  for (let r = 0; r < SATIR; r++) for (let c = 0; c < SUTUN; c++) if (renkli(t[r][c]) && !oz[r][c] && engel[r][c] == null) adaylar.push([r, c]);
+  // Ortaya yakın kareler önce (kenardaki çizgili yarısını boşa harcar); aynı uzaklıktakiler karışık
+  const puan = ([r, c]) => Math.abs(r - 3.5) + Math.abs(c - 3.5) + rnd() * 3;
+  const sirali = adaylar.map((h) => [puan(h), h]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const sonuc = [];
+  for (const o of liste) {
+    // Aynı satır/sütunda iki özel olmasın (birbirini erken patlatmasın)
+    const i = sirali.findIndex(([r, c]) => !sonuc.some(([r2, c2]) => r2 === r || c2 === c));
+    if (i < 0) break;
+    const [r, c] = sirali.splice(i, 1)[0];
+    const ozel = o === 'cizgili' ? (rnd() < 0.5 ? 'satir' : 'sutun') : o;
+    oz[r][c] = ozel;
+    sonuc.push([r, c, ozel]);
+  }
+  return sonuc;
+}

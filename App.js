@@ -35,6 +35,7 @@ import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } fro
 
 import { t, dilAyarla, dilDinle, dilKodu } from './oyun/dil';
 import { bildirimleriKur, izinIste } from './oyun/bildirim';
+import { BAS_SEVIYE, SERI_ILK } from './oyun/seri';
 const KAYIT = 'meyve-ilerleme-v1';
 const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
 const AYAR_KAYIT = 'meyve-ayar-v1';
@@ -64,6 +65,10 @@ function dun() {
   const d = new Date();
   d.setDate(d.getDate() - 1);
   return gunMetni(d);
+}
+// Seviye öncesi güçlendirici hediyesi: 2 çizgiliyle başla + 2 bombayla başla (bir kez)
+function basHediyeVer(o) {
+  return { guc: { ...o.guc, basCizgili: (o.guc.basCizgili || 0) + 2, basBomba: (o.guc.basBomba || 0) + 2 }, basHediye: true };
 }
 // Ödül ver: güçlendiriciler guc'a, 'can' cana, 'sinirsiz' (dakika) sınırsız cana
 function odulVer(o, odul) {
@@ -124,6 +129,8 @@ export default function App() {
     const s = surenSeviye.current;
     surenSeviye.current = null;
     if (s && !s.bot && !botRef.current) olay({ t: 'c', n: s.no, g: s.guc }, true);
+    // Kazanma serisi: sıradaki seviyeden ortada çıkmak kaybetmek sayılır
+    if (s && s.seri) kaydet((o) => ({ ...o, seri: 0, takildi: s.no }));
   };
   useEffect(() => {
     sesleriHazirla();
@@ -146,6 +153,8 @@ export default function App() {
             yuklenen.gunluk = { son: dun(), seri: 3 };
           }
         }
+        // Seviye öncesi güçlendirici hediyesi (20 Aralık 2026): 25. seviyeye ulaşmış oyuncuya bir kez 2'şer
+        if (yuklenen.acik >= BAS_SEVIYE && !yuklenen.basHediye) Object.assign(yuklenen, basHediyeVer(yuklenen));
         setIlerleme(yuklenen);
       })
       .catch(() => setIlerleme(BOS));
@@ -333,6 +342,10 @@ export default function App() {
       if (basarili) olay({ t: 'k', n: no, k: kalan || 0, y: yildiz || 0, e: ek ? 1 : 0, g: s.guc }, true);
       else olay({ t: 'y', n: no, r: neden || 'hamle', e: ek ? 1 : 0, g: s.guc }, true);
     }
+    // Kazanma serisi (yalnız sıradaki seviyede; bot oyunları sayılmaz)
+    if (s && s.no === no && s.seri && !botRef.current) {
+      kaydet((o) => (basarili ? { ...o, seri: Math.min(99, (o.seri || 0) + 1), takildi: o.takildi === no ? null : o.takildi } : { ...o, seri: 0, takildi: no }));
+    }
     if (!basarili) return;
     // Davet: davet edilen 10. seviyeyi geçtiyse ödül sunucuda oluşur; olay gönderildikten biraz sonra sorulur
     if (no >= DAVET_SEVIYE && !(s && s.bot) && !botRef.current) setTimeout(() => davetKontrol(true), 5000);
@@ -351,10 +364,11 @@ export default function App() {
       };
       // Bölüm sonu (10, 20, 30. seviye) ilk kez geçilince her güçlendiriciden 1 tane
       if (no % 10 === 0 && !onceki.bolumOdul[no]) {
-        Object.assign(yeni, odulVer(yeni, { cekic: 1, karistir: 1, hamle3: 1, can: 1 }));
+        Object.assign(yeni, odulVer(yeni, { cekic: 1, karistir: 1, hamle3: 1, can: 1, ...(no >= BAS_SEVIYE ? { [(no / 10) % 2 ? 'basCizgili' : 'basBomba']: 1 } : {}) }));
         yeni.bolumOdul = { ...onceki.bolumOdul, [no]: true };
       }
       if (iade) yeni.can = canEkle(yeni.can, 1);
+      if (yeni.acik >= BAS_SEVIYE && !yeni.basHediye) Object.assign(yeni, basHediyeVer(yeni));
       return yeni;
     });
   };
@@ -460,7 +474,7 @@ export default function App() {
   }, []);
   // Seviye başladı (Başla düğmesi): can düşülür; ortada çıkılırsa ya da kaybedilirse geri gelmez
   const seviyeBasladi = (no) => {
-    surenSeviye.current = { no, guc: 0, bot: botRef.current };
+    surenSeviye.current = { no, guc: 0, bot: botRef.current, seri: !botRef.current && no >= SERI_ILK && no === ilerleme.acik };
     if (!DENEME && !botRef.current && reklamSeviyesi(no) && !(ilerleme.yildiz || {})[no]) reklamOnYukle();
     if (!botRef.current) olay({ t: 'b', n: no });
     if (!canGerekli(no)) return;
@@ -526,6 +540,9 @@ export default function App() {
         bolumOdulVar={seviye.no % 10 === 0 && !ilerleme.bolumOdul[seviye.no]}
         geriAd={ekran.nereden === 'harita' ? t('Harita') : t('Ana ekran')}
         denemeIstek={denemeIstek}
+        seri={!bot && seviye.no >= SERI_ILK && seviye.no === ilerleme.acik ? ilerleme.seri || 0 : null}
+        basAcik={seviye.no >= BAS_SEVIYE && ilerleme.acik >= BAS_SEVIYE}
+        takildi={ilerleme.takildi === seviye.no}
       />
     );
   }

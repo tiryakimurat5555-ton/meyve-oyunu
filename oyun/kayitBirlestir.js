@@ -21,7 +21,7 @@ function seviyeHaritasi(v, ek) {
 export function kayitTemizle(k) {
   k = nesne(k);
   const guc = {};
-  for (const ad of ['cekic', 'karistir', 'hamle3']) guc[ad] = tam(Number(nesne(k.guc)[ad]), 0, 9999) ?? 0;
+  for (const ad of ['cekic', 'karistir', 'hamle3', 'basCizgili', 'basBomba']) guc[ad] = tam(Number(nesne(k.guc)[ad]), 0, 9999) ?? 0;
   const bolumOdul = {};
   for (const [b, v] of Object.entries(nesne(k.bolumOdul))) if (v && tam(Number(b), 1, SEVIYE_EN_COK) && Object.keys(bolumOdul).length < 5000) bolumOdul[b] = true;
   const g = nesne(k.gunluk);

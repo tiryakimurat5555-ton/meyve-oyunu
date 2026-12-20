@@ -56,7 +56,7 @@ export function seviyeDenetle(sv) {
 }
 
 // Bir seviyeyi `deneme` kez oynar. Dönüş: { gecen, puanlar (geçen oyunların şenlikli puanı), kayipNeden }
-export function botOyna(sv, deneme, aday = 30) {
+export function botOyna(sv, deneme, aday = 30, bas = null) {
   let gecen = 0;
   const puanlar = [];
   const kayipNeden = {};
@@ -66,6 +66,7 @@ export function botOyna(sv, deneme, aday = 30) {
     M.seviyeKur(sv);
     let durum = M.duzenliTahta(sv.duzen, rnd);
     let { t, oz, engel, zemin } = durum;
+    if (bas && bas.length) M.baslangicOzelleri(t, oz, engel, bas, rnd);
     let puan = 0;
     const top = M.kalanlariYaz(M.baslangicToplanan(sv, engel), engel, zemin);
     let hamle = sv.hamle;
