@@ -280,6 +280,13 @@ UYGULANDI (20 Aralık): 12203 seviye (11364 çift + 839 elle); ort. hamle normal
 harf b 8383, s 1887, k 1434, g 125; 374 seviye engelsiz (yalnız hamle). Doğrulama: 12 örnekte uygulanan seviye = ölçülen oran birebir; seviyeDenetle 12.750 seviyede hatasız.
 Web: 6701 (34 buz, 17 hamle), 6708 zor (32 kasa duvarı, 24 hamle) düzgün. TELEFONDA DENENMEDİ.
 
+## SEVİYE 24 + 231-240 DENGE BAKIŞI (20 Aralık 2026, Murat: "24. Bölüme bir bakar mısın dengesizlik var mı" → seviye 24 ekran görüntüsü; "Nasıl uygun olacaksa öyle yap")
+SEVİYE 24 (puan 6000, 26 hamle): bot %88, 3. bölüm (21-30) %72-100 arası; ilk 50 seviye bilerek kolay (dokunulmadı). GÖRSEL DENGESİZLİK bulundu: puan hedefli seviyelerde sol hedef kutusu
+yıldız + sayı YAN YANA + boş bir puan çubuğu gösteriyordu (sağdaki puan kutusundaki çubuğun tekrarı), kutu öbür ikisinden kısa ve aşağıda kalıyordu → Oyun.js HedefKutusu puan dalı artık
+öteki hedefler gibi üstte 40 px yıldız, altta sayı (çubuk kaldırıldı; VO etiketi aynı). Web'de 24 ve 25 yan yana: üç kutu aynı hizada.
+231-240 (yanlış anlaşılıp bakıldı, Murat onayladı): 233 42→44 hamle (bot %57 → %68-75, hedef %68), 235 24→22 (%82 → %58-78, hedef %71), 237 39→34 (%77 → %61, hedef %64); yıldızlar yeniden.
+Fener seviyeleri gürültülü (aynı hamlede ±10) ve uzun (34-45 hamle): fener yalnız özel parça/çekiçle yanar, bot planlamaz; insana kolay ve uzun gelebilir. Önerildi (yapılmadı): kısaltıp fener sayısını azaltmak.
+
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.
 - MURAT'IN ONAYINI BEKLEYEN ÖNERİ (1 Aralık 2026; Murat "Böyle yaparsak..." planını hatırlattı, sıra önerildi, henüz "başla" demedi):

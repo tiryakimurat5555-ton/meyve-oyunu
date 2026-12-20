@@ -3088,20 +3088,11 @@ function HedefKutusu({ seviye, toplanan, puan }) {
       <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
         {RESIMLI_ARAYUZ ? (
-          <>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <Image source={ARAYUZ_RESIM.yildizDolu} style={{ width: 30, height: 30, marginRight: 4 }} resizeMode="contain" fadeDuration={0} />
-              <HedefSayi stil={[yst.hedefSayi, { fontSize: 22 }, oran >= 1 && { color: '#2f9e2a' }]} deger={oran >= 1 ? '✓' : h.puan} />
-            </View>
-            <View style={{ width: 92, height: 18, marginTop: 4 }}>
-              <Hap3 parca={ARAYUZ_RESIM.cubukBos} w={92} h={18} oranUc={0.56} />
-              {oran > 0 && (
-                <View style={{ position: 'absolute', left: 4, top: 4 }}>
-                  <Hap3 parca={ARAYUZ_RESIM.cubukDolu} w={Math.max(13, 84 * oran)} h={10} oranUc={0.56} />
-                </View>
-              )}
-            </View>
-          </>
+          // Öteki hedeflerle aynı düzen: üstte simge, altta sayı (puan çubuğu zaten sağdaki puan kutusunda; 20 Aralık 2026 kutu boyu eşitlendi)
+          <View style={{ alignItems: 'center', marginTop: 2 }}>
+            <Image source={ARAYUZ_RESIM.yildizDolu} style={{ width: 40, height: 40 }} resizeMode="contain" fadeDuration={0} />
+            <HedefSayi stil={[yst.hedefSayi, { fontSize: 20 }, oran >= 1 && { color: '#2f9e2a' }]} deger={oran >= 1 ? '✓' : h.puan} />
+          </View>
         ) : (
           <>
             <Text style={[st.kutuDeger, { fontSize: 18 }]}>{h.puan}</Text>
