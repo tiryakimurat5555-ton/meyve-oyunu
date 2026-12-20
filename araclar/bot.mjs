@@ -61,8 +61,10 @@ export function botOyna(sv, deneme, aday = 30) {
   const puanlar = [];
   const kayipNeden = {};
   for (let d = 0; d < deneme; d++) {
-    let durum = M.duzenliTahta(sv.duzen, rnd);
+    // Önce seviyeKur: düzen kurulurken seviye listeleri (hayvanlar, zincirler, yılanlar…) etkin seviyeden okunur
+    // (20 Aralık 2026 düzeltmesi: önceden ilk oyun bir önceki seviyenin listeleriyle kuruluyordu, Oyun.js'te doğru sıradaydı)
     M.seviyeKur(sv);
+    let durum = M.duzenliTahta(sv.duzen, rnd);
     let { t, oz, engel, zemin } = durum;
     let puan = 0;
     const top = M.kalanlariYaz(M.baslangicToplanan(sv, engel), engel, zemin);
