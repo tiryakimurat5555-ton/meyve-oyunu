@@ -24,6 +24,8 @@ import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, GUNLUK_ODUL } from './oyun/Paneller';
 import { HesapPaneli } from './oyun/HesapPaneli';
+import { DavetPaneli, DavetBilgiKarti } from './oyun/DavetPaneli';
+import { DAVET_SEVIYE, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
@@ -215,6 +217,69 @@ export default function App() {
     hesapYukle().then((d) => d && simdiEsitle());
   }, [ilerleme]);
 
+  // ---------- Arkadaş daveti (20 Aralık 2026): kod tanıma, ödülleri alma ----------
+  const [davetAcik, setDavetAcik] = useState(false);
+  // Duyuru kuyruğu: { tur: 'bagli'|'davet'|'davetli'|'hata', n?, metin? } (oyun ekranında beklenir)
+  const [davetBilgileri, setDavetBilgileri] = useState([]);
+  const davetBilgiEkle = (b) => setDavetBilgileri((l) => [...l, b]);
+  // Sunucudan gelen ödüller: her biri dk dakika sınırsız can
+  const davetOdulUygula = (oduller) => {
+    if (!oduller || !oduller.length) return;
+    const dk = oduller.reduce((a, o) => a + (Number(o.dk) || 0), 0);
+    if (dk > 0) kaydet((o) => odulVer(o, { sinirsiz: dk }));
+    const davet = oduller.filter((o) => o.neden === 'davet').length;
+    if (oduller.some((o) => o.neden === 'davetli')) davetBilgiEkle({ tur: 'davetli' });
+    if (davet) davetBilgiEkle({ tur: 'davet', n: davet });
+  };
+  const davetZaman = useRef(0);
+  const davetKontrol = (zorla) => {
+    if (DENEME) return;
+    const simdi = Date.now();
+    if (!zorla && simdi - davetZaman.current < 60000) return;
+    davetZaman.current = simdi;
+    davetYenile().then(davetOdulUygula);
+  };
+  // Davet kodunu bağla (ilk açılışta mağaza/pano ya da prismorchard://davet/KOD bağlantısı)
+  const davetKoduGeldi = async (kod, sessiz) => {
+    const il = ilerlemeRef.current;
+    if (!kod || !il) return;
+    if ((il.acik || 1) > DAVET_SEVIYE) {
+      if (!sessiz) davetBilgiEkle({ tur: 'hata', metin: davetHataMetni('eski') });
+      return;
+    }
+    const r = await davetBagla(kod, il.acik);
+    if (r.tamam) davetBilgiEkle({ tur: 'bagli' });
+    else if (!sessiz && r.hata !== 'zaten') davetBilgiEkle({ tur: 'hata', metin: davetHataMetni(r.hata) });
+    davetKontrol(true);
+  };
+  const davetBasladi = useRef(false);
+  useEffect(() => {
+    if (!ilerleme || DENEME || davetBasladi.current) return;
+    davetBasladi.current = true;
+    davetYukle();
+    const z = setTimeout(async () => {
+      const kod = await ilkAcilisKodu((ilerleme.acik || 1) <= 2);
+      if (kod) await davetKoduGeldi(kod, true);
+      else davetKontrol(true);
+    }, 3500);
+    return () => clearTimeout(z);
+  }, [ilerleme]);
+  useEffect(() => {
+    if (DENEME) return undefined;
+    const d = AppState.addEventListener('change', (h) => h === 'active' && davetKontrol(false));
+    const bag = (url) => {
+      if (!url || !/davet\//i.test(url)) return;
+      const kod = kodAyikla(url);
+      if (kod) setTimeout(() => davetKoduGeldi(kod, false), ilerlemeRef.current ? 0 : 4000);
+    };
+    Linking.getInitialURL().then(bag).catch(() => {});
+    const l = Linking.addEventListener('url', ({ url }) => bag(url));
+    return () => {
+      d.remove();
+      l.remove();
+    };
+  }, []);
+
   // Günlük ödül durumu: bugünün günü (1-7) ve bugün alınabilir mi (güçlendiriciler seviye 5'te açılır)
   const gunlukDurum = () => {
     const g = (ilerleme && ilerleme.gunluk) || BOS.gunluk;
@@ -251,6 +316,8 @@ export default function App() {
       else olay({ t: 'y', n: no, r: neden || 'hamle', e: ek ? 1 : 0, g: s.guc }, true);
     }
     if (!basarili) return;
+    // Davet: davet edilen 10. seviyeyi geçtiyse ödül sunucuda oluşur; olay gönderildikten biraz sonra sorulur
+    if (no >= DAVET_SEVIYE && !(s && s.bot) && !botRef.current) setTimeout(() => davetKontrol(true), 5000);
     // Kazanınca seviye başında düşülen can geri verilir
     const iade = harcanan.current === no;
     harcanan.current = null;
@@ -374,9 +441,11 @@ export default function App() {
           haritaAc={tikla(() => setEkran({ ad: 'harita' }))}
           gunlukAc={tikla(() => setEkran({ ad: 'gunluk' }))}
           ayarlarAc={tikla(() => setAyarAcik(true))}
+          davetAc={DENEME ? null : tikla(() => setDavetAcik(true))}
           gunlukVar={gunlukDurum().alinabilir}
         />
         {ayarlar}
+        {davetAcik && <DavetPaneli ilerleme={ilerleme} odulGeldi={davetOdulUygula} kapat={tikla(() => setDavetAcik(false), 'dugme_geri')} />}
       </>
     );
   if (ilerleme && yaziHazir && ekran.ad === 'harita')
@@ -422,6 +491,9 @@ export default function App() {
       <React.Fragment key={dilK}>
         {icerik}
         {canKarti}
+        {davetBilgileri.length > 0 && ekran.ad !== 'oyun' && !acilis && (
+          <DavetBilgiKarti key={davetBilgileri.length} bilgi={davetBilgileri[0]} kapat={tikla(() => setDavetBilgileri((l) => l.slice(1)))} />
+        )}
       </React.Fragment>
       {acilis && <Acilis hazir={yaziHazir} bitti={() => setAcilis(false)} />}
     </SafeAreaProvider>

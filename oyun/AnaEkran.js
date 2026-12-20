@@ -1,4 +1,4 @@
-// Ana ekran: logo, büyük Oyna düğmesi ve altta üç yuvarlak düğme (Harita, Günlük ödül, Ayarlar).
+// Ana ekran: logo, büyük Oyna düğmesi ve altta yuvarlak düğmeler (Harita, Günlük ödül, Arkadaş daveti, Ayarlar).
 import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -66,7 +66,7 @@ function ResimliLogo({ EG, EY }) {
   );
 }
 
-export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, gunlukVar }) {
+export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
@@ -75,7 +75,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   const gece = geceMi(sahne);
   const gucAcik = ilerleme.acik >= GUC_SEVIYE;
   const meyveBoy = Math.min(64, (Math.min(EG, 520) - 60) / 6);
-  const dugmeBoy = Math.min(92, (Math.min(EG, 520) - 80) / 3.4);
+  const dugmeBoy = Math.min(88, (Math.min(EG, 520) - 64) / 4.5);
 
   // Oyna düğmesi nefes alır gibi büyüyüp küçülür
   const nefes = useRef(new Animated.Value(0)).current;
@@ -176,7 +176,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
         </Animated.View>
       </View>
 
-      {/* Alttaki üç yuvarlak düğme: Harita, Günlük ödül (ortada), Ayarlar */}
+      {/* Alttaki yuvarlak düğmeler: Harita, Günlük ödül (büyük), Arkadaş daveti, Ayarlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', marginBottom: ek.bottom + 28 }}>
         <AltDugme boy={dugmeBoy} yazi={t('Harita')} etiket={t('Harita, bütün seviyeler')} onPress={haritaAc} gece={gece}>
           <HaritaSimge boy={dugmeBoy * 0.62} />
@@ -197,6 +197,11 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             </Animated.View>
           )}
         </AltDugme>
+        {davetAc && (
+          <AltDugme boy={dugmeBoy} yazi={t('Davet')} etiket={t('Arkadaşını davet et')} onPress={davetAc} gece={gece}>
+            {RESIMLI_ARAYUZ ? <Simge ad="davetHediye" boy={dugmeBoy * 0.7} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>🎁</Text>}
+          </AltDugme>
+        )}
         <AltDugme boy={dugmeBoy} yazi={t('Ayarlar')} etiket={t('Ayarlar')} onPress={ayarlarAc} gece={gece}>
           {RESIMLI_ARAYUZ ? <Simge ad="disli" boy={dugmeBoy * 0.62} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>⚙️</Text>}
         </AltDugme>
@@ -212,7 +217,7 @@ function AltDugme({ boy, yazi, etiket, onPress, kilitli, renk, gece, children })
       accessibilityLabel={etiket}
       accessibilityState={{ disabled: !!kilitli }}
       onPress={onPress || undefined}
-      style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 12 }, pressed && !kilitli && { transform: [{ scale: 0.93 }] }, kilitli && { opacity: 0.55 }]}
+      style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 8 }, pressed && !kilitli && { transform: [{ scale: 0.93 }] }, kilitli && { opacity: 0.55 }]}
     >
       <YuvarlakZemin boy={boy} renk={renk}>
         {children}

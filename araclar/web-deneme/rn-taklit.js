@@ -348,9 +348,15 @@ const Pressable = React.forwardRef(function Pressable(p, ref) {
     window.__eylemler = window.__eylemler || {};
     window.__eylemler[id] = p.onAccessibilityAction;
   }
+  const ic = useYerlesim(p);
+  const bagla = (n) => {
+    ic.current = n;
+    if (typeof ref === 'function') ref(n);
+    else if (ref) ref.current = n;
+  };
   return (
     <div
-      ref={ref}
+      ref={bagla}
       data-dugme={id}
       onClick={() => !p.disabled && p.onPress && p.onPress({ nativeEvent: { locationX: 0 } })}
       onMouseDown={() => p.onPressIn && p.onPressIn()}
@@ -471,10 +477,11 @@ const findNodeHandle = (x) => x;
 const BackHandler = { addEventListener: () => ({ remove() {} }) };
 const Keyboard = { dismiss() {}, addListener: () => ({ remove() {} }) };
 const Vibration = { vibrate() {} };
-const Linking = { openURL: async () => {}, sendIntent: async (a) => { window.__intent = a; }, openSettings: async () => {} };
+const Linking = { openURL: async () => {}, sendIntent: async (a) => { window.__intent = a; }, openSettings: async () => {}, getInitialURL: async () => null, addEventListener: () => ({ remove() {} }) };
+const Share = { sharedAction: 'sharedAction', share: async (a) => { window.__paylasim = a; return { action: 'sharedAction' }; } };
 const I18nManager = { isRTL: false };
 const PixelRatio = { get: () => 2, roundToNearestPixel: (x) => x };
 function KeyboardAvoidingView(p) { return <View {...p} />; }
 function SafeAreaView(p) { return <View {...p} />; }
 
-export { findNodeHandle, FlatList, Image, ActivityIndicator, BackHandler, Keyboard, Vibration, Linking, I18nManager, PixelRatio, KeyboardAvoidingView, SafeAreaView, View, Text, Pressable, StyleSheet, Animated, Easing, Modal, ScrollView, Switch, AccessibilityInfo, useWindowDimensions, PanResponder, AppState, Platform, TextInput, Dimensions };
+export { Share, findNodeHandle, FlatList, Image, ActivityIndicator, BackHandler, Keyboard, Vibration, Linking, I18nManager, PixelRatio, KeyboardAvoidingView, SafeAreaView, View, Text, Pressable, StyleSheet, Animated, Easing, Modal, ScrollView, Switch, AccessibilityInfo, useWindowDimensions, PanResponder, AppState, Platform, TextInput, Dimensions };
