@@ -9,7 +9,7 @@ export const REKLAM_BIRIM = {
 export const REKLAM_ODULLU = {
   can: {
     android: 'ca-app-pub-3991418751573529/7882516836', // Can (1)
-    ios: '',
+    ios: 'ca-app-pub-3991418751573529/5385180156', // Can (1)
   },
   hamle: {
     android: 'ca-app-pub-3991418751573529/2064561444', // Hamle (5)
