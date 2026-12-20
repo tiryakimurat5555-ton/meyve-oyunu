@@ -219,6 +219,10 @@ MAĞAZA DERLEMESİNDEN ÖNCE YAPILACAK: (1) Murat AdMob'da (aynı hesap pub-3991
 birimi açar → app.json eklentisindeki DENEME uygulama kimlikleri (ca-app-pub-3940256099942544~…) ve oyun/reklamAyarlari.js REKLAM_BIRIM değişir (boşsa Google deneme birimi);
 (2) Play Console reklam beyanı "Evet" + reklam kimliği beyanı, Veri güvenliği CSV'ye cihaz kimliği/reklam (Galaktik'teki gibi); (3) App Store gizlilik etiketine Device ID + Advertising Data;
 (4) gizlilik sayfasına reklam bölümü; (5) app-ads.txt: mağaza sayfasındaki web sitesinin kökünde (Galaktik'in sitesinde aynı yayıncı satırı var; Prism'in Play/App Store web sitesi oraya çevrilebilir).
+(0) ALAN ADI (20 Aralık 2026, Murat: "Gerçek mağazalarda yayınlamadan önce bir alan adı alacağız unutma"): HERKESE AÇIK YAYINDAN ÖNCE kendi alan adı alınacak (Murat alır; ad henüz seçilmedi).
+Değişecekler: sunucu adresi (oyun/sunucu.js, davet.js, hesap.js: prism-orchard.tiryakimurat5555.workers.dev → alan adı; Cloudflare'de Worker'a özel alan bağlanır), davet bağlantıları /d/KOD,
+app-ads.txt (alan adının kökü), Play/App Store "web sitesi" alanı, gizlilik/destek/hesap silme sayfaları (şimdi GitHub Pages; istenirse alan adına taşınır, Google OAuth yetkili alanı da güncellenir),
+ileride iPhone universal link (apple-app-site-association). Eski workers.dev adresi bir süre açık kalsın (eski sürümler ona bağlanır). Murat'a yayından önce hatırlat.
 (6) AB İZİN MESAJI (20 Aralık, Murat telefonda yatay + masaüstü görünümle kurdu): AdMob Gizlilik ve Mesajlaşma > Avrupa tüzükleri: taslakta 2 uygulama seçili, hedef "GDPR'ye tabi ülkeler",
 seçimler İzin/Seçenekleri yönet/Kapat açık; genel ayarlar meşru menfaat açık, izin modu kapalı. AMA "Taslağı kaydet" ve "Yayınla" SOLUK (neden belirsiz: uygulamalar elle eklendi/mağazaya
 bağlı değil olabilir). Mağazaya bağlayınca yeniden dene.
