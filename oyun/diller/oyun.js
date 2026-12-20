@@ -51,6 +51,8 @@ export default {
   "{r}. satır {c}. sütun": ["row {r}, column {c}", "fila {r}, columna {c}", "linha {r}, coluna {c}", "Reihe {r}, Spalte {c}", "ligne {r}, colonne {c}"],
   "Duraklat": ["Pause", "Pausa", "Pausar", "Pause", "Pause"],
   "Seviye {n}": ["Level {n}", "Nivel {n}", "Nível {n}", "Level {n}", "Niveau {n}"],
+  "Zor seviye!": ["Hard level!", "¡Nivel difícil!", "Nível difícil!", "Schweres Level!", "Niveau difficile !"],
+  "zor seviye": ["hard level", "nivel difícil", "nível difícil", "schweres Level", "niveau difficile"],
   "yerçekimi {yon}": ["gravity {yon}", "gravedad {yon}", "gravidade {yon}", "Schwerkraft {yon}", "gravité {yon}"],
   "gündüz": ["day", "de día", "dia", "Tag", "jour"],
   "gece": ["night", "de noche", "noite", "Nacht", "nuit"],

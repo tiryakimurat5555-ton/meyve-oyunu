@@ -1311,15 +1311,15 @@ export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
 
 // baslik: kartın başlığı. Resimli arayüzde BÜTÜN kartlar aynı pembe saten kurdeleyle başlar (KurdeleBaslik, kartın üstüne taşar);
 // yeni kart eklerken başlığı GirisKart'a baslik olarak ver, kart içine düz Text başlık yazma (20 Aralık 2026, Murat).
-export function KurdeleBaslik({ yazi }) {
+export function KurdeleBaslik({ yazi, zor }) {
   return (
     <View style={{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}>
-      <Image source={ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
+      <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
-export function GirisKart({ children, stil, baslik }) {
+export function GirisKart({ children, stil, baslik, zor }) {
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -1330,7 +1330,7 @@ export function GirisKart({ children, stil, baslik }) {
       style={[st.kart, resimli && st.kartResim, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
       {resimli && <PanoArka tur="krem" kose={40} />}
-      {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
+      {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
       {children}
     </Animated.View>
   );
@@ -1754,6 +1754,7 @@ export const TAS_RESIM = {
   sis: require('../assets/tas/sis.png'),
   tohum: require('../assets/tas/tohum.png'),
   haritaTas: require('../assets/tas/harita_tas.png'),
+  haritaTasZor: require('../assets/tas/harita_tas_zor.png'), // zor seviye taşı (mor, 20 Aralık 2026)
 };
 function TasResmi({ kaynak, boy, stil }) {
   return <Image source={kaynak} style={[{ width: boy, height: boy }, stil]} resizeMode="contain" fadeDuration={0} />;
@@ -1874,6 +1875,7 @@ export const ARAYUZ_RESIM = {
   internetYok: require('../assets/arayuz/internet_yok.png'),
   bulut: require('../assets/nesne/bulut.png'),
   kurdele: require('../assets/arayuz/baslik_kurdele.png'),
+  kurdeleZor: require('../assets/arayuz/baslik_kurdele_zor.png'), // zor seviye kartı (mor kurdele)
   surguTopuz: require('../assets/arayuz/surgu_topuz.png'),
   anahtarAcik: require('../assets/arayuz/anahtar_acik.png'),
   anahtarKapali: require('../assets/arayuz/anahtar_kapali.png'),

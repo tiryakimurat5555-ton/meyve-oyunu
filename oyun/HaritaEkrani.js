@@ -14,6 +14,7 @@ import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAY
 import { geceMi, gokRenk, haritaTemasi, sahneKucuk } from './sahne';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
+import { zorMu } from './zorluk';
 
 const SATIR = 108; // iki taş arası dikey mesafe
 const UST_BOSLUK = 96; // bant başında tabelaya ayrılan yer
@@ -417,7 +418,8 @@ function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
     d.start();
     return () => d.stop();
   }, [siradaki]);
-  const etiket = acik ? `${t('Seviye {n}', { n: p.no })}${yildiz ? ', ' + t('{n} yıldız', { n: yildiz }) : siradaki ? ', ' + t('sıradaki') : ''}` : `${t('Seviye {n}', { n: p.no })}, ${t('kilitli')}`;
+  const zor = zorMu(p.no);
+  const etiket = (acik ? `${t('Seviye {n}', { n: p.no })}${yildiz ? ', ' + t('{n} yıldız', { n: yildiz }) : siradaki ? ', ' + t('sıradaki') : ''}` : `${t('Seviye {n}', { n: p.no })}, ${t('kilitli')}`) + (zor ? ', ' + t('zor seviye') : '');
   return (
     <Pressable
       accessibilityRole="button"
@@ -430,11 +432,11 @@ function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
       {RESIMLI_TAS ? (
         <Animated.View style={{ width: tas, height: tas, alignItems: 'center', justifyContent: 'center', transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] }}>
           {siradaki && <View style={{ position: 'absolute', left: -tas * 0.09, top: -tas * 0.09, width: tas * 1.18, height: tas * 1.18, borderRadius: tas, backgroundColor: 'rgba(255,200,30,0.75)', borderWidth: 3, borderColor: '#fff3b0' }} />}
-          <Image source={TAS_RESIM.haritaTas} style={{ position: 'absolute', left: -tas * 0.01, top: -tas * 0.02, width: tas * 1.12, height: tas * 1.12, opacity: acik ? 1 : 0.55 }} resizeMode="contain" fadeDuration={0} />
+          <Image source={zor && TAS_RESIM.haritaTasZor ? TAS_RESIM.haritaTasZor : TAS_RESIM.haritaTas} style={{ position: 'absolute', left: -tas * 0.01, top: -tas * 0.02, width: tas * 1.12, height: tas * 1.12, opacity: acik ? 1 : 0.55 }} resizeMode="contain" fadeDuration={0} />
           {!acik && <View style={{ position: 'absolute', left: tas * 0.11, top: tas * 0.11, width: tas * 0.78, height: tas * 0.78, borderRadius: tas, backgroundColor: 'rgba(150,170,188,0.45)' }} />}
           <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
             {acik || !RESIMLI_ARAYUZ ? (
-              <Text style={[hst.noResim, { fontSize: tas * (p.no >= 10000 ? 0.27 : p.no >= 1000 ? 0.32 : 0.38) }, !acik && { color: '#7d8c99' }]}>{acik ? p.no : '🔒'}</Text>
+              <Text style={[hst.noResim, { fontSize: tas * (p.no >= 10000 ? 0.27 : p.no >= 1000 ? 0.32 : 0.38) }, zor && hst.noZor, !acik && { color: '#7d8c99' }]}>{acik ? p.no : '🔒'}</Text>
             ) : (
               <Simge ad="kilit" boy={tas * 0.5} />
             )}
@@ -505,6 +507,7 @@ const hst = {
   kilitli: { backgroundColor: '#dfe7ee', borderBottomColor: '#b9c6d2' },
   siradaki: { backgroundColor: '#ffcf1f', borderBottomColor: '#d49b00' },
   no: oy({ color: '#ffffff', fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 } }),
+  noZor: { color: '#ffffff', textShadowColor: '#3d1470', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } },
   noResim: oy({ color: '#7a4510', fontWeight: '900', textShadowColor: 'rgba(255,255,255,0.8)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } }),
   yakinda: oy({ fontSize: 15, fontWeight: '800', color: '#8f6b48' }),
 };

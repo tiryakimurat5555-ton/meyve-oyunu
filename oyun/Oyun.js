@@ -23,6 +23,7 @@ function yildizSoz(seviye, puan, tamam) {
 }
 import { cal, meyveSesi, titret } from './ses';
 import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
+import { zorMu } from './zorluk';
 import {
   BuzIkon,
   CicekAcma,
@@ -2693,7 +2694,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {asama === 'giris' && (
         <View style={st.perde} accessibilityViewIsModal>
-          <GirisKart baslik={t('Seviye {n}', { n: seviye.no })}>
+          <GirisKart baslik={t('Seviye {n}', { n: seviye.no })} zor={zorMu(seviye.no)}>
+            {zorMu(seviye.no) && <ZorYazisi />}
             <HedefGorseli seviye={seviye} />
             {RESIMLI_ARAYUZ && !seviye.hedef.puan ? (
               // Görenler hedefi simgelerden okur; ekran okuyucu cümleyi yine duyar
@@ -3239,3 +3241,24 @@ const yst = {
   ikinciDugme: { backgroundColor: '#fbe9c8', borderRadius: 22, paddingVertical: 11, paddingHorizontal: 18, marginHorizontal: 6 },
   ikinciYazi: oy({ fontSize: 17, fontWeight: '800', color: '#7a3a0c' }),
 };
+
+// Zor seviye: giriş kartında mor kurdelenin altında nabız atan yazı (20 Aralık 2026)
+function ZorYazisi() {
+  const n = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    const d = Animated.loop(Animated.sequence([
+      Animated.timing(n, { toValue: 1, duration: 650, useNativeDriver: true }),
+      Animated.timing(n, { toValue: 0, duration: 650, useNativeDriver: true }),
+    ]));
+    d.start();
+    return () => d.stop();
+  }, []);
+  return (
+    <Animated.Text
+      accessibilityRole="text"
+      style={[oy({ fontSize: 26, color: '#7a1fc2', textAlign: 'center', marginTop: 2, marginBottom: 4, textShadowColor: '#ffffff', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }), { transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.1] }) }] }]}
+    >
+      {t('Zor seviye!')}
+    </Animated.Text>
+  );
+}
