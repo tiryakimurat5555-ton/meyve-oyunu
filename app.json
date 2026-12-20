@@ -71,6 +71,12 @@
           "androidAppId": "ca-app-pub-3991418751573529~5326662374",
           "iosAppId": "ca-app-pub-3991418751573529~6939126941"
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#e0457b"
+        }
       ]
     ]
   }

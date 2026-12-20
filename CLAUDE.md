@@ -234,6 +234,15 @@ Reklam yapılamayan yerde (eski derleme, web, EXPO_PUBLIC_DENEME, Rusya) +5 eski
 (7) AYARLAR'A "GİZLİLİK SEÇENEKLERİ" DÜĞMESİ: UMP zorunlu tutuyor (AdsConsent.getPrivacyOptionsRequirementStatus REQUIRED iken göster, AdsConsent.showPrivacyOptionsForm aç); yalnız yeni derlemede.
 TELEFONDA DENENMEDİ.
 
+## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
+oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
+"Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),
+"Bahçende yeni bir gün" (7 gün). Oyun açıkken gelen bildirim gösterilmez. İZİN ilk açılışta SORULMAZ: ilk kez canı bitince (CanYok, 1,2 sn sonra) ya da ilk günlük ödül alınınca, bir kez
+('meyve-bildirim-v1' soruldu). Ayarlar'da zil simgeli "Bildirimler" anahtarı (ayar.bildirim; açınca izin yeniden istenir, telefon ayarında kapalıysa not + dokununca telefon ayarları);
+yalnız BILDIRIM_VAR iken görünür (yerel modül; deneme paketinde ve webde yok, web denemesi globalThis.__denemeBildirim ile yalnız satırı gösterir: araclar/web-deneme/bildirim-dene.cjs).
+6 dilde metinler arayuz.js (Almanca satır adı "Mitteilungen": uzun ad anahtarı taşırıyordu). Veri toplanmaz, mağaza formları değişmez.
+YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir (OTA'da hiçbir şey görünmez). TELEFONDA DENENMEDİ.
+
 ## ZORLUK EĞRİSİ (20 Aralık 2026, Murat: "ilk başlarda kolay olabilir ama gittikçe zorlaşmalı, yoksa oyuncunun hiç canı bitmez, reklam izlemez, arkadaş davet etmez")
 oyun/zorluk.js: ilk 50 seviyeye DOKUNULMAZ. zorMu(no): 51'den sonra her bölümün 8. seviyesi, 300'den sonra 10. seviyesi de ZOR SEVİYE (bot hedefi %55 → 3000. seviyede %47).
 hedefOran(no): normal seviyeler ortalama %84'ten (51) %72'ye (3000+) iner, bölüm içi RITIM (kolay başlar, sona sıkılaşır), sınır %62-92.

@@ -34,6 +34,7 @@ import { basarimlariGuncelle, sayacEkle as basarimSay, seviyeIstatistigi } from 
 import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
 import { t, dilAyarla, dilDinle, dilKodu } from './oyun/dil';
+import { bildirimleriKur, izinIste } from './oyun/bildirim';
 const KAYIT = 'meyve-ilerleme-v1';
 const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
 const AYAR_KAYIT = 'meyve-ayar-v1';
@@ -285,6 +286,17 @@ export default function App() {
     };
   }, []);
 
+  // Yerel bildirimler (20 Aralık 2026): arka plana geçince hepsi silinip yeniden kurulur
+  const bildirimRef = useRef(null);
+  bildirimRef.current = () => {
+    if (!ilerleme) return;
+    bildirimleriKur(ilerleme, gunlukDurum().alinabilir, ayar.bildirim !== false, ilerleme.acik >= GUC_SEVIYE);
+  };
+  useEffect(() => {
+    const d = AppState.addEventListener('change', (h) => h === 'background' && bildirimRef.current && bildirimRef.current());
+    return () => d.remove();
+  }, []);
+
   // Günlük ödül durumu: bugünün günü (1-7) ve bugün alınabilir mi (güçlendiriciler seviye 5'te açılır)
   const gunlukDurum = () => {
     const g = (ilerleme && ilerleme.gunluk) || BOS.gunluk;
@@ -298,6 +310,7 @@ export default function App() {
     const odul = GUNLUK_ODUL[d.gun - 1];
     kaydet((o) => ({ ...odulVer(o, odul), gunluk: { son: bugun(), seri: d.gun } }));
     basarimSay({ gun: 1, 'max:seri': d.gun });
+    if (ayar.bildirim !== false) setTimeout(() => izinIste(), 2500);
     cal('kazandin', 0.8);
     titret('basari');
   };
@@ -380,6 +393,8 @@ export default function App() {
     if (canGerekli(no) && ilerleme && !oynanabilir(ilerleme.can)) {
       setCanYok({ no, nereden: nereden || ekran.nereden || (ekran.ad === 'harita' ? 'harita' : 'ana') });
       cal('gecersiz', 0.7);
+      // Bildirim izni ilk kez burada sorulur ("canların dolunca haber verelim")
+      if (ayar.bildirim !== false) setTimeout(() => izinIste(), 1200);
       return;
     }
     setCanYok(null);

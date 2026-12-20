@@ -11,6 +11,7 @@ import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
 import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
 import { HESAP_VAR, SAGLAYICI_AD } from './hesap';
 import { BASARIM_VAR, basarimlariGoster } from './basarim';
+import { BILDIRIM_VAR, izinIste } from './bildirim';
 import { t, K, DILLER, dilKodu, cihazDili } from './dil';
 
 // 7 günlük ödül döngüsü (Murat onayladı, 25 Kasım). Bir gün kaçırılırsa 1. günden başlar.
@@ -337,6 +338,16 @@ function DilPaneli({ secili, sec, kapat }) {
 
 export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
   const [dilAcik, setDilAcik] = useState(false);
+  const [bildirimUyari, setBildirimUyari] = useState(false);
+  // Bildirim anahtarı açılınca izin istenir; telefon ayarında kapalıysa kısa not (dokununca telefon ayarları)
+  const bildirimDegistir = (v) => {
+    setBildirimUyari(false);
+    if (!v) return degistir({ bildirim: false });
+    izinIste(true).then((ok) => {
+      degistir({ bildirim: ok });
+      if (!ok) setBildirimUyari(true);
+    });
+  };
   // Kısa ekran (iPhone SE vb.): kart sığsın diye aralıklar daralır
   const { height: EY } = useWindowDimensions();
   const sik = EY < 760;
@@ -419,6 +430,19 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
                 <ResimliAnahtar ad={t('Titreşim')} acik={!!ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
               </View>
             </AyarSatiri>
+            {BILDIRIM_VAR && <View style={pst.ayarCizgi} />}
+            {BILDIRIM_VAR && (
+              <AyarSatiri sik={sik} simge="zil" ad={t('Bildirimler')} kapali={ayar.bildirim === false}>
+                <View style={{ width: 100, alignItems: 'flex-end' }}>
+                  <ResimliAnahtar ad={t('Bildirimler')} acik={ayar.bildirim !== false} degistir={bildirimDegistir} />
+                </View>
+              </AyarSatiri>
+            )}
+            {bildirimUyari && (
+              <Pressable onPress={() => Linking.openSettings().catch(() => {})} accessibilityRole="button">
+                <Text style={pst.bildirimNot}>{t('Bildirimler kapalı. Açmak için telefonun ayarlarına git.')}</Text>
+              </Pressable>
+            )}
             <View style={pst.ayarCizgi} />
             <AyarSatiri sik={sik} emoji="🌐" ad={t('Dil')}>
               <View style={{ width: 150, alignItems: 'flex-end' }}>{dilDugme}</View>
@@ -455,6 +479,7 @@ const pst = {
   dilSatir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7, paddingHorizontal: 8, width: 280, minHeight: 44 },
   dilAd: oy({ fontSize: 20, color: '#5a2c0c' }),
   dilAlt: oy({ fontSize: 13, color: '#9a7a5a' }),
+  bildirimNot: oy({ fontSize: 14, color: '#a0402a', textAlign: 'center', width: 290, marginBottom: 4 }),
   surum: oy({ marginTop: 14, fontSize: 13, color: '#9a7a5a', textAlign: 'center' }),
   top: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#ffffff' },
 };
