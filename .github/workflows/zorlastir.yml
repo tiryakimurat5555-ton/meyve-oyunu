@@ -1,0 +1,90 @@
+# ZORLAŞTIRMA (20 Aralık 2026): araclar/zorlastir.mjs ile 51-12800. seviyelerin hamlesi oyun/zorluk.js hedefine göre botla ayarlanır.
+# Her parça bir makine; sonuçlar araclar/zorluk/z<parça>.json olarak main'e yazılır (araclar/** Expo güncellemesini tetiklemez).
+# Uygulama elle: `bun araclar/zorlastir.mjs uygula araclar/zorluk/*.json` (sonra testler, sonra gönderim).
+name: Zorlastir
+
+on:
+  workflow_dispatch:
+    inputs:
+      parca:
+        description: "Kaç parça"
+        default: "150"
+      ilk:
+        description: "İlk seviye"
+        default: "51"
+      son:
+        description: "Son seviye"
+        default: "12800"
+
+concurrency:
+  group: zorlastir
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: echo "liste=$(python3 -c "import json;print(json.dumps(list(range(int('${{ inputs.parca }}')))))")" >> "$GITHUB_OUTPUT"
+
+  olc:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        parca: ${{ fromJson(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Olc
+        env:
+          PARCA: ${{ matrix.parca }}/${{ inputs.parca }}
+          ILK: ${{ inputs.ilk }}
+          SON: ${{ inputs.son }}
+          SURE_DK: "330"
+        run: |
+          mkdir -p /tmp/sonuc
+          bun araclar/zorlastir.mjs > /tmp/sonuc/z${{ matrix.parca }}.json 2> /tmp/sonuc/kayit${{ matrix.parca }}.txt || true
+          tail -3 /tmp/sonuc/kayit${{ matrix.parca }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zor-${{ matrix.parca }}
+          path: /tmp/sonuc
+          retention-days: 7
+
+  topla:
+    needs: olc
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/gelen
+          pattern: zor-*
+      - name: Birlestir ve gonder
+        run: |
+          mkdir -p araclar/zorluk
+          cp /tmp/gelen/zor-*/z*.json araclar/zorluk/ 2>/dev/null || true
+          cat /tmp/gelen/zor-*/kayit*.txt > /tmp/kayit.txt 2>/dev/null || true
+          echo "Kayıt: $(ls araclar/zorluk | wc -l) dosya, $(grep -c 'hamle' /tmp/kayit.txt) değişen seviye" | tee -a "$GITHUB_STEP_SUMMARY"
+          grep -h "süre doldu" /tmp/kayit.txt | tee -a "$GITHUB_STEP_SUMMARY" || true
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add araclar/zorluk
+          git diff --cached --quiet && { echo "Sonuç yok."; exit 0; }
+          git commit -qm "Zorlastirma: olcum sonuclari"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
