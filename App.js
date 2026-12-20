@@ -451,7 +451,7 @@ export default function App() {
 
   let icerik = <View style={st.kok} />;
   const canKarti = canYok && ilerleme && (
-    <CanYokPaneli can={ilerleme.can} oyna={tikla(() => oyna(canYok.no, canYok.nereden))} kapat={tikla(() => setCanYok(null), 'dugme_geri')} />
+    <CanYokPaneli can={ilerleme.can} oyna={tikla(() => oyna(canYok.no, canYok.nereden))} kapat={tikla(() => setCanYok(null), 'dugme_geri')} canKazan={() => kaydet((o) => ({ ...o, can: canEkle(o.can, 1) }))} />
   );
   const ayarlar = ayarAcik && (hesapAcik ? (
     <HesapPaneli ilerleme={ilerleme} birlesikGeldi={bulutUygula} kapat={tikla(() => setHesapAcik(false), 'dugme_geri')} />

@@ -222,6 +222,11 @@ birimi açar → app.json eklentisindeki DENEME uygulama kimlikleri (ca-app-pub-
 (6) AB İZİN MESAJI (20 Aralık, Murat telefonda yatay + masaüstü görünümle kurdu): AdMob Gizlilik ve Mesajlaşma > Avrupa tüzükleri: taslakta 2 uygulama seçili, hedef "GDPR'ye tabi ülkeler",
 seçimler İzin/Seçenekleri yönet/Kapat açık; genel ayarlar meşru menfaat açık, izin modu kapalı. AMA "Taslağı kaydet" ve "Yayınla" SOLUK (neden belirsiz: uygulamalar elle eklendi/mağazaya
 bağlı değil olabilir). Mağazaya bağlayınca yeniden dene.
+(8) ÖDÜLLÜ REKLAM BİRİMLERİ: Murat AdMob'da Android + iOS için birer "Ödüllü" birim açar → oyun/reklamAyarlari.js REKLAM_ODULLU (boşken Google deneme birimi).
+ÖDÜLLÜ REKLAM (20 Aralık 2026, Murat: "canlar tamamen tükenince reklamla 1 can; ek 5 hamle de reklamla, şu an bedava"): oyun/reklam.js odulluVarMi/odulluOnYukle/odulluGoster
+('kazanildi' | 'kapandi' erken kapatıldı | 'internet' | 'yok') + odulluHataMetni; ödülü TELEFON verir (EARNED_REWARD; sunucu doğrulaması yok, küçük ödüller). CanYokPaneli: can 0 iken yeşil "+1 Can / Reklam izle"
+(App canKazan → canEkle 1; sonra "Canın doldu!" + Oyna), sınır yok. Oyun.js teklif kartı: "+5 Hamle / Reklam izle" (ekHamleReklam; yüklenirken gösterge, hata metni kartta, Vazgeç).
+Reklam yapılamayan yerde (eski derleme, web, EXPO_PUBLIC_DENEME, Rusya) +5 eskisi gibi ÜCRETSİZ ve can düğmesi yok; bot +5'i ücretsiz alır. Web: araclar/web-deneme/odullu-dene.cjs (__denemeOdullu).
 (7) AYARLAR'A "GİZLİLİK SEÇENEKLERİ" DÜĞMESİ: UMP zorunlu tutuyor (AdsConsent.getPrivacyOptionsRequirementStatus REQUIRED iken göster, AdsConsent.showPrivacyOptionsForm aç); yalnız yeni derlemede.
 TELEFONDA DENENMEDİ.
 
@@ -562,7 +567,7 @@ TELEFONDA DENENMEDİ.
 - 25 Kasım ONAYLANDI (güçlendiriciler/günlük ödül): Çekiç (tek parça/buz/kasa kırar), Karıştır, +3 Hamle; hamle harcamazlar;
   seviye 5'ten açılır (L5 tanıtım 'guc'), başlangıç hediyesi 2'şer. Günlük ödül 7 gün: çekiç, karıştır, +3, çekiç, karıştır, +3,
   her birinden 2; gün kaçarsa 1. güne döner; seviye 5 açılınca listede gösterilir. Bölüm sonu (10/20/30 ilk geçiş) 1'er.
-  Kaybedince +5 hamle teklifi her denemede 1 kez, şimdilik ücretsiz (sonra ödüllü reklam). İpucu 5 sn (kendiliğinden; İpucu düğmesi 17 Aralık'ta kaldırıldı). Ayarlar (sol üst dişli): ses efektleri, titreşim ('meyve-ayar-v1'). Müzik henüz yok.
+  Kaybedince +5 hamle teklifi her denemede 1 kez, 20 Aralık'tan beri ödüllü reklamla (yeni derlemede; eskisinde ücretsiz). İpucu 5 sn (kendiliğinden; İpucu düğmesi 17 Aralık'ta kaldırıldı). Ayarlar (sol üst dişli): ses efektleri, titreşim ('meyve-ayar-v1'). Müzik henüz yok.
 - CAN SİSTEMİ (27 Kasım, Murat onayladı): oyun/can.js (saf; test araclar/can-testi.mjs). En çok 5 can, her 30 dk'da 1 dolar (2,5 sa'te dolu), ödülle 5 üstü olabilir
   (sayaç yalnız 5 altında). ilk 20 seviye can harcamaz (canGerekli). Can seviye BAŞLARKEN düşülür (Oyun basla → prop basladi → App seviyeBasladi),
   kazanınca geri verilir (harcanan ref) → kaybedince ya da ortada çıkınca gider. Can yoksa App oyna() yerine CanYokPaneli (Paneller.js; can dolunca Oyna düğmesi).

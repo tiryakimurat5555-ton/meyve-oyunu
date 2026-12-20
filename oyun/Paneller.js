@@ -8,6 +8,7 @@ export { KurdeleBaslik };
 import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
+import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
 import { HESAP_VAR, SAGLAYICI_AD } from './hesap';
 import { BASARIM_VAR, basarimlariGoster } from './basarim';
 import { t, K, DILLER, dilKodu, cihazDili } from './dil';
@@ -93,10 +94,28 @@ export function InternetYokPaneli({ dene, kapat }) {
   );
 }
 
-// Can bitince çıkan kart: sonraki cana kalan süre; can dolunca "Oyna" düğmesi çıkar
-export function CanYokPaneli({ can, oyna, kapat }) {
+// Can bitince çıkan kart: sonraki cana kalan süre; can dolunca "Oyna" düğmesi çıkar.
+// Canlar tamamen bitince reklam izleyip 1 can kazanılır (20 Aralık 2026, Murat); reklam yapılamayan derlemede düğme yok.
+export function CanYokPaneli({ can, oyna, kapat, canKazan }) {
   const d = useCan(can);
   const var_ = d.sinirsiz > 0 || d.n > 0;
+  const [durum, setDurum] = useState(null); // null | 'yukle' | hata metni
+  const reklamli = !var_ && !!canKazan && odulluVarMi();
+  useEffect(() => {
+    if (reklamli) odulluOnYukle();
+  }, [reklamli]);
+  const reklamIzle = async () => {
+    if (durum === 'yukle') return;
+    setDurum('yukle');
+    const s = await odulluGoster();
+    if (s === 'kazanildi') {
+      setDurum(null);
+      cal('ozel_olustu');
+      canKazan();
+      return;
+    }
+    setDurum(t(odulluHataMetni(s)));
+  };
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart baslik={var_ ? t('Canın doldu!') : t('Canların bitti')}>
@@ -111,6 +130,15 @@ export function CanYokPaneli({ can, oyna, kapat }) {
         {var_ && (
           <SekerDugme etiket={t('Oyna')} yazi={t('Oyna')} onPress={oyna} />
         )}
+        {reklamli && (durum === 'yukle' ? (
+          <View style={{ alignItems: 'center', marginTop: 18 }} accessible accessibilityLabel={t('Reklam yükleniyor')}>
+            <ActivityIndicator size="large" color="#5a2c0c" />
+            <Text style={[pst.canMetin, { marginTop: 6 }]}>{t('Reklam yükleniyor')}</Text>
+          </View>
+        ) : (
+          <SekerDugme etiket={t('Reklam izle, artı 1 can')} yazi={t('+1 Can')} alt={t('Reklam izle')} simge="kalp" onPress={reklamIzle} />
+        ))}
+        {reklamli && durum && durum !== 'yukle' ? <Text style={[pst.canMetin, { marginTop: 8 }]} accessibilityLiveRegion="polite">{durum}</Text> : null}
         <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
       </GirisKart>
     </View>

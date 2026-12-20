@@ -4,7 +4,8 @@
 // Yerel modül react-native-google-mobile-ads yalnız yeni mağaza derlemesinde; eski derlemeye gelen JS güncellemesinde mod = null.
 import { Platform, TurboModuleRegistry, NativeModules } from 'react-native';
 import { muzikDuraklat } from './ses';
-import { REKLAM_BIRIM } from './reklamAyarlari';
+import { K } from './dil';
+import { REKLAM_BIRIM, REKLAM_ODULLU } from './reklamAyarlari';
 
 export const REKLAM_ARALIK = 10;
 export const REKLAM_ILK = 20;
@@ -149,4 +150,112 @@ export async function reklamGoster() {
       son('yok');
     }
   });
+}
+
+// ---------- Ödüllü reklam (20 Aralık 2026, Murat: "canlar tamamen tükenince reklamla 1 can; +5 hamle de reklamla") ----------
+// Ödülü telefon verir (can ve +5 hamle küçük ödüller; sunucu doğrulaması yok). Reklam yapılamayan yerde (eski mağaza derlemesi, web,
+// deneme paketi, Rusya) odulluVarMi() false: +5 hamle eskisi gibi ücretsiz, can için reklam düğmesi görünmez.
+const DENEME_ODULLU = { android: 'ca-app-pub-3940256099942544/5224354917', ios: 'ca-app-pub-3940256099942544/1712485313' };
+const DENEME_PAKETI = process.env.EXPO_PUBLIC_DENEME === '1';
+
+export function odulluVarMi() {
+  if (globalThis.__denemeOdullu) return true;
+  return reklamVarMi() && !DENEME_PAKETI;
+}
+
+let hazirOdullu = null; // { reklam, yuklendi, hata, bekleyen, odul }
+function odulluYukle() {
+  if (!odulluVarMi() || !mod) return null;
+  if (hazirOdullu && !hazirOdullu.hata) return hazirOdullu;
+  const { RewardedAd, RewardedAdEventType, AdEventType } = mod;
+  const birim = (REKLAM_ODULLU && REKLAM_ODULLU[Platform.OS]) || DENEME_ODULLU[Platform.OS];
+  const k = { reklam: null, yuklendi: false, hata: false, bekleyen: [], odul: false };
+  const bitir = (v) => k.bekleyen.splice(0).forEach((f) => f(v));
+  try {
+    k.reklam = RewardedAd.createForAdRequest(birim, { requestNonPersonalizedAdsOnly: false });
+    k.reklam.addAdEventListener(RewardedAdEventType.LOADED, () => {
+      k.yuklendi = true;
+      bitir(true);
+    });
+    k.reklam.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => {
+      k.odul = true;
+    });
+    k.reklam.addAdEventListener(AdEventType.ERROR, () => {
+      k.hata = true;
+      bitir(false);
+    });
+    hazirla().then((izin) => {
+      if (!izin) {
+        k.hata = true;
+        bitir(false);
+        return;
+      }
+      try {
+        k.reklam.load();
+      } catch (e) {
+        k.hata = true;
+        bitir(false);
+      }
+    });
+  } catch (e) {
+    k.hata = true;
+  }
+  hazirOdullu = k;
+  return k;
+}
+
+// Hamleler azalınca / can bitince önceden yükle (düğmeye basınca beklemesin)
+export function odulluOnYukle() {
+  try {
+    odulluYukle();
+  } catch (e) {}
+}
+
+// Ödüllü reklam göster. Sonuç: 'kazanildi' (sonuna kadar izlendi) | 'kapandi' (erken kapatıldı) | 'internet' | 'yok' (reklam dolmadı)
+export async function odulluGoster() {
+  if (globalThis.__denemeOdullu) return globalThis.__denemeOdullu();
+  if (!odulluVarMi()) return 'yok';
+  if (!(await internetVarMi())) return 'internet';
+  const k = odulluYukle();
+  if (!k || k.hata) {
+    hazirOdullu = null;
+    return 'yok';
+  }
+  const yuklendi = k.yuklendi
+    ? true
+    : await new Promise((coz) => {
+        k.bekleyen.push(coz);
+        setTimeout(() => coz(false), 12000);
+      });
+  if (!yuklendi) {
+    hazirOdullu = null;
+    return 'yok';
+  }
+  const { AdEventType } = mod;
+  return new Promise((coz) => {
+    let bitti = false;
+    const son = (s) => {
+      if (bitti) return;
+      bitti = true;
+      muzikDuraklat(false);
+      hazirOdullu = null;
+      coz(s);
+    };
+    try {
+      k.reklam.addAdEventListener(AdEventType.CLOSED, () => son(k.odul ? 'kazanildi' : 'kapandi'));
+      k.reklam.addAdEventListener(AdEventType.ERROR, () => son(k.odul ? 'kazanildi' : 'yok'));
+      muzikDuraklat(true);
+      k.reklam.show().catch(() => son('yok'));
+    } catch (e) {
+      son('yok');
+    }
+  });
+}
+
+// Ödüllü reklam sonucunun oyuncuya söylenecek metni (kazanıldıysa null)
+export function odulluHataMetni(s) {
+  if (s === 'internet') return K('Reklam için internet gerekli.');
+  if (s === 'kapandi') return K('Ödül için reklamı sonuna kadar izle.');
+  if (s === 'yok') return K('Şu an reklam yok, biraz sonra tekrar dene.');
+  return null;
 }

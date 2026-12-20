@@ -1,7 +1,7 @@
 // Oyun ekranı: bir seviyeyi oynatır. Görenler kaydırarak, VoiceOver kullananlar dokunarak oynar.
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
 import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
@@ -22,6 +22,7 @@ function yildizSoz(seviye, puan, tamam) {
   return n ? t('{n} yıldız', { n }) : t('henüz yıldız yok');
 }
 import { cal, meyveSesi, titret } from './ses';
+import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
 import {
   BuzIkon,
   CicekAcma,
@@ -664,6 +665,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const [gucModu, setGucModu] = useState(null); // 'cekic' seçiliyken dokunulan parça kırılır
   const gucModuRef = useRef(null);
   const ekHamleRef = useRef(false);
+  const [odulDurum, setOdulDurum] = useState(null); // +5 hamle reklamı: null | 'yukle' | hata metni
   const gucRef = useRef(guc);
   gucRef.current = guc;
 
@@ -1741,6 +1743,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   // ---------- hamleler bitince ek hamle teklifi (her denemede bir kez; ileride ödüllü reklam) ----------
   const teklifGoster = () => {
     ipucuDurdur();
+    setOdulDurum(null);
+    if (odulluVarMi()) odulluOnYukle();
     setAsama('teklif');
     cal('gecersiz', 0.7);
     titret('hata');
@@ -1760,8 +1764,24 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     yenile();
     ipucuKur();
   };
-  const teklifiReddet = () => {
+  // +5 hamle reklamla (20 Aralık 2026, Murat): reklam yapılamayan derlemede eskisi gibi ücretsiz
+  const ekHamleReklam = async () => {
+    if (ekHamleRef.current || asamaRef.current !== 'teklif' || odulDurum === 'yukle') return;
+    if (!odulluVarMi() || botRef.current) return ekHamleAl();
+    setOdulDurum('yukle');
+    duyur(t('Reklam yükleniyor'));
+    const s = await odulluGoster();
     if (asamaRef.current !== 'teklif') return;
+    if (s === 'kazanildi') {
+      setOdulDurum(null);
+      return ekHamleAl();
+    }
+    const m = t(odulluHataMetni(s));
+    setOdulDurum(m);
+    duyur(m);
+  };
+  const teklifiReddet = () => {
+    if (asamaRef.current !== 'teklif' || odulDurum === 'yukle') return;
     ekHamleRef.current = true;
     sonucuGoster(false);
   };
@@ -2715,7 +2735,17 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
           <GirisKart baslik={t('Hamleler bitti')}>
             <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
             <Text style={[yst.kartHedef, { marginTop: 16 }]}>{t('Biraz kaldı! {n} hamle daha?', { n: EK_HAMLE })}</Text>
-            <SekerDugme etiket={t('Artı {n} hamle, ücretsiz', { n: EK_HAMLE })} yazi={t('+{n} Hamle', { n: EK_HAMLE })} alt={t('Ücretsiz')} simge="hamle3" onPress={ekHamleAl} />
+            {odulDurum === 'yukle' ? (
+              <View style={{ alignItems: 'center', marginTop: 18 }} accessible accessibilityLabel={t('Reklam yükleniyor')}>
+                <ActivityIndicator size="large" color="#5a2c0c" />
+                <Text style={[st.kartAlt, { marginTop: 6 }]}>{t('Reklam yükleniyor')}</Text>
+              </View>
+            ) : odulluVarMi() ? (
+              <SekerDugme etiket={t('Reklam izle, artı {n} hamle', { n: EK_HAMLE })} yazi={t('+{n} Hamle', { n: EK_HAMLE })} alt={t('Reklam izle')} simge="hamle3" onPress={ekHamleReklam} />
+            ) : (
+              <SekerDugme etiket={t('Artı {n} hamle, ücretsiz', { n: EK_HAMLE })} yazi={t('+{n} Hamle', { n: EK_HAMLE })} alt={t('Ücretsiz')} simge="hamle3" onPress={ekHamleAl} />
+            )}
+            {odulDurum && odulDurum !== 'yukle' ? <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{odulDurum}</Text> : null}
             <SekerDugme tur="tahta" etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={() => {
                 cal('dugme_geri');
                 teklifiReddet();
