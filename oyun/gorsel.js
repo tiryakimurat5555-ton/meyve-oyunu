@@ -1309,7 +1309,17 @@ export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
   return <Text style={{ fontSize: boy, color: dolu ? renk : '#d3dbe3', lineHeight: boy * 1.15, textShadowColor: dolu ? '#c26a00' : 'transparent', textShadowRadius: 1, textShadowOffset: { width: 1, height: 1 } }}>★</Text>;
 }
 
-export function GirisKart({ children, stil }) {
+// baslik: kartın başlığı. Resimli arayüzde BÜTÜN kartlar aynı pembe saten kurdeleyle başlar (KurdeleBaslik, kartın üstüne taşar);
+// yeni kart eklerken başlığı GirisKart'a baslik olarak ver, kart içine düz Text başlık yazma (20 Aralık 2026, Murat).
+export function KurdeleBaslik({ yazi }) {
+  return (
+    <View style={{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
+      <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+    </View>
+  );
+}
+export function GirisKart({ children, stil, baslik }) {
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -1317,9 +1327,10 @@ export function GirisKart({ children, stil }) {
   }, []);
   return (
     <Animated.View
-      style={[st.kart, resimli && st.kartResim, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
+      style={[st.kart, resimli && st.kartResim, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
       {resimli && <PanoArka tur="krem" kose={40} />}
+      {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
       {children}
     </Animated.View>
   );

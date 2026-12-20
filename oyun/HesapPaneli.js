@@ -155,8 +155,7 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
 
   return (
     <View style={st.perde} accessibilityViewIsModal>
-      <GirisKart>
-        <Text style={st.kartBaslik} accessibilityRole="header">{t('Bulut Kaydı')}</Text>
+      <GirisKart baslik={t('Bulut Kaydı')}>
         <SuzulenBulut />
         {!durum ? (
           <>

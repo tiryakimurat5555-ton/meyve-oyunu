@@ -10,6 +10,21 @@ sonra VoiceOver'ı aynı ekranın üstüne bağla (etiket, gruplama, gizleme). �
 GALAKTİK KURALLARIYLA DEĞERLENDİRME (17 Aralık, Murat): ekran okuyucu açık diye animasyon, efekt, ses ya da görsel KAPATILMAZ/KISALTILMAZ; VO kullanan da aynı oyunu görür,
 yalnız etiket/duyuru eklenir. Tek istisna telefonun kendi "hareketi azalt" ayarı.
 
+## GÖRSEL TUTARLILIK KURALLARI (20 Aralık 2026, Murat: "ilerde ekleyebileceğimiz her şey için çalışma notlarında tut ki gözümüzden kaçmasın; görme engelli olduğum için göremem")
+Murat ekranı göremez: BÜTÜN görsel tutarlılık denetimi BENDE. Her yeni ekran/kart/düğme/rozet şu kurallara uyar; teslimden önce web denemesinde ekran görüntüsü alıp
+var olan bir ekranla (ana ekran, Ayarlar, seviye giriş kartı) YAN YANA karşılaştır, uymayanı düzelt, Murat'a ne farklı olduğunu söyle.
+- KART BAŞLIĞI: her kart `<GirisKart baslik={...}>` ile → pembe saten kurdele (gorsel.js KurdeleBaslik, kartın üstüne taşar, kart 40 px aşağı iner; uzun yazıda 25/21 px).
+  Kart içine düz `<Text style={st.kartBaslik}>` başlık YAZMA. (Ayarlar ve Dil KurdeleBaslik'i doğrudan kullanıyor, görünüm aynı.)
+- DÜĞMELER: asıl iş yeşil şeker `SekerDugme` (tur 'yesil'), ikincil iş tahta hap (tur 'tahta'); yuvarlak simge düğmesi `TahtaDaire`. Düz renkli/beyaz RN düğmesi yok.
+- KUTU / ROZET: krem tahta çerçeve `PanoArka` (öne çıkacaksa tur "altin"). Beyaz yarı saydam yuvarlak köşeli kutu YOK (20 Aralık can rozeti böyleydi, düzeltildi).
+- SİMGELER: görünen her simge PNG (ARAYUZ_RESIM / NESNE_RESIM); emoji yalnız kodla çizim yedeğinde. Yeni simge gerekirse ElevenLabs'ta marka kiti (9SXtWKiOce6awPZueDP8)
+  + stil düğümüyle şeffaf sayfa üret, kes (beyaz zemin gelirse renk farkı maskesi), assets/arayuz'a koy.
+- YAZI: oy() ile PrismBahce; gövde kahve #5a2c0c, kurdele üstü beyaz + pembe gölge, yeşil düğme beyaz + yeşil gölge. Başlık iki satıra bölünmesin (numberOfLines 1 + küçülme).
+- YERLEŞİM: kartlar ortalı; kısa ekranda (iPhone SE, EY<700) ScrollView + küçük resim; tablet/iPad'de yeşil düğme SekerDugme'nin onLayout ölçüsüyle (YesilArka'ya dokunma).
+- VO: görsel kural VO için bozulmaz; etiket/gruplama üstüne eklenir (TASARIM İLKESİ).
+BİLİNEN FARKLILIKLAR (giderilince sil): "Bot: Kapalı/Açık" beyaz hap (yalnız geliştirme, herkese açık yayında gizlenecek). Web taklidinde yeşil düğme simgesi resmin
+altında kalır ve açılış animasyonunda düğme ölçüsü küçük alınır (telefonda yok; web görüntüsünde bunu hata sanma).
+
 ## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
 1. SEVİYELER: ÇİFT BÖLÜMLERİ BİTTİ (15 Aralık gece): 1280 bölüm, 12.800 seviye, 128 diyar (111-1280 çift/şenlik; kalite kurallarına uyan çiftler tükendi). Sonrası ancak yeni mekanikli elle bölümlerle. Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
    (öneri: 8 yeni mekanikte 2 karışık); harita diyarlara bölündü (15 Aralık). 501-1100 telefonda denenmedi.
@@ -189,7 +204,7 @@ davetYenile → odulVer {sinirsiz: dk} + kart kuyruğu (oyun ekranında beklenir
 Resimler assets/arayuz/davet_hediye, davet_dostlar, davet_zarf, kalp_sonsuz (ElevenLabs sayfa davet_1, düğüm JUFulRq0n5YNvJx8MnH0, üretim igWB9jgjMIeheAT77XUJ; Deneme adaylar/davet_1.png).
 Paketler expo-application ~58.1.2, expo-clipboard ~58.0.4: KODU OTOMATİK TANIMA YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir (OTA'da düğme, panel, elle kod, ödüller çalışır). Gizlilik sayfasına davet bölümü eklendi.
 Web denemesi araclar/web-deneme/davet-dene.cjs (taklit sunucu; web taklidinde yeşil düğmenin simgesi resmin altında kalıyor, telefonda değil). Mağaza formlarında (Veri güvenliği) davet için yeni veri türü yok
-(rastgele kimlik zaten beyanlı). 20 Aralık Murat'ın iPhone'unda: hediye düğmesi ve panel açıldı, sunucudan kod geldi (7G23BH); başlık iki satıra bölünüp sola yaslanıyordu → Ayarlar/Dil gibi pembe KurdeleBaslik (Paneller.js'ten dışa açık; yazı uzunluğuna göre 30/25/21 px), kod kutusu altın pano; ana ekrandaki can rozeti beyaz haptan krem tahta panoya (öteki rozetlerle aynı). Düz başlıklı kalan kartlar: Bulut Kaydı, Can bitti, Duraklatıldı, Diyar seç, oyun içi kartlar. Arkadaşla uçtan uca ödül henüz denenmedi.
+(rastgele kimlik zaten beyanlı). 20 Aralık Murat'ın iPhone'unda: hediye düğmesi ve panel açıldı, sunucudan kod geldi (7G23BH); başlık iki satıra bölünüp sola yaslanıyordu → Ayarlar/Dil gibi pembe KurdeleBaslik (Paneller.js'ten dışa açık; yazı uzunluğuna göre 30/25/21 px), kod kutusu altın pano; ana ekrandaki can rozeti beyaz haptan krem tahta panoya (öteki rozetlerle aynı). Aynı gün bütün kartlar (Bulut Kaydı, Can bitti/doldu, Duraklatıldı, Diyar seç, seviye giriş/teklif/sonuç) GirisKart baslik → kurdele; kurallar GÖRSEL TUTARLILIK KURALLARI'nda. Arkadaşla uçtan uca ödül henüz denenmedi.
 
 ## SON DURUM (15 Aralık 2026; yeni sohbet buradan başlar; ÇİFT ÜRETİCİSİ, TOHUM SİSTEMİ, HARİTA (diyarlar) ve İLK 100 ÇİFT BÖLÜMÜ yapıldı)
 - Yayında 1280 bölüm / 12.800 seviye / 128 diyar (111-1280 çift/şenlik, 15 Aralık gece; aşağıda SON PARTİ). Öncesi: 610 bölüm. Elle son bölümler: 101-110 (commit aa434ed). Expo güncellemesi başarılı. 501-1100 telefonda denenmedi.

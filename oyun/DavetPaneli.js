@@ -6,7 +6,6 @@ import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, Scrol
 import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM, RESIMLI_ARAYUZ, PanoArka } from './gorsel';
 import { cal } from './ses';
 import { t } from './dil';
-import { KurdeleBaslik } from './Paneller';
 import { DAVET_SEVIYE, davetBagla, davetDinle, davetHataMetni, davetPaylas, davetYenile, kodAyikla } from './davet';
 
 const duyur = (m) => {
@@ -31,11 +30,6 @@ function Suzulen({ kaynak, boy }) {
       <Image source={kaynak} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />
     </Animated.View>
   );
-}
-
-// Ayarlar ve Dil kartlarındaki pembe kurdele başlık (kodla çizimde düz başlık)
-function Baslik({ yazi }) {
-  return RESIMLI_ARAYUZ ? <KurdeleBaslik yazi={yazi} /> : <Text style={[st.kartBaslik, dst.baslik]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} accessibilityRole="header">{yazi}</Text>;
 }
 
 // odulGeldi(oduller): App ödülleri uygular (panel açılırken sunucudan gelen bekleyen ödüller)
@@ -98,9 +92,7 @@ export function DavetPaneli({ ilerleme, odulGeldi, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <ScrollView style={{ alignSelf: 'stretch', flex: 1 }} contentContainerStyle={{ flexGrow: 1, flexShrink: 0, justifyContent: 'center', alignItems: 'center', paddingVertical: 12 }} keyboardShouldPersistTaps="handled">
-      <View style={{ marginTop: 40 }}>
-      <GirisKart>
-        <Baslik yazi={t('Arkadaşını Davet Et')} />
+            <GirisKart baslik={t('Arkadaşını Davet Et')}>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={ARAYUZ_RESIM.davetDostlar} boy={sik ? 64 : 112} />}
         <Text style={[dst.metin, sik && { fontSize: 15, lineHeight: 20 }]}>{t('Arkadaşın senin bağlantınla oyunu indirip {n}. seviyeyi geçince ikiniz de 2 saat sınırsız can kazanırsınız.', { n: DAVET_SEVIYE })}</Text>
         {kod ? (
@@ -155,7 +147,6 @@ export function DavetPaneli({ ilerleme, odulGeldi, kapat }) {
         {!!bilgi && !hata && <Text style={dst.bilgi}>{bilgi}</Text>}
         <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
       </GirisKart>
-      </View>
       </ScrollView>
     </View>
   );
@@ -176,20 +167,16 @@ export function DavetBilgiKarti({ bilgi, kapat }) {
   }, []);
   return (
     <View style={st.perde} accessibilityViewIsModal>
-      <View style={{ marginTop: 40 }}>
-      <GirisKart>
-        <Baslik yazi={odul ? t('Davet Ödülü') : t('Arkadaş Daveti')} />
+            <GirisKart baslik={odul ? t('Davet Ödülü') : t('Arkadaş Daveti')}>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={odul ? ARAYUZ_RESIM.kalpSonsuz : bilgi.tur === 'hata' ? ARAYUZ_RESIM.davetZarf : ARAYUZ_RESIM.davetDostlar} boy={odul ? 120 : 104} />}
         <Text style={dst.metin}>{metin}</Text>
         <SekerDugme etiket={t('Tamam')} yazi={t('Tamam')} onPress={kapat} />
       </GirisKart>
-      </View>
     </View>
   );
 }
 
 const dst = {
-  baslik: { textAlign: 'center', alignSelf: 'stretch' },
   metin: oy({ marginTop: 8, fontSize: 17, color: '#5a2c0c', textAlign: 'center', lineHeight: 24, maxWidth: 300 }),
   kodKutu: { marginTop: 12, paddingHorizontal: 30, paddingVertical: 14, alignItems: 'center', backgroundColor: RESIMLI_ARAYUZ ? 'transparent' : '#fff8e6', borderRadius: 16 },
   kodBaslik: oy({ fontSize: 14, color: '#9a7a5a' }),

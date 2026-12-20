@@ -259,7 +259,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   // Liste ekranın boyuna göre uzar: başlık, Kapat düğmesi ve kart kenarları dışında kalan yer
   const { height: EY } = useWindowDimensions();
   const ek = useSafeAreaInsets();
-  const listeY = Math.max(300, EY - ek.top - ek.bottom - 250);
+  const listeY = Math.max(280, EY - ek.top - ek.bottom - 300); // kurdele başlık kartı 40 px aşağı iter
   const SATIR_Y = 74;
   useEffect(() => {
     const t = setTimeout(() => kayma.current && kayma.current.scrollTo({ y: Math.max(0, (di - 2) * SATIR_Y), animated: false }), 50);
@@ -267,10 +267,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   }, []);
   return (
     <View style={st.perde} accessibilityViewIsModal>
-      <GirisKart>
-        <Text style={st.kartBaslik} accessibilityRole="header">
-          {t('Diyar seç')}
-        </Text>
+      <GirisKart baslik={t('Diyar seç')}>
         <ScrollView ref={kayma} style={{ maxHeight: listeY, minWidth: 280, marginTop: 10 }}>
           {diyarlar.map((d, i) => {
             const durum = diyarDurumu(d, ilerleme.acik);

@@ -3,7 +3,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Image, Linking, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
-import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka } from './gorsel';
+import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik } from './gorsel';
+export { KurdeleBaslik };
 import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
@@ -71,10 +72,7 @@ export function CanYokPaneli({ can, oyna, kapat }) {
   const var_ = d.sinirsiz > 0 || d.n > 0;
   return (
     <View style={st.perde} accessibilityViewIsModal>
-      <GirisKart>
-        <Text style={st.kartBaslik} accessibilityRole="header">
-          {var_ ? t('Canın doldu!') : t('Canların bitti')}
-        </Text>
+      <GirisKart baslik={var_ ? t('Canın doldu!') : t('Canların bitti')}>
         <View style={{ alignItems: 'center', marginTop: 10 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           {RESIMLI_ARAYUZ
             ? <Image source={ARAYUZ_RESIM[var_ ? 'kalp' : 'kalp_sure']} style={{ width: 110, height: 110 }} resizeMode="contain" fadeDuration={0} />
@@ -240,15 +238,6 @@ function AyarSatiri({ simge, emoji, ad, kapali, children, sik }) {
   );
 }
 
-// Kartın tepesinde kurdele + başlık
-export function KurdeleBaslik({ yazi }) {
-  return (
-    <View style={{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignItems: 'center', justifyContent: 'center' }}>
-      <Image source={ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
-    </View>
-  );
-}
 
 // Dil seçimi (18 Aralık 2026): "Telefonun dili" + 6 dil; seçilen satırda onay işareti
 const dilAdi = (k) => (DILLER.find((d) => d.kod === k) || DILLER[1]).ad;
@@ -342,8 +331,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
   if (!RESIMLI_ARAYUZ)
     return (
       <View style={st.perde} accessibilityViewIsModal>
-        <GirisKart>
-          <Text style={st.kartBaslik} accessibilityRole="header">{t('Ayarlar')}</Text>
+        <GirisKart baslik={t('Ayarlar')}>
           <View style={{ marginTop: 14, minWidth: 250 }}>
             <Anahtar ad={t('Ses efektleri')} acik={ayar.ses} degistir={(v) => degistir({ ses: v })} />
             <Anahtar ad={t('Titreşim')} acik={ayar.titresim} degistir={(v) => degistir({ titresim: v })} />

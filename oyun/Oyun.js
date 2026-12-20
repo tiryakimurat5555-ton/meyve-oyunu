@@ -2673,10 +2673,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {asama === 'giris' && (
         <View style={st.perde} accessibilityViewIsModal>
-          <GirisKart>
-            <Text style={st.kartBaslik} accessibilityRole="header">
-              {t('Seviye {n}', { n: seviye.no })}
-            </Text>
+          <GirisKart baslik={t('Seviye {n}', { n: seviye.no })}>
             <HedefGorseli seviye={seviye} />
             {RESIMLI_ARAYUZ && !seviye.hedef.puan ? (
               // Görenler hedefi simgelerden okur; ekran okuyucu cümleyi yine duyar
@@ -2705,8 +2702,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {durakli && (
         <View style={st.perde} accessibilityViewIsModal>
-          <GirisKart>
-            <Text style={st.kartBaslik} accessibilityRole="header">{t('Duraklatıldı')}</Text>
+          <GirisKart baslik={t('Duraklatıldı')}>
             <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
             <SekerDugme etiket={t('Devam et')} yazi={t('Devam et')} simge="oynat" onPress={() => { cal('dugme'); setDurakli(false); }} />
             <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge="ev" onPress={() => { cal('dugme_geri'); setDurakli(false); geri(); }} />
@@ -2716,10 +2712,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {asama === 'teklif' && (
         <View style={st.perde} accessibilityViewIsModal>
-          <GirisKart>
-            <Text style={st.kartBaslik} accessibilityRole="header">
-              {t('Hamleler bitti')}
-            </Text>
+          <GirisKart baslik={t('Hamleler bitti')}>
             <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
             <Text style={[yst.kartHedef, { marginTop: 16 }]}>{t('Biraz kaldı! {n} hamle daha?', { n: EK_HAMLE })}</Text>
             <SekerDugme etiket={t('Artı {n} hamle, ücretsiz', { n: EK_HAMLE })} yazi={t('+{n} Hamle', { n: EK_HAMLE })} alt={t('Ücretsiz')} simge="hamle3" onPress={ekHamleAl} />
@@ -2733,10 +2726,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {asama === 'sonuc' && sonuc && (
         <View style={st.perde} accessibilityViewIsModal>
-          <GirisKart>
-            <Text style={st.kartBaslik} accessibilityRole="header">
-              {sonuc.basarili ? t('Seviye {n} tamam!', { n: seviye.no }) : t(sonuc.neden || 'Hamleler bitti')}
-            </Text>
+          <GirisKart baslik={sonuc.basarili ? t('Seviye {n} tamam!', { n: seviye.no }) : t(sonuc.neden || 'Hamleler bitti')}>
             {sonuc.basarili ? (
               <SonucYildizlari sayi={sonuc.yildiz} />
             ) : (
