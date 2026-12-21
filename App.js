@@ -130,7 +130,7 @@ export default function App() {
     surenSeviye.current = null;
     if (s && !s.bot && !botRef.current) olay({ t: 'c', n: s.no, g: s.guc }, true);
     // Kazanma serisi: sıradaki seviyeden ortada çıkmak kaybetmek sayılır
-    if (s && s.seri) kaydet((o) => ({ ...o, seri: 0, takildi: s.no }));
+    if (s && s.seri) kaydet((o) => ({ ...o, seri: 0, takildi: s.no, seriAcik: null }));
   };
   useEffect(() => {
     sesleriHazirla();
@@ -155,6 +155,8 @@ export default function App() {
         }
         // Seviye öncesi güçlendirici hediyesi (20 Aralık 2026): 25. seviyeye ulaşmış oyuncuya bir kez 2'şer
         if (yuklenen.acik >= BAS_SEVIYE && !yuklenen.basHediye) Object.assign(yuklenen, basHediyeVer(yuklenen));
+        // Seviye ortasında kapatılan oyun: kazanma serisi kaybetmiş gibi sıfırlanır
+        if (yuklenen.seriAcik) Object.assign(yuklenen, { seri: 0, takildi: yuklenen.seriAcik, seriAcik: null });
         setIlerleme(yuklenen);
       })
       .catch(() => setIlerleme(BOS));
@@ -344,7 +346,7 @@ export default function App() {
     }
     // Kazanma serisi (yalnız sıradaki seviyede; bot oyunları sayılmaz)
     if (s && s.no === no && s.seri && !botRef.current) {
-      kaydet((o) => (basarili ? { ...o, seri: Math.min(99, (o.seri || 0) + 1), takildi: o.takildi === no ? null : o.takildi } : { ...o, seri: 0, takildi: no }));
+      kaydet((o) => (basarili ? { ...o, seri: Math.min(99, (o.seri || 0) + 1), takildi: o.takildi === no ? null : o.takildi, seriAcik: null } : { ...o, seri: 0, takildi: no, seriAcik: null }));
     }
     if (!basarili) return;
     // Davet: davet edilen 10. seviyeyi geçtiyse ödül sunucuda oluşur; olay gönderildikten biraz sonra sorulur
@@ -477,6 +479,8 @@ export default function App() {
     surenSeviye.current = { no, guc: 0, bot: botRef.current, seri: !botRef.current && no >= SERI_ILK && no === ilerleme.acik };
     if (!DENEME && !botRef.current && reklamSeviyesi(no) && !(ilerleme.yildiz || {})[no]) reklamOnYukle();
     if (!botRef.current) olay({ t: 'b', n: no });
+    // Kazanma serisi: seviye sürerken işaret; oyun bu işaretle açılırsa (seviye ortasında kapatıldı) seri sıfırlanır (21 Aralık 2026)
+    if (surenSeviye.current.seri) kaydet((o) => ({ ...o, seriAcik: no }));
     if (!canGerekli(no)) return;
     harcanan.current = canHarca(ilerleme.can).harcandi ? no : null;
     kaydet((o) => ({ ...o, can: canHarca(o.can).can }));

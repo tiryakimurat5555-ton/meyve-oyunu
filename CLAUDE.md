@@ -243,6 +243,7 @@ SEVİYE ÖNCESİ GÜÇLENDİRİCİ: guc.basCizgili / guc.basBomba; giriş kartı
 çift onlukta bomba), hakkı yokken TAKILDIĞI seviyede (ilerleme.takildi = son kaybedilen sıradaki seviye) ödüllü reklamla o deneme için bir tane (AdMob 'hamle' birimi kullanılır;
 web/eski derlemede reklam seçeneği yok). Başla'dan sonra meyveler düşünce mantik.baslangicOzelleri (ortaya yakın sade meyveler, aynı satır/sütunda iki özel yok) parlayarak dönüşür
 (Oyun baslangicUygula, ses ozel_olustu, VO "Başlangıç özel meyveleri: ..."). Bulut kaydı (kayitBirlestir, istemci + sunucu SURUM 4) basCizgili/basBomba'yı korur; seri/takildi yerel.
+OYUNU KAPATMA AÇIĞI KAPANDI (21 Aralık 2026, Murat "Düzelt"): seri sayılan seviye başlarken ilerleme.seriAcik = no yazılır, bitince/çıkınca silinir; oyun bu işaretle açılırsa (seviye ortasında uygulamadan zorla çıkılmış) seri 0, takildi = o seviye. Web'de denendi (başla → sayfayı yenile → seri 0).
 DENGE (araclar/seri-olc.mjs, ~200 örnek seviye, 20 oyun): bot geçme normal 300+ %59 → 1 çizgili %63, 2 çizgili %67, 2 çizgili+bomba %70, iki güçlendirici %68, hepsi %73;
 zor %40 → %44 / %48 / (%55, verilmiyor) ; iki güçlendirici %51. Seri kayıpta sıfırlandığı için ortalama etki ~+4-5 puan; güçlendiriciler sınırlı (≈10 seviyede 1).
 Web: araclar/web-deneme/seri-dene.cjs (57 normal seri 3, 58 zor, SE, 22 seri 0; tahtada 3 çizgili + 2 bomba doğrulandı). OTA ile gelir (reklam seçeneği yeni derlemede). TELEFONDA DENENMEDİ.
