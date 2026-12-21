@@ -268,6 +268,23 @@ Ana ekran: 5. alt düğme (Günlük ile Davet arası) assets/arayuz/gorev.png (p
 Deneme adaylar/gorev_2.png), alınacak ödül varken kırmızı "!"; 5 düğme sığsın diye düğme boyu düğme sayısına göre, ara 5 px. Paneller odulMetni basCizgili/basBomba adlarını da bilir.
 Web: araclar/web-deneme/gorev-dene.cjs (telefon + SE; hamle → sayaç, Al → çekiç +1). OTA ile gelir. TELEFONDA DENENMEDİ.
 
+## SIRALAMA TABLOLARI + REKLAM İZİNLERİ (21 Aralık 2026, Murat: "4. Yapalım. Yeni paket ile gelecek tüm özellikleri ekleyelim ki tek seferde paketleriz"; seçimler: üç tablo, iPhone takip izni sorulsun)
+TABLOLAR: en yüksek seviye (kazanılan en büyük seviye no), toplam yıldız, haftalık puan (bu hafta kazanılan seviyelerin puan toplamı; hafta = pazartesi 00:00 UTC, basarim.js haftaAnahtari,
+sayac haftaAnahtar/haftaPuan, seviyeIstatistigi puan alır). basarim.js SIRALAMALAR/SIRALAMA_VAR (yerel modülde skor varsa), bildir() artınca yerel.skor (bildirilen 'lb:<id>[:hafta]'),
+siralamalariGoster. Yerel modül modules/oyun-basarim: skor(kimlik, deger) + siralama() (iOS GKLeaderboard.submitScore + GKAccessPoint .leaderboards; Android LeaderboardsClient submitScore +
+allLeaderboardsIntent). APPLE (Deneme prism-ios islem=lb, araclar/prism_lb.mjs; lb-durum listeler): po_lb_seviye, po_lb_yildiz, po_lb_hafta (TEKRARLI: recurrenceDuration 'PT168H', rule
+'FREQ=DAILY;INTERVAL=7' (WEEKLY kabul edilmiyor), başlangıç gelecekteki ilk pazartesi = 28 Aralık 2026; öncesinde haftalık puan Game Center'da görünmeyebilir), 6 dil ad + birim eki, 512 jpg resim
+(araclar/basarim/siralama.json + siralama/<k>.jpg). GOOGLE (islem=pgslb, prism_pgs_lb.mjs; YALNIZ İNGİLİZCE): CgkI2o2-yucdEAIQZQ seviye / ZQ… → oyun/basarimKimlik.js GOOGLE_SIRALAMA; TASLAK, simge
+yüklemesi 503 (başarımlardaki gibi): Murat Play Console'da Sıralama tablolarını yayınlamalı (simge gerekirse araclar/basarim/siralama/*.jpg). Ayarlar: "Kupalar" tahta düğme (SIRALAMA_VAR iken;
+yoksa eskisi gibi Başarımlar) → Paneller KupaPaneli (kurdele "Kupalar", kupa + kürsü resmi assets/arayuz/siralama.png (ElevenLabs üretim aerjQIyc3bwX5bFveXuH, Deneme adaylar/siralama_2.png),
+yeşil Başarımlar / Sıralamalar, tahta Kapat). Web: araclar/web-deneme/kupa-dene.cjs (globalThis.__denemeYerel = { OyunBasarim: {...} }; expo-taklit requireOptionalNativeModule bunu döndürür).
+REKLAM İZİNLERİ: reklam.js hazirla() UMP gatherConsent sonra iPhone ATT (expo-tracking-transparency ~58.0.2, requireOptionalNativeModule('ExpoTrackingTransparency') ile; izin metni google-mobile-ads
+eklentisinin userTrackingUsageDescription'ı, İngilizce; skAdNetworkItems cstr6suwn9). App: acik ≥ 15 iken ana ekranda 2,5 sn sonra bir kez reklamIzinleri() (pencereler oyun sırasında çıkmasın).
+Ayarlar'da "Reklam izinleri" tahta düğmesi yalnız UMP privacyOptionsRequirementStatus REQUIRED iken (gizlilikSecenekleriGerekli/Ac; web __denemeGizlilikSecenek). Gizlilik sayfası: Reklamlar,
+Game Center/Play Games, Bildirimler bölümleri (EN+TR). PLAY VERİ GÜVENLİĞİ 21 Aralık KAYDEDILDI: cihaz kimliği reklam için paylaşılır, yaklaşık konum + performans tanılama (Galaktik'teki gibi).
+MURAT'IN ELLE YAPACAKLARI (derlemeden önce/sonra): Play Console "Reklamlar: Evet" + "Reklam kimliği" beyanı, Play Games sıralamalarını yayınla, App Store gizlilik etiketi (Takip: Device ID +
+Advertising Data; ayrıca User ID, E-posta, Gameplay Content), app-ads.txt (alan adı alınınca). YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

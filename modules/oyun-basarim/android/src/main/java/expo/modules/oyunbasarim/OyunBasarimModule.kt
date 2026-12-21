@@ -76,5 +76,31 @@ class OyunBasarimModule : Module() {
         }
         .addOnFailureListener { e -> promise.reject("EKRAN", e.message ?: "hata", e) }
     }
-  }
+  
+    // Sıralama tablosuna puan (21 Aralık 2026): Play Games en iyisini tutar
+    AsyncFunction("skor") { kimlik: String, deger: Int, promise: Promise ->
+      val etkinlik = appContext.currentActivity
+      if (etkinlik == null || !baslat()) {
+        promise.reject("ETKINLIK_YOK", "Etkinlik yok", null)
+        return@AsyncFunction
+      }
+      PlayGames.getLeaderboardsClient(etkinlik).submitScore(kimlik, deger.toLong())
+      promise.resolve(true)
+    }
+
+    // Play Games'in sıralama ekranı (bütün tablolar)
+    AsyncFunction("siralama") { promise: Promise ->
+      val etkinlik = appContext.currentActivity
+      if (etkinlik == null || !baslat()) {
+        promise.reject("ETKINLIK_YOK", "Etkinlik yok", null)
+        return@AsyncFunction
+      }
+      PlayGames.getLeaderboardsClient(etkinlik).allLeaderboardsIntent
+        .addOnSuccessListener { niyet ->
+          etkinlik.startActivityForResult(niyet, 9004)
+          promise.resolve(true)
+        }
+        .addOnFailureListener { e -> promise.reject("EKRAN", e.message ?: "hata", e) }
+    }
+}
 }

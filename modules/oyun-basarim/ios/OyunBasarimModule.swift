@@ -67,5 +67,33 @@ public class OyunBasarimModule: Module {
         }
       }
     }
-  }
+  
+    // Sıralama tablosuna puan (21 Aralık 2026): Game Center en iyisini tutar
+    AsyncFunction("skor") { (kimlik: String, deger: Int, promise: Promise) in
+      guard GKLocalPlayer.local.isAuthenticated else {
+        promise.reject("GIRIS_YOK", "Game Center girişi yok")
+        return
+      }
+      GKLeaderboard.submitScore(deger, context: 0, player: GKLocalPlayer.local, leaderboardIDs: [kimlik]) { hata in
+        if let hata = hata {
+          promise.reject("SKOR", hata.localizedDescription)
+        } else {
+          promise.resolve(true)
+        }
+      }
+    }
+
+    // Game Center'ın sıralama ekranı
+    AsyncFunction("siralama") { (promise: Promise) in
+      DispatchQueue.main.async {
+        guard GKLocalPlayer.local.isAuthenticated else {
+          promise.reject("GIRIS_YOK", "Game Center girişi yok")
+          return
+        }
+        GKAccessPoint.shared.trigger(state: .leaderboards) {
+          promise.resolve(true)
+        }
+      }
+    }
+}
 }

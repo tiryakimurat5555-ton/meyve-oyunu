@@ -7,7 +7,7 @@
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requireOptionalNativeModule } from 'expo-modules-core';
-import { GOOGLE_BASARIM } from './basarimKimlik';
+import { GOOGLE_BASARIM, GOOGLE_SIRALAMA } from './basarimKimlik';
 
 const KAYIT = 'meyve-basarim-v1';
 
@@ -78,6 +78,17 @@ const yerel = (() => {
 const kimlik = (b) => (Platform.OS === 'ios' ? 'po_' + b.k : GOOGLE_BASARIM[b.k] || null);
 
 export const BASARIM_VAR = !!yerel && (Platform.OS === 'ios' || Object.keys(GOOGLE_BASARIM).length > 0);
+// Sıralama tabloları (21 Aralık 2026): en yüksek seviye, toplam yıldız, haftalık puan (Apple'da her pazartesi 00:00 UTC sıfırlanan tekrarlı tablo)
+export const SIRALAMALAR = ['seviye', 'yildiz', 'hafta'];
+const siraKimlik = (k) => (Platform.OS === 'ios' ? 'po_lb_' + k : (GOOGLE_SIRALAMA || {})[k] || null);
+export const SIRALAMA_VAR = !!yerel && !!yerel.skor && (Platform.OS === 'ios' || Object.keys(GOOGLE_SIRALAMA || {}).length > 0);
+// Haftanın anahtarı: o haftanın pazartesisi (UTC)
+export function haftaAnahtari(t = Date.now()) {
+  const d = new Date(t);
+  const gun = (d.getUTCDay() + 6) % 7;
+  const p = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - gun));
+  return p.toISOString().slice(0, 10);
+}
 
 let sayac = {}; // oyun içi sayaçlar
 let bildirilen = {}; // kimlik → platforma son bildirilen değer (aynısı tekrar gönderilmez)
@@ -159,6 +170,24 @@ async function bildir(ilerleme) {
       // ağ yok ya da giriş düştü: sonraki güncellemede yeniden denenir
     }
   }
+  // Sıralama tabloları: yalnız artınca gönderilir (haftalık puan hafta değişince sıfırdan)
+  if (SIRALAMA_VAR) {
+    const hafta = haftaAnahtari();
+    const degerTablo = { seviye: d.seviye || 0, yildiz: d.yildiz || 0, hafta: sayac.haftaAnahtar === hafta ? sayac.haftaPuan || 0 : 0 };
+    for (const k of SIRALAMALAR) {
+      const id = siraKimlik(k);
+      const v = degerTablo[k];
+      if (!id || !(v > 0)) continue;
+      const anahtar = 'lb:' + id + (k === 'hafta' ? ':' + hafta : '');
+      if (v <= (bildirilen[anahtar] || 0)) continue;
+      try {
+        await yerel.skor(id, Math.floor(v));
+        if (k === 'hafta') for (const a of Object.keys(bildirilen)) if (a.startsWith('lb:' + id + ':') && a !== anahtar) delete bildirilen[a];
+        bildirilen[anahtar] = v;
+        degisti = true;
+      } catch {}
+    }
+  }
   if (degisti) yaz();
 }
 
@@ -167,13 +196,33 @@ export async function sayacEkle(ekler) {
   await yukle();
   for (const [k, v] of Object.entries(ekler || {})) {
     if (!v) continue;
-    if (k.startsWith('max:')) {
+    if (k.startsWith('hafta:')) {
+      const h = k.slice(6);
+      if (sayac.haftaAnahtar !== h) {
+        sayac.haftaAnahtar = h;
+        sayac.haftaPuan = 0;
+      }
+      sayac.haftaPuan = (sayac.haftaPuan || 0) + v;
+    } else if (k.startsWith('max:')) {
       const a = k.slice(4);
       sayac[a] = Math.max(sayac[a] || 0, v);
     } else sayac[k] = (sayac[k] || 0) + v;
   }
   yaz();
   basarimlariGuncelle(null);
+}
+
+// Ayarlar'daki düğme: telefonun kendi sıralama ekranını açar
+export async function siralamalariGoster() {
+  if (!yerel || !yerel.siralama) return false;
+  girisDenendi = false;
+  await girisYap();
+  try {
+    await yerel.siralama();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // Ayarlar'daki düğme: telefonun kendi başarım ekranını açar (giriş yoksa önce giriş ister)
@@ -190,7 +239,7 @@ export async function basarimlariGoster() {
 }
 
 // Bir seviye bitince Oyun'un topladığı istatistik → sayaçlar
-export function seviyeIstatistigi(ist, { basarili, kalan, ek }) {
+export function seviyeIstatistigi(ist, { basarili, kalan, ek, puan }) {
   const e = {};
   if (ist) {
     e.meyve = ist.meyve || 0;
@@ -206,6 +255,8 @@ export function seviyeIstatistigi(ist, { basarili, kalan, ek }) {
     if (ek) e['max:ikinci'] = 1;
     const saat = new Date().getHours();
     if (saat < 5) e['max:gece'] = 1;
+    // Haftalık puan: bu hafta kazanılan seviyelerin puanları toplanır (hafta değişince sıfırdan)
+    e['hafta:' + haftaAnahtari()] = Math.max(0, Math.floor(puan || 0));
   }
   return sayacEkle(e);
 }

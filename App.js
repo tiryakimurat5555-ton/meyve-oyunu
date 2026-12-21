@@ -25,7 +25,7 @@ import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme } from './oyun/Paneller';
 import { HesapPaneli } from './oyun/HesapPaneli';
 import { DavetPaneli, DavetBilgiKarti } from './oyun/DavetPaneli';
-import { reklamGoster, reklamOnYukle, reklamSeviyesi } from './oyun/reklam';
+import { reklamGoster, reklamIzinleri, reklamOnYukle, reklamSeviyesi } from './oyun/reklam';
 import { DAVET_SEVIYE, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
@@ -109,6 +109,16 @@ export default function App() {
     setYarim(null);
     AsyncStorage.removeItem(YARIM_KAYIT).catch(() => {});
   };
+  // Reklam izinleri (Avrupa izin formu + iPhone takip izni, 21 Aralık 2026): ilk reklamdan (20. seviye) önce, ana ekranda bir kez; oyun sırasında pencere çıkmasın
+  const izinSoruldu = useRef(false);
+  useEffect(() => {
+    if (izinSoruldu.current || acilis || ekran.ad !== 'ana' || !ilerleme || ilerleme.acik < 15 || DENEME) return;
+    const z = setTimeout(() => {
+      izinSoruldu.current = true;
+      reklamIzinleri().catch(() => {});
+    }, 2500);
+    return () => clearTimeout(z);
+  }, [acilis, ekran.ad, ilerleme && ilerleme.acik]);
   // Günlük görevler (21 Aralık 2026): kayıt ayrı ('meyve-gorev-v1'), gün değişince yenilenir
   const [gorev, setGorev] = useState(null);
   const [gorevAcik, setGorevAcik] = useState(false);
@@ -376,7 +386,7 @@ export default function App() {
     const s = surenSeviye.current;
     surenSeviye.current = null;
     // Başarım sayaçları (bot oyunları sayılmaz)
-    if (!botRef.current && !(s && s.bot)) seviyeIstatistigi(ist, { basarili, kalan, ek });
+    if (!botRef.current && !(s && s.bot)) seviyeIstatistigi(ist, { basarili, kalan, ek, puan });
     if (!botRef.current && !(s && s.bot) && ilerleme && ilerleme.acik >= GOREV_SEVIYE) {
       const { durum: gd, yeniBiten } = gorevIlerlet(gorevDurumu(gorev, ilerleme.acik), seviyeSayaclari(ist, { basarili, yildiz }));
       gorevYaz(gd);

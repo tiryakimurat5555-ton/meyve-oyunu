@@ -69,7 +69,11 @@
         "react-native-google-mobile-ads",
         {
           "androidAppId": "ca-app-pub-3991418751573529~5326662374",
-          "iosAppId": "ca-app-pub-3991418751573529~6939126941"
+          "iosAppId": "ca-app-pub-3991418751573529~6939126941",
+          "userTrackingUsageDescription": "Your permission lets us show ads that fit your interests. Prism Orchard stays free either way.",
+          "skAdNetworkItems": [
+            "cstr6suwn9.skadnetwork"
+          ]
         }
       ],
       [

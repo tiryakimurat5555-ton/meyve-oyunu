@@ -10,7 +10,8 @@ import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
 import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
 import { HESAP_VAR, SAGLAYICI_AD } from './hesap';
-import { BASARIM_VAR, basarimlariGoster } from './basarim';
+import { BASARIM_VAR, SIRALAMA_VAR, basarimlariGoster, siralamalariGoster } from './basarim';
+import { gizlilikSecenekleriGerekli, gizlilikSecenekleriAc } from './reklam';
 import { BILDIRIM_VAR, izinIste } from './bildirim';
 import { t, K, DILLER, dilKodu, cihazDili } from './dil';
 
@@ -359,8 +360,34 @@ function DilPaneli({ secili, sec, kapat }) {
   );
 }
 
+// Kupalar (21 Aralık 2026): Game Center / Play Games başarımları ve sıralama tabloları
+export function KupaPaneli({ kapat }) {
+  return (
+    <View style={st.perde} accessibilityViewIsModal>
+      <GirisKart baslik={t('Kupalar')}>
+        <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+          <Image source={ARAYUZ_RESIM.kupa} style={{ width: 92, height: 92, marginHorizontal: 8 }} resizeMode="contain" fadeDuration={0} />
+          <Image source={ARAYUZ_RESIM.siralama} style={{ width: 104, height: 104, marginHorizontal: 8 }} resizeMode="contain" fadeDuration={0} />
+        </View>
+        <Text style={pst.canMetin}>{t('Rozetlerini topla, dünyadaki oyuncularla yarış.')}</Text>
+        <SekerDugme etiket={t('Başarımlar')} yazi={t('Başarımlar')} simge="kupa" onPress={() => { cal('dugme'); basarimlariGoster(); }} />
+        <SekerDugme etiket={t('Sıralamalar: en yüksek seviye, toplam yıldız, haftalık puan')} yazi={t('Sıralamalar')} simge="siralama" onPress={() => { cal('dugme'); siralamalariGoster(); }} />
+        <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
+      </GirisKart>
+    </View>
+  );
+}
+
 export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
   const [dilAcik, setDilAcik] = useState(false);
+  const [kupaAcik, setKupaAcik] = useState(false);
+  // Avrupa gibi yerlerde Google'ın izin formunu yeniden açma düğmesi zorunlu
+  const [gizlilikGerekli, setGizlilikGerekli] = useState(false);
+  useEffect(() => {
+    let canli = true;
+    gizlilikSecenekleriGerekli().then((g) => canli && setGizlilikGerekli(!!g));
+    return () => { canli = false; };
+  }, []);
   const [bildirimUyari, setBildirimUyari] = useState(false);
   // Bildirim anahtarı açılınca izin istenir; telefon ayarında kapalıysa kısa not (dokununca telefon ayarları)
   const bildirimDegistir = (v) => {
@@ -376,6 +403,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
   const sik = EY < 760;
   const surum = surumYazisi();
   const dilSecimi = ayar.dil || 'oto';
+  if (kupaAcik) return <KupaPaneli kapat={() => { cal('dugme_geri'); setKupaAcik(false); }} />;
   if (dilAcik) return <DilPaneli secili={dilSecimi} sec={(k) => { degistir({ dil: k }); setDilAcik(false); }} kapat={() => setDilAcik(false)} />;
   const dilDugme = (
     <SekerDugme
@@ -405,9 +433,9 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       tur="tahta"
       kucuk
       simge={ARAYUZ_RESIM.kupa ? 'kupa' : undefined}
-      etiket={t('Başarımlar')}
-      yazi={t('Başarımlar')}
-      onPress={() => { cal('dugme'); basarimlariGoster(); }}
+      etiket={SIRALAMA_VAR ? t('Kupalar: başarımlar ve sıralamalar') : t('Başarımlar')}
+      yazi={SIRALAMA_VAR ? t('Kupalar') : t('Başarımlar')}
+      onPress={() => { cal('dugme'); if (SIRALAMA_VAR) setKupaAcik(true); else basarimlariGoster(); }}
       stil={bulutDugme ? { marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 4 : 10 } : { minWidth: 270, marginTop: sik ? 4 : 10 }}
     />
   ) : null;
@@ -476,6 +504,9 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
             <SekerDugme tur="tahta" kucuk simge="destek" etiket={t('Destek, e-posta gönder')} yazi={t('Destek')} onPress={() => { cal('dugme'); Linking.openURL(DESTEK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />
             <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Gizlilik politikası')} yazi={t('Gizlilik')} onPress={() => { cal('dugme'); Linking.openURL(GIZLILIK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />
           </View>
+          {gizlilikGerekli && (
+            <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Reklam gizlilik seçenekleri')} yazi={t('Reklam izinleri')} onPress={() => { cal('dugme'); gizlilikSecenekleriAc(); }} stil={{ minWidth: 200, marginTop: sik ? 6 : 10 }} />
+          )}
           <SekerDugme etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={sik && { marginTop: 8 }} />
           <Text style={[pst.surum, sik && { marginTop: 6 }]} accessibilityLabel={surum}>{surum}</Text>
         </GirisKart>

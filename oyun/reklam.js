@@ -3,6 +3,7 @@
 // Reklam gösterilemiyorsa (eski mağaza derlemesinde yerel modül yok, reklam dolmadı, Rusya) oyuncu TAKILMAZ: borç silinir, devam eder.
 // Yerel modül react-native-google-mobile-ads yalnız yeni mağaza derlemesinde; eski derlemeye gelen JS güncellemesinde mod = null.
 import { Platform, TurboModuleRegistry, NativeModules } from 'react-native';
+import { requireOptionalNativeModule } from 'expo-modules-core';
 import { muzikDuraklat } from './ses';
 import { K } from './dil';
 import { REKLAM_BIRIM, REKLAM_ODULLU } from './reklamAyarlari';
@@ -44,12 +45,50 @@ function hazirla() {
         const r = await mod.AdsConsent.gatherConsent(); // Avrupa'da Google'ın zorunlu izin penceresi; başka yerde bir şey göstermez
         izin = r ? r.canRequestAds !== false : true;
       } catch (e) {}
+      // iPhone: Apple'ın takip izni (ATT, 21 Aralık 2026, Murat "sorulsun"); izin verilmezse reklam yine gelir, kişiye özel olmaz
+      if (Platform.OS === 'ios') {
+        try {
+          const att = requireOptionalNativeModule('ExpoTrackingTransparency') ? require('expo-tracking-transparency') : null;
+          if (att) {
+            const d = await att.getTrackingPermissionsAsync();
+            if (d.canAskAgain && d.status === 'undetermined') await att.requestTrackingPermissionsAsync();
+          }
+        } catch (e) {}
+      }
       try {
         await mod.default().initialize();
       } catch (e) {}
       return izin;
     })();
   return hazirSoz;
+}
+
+// Ana ekranda, ilk reklamdan önce izin pencereleri (Avrupa izni + iPhone takip izni) oyun sırasında değil burada çıksın
+export function reklamIzinleri() {
+  if (!reklamVarMi()) return Promise.resolve(false);
+  return hazirla();
+}
+
+// Ayarlar > Gizlilik seçenekleri: Google'ın izin formu (yalnız Avrupa gibi gereken yerlerde zorunlu)
+export async function gizlilikSecenekleriGerekli() {
+  if (typeof globalThis.__denemeGizlilikSecenek === 'boolean') return globalThis.__denemeGizlilikSecenek;
+  if (!mod) return false;
+  try {
+    await hazirla();
+    const d = await mod.AdsConsent.getConsentInfo();
+    return d && d.privacyOptionsRequirementStatus === 'REQUIRED';
+  } catch (e) {
+    return false;
+  }
+}
+export async function gizlilikSecenekleriAc() {
+  if (!mod) return false;
+  try {
+    await mod.AdsConsent.showPrivacyOptionsForm();
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 
 // İnternet var mı: kendi sunucumuz (workers.dev bazı operatörlerde engelli) DEĞİL, Google'ın bağlantı denetimi adresi

@@ -51,3 +51,6 @@ export const GOOGLE_BASARIM = {
   gece: 'CgkI2o2-yucdEAIQYQ',
   bulut: 'CgkI2o2-yucdEAIQSA',
 };
+
+// Sıralama tabloları (21 Aralık 2026; Play Games kimlikleri kurulunca doldurulur)
+export const GOOGLE_SIRALAMA = { seviye: 'CgkI2o2-yucdEAIQZQ', yildiz: 'CgkI2o2-yucdEAIQZg', hafta: 'CgkI2o2-yucdEAIQZw' };
