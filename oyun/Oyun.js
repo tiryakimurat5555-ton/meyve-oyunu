@@ -683,7 +683,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const hamleRef = useRef(devam ? devam.hamle : seviye.hamle);
   const toplananRef = useRef({});
   // Başarım istatistiği (seviye boyunca): patlayan meyve, oluşan özel meyveler, birleşimler, Fantastic!, şenlik
-  const istRef = useRef({ meyve: 0, cizgili: 0, bomba: 0, gokkusagi: 0, birlesim: {}, fantastic: false, senlik: false });
+  const istRef = useRef({ meyve: 0, tur: {}, cizgili: 0, bomba: 0, gokkusagi: 0, birlesim: {}, fantastic: false, senlik: false });
   const seciliRef = useRef(null);
   const voRef = useRef(false);
   const bittiRef = useRef(false);
@@ -2362,7 +2362,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     if (sonuc.zincir >= 2) ovguSoyle(Math.min(OVGU_SES.length - 1, sonuc.zincir));
     {
       const ist = istRef.current;
-      for (const n of Object.values(sonuc.patlayan || {})) ist.meyve += n || 0;
+      if (!ist.tur) ist.tur = {};
+      for (const [k, n] of Object.entries(sonuc.patlayan || {})) { ist.meyve += n || 0; ist.tur[k] = (ist.tur[k] || 0) + (n || 0); }
       for (const o of sonuc.olusanlar || []) {
         if (o.ozel === 'satir' || o.ozel === 'sutun') ist.cizgili++;
         else if (o.ozel === 'bomba') ist.bomba++;

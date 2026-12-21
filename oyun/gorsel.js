@@ -1869,6 +1869,7 @@ export const ARAYUZ_RESIM = {
   googleG: require('../assets/arayuz/google_g.png'),
   kupa: require('../assets/arayuz/kupa.png'),
   davetHediye: require('../assets/arayuz/davet_hediye.png'),
+  gorev: require('../assets/arayuz/gorev.png'),
   davetDostlar: require('../assets/arayuz/davet_dostlar.png'),
   davetZarf: require('../assets/arayuz/davet_zarf.png'),
   kalpSonsuz: require('../assets/arayuz/kalp_sonsuz.png'),

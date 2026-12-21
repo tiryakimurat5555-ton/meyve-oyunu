@@ -38,6 +38,8 @@ import { bildirimleriKur, izinIste } from './oyun/bildirim';
 import { BAS_SEVIYE, SERI_ILK } from './oyun/seri';
 const KAYIT = 'meyve-ilerleme-v1';
 const YARIM_KAYIT = 'meyve-yarim-v1';
+import { GOREV_KAYIT, GOREV_SEVIYE, gorevDurumu, gorevIlerlet, gorevMetni, gorevOdulu, sandikOdulu, seviyeSayaclari, alinacakVar, gunAnahtari } from './oyun/gorev';
+import { GorevPaneli } from './oyun/GorevPaneli';
 const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
 const AYAR_KAYIT = 'meyve-ayar-v1';
 // Dil: önce telefonun dili (açılış animasyonu sürerken), kayıtlı seçim gelince o (18 Aralık 2026)
@@ -107,6 +109,14 @@ export default function App() {
     setYarim(null);
     AsyncStorage.removeItem(YARIM_KAYIT).catch(() => {});
   };
+  // Günlük görevler (21 Aralık 2026): kayıt ayrı ('meyve-gorev-v1'), gün değişince yenilenir
+  const [gorev, setGorev] = useState(null);
+  const [gorevAcik, setGorevAcik] = useState(false);
+  const gorevYaz = (d) => {
+    setGorev(d);
+    AsyncStorage.setItem(GOREV_KAYIT, JSON.stringify(d)).catch(() => {});
+  };
+  const gorevGuncel = () => (ilerleme ? gorevDurumu(gorev, ilerleme.acik) : null);
   const yarimKaydet = (snap) => {
     if (!snap) return AsyncStorage.removeItem(YARIM_KAYIT).catch(() => {});
     const s = surenSeviye.current;
@@ -148,8 +158,11 @@ export default function App() {
   };
   useEffect(() => {
     sesleriHazirla();
-    Promise.all([AsyncStorage.getItem(KAYIT), AsyncStorage.getItem(YARIM_KAYIT).catch(() => null)])
-      .then(([v, yv]) => {
+    Promise.all([AsyncStorage.getItem(KAYIT), AsyncStorage.getItem(YARIM_KAYIT).catch(() => null), AsyncStorage.getItem(GOREV_KAYIT).catch(() => null)])
+      .then(([v, yv, gv]) => {
+        try {
+          if (gv) setGorev(JSON.parse(gv));
+        } catch (e) {}
         const o = v ? JSON.parse(v) : {};
         const yuklenen = { ...BOS, ...o, guc: { ...BOS.guc, ...(o.guc || {}) }, gunluk: o.gunluk || BOS.gunluk, bolumOdul: o.bolumOdul || {}, can: o.can || BOS_CAN };
         // Emülatör denemesi (yalnız GitHub'daki deneme derlemesinde; mağaza/OTA paketinde DENEME yok): her yer açık
@@ -364,6 +377,14 @@ export default function App() {
     surenSeviye.current = null;
     // Başarım sayaçları (bot oyunları sayılmaz)
     if (!botRef.current && !(s && s.bot)) seviyeIstatistigi(ist, { basarili, kalan, ek });
+    if (!botRef.current && !(s && s.bot) && ilerleme && ilerleme.acik >= GOREV_SEVIYE) {
+      const { durum: gd, yeniBiten } = gorevIlerlet(gorevDurumu(gorev, ilerleme.acik), seviyeSayaclari(ist, { basarili, yildiz }));
+      gorevYaz(gd);
+      if (yeniBiten.length) {
+        const ad = yeniBiten.map((i) => t(gorevMetni(gd.liste[i]), { n: gd.liste[i].n })).join(', ');
+        setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Günlük görev tamamlandı: {ad}', { ad })), 2500);
+      }
+    }
     if (s && s.no === no && !s.bot && !botRef.current) {
       if (basarili) olay({ t: 'k', n: no, k: kalan || 0, y: yildiz || 0, e: ek ? 1 : 0, g: s.guc }, true);
       else olay({ t: 'y', n: no, r: neden || 'hamle', e: ek ? 1 : 0, g: s.guc }, true);
@@ -525,6 +546,27 @@ export default function App() {
     yarimSil();
     if (y && y.seri) kaydet((o) => ({ ...o, seri: 0, takildi: y.no, seriAcik: null }));
   };
+  const gorevAl = (i) => {
+    const d = gorevGuncel();
+    if (!d || d.alindi[i] || d.ilerleme[i] < d.liste[i].n) return;
+    kaydet((o) => odulVer(o, gorevOdulu(i, o.acik)));
+    const alindi = d.alindi.slice();
+    alindi[i] = true;
+    gorevYaz({ ...d, alindi });
+    cal('yildiz_2', 0.8);
+    titret('basari');
+  };
+  const gorevSandikAl = () => {
+    const d = gorevGuncel();
+    if (!d || d.sandik || !d.alindi.every(Boolean)) return;
+    kaydet((o) => odulVer(o, sandikOdulu(o.acik)));
+    gorevYaz({ ...d, sandik: true });
+    cal('kazandin', 0.8);
+    titret('basari');
+  };
+  const gorevKarti = gorevAcik && ilerleme && ekran.ad === 'ana' && (
+    <GorevPaneli durum={gorevGuncel()} acik={ilerleme.acik} al={gorevAl} sandikAl={gorevSandikAl} kapat={tikla(() => setGorevAcik(false), 'dugme_geri')} />
+  );
   const devamKarti = yarim && ilerleme && ekran.ad === 'ana' && !acilis && (
     <DevamPaneli no={yarim.no} hamle={yarim.hamle} seri={!!yarim.seri && (ilerleme.seri || 0) > 0} devam={tikla(yarimDevam)} vazgec={tikla(yarimVazgec, 'dugme_geri')} />
   );
@@ -549,6 +591,8 @@ export default function App() {
           ayarlarAc={tikla(() => setAyarAcik(true))}
           davetAc={DENEME ? null : tikla(() => setDavetAcik(true))}
           gunlukVar={gunlukDurum().alinabilir}
+          gorevAc={tikla(() => setGorevAcik(true))}
+          gorevVar={ilerleme.acik >= GOREV_SEVIYE && alinacakVar(gorevGuncel())}
         />
         {ayarlar}
         {davetAcik && <DavetPaneli ilerleme={ilerleme} odulGeldi={davetOdulUygula} kapat={tikla(() => setDavetAcik(false), 'dugme_geri')} />}
@@ -603,6 +647,7 @@ export default function App() {
         {icerik}
         {canKarti}
         {devamKarti}
+        {gorevKarti}
         {reklamKapi && reklamKapi.asama === 'yukle' && <ReklamBekleme />}
         {reklamKapi && reklamKapi.asama === 'internet' && (
           <InternetYokPaneli

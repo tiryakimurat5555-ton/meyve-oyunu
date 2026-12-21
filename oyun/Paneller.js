@@ -27,7 +27,7 @@ export const GUNLUK_ODUL = [
 ];
 
 // Sayılı ödül adları (tekil/çoğul sözlükte)
-const AD = { cekic: K('{n} çekiç'), karistir: K('{n} karıştır'), hamle3: K('{n} artı 3 hamle'), can: K('{n} can') };
+const AD = { cekic: K('{n} çekiç'), karistir: K('{n} karıştır'), hamle3: K('{n} artı 3 hamle'), can: K('{n} can'), basCizgili: K('{n} başlangıç çizgilisi'), basBomba: K('{n} başlangıç bombası') };
 
 export function odulMetni(odul) {
   return Object.entries(odul)

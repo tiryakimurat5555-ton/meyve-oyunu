@@ -257,6 +257,17 @@ varsa uyarı; yeşil Devam et / tahta Vazgeç). Devam et → Oyun devam prop'u: 
 çıkmak (seri 0, takildi). seriAcik açığı: kayıt aynı seviyeye aitse seri sıfırlanmaz (karar karta kalır). Can harcanmışsa yeniden düşülmez (harcanan). Animasyon ortasındaki son
 1,5 sn kaybolabilir (en son durgun tahta döner). Web: araclar/web-deneme/yarim-dene.cjs (hamle → yenile → kart → tahta/hamle/puan birebir; SE'de Vazgeç seriyi sıfırlar). OTA ile gelir. TELEFONDA DENENMEDİ.
 
+## GÜNLÜK GÖREVLER (21 Aralık 2026, Murat "sekiz ile dördü yapalım": 4)
+oyun/gorev.js (saf): her gün 3 görev, tarihten tohumla (aynı gün herkes/hep aynı): 1 meyve (N meyve ya da N çilek/limon/... patlat), 1 özel (çizgili/bomba/gökkuşağı yap, iki özel birleştir),
+1 seviye (N seviye kazan, N yıldız topla, 3 yıldızla geç). Zorluk açık seviyeye göre (<60 / <300 / sonrası). Ödüller: meyve görevi 1 +3 hamle, özel 1 çekiç, seviye 1 can (acik≤20 karıştır);
+üçü alınınca SANDIK: 1 başlangıç çizgilisi + 30 dk sınırsız can (acik<25: çekiç + karıştır). Ödüller panelde "Al" ile alınır. Seviye 10'dan (GOREV_SEVIYE).
+Sayım App seviyeBitti'de (bot değil): seviyeSayaclari(ist) — Oyun istRef'e meyve türü sayacı `tur` eklendi; kaybedilen seviyede de meyve/özel sayılır, kazan/yıldız yalnız kazanınca (eski seviye tekrarı da sayılır).
+Biten görev VO'da duyurulur. Kayıt 'meyve-gorev-v1' {gun, liste, ilerleme, alindi, sandik} (bulut kaydına girmez). oyun/GorevPaneli.js: kurdele "Günlük görevler", krem pano satırlar (biten altın), görev simgesi
+(meyve/özel resimleri, kupa, yıldız), bal çubuk + "21/35", ödül simgesi ya da küçük yeşil "Al", alınmışsa onay; altta Sandik + ödül, "Sandığı aç", "Yeni görevler: N saat", tahta Kapat; kısa ekranda ScrollView.
+Ana ekran: 5. alt düğme (Günlük ile Davet arası) assets/arayuz/gorev.png (parşömen + yüzlü çilek; ElevenLabs akış xuolYFbLSNQzAcbrOA2v düğüm gZRHNbVWWNGq4GViCnO3, üretim V6S4TFilkgiyhEXpjGav,
+Deneme adaylar/gorev_2.png), alınacak ödül varken kırmızı "!"; 5 düğme sığsın diye düğme boyu düğme sayısına göre, ara 5 px. Paneller odulMetni basCizgili/basBomba adlarını da bilir.
+Web: araclar/web-deneme/gorev-dene.cjs (telefon + SE; hamle → sayaç, Al → çekiç +1). OTA ile gelir. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

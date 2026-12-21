@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviyeKaynagi';
+import { GOREV_SEVIYE } from './gorev';
 import { t } from './dil';
 import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
@@ -66,7 +67,7 @@ function ResimliLogo({ EG, EY }) {
   );
 }
 
-export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar }) {
+export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
@@ -75,7 +76,10 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   const gece = geceMi(sahne);
   const gucAcik = ilerleme.acik >= GUC_SEVIYE;
   const meyveBoy = Math.min(64, (Math.min(EG, 520) - 60) / 6);
-  const dugmeBoy = Math.min(88, (Math.min(EG, 520) - 64) / 4.5);
+  // 5 alt düğme (21 Aralık 2026: Görevler eklendi) dar telefona sığsın
+  const dugmeSay = 3 + (davetAc ? 1 : 0) + (gorevAc ? 1 : 0);
+  const dugmeBoy = Math.min(84, (Math.min(EG, 520) - 10 * (dugmeSay + 1)) / (dugmeSay + 0.4));
+  const gorevAcikMi = ilerleme.acik >= GOREV_SEVIYE;
 
   // Oyna düğmesi nefes alır gibi büyüyüp küçülür
   const nefes = useRef(new Animated.Value(0)).current;
@@ -93,7 +97,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   // Günlük ödül düğmesindeki parlayan nokta
   const nokta = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    if (!gunlukVar) return;
+    if (!gunlukVar && !gorevVar) return;
     const d = Animated.loop(
       Animated.sequence([
         Animated.timing(nokta, { toValue: 1, duration: 500, useNativeDriver: true }),
@@ -102,7 +106,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
     );
     d.start();
     return () => d.stop();
-  }, [gunlukVar]);
+  }, [gunlukVar, gorevVar]);
 
   const yaziRengi = gece ? { color: '#ffffff' } : null;
 
@@ -197,6 +201,23 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             </Animated.View>
           )}
         </AltDugme>
+        {gorevAc && (
+          <AltDugme
+            boy={dugmeBoy}
+            yazi={t('Görevler')}
+            etiket={!gorevAcikMi ? t('Günlük görevler, seviye {n} ile açılır', { n: GOREV_SEVIYE }) : gorevVar ? t('Günlük görevler, alınacak ödül var') : t('Günlük görevler')}
+            onPress={gorevAcikMi ? gorevAc : null}
+            kilitli={!gorevAcikMi}
+            gece={gece}
+          >
+            {RESIMLI_ARAYUZ ? <Simge ad="gorev" boy={dugmeBoy * 0.72} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>📜</Text>}
+            {gorevVar && (
+              <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
+                <Text style={ast.noktaYazi}>!</Text>
+              </Animated.View>
+            )}
+          </AltDugme>
+        )}
         {davetAc && (
           <AltDugme boy={dugmeBoy} yazi={t('Davet')} etiket={t('Arkadaşını davet et')} onPress={davetAc} gece={gece}>
             {RESIMLI_ARAYUZ ? <Simge ad="davetHediye" boy={dugmeBoy * 0.7} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>🎁</Text>}
@@ -217,7 +238,7 @@ function AltDugme({ boy, yazi, etiket, onPress, kilitli, renk, gece, children })
       accessibilityLabel={etiket}
       accessibilityState={{ disabled: !!kilitli }}
       onPress={onPress || undefined}
-      style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 8 }, pressed && !kilitli && { transform: [{ scale: 0.93 }] }, kilitli && { opacity: 0.55 }]}
+      style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 5 }, pressed && !kilitli && { transform: [{ scale: 0.93 }] }, kilitli && { opacity: 0.55 }]}
     >
       <YuvarlakZemin boy={boy} renk={renk}>
         {children}
