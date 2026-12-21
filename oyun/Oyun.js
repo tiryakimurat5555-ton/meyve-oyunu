@@ -1,7 +1,7 @@
 // Oyun ekranı: bir seviyeyi oynatır. Görenler kaydırarak, VoiceOver kullananlar dokunarak oynar.
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
 import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
@@ -646,7 +646,7 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
@@ -657,11 +657,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
   const [, setSurum] = useState(0);
   const yenile = useCallback(() => setSurum((s) => s + 1), []);
-  const [asama, setAsama] = useState('giris'); // giris | oyun | senlik | sonuc
+  const [asama, setAsama] = useState(devam ? 'oyun' : 'giris'); // giris | oyun | senlik | sonuc (yarım kayıttan devamda doğrudan oyun)
   const [durakli, setDurakli] = useState(false);
-  const [puan, setPuan] = useState(0);
-  const [hamle, setHamle] = useState(seviye.hamle);
-  const [toplanan, setToplanan] = useState({});
+  const [puan, setPuan] = useState(devam ? devam.puan : 0);
+  const [hamle, setHamle] = useState(devam ? devam.hamle : seviye.hamle);
+  const [toplanan, setToplanan] = useState(devam ? devam.toplanan : {});
   const [secili, setSecili] = useState(null);
   const [efektler, setEfektler] = useState([]);
   const [ovgu, setOvgu] = useState(null);
@@ -679,8 +679,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const zemin = useRef(null);
   const parcalar = useRef(new Map());
   const mesgul = useRef(true);
-  const puanRef = useRef(0);
-  const hamleRef = useRef(seviye.hamle);
+  const puanRef = useRef(devam ? devam.puan : 0);
+  const hamleRef = useRef(devam ? devam.hamle : seviye.hamle);
   const toplananRef = useRef({});
   // Başarım istatistiği (seviye boyunca): patlayan meyve, oluşan özel meyveler, birleşimler, Fantastic!, şenlik
   const istRef = useRef({ meyve: 0, cizgili: 0, bomba: 0, gokkusagi: 0, birlesim: {}, fantastic: false, senlik: false });
@@ -881,18 +881,31 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     kayipNeden.current = null;
     // Yalnız bilgisayardaki denemelerde: hazır tahta ve özel parçalar verilebilir (telefonda bu değişkenler yoktur)
     const deneme = typeof globalThis !== 'undefined' ? globalThis.__denemeTahta : null;
-    const kur = deneme && deneme.tur ? { t: deneme.tur, oz: deneme.oz, engel: deneme.engel, zemin: deneme.zemin } : M.duzenliTahta(seviye.duzen);
+    const kur = devam ? devam : deneme && deneme.tur ? { t: deneme.tur, oz: deneme.oz, engel: deneme.engel, zemin: deneme.zemin } : M.duzenliTahta(seviye.duzen);
     zemin.current = kur.zemin || kur.t.map((s) => s.map(() => 0));
-    toplananRef.current = M.baslangicToplanan(seviye, kur.engel || kur.t.map((s) => s.map(() => null)));
-    mantarSayac.current = 0;
-    carkSayac.current = 0;
-    ekSayac.current = 0;
-    yonSayac.current = 0;
+    toplananRef.current = devam ? devam.toplanan : M.baslangicToplanan(seviye, kur.engel || kur.t.map((s) => s.map(() => null)));
+    mantarSayac.current = devam ? devam.sayac.mantar : 0;
+    carkSayac.current = devam ? devam.sayac.cark : 0;
+    ekSayac.current = devam ? devam.sayac.ek : 0;
+    yonSayac.current = devam ? devam.sayac.yon : 0;
+    if (devam) {
+      M.oyunDurumuKur(devam.mantik);
+      istRef.current = devam.ist || istRef.current;
+      ekHamleRef.current = !!devam.ekHamle;
+    }
     setYon(M.yercekimiYonu());
+    // Devamda parçalar yerinde durur (düşüş animasyonu yok)
     izgara.current = kur.t.map((satir, r) =>
-      satir.map((tur, c) => yeniParca(tur, r, c, r - M.SATIR - 1, kur.oz ? kur.oz[r][c] : null, kur.engel ? kur.engel[r][c] : null).id)
+      satir.map((tur, c) => (tur === -1 ? null : yeniParca(tur, r, c, devam ? r : r - M.SATIR - 1, kur.oz ? kur.oz[r][c] : null, kur.engel ? kur.engel[r][c] : null).id))
     );
     yenile();
+    if (devam) {
+      setTimeout(() => {
+        mesgul.current = false;
+        ipucuKur();
+        duyur(t('Seviye {n}, kaldığın yerden devam ediyorsun.', { n: seviye.no }) + ' ' + t('{n} hamle', { n: hamleRef.current }) + '.');
+      }, 400);
+    }
     AccessibilityInfo.isScreenReaderEnabled().then((a) => {
       voRef.current = a;
       setVo(a);
@@ -928,6 +941,46 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   }, []);
   const asamaRef = useRef('giris');
   asamaRef.current = asama;
+
+  // ---------- yarım seviye kaydı (21 Aralık 2026): hamle durulunca ve arka plana geçince tahta kaydedilir ----------
+  // Telefon oyunu kapatırsa açılışta "Devam et" ile kalınan yerden sürer. Bot oyunları ve bitmiş seviye kaydedilmez.
+  const sonKayit = useRef('');
+  const yarimYaz = () => {
+    if (!yarimKaydet || botRef.current || !izgara.current) return;
+    if (asamaRef.current !== 'oyun' || mesgul.current || bittiRef.current || gucModuRef.current) return;
+    if (hamleRef.current <= 0) return;
+    const t_ = turIzgarasi();
+    const oz = ozIzgarasi();
+    const engel = engelIzgarasi();
+    const imza = JSON.stringify([t_, oz, engel, hamleRef.current, puanRef.current]);
+    if (imza === sonKayit.current) return;
+    sonKayit.current = imza;
+    yarimKaydet({
+      no: seviye.no,
+      hedef: JSON.stringify(seviye.hedef),
+      t: t_,
+      oz,
+      engel,
+      zemin: zemin.current,
+      hamle: hamleRef.current,
+      puan: puanRef.current,
+      toplanan: toplananRef.current,
+      ist: istRef.current,
+      ekHamle: ekHamleRef.current,
+      sayac: { mantar: mantarSayac.current, cark: carkSayac.current, ek: ekSayac.current, yon: yonSayac.current },
+      mantik: M.oyunDurumuAl(),
+      zaman: Date.now(),
+    });
+  };
+  useEffect(() => {
+    if (!yarimKaydet) return;
+    const id = setInterval(yarimYaz, 1500);
+    const d = AppState.addEventListener('change', (h) => h !== 'active' && yarimYaz());
+    return () => {
+      clearInterval(id);
+      d.remove();
+    };
+  }, []);
   // Emülatör denemesi (yalnız deneme paketi): bağlantıyla Başla / Duraklat / Devam
   const ilkIstek = useRef(denemeIstek && denemeIstek.n);
   useEffect(() => {
@@ -1801,6 +1854,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   // ---------- hamleler bitince ek hamle teklifi (her denemede bir kez; ileride ödüllü reklam) ----------
   const teklifGoster = () => {
     ipucuDurdur();
+    // Hamle bitti: yarım kayıt silinir (teklif sırasında kapatılırsa kaybetmiş sayılır)
+    if (yarimKaydet && !botRef.current) {
+      sonKayit.current = '';
+      yarimKaydet(null);
+    }
     setOdulDurum(null);
     if (odulluVarMi()) odulluOnYukle('hamle');
     setAsama('teklif');

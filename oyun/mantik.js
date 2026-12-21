@@ -3013,3 +3013,15 @@ export function baslangicOzelleri(t, oz, engel, liste, rnd = Math.random) {
   }
   return sonuc;
 }
+
+// Yarım seviye kaydı (21 Aralık 2026): hamleler arasında değişen modül durumu (yerçekimi yönü, gündüz/gece, yasak renk sırası, açık sipariş)
+export function oyunDurumuAl() {
+  return { yerYonu, gunduz, yasakSira, aktifSiparis };
+}
+export function oyunDurumuKur(d) {
+  if (!d) return;
+  yerYonu = d.yerYonu || 'asagi';
+  gunduz = d.gunduz !== false;
+  yasakSira = d.yasakSira || 0;
+  aktifSiparis = d.aktifSiparis || null;
+}

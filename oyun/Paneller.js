@@ -97,6 +97,29 @@ export function InternetYokPaneli({ dene, kapat }) {
 
 // Can bitince çıkan kart: sonraki cana kalan süre; can dolunca "Oyna" düğmesi çıkar.
 // Canlar tamamen bitince reklam izleyip 1 can kazanılır (20 Aralık 2026, Murat); reklam yapılamayan derlemede düğme yok.
+// Yarım kalan seviye (21 Aralık 2026): telefon oyunu kapattıysa açılışta sorulur
+export function DevamPaneli({ no, hamle, seri, devam, vazgec }) {
+  return (
+    <View style={st.perde} accessibilityViewIsModal>
+      <GirisKart baslik={t('Yarım kalan seviye')}>
+        <View style={{ alignItems: 'center', marginTop: 10 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+          {RESIMLI_ARAYUZ ? (
+            <TahtaDaire boy={96}>
+              <Image source={ARAYUZ_RESIM.oynat} style={{ width: 56, height: 56 }} resizeMode="contain" fadeDuration={0} />
+            </TahtaDaire>
+          ) : null}
+        </View>
+        <Text style={pst.canMetin} accessible>
+          {t('Seviye {n} yarım kaldı.', { n: no }) + '\n' + t('{n} hamle', { n: hamle }) + ' · ' + t('Kaldığın yerden devam edebilirsin.')}
+        </Text>
+        {seri ? <Text style={[pst.canMetin, { marginTop: 4, fontSize: 15 }]}>{t('Vazgeçersen kazanma serin sıfırlanır.')}</Text> : null}
+        <SekerDugme etiket={t('Devam et')} yazi={t('Devam et')} simge="oynat" onPress={devam} />
+        <SekerDugme tur="tahta" etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={vazgec} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
+      </GirisKart>
+    </View>
+  );
+}
+
 export function CanYokPaneli({ can, oyna, kapat, canKazan }) {
   const d = useCan(can);
   const var_ = d.sinirsiz > 0 || d.n > 0;

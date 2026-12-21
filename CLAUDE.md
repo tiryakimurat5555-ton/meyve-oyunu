@@ -248,6 +248,15 @@ DENGE (araclar/seri-olc.mjs, ~200 örnek seviye, 20 oyun): bot geçme normal 300
 zor %40 → %44 / %48 / (%55, verilmiyor) ; iki güçlendirici %51. Seri kayıpta sıfırlandığı için ortalama etki ~+4-5 puan; güçlendiriciler sınırlı (≈10 seviyede 1).
 Web: araclar/web-deneme/seri-dene.cjs (57 normal seri 3, 58 zor, SE, 22 seri 0; tahtada 3 çizgili + 2 bomba doğrulandı). OTA ile gelir (reklam seçeneği yeni derlemede). TELEFONDA DENENMEDİ.
 
+## YARIM SEVİYE KAYDI (21 Aralık 2026, Murat "sekiz ile dördü yapalım": 8)
+Telefon oyunu arka planda kapatırsa seviye kaybolmasın: Oyun.js yarimYaz() oyun aşamasında, tahta durgunken (mesgul/güç kipi/bot değil) 1,5 sn'de bir ve arka plana geçince
+anlık görüntü yazar (imza değişmişse): {no, hedef JSON, t, oz, engel, zemin, hamle, puan, toplanan, ist, ekHamle, sayac {mantar, cark, ek, yon}, mantik: M.oyunDurumuAl() (yerYonu,
+gunduz, yasakSira, aktifSiparis), zaman} → App yarimKaydet → AsyncStorage 'meyve-yarim-v1' (+ seri, harcanan can). Teklif kartı (+5) açılınca, seviye bitince ya da çıkınca silinir.
+Açılışta geçerliyse (seviye var, hedef aynı, hamle > 0, deneme paketi değil) ana ekranda Paneller DevamPaneli (kurdele "Yarım kalan seviye", oynat simgesi, "N hamle", seri
+varsa uyarı; yeşil Devam et / tahta Vazgeç). Devam et → Oyun devam prop'u: parçalar yerinde kurulur, giriş kartı atlanır, VO "Seviye N, kaldığın yerden devam ediyorsun". Vazgeç = seviyeden
+çıkmak (seri 0, takildi). seriAcik açığı: kayıt aynı seviyeye aitse seri sıfırlanmaz (karar karta kalır). Can harcanmışsa yeniden düşülmez (harcanan). Animasyon ortasındaki son
+1,5 sn kaybolabilir (en son durgun tahta döner). Web: araclar/web-deneme/yarim-dene.cjs (hamle → yenile → kart → tahta/hamle/puan birebir; SE'de Vazgeç seriyi sıfırlar). OTA ile gelir. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),
