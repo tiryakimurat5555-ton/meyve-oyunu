@@ -284,6 +284,8 @@ Ayarlar'da "Reklam izinleri" tahta düğmesi yalnız UMP privacyOptionsRequireme
 Game Center/Play Games, Bildirimler bölümleri (EN+TR). PLAY VERİ GÜVENLİĞİ 21 Aralık KAYDEDILDI: cihaz kimliği reklam için paylaşılır, yaklaşık konum + performans tanılama (Galaktik'teki gibi).
 MURAT'IN ELLE YAPACAKLARI (derlemeden önce/sonra): Play Console "Reklamlar: Evet" + "Reklam kimliği" beyanı, Play Games sıralamalarını yayınla, App Store gizlilik etiketi (Takip: Device ID +
 Advertising Data; ayrıca User ID, E-posta, Gameplay Content), app-ads.txt (alan adı alınınca). YALNIZ YENİ MAĞAZA DERLEMESİYLE gelir. TELEFONDA DENENMEDİ.
+ZAMANLAMA (21 Aralık 2026, Murat): "Mağaza aşamalarını playstore test süreci bitince yapacağız. Şu an 11. gündeyiz. Appstore yüklemesini de o zaman yapacağız." → Play kapalı test 14 günü
+dolana dek (~24 Aralık) YENİ MAĞAZA DERLEMESİ YOK, Play Console beyanları ve App Store gizlilik etiketi de o zaman. O güne dek yalnız OTA (JS) işler.
 
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
