@@ -1,0 +1,11 @@
+[
+  { "k": "seviye", "hafta": false, "max": 100000,
+    "ad": { "tr": "En Yüksek Seviye", "en": "Highest Level", "es": "Nivel más alto", "pt": "Fase mais alta", "de": "Höchstes Level", "fr": "Niveau le plus haut" },
+    "ek": { "tr": [" seviye", " seviye"], "en": [" level", " levels"], "es": [" nivel", " niveles"], "pt": [" fase", " fases"], "de": [" Level", " Level"], "fr": [" niveau", " niveaux"] } },
+  { "k": "yildiz", "hafta": false, "max": 300000,
+    "ad": { "tr": "Toplam Yıldız", "en": "Total Stars", "es": "Estrellas totales", "pt": "Total de estrelas", "de": "Sterne gesamt", "fr": "Étoiles totales" },
+    "ek": { "tr": [" yıldız", " yıldız"], "en": [" star", " stars"], "es": [" estrella", " estrellas"], "pt": [" estrela", " estrelas"], "de": [" Stern", " Sterne"], "fr": [" étoile", " étoiles"] } },
+  { "k": "hafta", "hafta": true, "max": 2000000000,
+    "ad": { "tr": "Haftalık Puan", "en": "Weekly Score", "es": "Puntuación semanal", "pt": "Pontuação semanal", "de": "Wochenpunkte", "fr": "Score de la semaine" },
+    "ek": { "tr": [" puan", " puan"], "en": [" point", " points"], "es": [" punto", " puntos"], "pt": [" ponto", " pontos"], "de": [" Punkt", " Punkte"], "fr": [" point", " points"] } }
+]
