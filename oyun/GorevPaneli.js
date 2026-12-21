@@ -44,9 +44,9 @@ function OdulSimge({ odul, boy = 30 }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
       {Object.entries(odul).map(([k, n]) => (
-        <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 2 }}>
+        <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
           {k === 'basCizgili' ? <Image source={MEYVELER[0].satir} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} /> : <GucSimge ad={k} boy={boy} />}
-          {k !== 'sinirsiz' && <Text style={gst.odulSayi}>{n}</Text>}
+          <Text style={gst.odulSayi}>{k === 'sinirsiz' ? (n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })) : n}</Text>
         </View>
       ))}
     </View>
