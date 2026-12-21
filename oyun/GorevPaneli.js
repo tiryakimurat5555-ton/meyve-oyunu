@@ -105,12 +105,12 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
           <View style={{ flex: 1, marginLeft: 8 }}>
             <Text style={gst.metin} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>{metin}</Text>
             <View style={{ marginTop: 4, justifyContent: 'center' }}>
-              <Cubuk oran={n / g.n} genislik={Math.max(90, kartG - 190)} />
+              <Cubuk oran={n / g.n} genislik={Math.max(90, kartG - 200)} />
               <Text style={[gst.sayi, { position: 'absolute', left: 0, right: 0, textAlign: 'center' }]}>{n}/{g.n}</Text>
             </View>
           </View>
         </View>
-        <View style={{ width: 78, marginLeft: 6, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 78, marginLeft: 6, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingBottom: kisa ? 22 : 28 }}>
           {durum.alindi[i] ? (
             <Image source={ARAYUZ_RESIM.onay} style={{ width: 38, height: 38 }} resizeMode="contain" fadeDuration={0} accessible accessibilityLabel={t('ödül alındı')} />
           ) : tamam ? (
