@@ -699,6 +699,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const mantarSayac = useRef(0); // çekiçsiz hamle sayısı (mantar her 3 hamlede yayılır)
   const bantYazi = bantYaziKur(seviye); // 'Saat doldu' gibi; boşsa 'Hamleler bitti'
   const ipucuParcalar = useRef([]);
+  // El ile gösterme (21 Aralık 2026): yeni mekaniğin ilk seviyesinde (ve ilk 3 seviyede), ilk kez oynanıyorsa ilk hamleyi bir el gösterir
+  const [elHamle, setElHamle] = useState(null);
+  const elGosterilecek = useRef(!enIyi && !devam && (seviye.no <= 3 || !!tanitimAl(seviye)));
   const HRef = useRef(H);
   HRef.current = H;
   // Bot (otomatik oyun): ekran görüntüsü ve deneme için. Açıkken her hamleden sonra kısa bekleyip en iyi hamleyi yapar.
@@ -1020,7 +1023,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     Promise.all(sozler).then(async () => {
       if (liste.length) await baslangicUygula(liste);
       mesgul.current = false;
-      ipucuKur();
+      if (elGosterilecek.current && !botRef.current) elGoster();
+      else ipucuKur();
     });
     duyur(t('Seviye {n} başladı.', { n: seviye.no }) + ` ${hedefMetni(seviye)}. ` + t('{n} hamle', { n: seviye.hamle }) + '.');
   };
@@ -1071,6 +1075,22 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     Animated.parallel(ps.map(nabiz)).start(() => {
       if (ipucuParcalar.current === ps) ipucuKur();
     });
+  };
+  // El: hedefe en çok yarayan hamle (botun seçimi); yoksa ipucu hamlesi
+  const elGoster = () => {
+    if (!izgara.current || bittiRef.current) return;
+    let h = null;
+    try {
+      h = M.enIyiHamle(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), seviye.hedef, seviye.ozel, 30, zemin.current);
+    } catch (e) {}
+    if (!h) h = seviye.citler || seviye.oklar ? M.tumHamleler(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), zemin.current)[0] : M.hamleBul(turIzgarasi(), ozIzgarasi(), kilitIzgarasi());
+    if (!h) return ipucuKur();
+    setElHamle([h[0], h[1]]);
+  };
+  const elKaldir = () => {
+    if (!elGosterilecek.current) return;
+    elGosterilecek.current = false;
+    setElHamle(null);
   };
   const ipucuKur = () => {
     ipucuDurdur();
@@ -2387,6 +2407,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const hamleYap = async (a, b, ayna = false) => {
     if (!ayna && (mesgul.current || bittiRef.current)) return;
     if (!ayna && gucModuRef.current) return; // çekiç seçiliyken kaydırma takas yapmaz
+    if (!ayna) elKaldir();
     if (a[0] < 0 || a[1] < 0 || b[0] < 0 || b[1] < 0 || a[0] >= M.SATIR || b[0] >= M.SATIR || a[1] >= M.SUTUN || b[1] >= M.SUTUN) return;
     const pa = parcaAt(a[0], a[1]);
     const pb = parcaAt(b[0], b[1]);
@@ -2747,6 +2768,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               return null;
             })}
           </View>
+          {elHamle && asama === 'oyun' ? <ElGosterge a={elHamle[0]} b={elHamle[1]} H={H} /> : null}
           {vo &&
             asama === 'oyun' &&
             (karanlikEngel = seviye.karanlik ? engelIzgarasi() : null, true) &&
@@ -3093,6 +3115,59 @@ function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress,
 
 // Hedef kutusu: toplanacak meyveler ve kalan sayılar ya da puan hedefi çubuğu
 // Resimli tanıtım: "YENİ!" kurdelesi, zıplayan büyük resim, kısa başlık ve tek cümle
+// Öğretici el: iki hücre parlar, el ilk meyveye basıp öbürüne kaydırır (döngü). Yalnız görenler için; VO'dan gizli (ekran okuyucu ipucu kendiliğinden okunmaz)
+function ElGosterge({ a, b, H }) {
+  const ilerle = useRef(new Animated.Value(0)).current;
+  const parla = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    // Web denemesi: animasyon döngüsü taklitte yok; sabit bir kare gösterilir
+    if (typeof globalThis.__denemeElKare === 'number') {
+      ilerle.setValue(globalThis.__denemeElKare);
+      parla.setValue(1);
+      return;
+    }
+    const d = Animated.loop(
+      Animated.sequence([
+        Animated.timing(ilerle, { toValue: 0, duration: 0, useNativeDriver: true }),
+        Animated.timing(ilerle, { toValue: 1, duration: 350, easing: Easing.out(Easing.quad), useNativeDriver: true }),
+        Animated.delay(250),
+        Animated.timing(ilerle, { toValue: 2, duration: 650, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
+        Animated.delay(300),
+        Animated.timing(ilerle, { toValue: 3, duration: 300, useNativeDriver: true }),
+        Animated.delay(350),
+      ])
+    );
+    const p = Animated.loop(Animated.sequence([
+      Animated.timing(parla, { toValue: 1, duration: 600, useNativeDriver: true }),
+      Animated.timing(parla, { toValue: 0, duration: 600, useNativeDriver: true }),
+    ]));
+    d.start();
+    p.start();
+    return () => { d.stop(); p.stop(); };
+  }, [a[0], a[1], b[0], b[1]]);
+  const el = H * 1.5;
+  // Parmak ucu hücre ortasına gelsin: resimde parmak ucu üst ortanın biraz solunda
+  const x0 = a[1] * H + H / 2 - el * 0.355, y0 = a[0] * H + H / 2 - el * 0.05;
+  const x1 = b[1] * H + H / 2 - el * 0.355, y1 = b[0] * H + H / 2 - el * 0.05;
+  const tx = ilerle.interpolate({ inputRange: [0, 1, 2, 3], outputRange: [x0 + H * 0.35, x0, x1, x1] });
+  const ty = ilerle.interpolate({ inputRange: [0, 1, 2, 3], outputRange: [y0 + H * 0.45, y0, y1, y1 + H * 0.2] });
+  const op = ilerle.interpolate({ inputRange: [0, 0.6, 2.4, 3], outputRange: [0, 1, 1, 0] });
+  const sc = ilerle.interpolate({ inputRange: [0, 1, 1.15, 2, 2.2, 3], outputRange: [1.1, 1, 0.9, 0.9, 1, 1] });
+  const halka = (r, c, k) => (
+    <Animated.View key={k} style={{ position: 'absolute', left: c * H + 2, top: r * H + 2, width: H - 4, height: H - 4, borderRadius: H * 0.22, borderWidth: 4, borderColor: '#ffc928',
+      backgroundColor: 'rgba(255,255,255,0.12)', shadowColor: '#fff3a0', shadowOpacity: 1, shadowRadius: 8, shadowOffset: { width: 0, height: 0 }, opacity: parla.interpolate({ inputRange: [0, 1], outputRange: [0.45, 1] }) }} />
+  );
+  return (
+    <View style={[TAM, { zIndex: 50, elevation: 50 }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      {halka(a[0], a[1], 'a')}
+      {halka(b[0], b[1], 'b')}
+      <Animated.View style={{ position: 'absolute', left: 0, top: 0, width: el, height: el, opacity: op, transform: [{ translateX: tx }, { translateY: ty }, { scale: sc }] }}>
+        {ARAYUZ_RESIM.el ? <Image source={ARAYUZ_RESIM.el} style={{ width: el, height: el }} resizeMode="contain" fadeDuration={0} /> : <Text style={{ fontSize: el * 0.7 }}>👆</Text>}
+      </Animated.View>
+    </View>
+  );
+}
+
 function TanitimKutusu({ tanitim, resimler }) {
   const resim = resimler.length > 0;
   const a = useRef(new Animated.Value(0)).current;

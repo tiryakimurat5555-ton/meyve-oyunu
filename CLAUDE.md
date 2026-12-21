@@ -287,6 +287,13 @@ Advertising Data; ayrıca User ID, E-posta, Gameplay Content), app-ads.txt (alan
 ZAMANLAMA (21 Aralık 2026, Murat): "Mağaza aşamalarını playstore test süreci bitince yapacağız. Şu an 11. gündeyiz. Appstore yüklemesini de o zaman yapacağız." → Play kapalı test 14 günü
 dolana dek (~24 Aralık) YENİ MAĞAZA DERLEMESİ YOK, Play Console beyanları ve App Store gizlilik etiketi de o zaman. O güne dek yalnız OTA (JS) işler.
 
+## EL İLE GÖSTERME (21 Aralık 2026, Murat seçti)
+Oyun.js ElGosterge: yeni mekaniğin ilk seviyesinde (tanitimAl(seviye) varsa) ve 1-3. seviyelerde, seviye İLK KEZ oynanıyorsa (enIyi yok, yarım kayıttan devam değil, bot değil) Başla'dan sonra
+ilk hamle yerine el çıkar: M.enIyiHamle (hedefe en çok yarayan; yoksa ipucu hamlesi) iki hücresi altın çerçeveyle nabız atar, beyaz eldiven el (assets/arayuz/el.png, ElevenLabs üretim
+029Wu4zuTQHaUyIuvYlq, Deneme adaylar/el_1.png; parmak ucu resmin x %35,5 / üst) ilk meyveye basıp öbürüne kaydırır, döngü. Oyuncunun ilk hamlesinde (hamleYap, ayna değil) kaybolur, sonra
+normal ipucu. VO'dan gizli (ekran okuyucu ipucu kendiliğinden okunmaz kuralı). Web: araclar/web-deneme/el-dene.cjs (globalThis.__denemeElKare sabit kare; 1 ve 41'de var, kazanılmış 41'de yok).
+ELEVENLABS KREDİSİ BİTTİ (21 Aralık, 77 kredi kaldı; plan ~12'sinde yenilenir): yeni resim üretilemez. OTA ile gelir. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

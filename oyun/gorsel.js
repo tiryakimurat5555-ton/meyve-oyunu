@@ -1871,6 +1871,7 @@ export const ARAYUZ_RESIM = {
   davetHediye: require('../assets/arayuz/davet_hediye.png'),
   gorev: require('../assets/arayuz/gorev.png'),
   siralama: require('../assets/arayuz/siralama.png'),
+  el: require('../assets/arayuz/el.png'),
   davetDostlar: require('../assets/arayuz/davet_dostlar.png'),
   davetZarf: require('../assets/arayuz/davet_zarf.png'),
   kalpSonsuz: require('../assets/arayuz/kalp_sonsuz.png'),
