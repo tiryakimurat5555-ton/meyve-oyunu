@@ -54,7 +54,7 @@ function OdulSimge({ odul, boy = 30 }) {
 }
 
 function Cubuk({ oran, genislik }) {
-  const H = 22, IH = 13, ic = 5;
+  const H = 24, IH = 14, ic = 5;
   const icW = genislik - 2 * ic;
   const dolW = Math.max(oran > 0 ? IH : 0, icW * Math.min(1, oran));
   if (!RESIMLI_ARAYUZ) return (
@@ -104,13 +104,13 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
           <GorevSimge k={g.k} boy={kisa ? 36 : 44} />
           <View style={{ flex: 1, marginLeft: 8 }}>
             <Text style={gst.metin} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>{metin}</Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 3 }}>
-              <Cubuk oran={n / g.n} genislik={Math.max(80, kartG - 210)} />
-              <Text style={gst.sayi}>{n}/{g.n}</Text>
+            <View style={{ marginTop: 4, justifyContent: 'center' }}>
+              <Cubuk oran={n / g.n} genislik={Math.max(90, kartG - 190)} />
+              <Text style={[gst.sayi, { position: 'absolute', left: 0, right: 0, textAlign: 'center' }]}>{n}/{g.n}</Text>
             </View>
           </View>
         </View>
-        <View style={{ width: 86, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 78, marginLeft: 6, alignItems: 'center', justifyContent: 'center' }}>
           {durum.alindi[i] ? (
             <Image source={ARAYUZ_RESIM.onay} style={{ width: 38, height: 38 }} resizeMode="contain" fadeDuration={0} accessible accessibilityLabel={t('ödül alındı')} />
           ) : tamam ? (
@@ -153,7 +153,7 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
 const gst = {
   satir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 12, paddingRight: 6, marginTop: 8 },
   metin: oy({ fontSize: 16, color: '#5a2c0c' }),
-  sayi: oy({ fontSize: 14, color: '#5a2c0c', marginLeft: 6 }),
+  sayi: oy({ fontSize: 13, color: '#ffffff', textShadowColor: '#6b3a12', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1 } }),
   odulSayi: oy({ fontSize: 16, color: '#5a2c0c', marginLeft: 2 }),
   kalan: oy({ fontSize: 14, color: '#8f6b48', textAlign: 'center', marginTop: 8 }),
 };
