@@ -313,7 +313,7 @@ function useYerlesim(p) {
     const anahtar = [r.left - ur.left, y, r.width, r.height].join(',');
     if (anahtar === son.current) return;
     son.current = anahtar;
-    p.onLayout({ nativeEvent: { layout: { x: r.left - ur.left, y, width: r.width, height: r.height } } });
+    p.onLayout({ nativeEvent: { layout: { x: r.left - ur.left, y, width: e.offsetWidth || r.width, height: e.offsetHeight || r.height } } });
   });
   return ic;
 }

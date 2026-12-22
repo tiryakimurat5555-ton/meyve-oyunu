@@ -155,7 +155,7 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
 
   return (
     <View style={st.perde} accessibilityViewIsModal>
-      <GirisKart baslik={t('Bulut Kaydı')}>
+      <GirisKart baslik={t('Bulut kaydı')}>
         <SuzulenBulut />
         {!durum ? (
           <>
@@ -166,8 +166,8 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
         ) : silOnay ? (
           <>
             <Text style={hst.metin}>{t('Hesabın ve buluttaki kaydın silinsin mi? Bu telefondaki ilerlemen silinmez.')}</Text>
-            <SekerDugme tur="tahta" etiket={t('Evet, sil')} yazi={t('Evet, sil')} onPress={sil} stil={{ minWidth: 200 }} />
-            <SekerDugme tur="tahta" kucuk etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={() => setSilOnay(false)} />
+            <SekerDugme etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={() => setSilOnay(false)} />
+            <SekerDugme tur="tahta" etiket={t('Evet, sil')} yazi={t('Evet, sil')} onPress={sil} />
           </>
         ) : (
           <>
@@ -183,9 +183,9 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
           </>
         )}
         {mesgul && <ActivityIndicator color="#8a5a2a" style={{ marginTop: 12 }} accessibilityLabel={t('Bekleniyor')} />}
-        {!!hata && <Text style={hst.hata}>{hata}</Text>}
+        {!!hata && <Text style={st.kartUyari}>{hata}</Text>}
         {!!bilgi && !hata && <Text style={hst.bilgi}>{bilgi}</Text>}
-        <SekerDugme etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
+        {durum && silOnay ? null : <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />}
       </GirisKart>
     </View>
   );
@@ -201,8 +201,7 @@ const hst = {
   googleYazi: { fontSize: 19, fontWeight: '600', color: '#1f1f1f' },
   bagliSatir: { flexDirection: 'row', alignItems: 'center', marginTop: 10 },
   bagli: oy({ fontSize: 20, color: '#2f7a1f' }),
-  son: oy({ marginTop: 4, fontSize: 14, color: '#9a7a5a' }),
-  silYazi: oy({ fontSize: 15, color: '#b3402a', textDecorationLine: 'underline' }),
-  hata: oy({ marginTop: 10, fontSize: 15, color: '#c0392b', textAlign: 'center', maxWidth: 290 }),
+  son: oy({ marginTop: 4, fontSize: 14, color: '#8f6b48' }),
+  silYazi: oy({ fontSize: 15, color: '#c0392b', textDecorationLine: 'underline' }),
   bilgi: oy({ marginTop: 10, fontSize: 15, color: '#2f7a1f', textAlign: 'center', maxWidth: 290 }),
 };

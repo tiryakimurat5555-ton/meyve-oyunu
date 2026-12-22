@@ -1,6 +1,6 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 // Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
 // assets/font/PrismBahce.ttf: Lilita One'dan türetildi, Türkçe ş ğ İ eklendi (App.js useFonts ile yüklenir).
@@ -1194,13 +1194,13 @@ export function AriEfekt({ e, H, bitti }) {
   const cy = e.r * H + H / 2;
   return (
     <>
-      <Animated.Text
+      <Animated.View
         style={{
           position: 'absolute',
           left: cx - H * 0.28,
           top: cy - H * 0.32,
-          fontSize: H * 0.5,
-          lineHeight: H * 0.62,
+          width: H * 0.62,
+          height: H * 0.62,
           opacity: t.interpolate({ inputRange: [0, 0.1, 0.85, 1], outputRange: [0, 1, 1, 0] }),
           transform: [
             { translateX: t.interpolate({ inputRange: [0, 0.4, 0.6, 1], outputRange: [-H * 1.2, 0, 0, H * 1.4] }) },
@@ -1208,8 +1208,8 @@ export function AriEfekt({ e, H, bitti }) {
           ],
         }}
       >
-        🐝
-      </Animated.Text>
+        <Image source={NESNE_RESIM.ari} style={{ width: H * 0.62, height: H * 0.62 }} resizeMode="contain" fadeDuration={0} />
+      </Animated.View>
       {[0, 1, 2, 3, 4].map((i) => {
         const a = (i / 5) * Math.PI * 2;
         return (
@@ -1311,15 +1311,20 @@ export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
 
 // baslik: kartın başlığı. Resimli arayüzde BÜTÜN kartlar aynı pembe saten kurdeleyle başlar (KurdeleBaslik, kartın üstüne taşar);
 // yeni kart eklerken başlığı GirisKart'a baslik olarak ver, kart içine düz Text başlık yazma (20 Aralık 2026, Murat).
-export function KurdeleBaslik({ yazi, zor }) {
+// sayfa: tam ekran sayfanın başlığı (Günlük ödül); kartın üstüne taşma payı olmadan, biraz küçük
+export function KurdeleBaslik({ yazi, zor, sayfa }) {
   return (
-    <View style={{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }}>
+    <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
       <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
+// Bütün kartlar aynı genişlikte (22 Aralık 2026: 350-392 arası değişiyordu, Ayarlar ekran kenarına yapışıyordu)
+export const KART_BOSLUK = 25;
+export const kartGenislik = (EG) => Math.min(EG - 18, 376);
 export function GirisKart({ children, stil, baslik, zor }) {
+  const { width: EG } = useWindowDimensions();
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
   const basladi = useRef(false);
@@ -1336,7 +1341,7 @@ export function GirisKart({ children, stil, baslik, zor }) {
   }, []);
   return (
     <Animated.View
-      style={[st.kart, resimli && st.kartResim, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
+      style={[st.kart, resimli && st.kartResim, resimli && { width: kartGenislik(EG) }, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
       {resimli && <PanoArka tur="krem" kose={40} hazir={() => setTimeout(basla, 50)} />}
       {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
@@ -1739,7 +1744,7 @@ export const st = StyleSheet.create({
     textShadowOffset: { width: 3, height: 3 },
   },
   perde: { ...TAM, zIndex: 60, backgroundColor: 'rgba(20,40,60,0.55)', alignItems: 'center', justifyContent: 'center' },
-  kartResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 34, paddingHorizontal: 38, minWidth: 300 },
+  kartResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 34, paddingHorizontal: KART_BOSLUK },
   kart: {
     backgroundColor: '#ffffff',
     borderRadius: 26,
@@ -1752,7 +1757,8 @@ export const st = StyleSheet.create({
   },
   kartBaslik: oy({ fontSize: 28, fontWeight: '900', color: '#5a2c0c' }),
   kartPuan: oy({ fontSize: 58, fontWeight: '900', color: '#ff8a1e', marginTop: 6, textShadowColor: '#a44a08', textShadowRadius: 0, textShadowOffset: { width: 0, height: 3 } }),
-  kartAlt: oy({ fontSize: 17, fontWeight: '700', color: '#8f6b48' }),
+  kartAlt: oy({ fontSize: 17, fontWeight: '700', color: '#8f6b48' }), // ikincil bilgi (soluk kahve)
+  kartUyari: oy({ marginTop: 10, fontSize: 16, color: '#c0392b', textAlign: 'center', maxWidth: 300 }), // hata / uyarı: her kartta aynı
 });
 
 // ---------- Resimli taşlar (16 Aralık 2026, deneme seti; ElevenLabs Seedream 5.5, şeffaf PNG, sanat kitabı) ----------
@@ -1889,7 +1895,8 @@ export const ARAYUZ_RESIM = {
   davetZarf: require('../assets/arayuz/davet_zarf.png'),
   kalpSonsuz: require('../assets/arayuz/kalp_sonsuz.png'),
   internetYok: require('../assets/arayuz/internet_yok.png'),
-  bulut: require('../assets/nesne/bulut.png'),
+  bulut: require('../assets/arayuz/bulut_kayit.png'), // damlasız (bulut kaydı; yağmur bulutu nesne/bulut)
+  kure: require('../assets/arayuz/kure.png'),
   kurdele: require('../assets/arayuz/baslik_kurdele.png'),
   kurdeleZor: require('../assets/arayuz/baslik_kurdele_zor.png'), // zor seviye kartı (mor kurdele)
   surguTopuz: require('../assets/arayuz/surgu_topuz.png'),
@@ -1940,7 +1947,7 @@ export function YesilArka({ g, y }) {
   return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={[TAM, { width: '100%', height: '100%' }]} />;
 }
 // Kartlardaki düğme: 'yesil' asıl iş (Başla, Sonraki, Oyna), 'tahta' ikincil (Kapat, Vazgeç, Tekrar, geri). Yazı kodda.
-export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', kucuk, stil }) {
+export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', kucuk, stil, onayli }) {
   const yesil = tur === 'yesil';
   const [olcu, setOlcu] = useState(null);
   const H = kucuk ? 54 : yesil ? 76 : 60;
@@ -1961,9 +1968,10 @@ export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', k
       {yesil ? (olcu ? <YesilArka g={olcu.g} y={olcu.y} /> : null) : <DugmeArka uc={(H * 66) / 120} />}
       {simge && <Image source={ARAYUZ_RESIM[simge]} style={{ width: H * 0.42, height: H * 0.42, marginRight: 8 }} resizeMode="contain" fadeDuration={0} />}
       <View style={{ alignItems: 'center', flexShrink: 1 }}>
-        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={oy({ color: '#ffffff', fontSize: kucuk ? 17 : yesil ? 24 : 19, textShadowColor: yesil ? 'rgba(20,90,10,0.7)' : '#6a3208', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={kucuk ? 0.5 : 0.6} style={oy({ color: '#ffffff', fontSize: kucuk ? 17 : yesil ? 24 : 19, textShadowColor: yesil ? 'rgba(20,90,10,0.7)' : '#6a3208', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
         {alt ? <Text style={oy({ color: '#f2ffe0', fontSize: 13, marginTop: -2 })}>{alt}</Text> : null}
       </View>
+      {onayli ? <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', right: -3, top: -5, width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} /> : null}
     </Pressable>
   );
 }
@@ -1973,6 +1981,24 @@ export function TahtaDaire({ boy = 52, children }) {
     <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
       <Image source={ARAYUZ_RESIM.tahtaDaire} style={{ position: 'absolute', left: 0, top: 0, width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />
       <View style={[TAM, { alignItems: 'center', justifyContent: 'center' }]}>{children}</View>
+    </View>
+  );
+}
+// Güçlendirici dairesi (altın kenarlı, açık zemin): oyundaki raf ve seviye öncesi seçim aynı; tahta daire yalnız menü düğmesi
+export function GucDaire({ boy = 62, children }) {
+  return (
+    <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={ARAYUZ_RESIM.yuvarlak} style={{ position: 'absolute', left: 0, top: 0, width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />
+      {children}
+    </View>
+  );
+}
+// Sayı rozeti (kaç tane var): her yerde aynı krem tahta kutu
+export function SayiRozet({ yazi, tur = 'krem' }) {
+  return (
+    <View style={{ position: 'absolute', right: -9, bottom: -6, minWidth: 30, height: 24, paddingHorizontal: 7, alignItems: 'center', justifyContent: 'center' }}>
+      <PanoArka tur={tur} kose={10} />
+      <Text style={oy({ fontSize: 13, color: '#5a2c0c' })}>{yazi}</Text>
     </View>
   );
 }

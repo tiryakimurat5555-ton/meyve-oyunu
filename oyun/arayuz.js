@@ -2,17 +2,16 @@
 // Higgsfield PNG'leri gelince her bileşen kendi PNG'sini çizer; PNG yoksa bu kod çizimleri yedek olarak kalır.
 import React from 'react';
 import { Image, Text, View } from 'react-native';
-import { oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire } from './gorsel';
+import { oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, DugmeArka } from './gorsel';
 
 // ---------- Güçlendirici simgeleri (PNG gelene kadar emoji / yazı) ----------
 export function GucSimge({ ad, boy = 24 }) {
   if (RESIMLI_ARAYUZ) {
-    const k = ad === 'sinirsiz' ? 'kalp' : ad === 'can' ? 'kalp' : ad;
+    const k = ad === 'sinirsiz' ? 'kalpSonsuz' : ad === 'can' ? 'kalp' : ad;
     if (ARAYUZ_RESIM[k])
       return (
         <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
           <Image source={ARAYUZ_RESIM[k]} style={{ width: boy * 1.1, height: boy * 1.1 }} resizeMode="contain" fadeDuration={0} />
-          {ad === 'sinirsiz' && <Text style={oy({ position: 'absolute', fontSize: boy * 0.42, color: '#ffffff' })}>∞</Text>}
         </View>
       );
   }
@@ -173,7 +172,17 @@ export function YuvarlakZemin({ boy, renk = '#ffffff', children }) {
 }
 
 // ---------- Harita: bölüm tabelası ----------
+// Bölüm adı her yerde aynı tahta hap (ana ekran + harita)
+export function BolumAdi({ ad, enCok = 310 }) {
+  return (
+    <View style={{ height: 42, paddingHorizontal: 26, justifyContent: 'center', alignSelf: 'center' }}>
+      <DugmeArka uc={24} />
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={oy({ maxWidth: enCok, fontSize: 17, color: '#ffffff', textShadowColor: '#6b3a12', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 }, marginTop: -3 })}>{ad}</Text>
+    </View>
+  );
+}
 export function Tabela({ ad, renk }) {
+  if (RESIMLI_ARAYUZ) return <BolumAdi ad={ad} />;
   return (
     <View style={{ alignItems: 'center' }}>
       <View style={{ backgroundColor: '#c8884a', borderRadius: 10, borderWidth: 3, borderColor: '#7a4a1c', paddingVertical: 6, paddingHorizontal: 16, maxWidth: 330 }}>

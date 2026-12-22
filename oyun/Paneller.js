@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
-import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik } from './gorsel';
+import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik, kartGenislik } from './gorsel';
 export { KurdeleBaslik };
 import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
@@ -113,7 +113,7 @@ export function DevamPaneli({ no, hamle, seri, devam, vazgec }) {
         <Text style={pst.canMetin} accessible>
           {t('Seviye {n} yarım kaldı.', { n: no }) + '\n' + t('{n} hamle', { n: hamle }) + ' · ' + t('Kaldığın yerden devam edebilirsin.')}
         </Text>
-        {seri ? <Text style={[pst.canMetin, { marginTop: 4, fontSize: 15 }]}>{t('Vazgeçersen kazanma serin sıfırlanır.')}</Text> : null}
+        {seri ? <Text style={[st.kartAlt, { marginTop: 4, textAlign: 'center' }]}>{t('Vazgeçersen kazanma serin sıfırlanır.')}</Text> : null}
         <SekerDugme etiket={t('Devam et')} yazi={t('Devam et')} simge="oynat" onPress={devam} />
         <SekerDugme tur="tahta" etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={vazgec} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
       </GirisKart>
@@ -163,7 +163,7 @@ export function CanYokPaneli({ can, oyna, kapat, canKazan }) {
         ) : (
           <SekerDugme etiket={t('Reklam izle, artı 1 can')} yazi={t('+1 Can')} alt={t('Reklam izle')} simge="kalp" onPress={reklamIzle} />
         ))}
-        {reklamli && durum && durum !== 'yukle' ? <Text style={[pst.canMetin, { marginTop: 8 }]} accessibilityLiveRegion="polite">{durum}</Text> : null}
+        {reklamli && durum && durum !== 'yukle' ? <Text style={st.kartUyari} accessibilityLiveRegion="polite">{durum}</Text> : null}
         <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />
       </GirisKart>
     </View>
@@ -302,14 +302,12 @@ function ResimliAnahtar({ ad, acik, degistir }) {
 }
 
 // Bir ayar satırı: tahta dairede simge, ad, sağda denetim
-function AyarSatiri({ simge, emoji, ad, kapali, children, sik }) {
+function AyarSatiri({ simge, ad, kapali, children, sik }) {
   return (
     <View style={[pst.ayarSatir, sik && { paddingVertical: 2 }]}>
       <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         <TahtaDaire boy={50}>
-          {emoji
-            ? <Text style={{ fontSize: 26, lineHeight: 32 }}>{emoji}</Text>
-            : <Image source={ARAYUZ_RESIM[simge]} style={{ width: 30, height: 30, opacity: kapali ? 0.45 : 1 }} resizeMode="contain" fadeDuration={0} />}
+          <Image source={ARAYUZ_RESIM[simge]} style={{ width: 30, height: 30, opacity: kapali ? 0.45 : 1 }} resizeMode="contain" fadeDuration={0} />
         </TahtaDaire>
       </View>
       <Text style={pst.ayarAd} importantForAccessibility="no" accessibilityElementsHidden numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{ad}</Text>
@@ -399,8 +397,9 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
     });
   };
   // Kısa ekran (iPhone SE vb.): kart sığsın diye aralıklar daralır
-  const { height: EY } = useWindowDimensions();
+  const { width: EG, height: EY } = useWindowDimensions();
   const sik = EY < 760;
+  const altG = Math.min(154, Math.floor((kartGenislik(EG) - 66) / 2));
   const surum = surumYazisi();
   const dilSecimi = ayar.dil || 'oto';
   if (kupaAcik) return <KupaPaneli kapat={() => { cal('dugme_geri'); setKupaAcik(false); }} />;
@@ -415,6 +414,8 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       stil={{ minWidth: 140, marginTop: 0 }}
     />
   );
+  // Alttaki tahta düğmeler hep aynı boyda, ikişerli dizilir
+  const altDugme = { width: altG, minWidth: altG, height: sik ? 48 : 54, paddingHorizontal: 12, marginHorizontal: 4, marginTop: sik ? 5 : 9 };
   // Bulut kaydı (17 Aralık 2026): yalnızca Apple/Google girişi olan derlemede görünür
   const bulutDugme = HESAP_VAR && hesapAc ? (
     <SekerDugme
@@ -422,9 +423,10 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       kucuk
       simge="bulut"
       etiket={hesap ? t('Bulut kaydı, {ad} hesabına bağlı', { ad: SAGLAYICI_AD[hesap.saglayici] }) : t('Bulut kaydı, hesabını bağla')}
-      yazi={hesap ? t('Bulut kaydı') + ' ✓' : t('Bulut kaydı')}
+      yazi={t('Bulut kaydı')}
+      onayli={!!hesap}
       onPress={hesapAc}
-      stil={BASARIM_VAR ? { marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 4 : 10 } : { minWidth: 270, marginTop: sik ? 4 : 10 }}
+      stil={altDugme}
     />
   ) : null;
   // Başarımlar (19 Aralık 2026): telefonun kendi Game Center / Play Games ekranı; yalnızca yerel modülü olan derlemede görünür
@@ -436,15 +438,9 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       etiket={SIRALAMA_VAR ? t('Kupalar: başarımlar ve sıralamalar') : t('Başarımlar')}
       yazi={SIRALAMA_VAR ? t('Kupalar') : t('Başarımlar')}
       onPress={() => { cal('dugme'); if (SIRALAMA_VAR) setKupaAcik(true); else basarimlariGoster(); }}
-      stil={bulutDugme ? { marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 4 : 10 } : { minWidth: 270, marginTop: sik ? 4 : 10 }}
+      stil={altDugme}
     />
   ) : null;
-  const hesapSatiri = bulutDugme && basarimDugme ? (
-    <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
-      {bulutDugme}
-      {basarimDugme}
-    </View>
-  ) : bulutDugme || basarimDugme;
   if (!RESIMLI_ARAYUZ)
     return (
       <View style={st.perde} accessibilityViewIsModal>
@@ -455,7 +451,8 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
             <Anahtar ad={t('Müzik')} acik={ayar.muzik !== false} degistir={(v) => degistir({ muzik: v })} />
           </View>
           {dilDugme}
-          {hesapSatiri}
+          {bulutDugme}
+          {basarimDugme}
           <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
         </GirisKart>
       </View>
@@ -495,19 +492,20 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
               </Pressable>
             )}
             <View style={pst.ayarCizgi} />
-            <AyarSatiri sik={sik} emoji="🌐" ad={t('Dil')}>
+            <AyarSatiri sik={sik} simge="kure" ad={t('Dil')}>
               <View style={{ width: 150, alignItems: 'flex-end' }}>{dilDugme}</View>
             </AyarSatiri>
           </View>
-          {hesapSatiri}
-          <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 2 }}>
-            <SekerDugme tur="tahta" kucuk simge="destek" etiket={t('Destek, e-posta gönder')} yazi={t('Destek')} onPress={() => { cal('dugme'); Linking.openURL(DESTEK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />
-            <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Gizlilik politikası')} yazi={t('Gizlilik')} onPress={() => { cal('dugme'); Linking.openURL(GIZLILIK_ADRES).catch(() => {}); }} stil={{ marginHorizontal: 5, minWidth: 130, maxWidth: 160, marginTop: sik ? 8 : 16 }} />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignSelf: 'stretch', marginTop: sik ? 2 : 5 }}>
+            {bulutDugme}
+            {basarimDugme}
+            <SekerDugme tur="tahta" kucuk simge="destek" etiket={t('Destek, e-posta gönder')} yazi={t('Destek')} onPress={() => { cal('dugme'); Linking.openURL(DESTEK_ADRES).catch(() => {}); }} stil={altDugme} />
+            <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Gizlilik politikası')} yazi={t('Gizlilik')} onPress={() => { cal('dugme'); Linking.openURL(GIZLILIK_ADRES).catch(() => {}); }} stil={altDugme} />
+            {gizlilikGerekli && (
+              <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Reklam gizlilik seçenekleri')} yazi={t('Reklam izinleri')} onPress={() => { cal('dugme'); gizlilikSecenekleriAc(); }} stil={altDugme} />
+            )}
           </View>
-          {gizlilikGerekli && (
-            <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Reklam gizlilik seçenekleri')} yazi={t('Reklam izinleri')} onPress={() => { cal('dugme'); gizlilikSecenekleriAc(); }} stil={{ minWidth: 200, marginTop: sik ? 6 : 10 }} />
-          )}
-          <SekerDugme etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={sik && { marginTop: 8 }} />
+          <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={sik && { marginTop: 10 }} />
           <Text style={[pst.surum, sik && { marginTop: 6 }]} accessibilityLabel={surum}>{surum}</Text>
         </GirisKart>
       </View>
@@ -516,8 +514,8 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
 }
 
 const pst = {
-  ayarKutu: { marginTop: 4, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 18, backgroundColor: 'rgba(160,110,60,0.10)', borderWidth: 1.5, borderColor: 'rgba(150,95,40,0.25)' },
-  ayarSatir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, width: 300 },
+  ayarKutu: { alignSelf: 'stretch', marginTop: 4, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 18, backgroundColor: 'rgba(160,110,60,0.10)', borderWidth: 1.5, borderColor: 'rgba(150,95,40,0.25)' },
+  ayarSatir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6 },
   ayarAd: oy({ flex: 1, flexShrink: 1, fontSize: 19, color: '#5a2c0c', marginLeft: 10, marginRight: 4 }),
   ayarCizgi: { height: 1.5, backgroundColor: 'rgba(150,95,40,0.22)', marginHorizontal: 6 },
   can: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 18, paddingHorizontal: 10, paddingVertical: 3, margin: 4 },
@@ -530,10 +528,10 @@ const pst = {
   anahtar: { width: 54, height: 32, borderRadius: 16, backgroundColor: '#cfd8e1', padding: 3, justifyContent: 'center' },
   anahtarAcik: { backgroundColor: '#2fae4f' },
   cizgi: { position: 'absolute', width: 7, height: 66, borderRadius: 4, backgroundColor: '#e0402f', borderWidth: 1.5, borderColor: '#ffffff', transform: [{ rotate: '45deg' }] },
-  dilSatir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7, paddingHorizontal: 8, width: 280, minHeight: 44 },
+  dilSatir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 7, paddingHorizontal: 8, minHeight: 44 },
   dilAd: oy({ fontSize: 20, color: '#5a2c0c' }),
-  dilAlt: oy({ fontSize: 13, color: '#9a7a5a' }),
-  bildirimNot: oy({ fontSize: 14, color: '#a0402a', textAlign: 'center', width: 290, marginBottom: 4 }),
-  surum: oy({ marginTop: 14, fontSize: 13, color: '#9a7a5a', textAlign: 'center' }),
+  dilAlt: oy({ fontSize: 13, color: '#8f6b48' }),
+  bildirimNot: oy({ alignSelf: 'center', fontSize: 14, color: '#c0392b', textAlign: 'center', width: 290, marginBottom: 4 }),
+  surum: oy({ marginTop: 14, fontSize: 13, color: '#8f6b48', textAlign: 'center' }),
   top: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#ffffff' },
 };

@@ -3,7 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'react-native';
-import { st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Simge, PanoArka } from './gorsel';
+import { st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Simge, PanoArka, KurdeleBaslik } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GUNLUK_ODUL, odulMetni, gucSoz } from './Paneller';
 import { GucSimge, Raf, Sandik, Sepet } from './arayuz';
@@ -21,9 +21,8 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   const [acildi, setAcildi] = useState(!durum.alinabilir);
   const [ucanlar, setUcanlar] = useState([]);
   const genislik = Math.min(EG - 24, 460);
-  // Başlık afişi (ana ekrandaki Prism Orchard afişinin küçüğü): geri düğmesine binmesin
-  const afisG = Math.min(EG - 2 * 70, 270);
-  const ustY = RESIMLI_ARAYUZ ? Math.max(56, afisG * 325 / 720) : 56;
+  // Başlık: kartlardaki pembe kurdelenin aynısı (22 Aralık 2026; önce logo afişiydi)
+  const ustY = RESIMLI_ARAYUZ ? 84 : 56;
   // Sayfa kaydırmasız tek ekrana sığsın (görenlerin oyunlarındaki gibi): sepet boyu hem genişliğe hem kalan yüksekliğe göre.
   // Sabit parçalar: üst satır (geri + başlık) 56, sayaç 56, alttaki Aç düğmesi / not ~104; dolap = 3,12 × sepet + 244.
   const kalanY = EY - ek.top - ek.bottom - 4 - ustY - 56 - 104 - 10;
@@ -101,9 +100,9 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
         )}
         <View style={[gst.odul, d === 'alindi' && { opacity: 0.5 }]}>
           {Object.entries(o).map(([ad, n]) => (
-            <View key={ad} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
+            <View key={ad} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 3 }}>
               <GucSimge ad={ad} boy={18} />
-              {ad === 'sinirsiz' ? <Text style={gst.carpi}>{n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })}</Text> : n > 1 && <Text style={gst.carpi}>×{n}</Text>}
+              {ad === 'sinirsiz' ? <Text style={gst.carpi}>{n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })}</Text> : <Text style={gst.carpi}>×{n}</Text>}
             </View>
           ))}
           {d === 'alindi' && !RESIMLI_ARAYUZ && <Text style={gst.tik}>✓</Text>}
@@ -126,17 +125,10 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           )}
         </Pressable>
         {RESIMLI_ARAYUZ ? (
-          <View style={{ width: afisG, height: afisG * 325 / 720, alignItems: 'center', justifyContent: 'center' }}>
-            <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: afisG, height: afisG * 325 / 720 }} resizeMode="stretch" fadeDuration={0} />
-            <View style={{ width: afisG * 0.6, marginTop: -afisG * 0.09, alignItems: 'center' }}>
-              <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={oy({ fontSize: Math.round(afisG * 0.1), color: '#7a3a0c', textAlign: 'center', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>
-                {t('Günlük Ödül')}
-              </Text>
-            </View>
-          </View>
+          <KurdeleBaslik sayfa yazi={t('Günlük ödül')} />
         ) : (
           <Text style={[gst.baslik, gece && { color: '#ffffff', textShadowColor: '#1c2559' }]} accessibilityRole="header">
-            {t('Günlük Ödül')}
+            {t('Günlük ödül')}
           </Text>
         )}
       </View>
@@ -200,8 +192,8 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
             ],
           }}
         >
-          <View style={gst.ucan}>
-            <GucSimge ad={u.ad} boy={30} />
+          <View style={RESIMLI_ARAYUZ ? { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' } : gst.ucan}>
+            <GucSimge ad={u.ad} boy={RESIMLI_ARAYUZ ? 38 : 30} />
           </View>
         </Animated.View>
       ))}

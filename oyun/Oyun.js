@@ -26,6 +26,8 @@ import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './rek
 import { BAS_SEVIYE, BAS_GUC, SERI_EN_COK, seriOdulu } from './seri';
 import { zorMu } from './zorluk';
 import {
+  GucDaire,
+  SayiRozet,
   BuzIkon,
   CicekAcma,
   KarIkon,
@@ -2892,7 +2894,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             )}
             {seri != null && <SeriCubugu seri={seri} zor={zorMu(seviye.no)} />}
             {basAcik && <BasSecici guc={guc} secim={basSecim} dokun={basDokun} takildi={takildi && odulluVarMi()} yukleniyor={basReklam === 'yukle'} />}
-            {basReklam && basReklam !== 'yukle' ? <Text style={[st.kartAlt, { marginTop: 4, textAlign: 'center' }]}>{basReklam}</Text> : null}
+            {basReklam && basReklam !== 'yukle' ? <Text style={st.kartUyari}>{basReklam}</Text> : null}
             {tanitim && RESIMLI_ARAYUZ ? (
               <TanitimKutusu tanitim={tanitim} resimler={(seviye.tanitim ? seviye.tanitim.yeniler || [] : [seviye.yeni]).map(tanitimResmi).filter(Boolean)} />
             ) : tanitim ? (
@@ -2937,7 +2939,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             ) : (
               <SekerDugme etiket={t('Artı {n} hamle, ücretsiz', { n: EK_HAMLE })} yazi={t('+{n} Hamle', { n: EK_HAMLE })} alt={t('Ücretsiz')} simge="hamle3" onPress={ekHamleAl} />
             )}
-            {odulDurum && odulDurum !== 'yukle' ? <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{odulDurum}</Text> : null}
+            {odulDurum && odulDurum !== 'yukle' ? <Text style={st.kartUyari}>{odulDurum}</Text> : null}
             {odulDurum !== 'yukle' && guc.hamle3 > 0 ? (
               <SekerDugme tur="tahta" etiket={t('Elindeki artı 3 hamleyi kullan, {n} tane var', { n: guc.hamle3 })} yazi={`${t('+{n} Hamle', { n: 3 })} (${guc.hamle3})`} simge="hamle3" onPress={teklifHamle3} />
             ) : null}
@@ -2966,20 +2968,21 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {sonuc.basarili && <Text style={st.kartPuan}>{sonuc.puan}</Text>}
             {sonuc.rekor && <Text style={st.kartAlt}>{t('Yeni rekor!')}</Text>}
             {sonuc.bolumOdulu && (
-              <View style={yst.tanitim}>
+              <View style={[yst.tanitim, RESIMLI_ARAYUZ && yst.tanitimResim]}>
+                {RESIMLI_ARAYUZ && <PanoArka tur="altin" kose={18} />}
                 <Text style={yst.tanitimBaslik}>{t('Bölüm tamamlandı!')}</Text>
                 {RESIMLI_ARAYUZ ? (
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }} accessible accessibilityLabel={t('Ödül: {liste}', { liste: [t('{n} çekiç', { n: 1 }), t('{n} karıştır', { n: 1 }), t('{n} artı 3 hamle', { n: 1 }), t('{n} can', { n: 1 }), basOdul === 'basCizgili' ? t('{n} başlangıç çizgilisi', { n: 1 }) : basOdul ? t('{n} başlangıç bombası', { n: 1 }) : null].filter(Boolean).join(', ') })}>
                     {['cekic', 'karistir', 'hamle3', 'kalp'].map((k) => (
-                      <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 6 }}>
+                      <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
                         <Image source={ARAYUZ_RESIM[k]} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
-                        <Text style={yst.hedefSayi}>1</Text>
+                        <Text style={yst.odulSayi}>×1</Text>
                       </View>
                     ))}
                     {basOdul ? (
-                      <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 6 }}>
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
                         <BaslangicSimge ozel={basOdul === 'basBomba' ? 'bomba' : 'satir'} boy={30} />
-                        <Text style={yst.hedefSayi}>1</Text>
+                        <Text style={yst.odulSayi}>×1</Text>
                       </View>
                     ) : null}
                   </View>
@@ -3122,17 +3125,14 @@ function BasSecici({ guc, secim, dokun, takildi, yukleniyor }) {
             style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 12 }, pressed && { transform: [{ scale: 0.92 }] }]}
           >
             <View style={[{ transform: [{ scale: secili ? 1.1 : 1 }] }, !sayi && !reklamli && !reklamla && { opacity: 0.45 }]}>
-              <TahtaDaire boy={62}>
+              <GucDaire boy={62}>
                 <BaslangicSimge ozel={ozel} boy={40} />
-              </TahtaDaire>
+              </GucDaire>
               {secili && <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', right: -6, top: -6, width: 26, height: 26 }} resizeMode="contain" fadeDuration={0} />}
               {yukleniyor && reklamla ? (
                 <View style={[TAM, { alignItems: 'center', justifyContent: 'center' }]}><ActivityIndicator color="#ffffff" /></View>
               ) : null}
-              <View style={yst.basRozet}>
-                <PanoArka tur={reklamla ? 'altin' : 'krem'} kose={10} />
-                <Text style={yst.basRozetYazi}>{reklamli ? '✓' : reklamla ? t('Reklam') : String(sayi)}</Text>
-              </View>
+              <SayiRozet tur={reklamla ? 'altin' : 'krem'} yazi={reklamli ? '1' : reklamla ? t('Reklam') : String(sayi)} />
             </View>
           </Pressable>
         );
@@ -3154,7 +3154,7 @@ function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress,
       style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 7 }, pressed && { transform: [{ scale: 0.92 }] }]}
     >
       <View style={[yst.gucDaire, resim && yst.gucDaireResim, secili && yst.gucSecili, secili && resim && yst.gucSeciliResim, bos && { opacity: 0.5 }]}>
-        {resim && <Image source={ARAYUZ_RESIM.yuvarlak} style={{ position: 'absolute', left: -4, top: -4, width: 62, height: 62 }} resizeMode="contain" fadeDuration={0} />}
+        {resim && <View style={{ position: 'absolute', left: -4, top: -4 }}><GucDaire boy={62} /></View>}
         {resim ? (
           <Image source={resim} style={{ position: 'absolute', left: 7, top: 7, width: 40, height: 40 }} resizeMode="contain" fadeDuration={0} />
         ) : simgeYazi ? (
@@ -3162,11 +3162,11 @@ function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress,
         ) : (
           <Text style={yst.gucSimge}>{simge}</Text>
         )}
-        {sayi != null && (
+        {sayi != null && (resim ? <SayiRozet yazi={String(sayi)} /> : (
           <View style={[yst.gucRozet, bos && { backgroundColor: '#9aa9b6' }]}>
             <Text style={yst.gucRozetYazi}>{sayi}</Text>
           </View>
-        )}
+        ))}
       </View>
       {!resim && <Text style={[yst.gucAd, gece && yst.geceYazi]}>{yazi}</Text>}
     </Pressable>
@@ -3265,9 +3265,10 @@ function TanitimKutusu({ tanitim, resimler }) {
   const baslik = tanitim.kisa || tanitim.baslik;
   const yeni = !!tanitim.yeni;
   return (
-    <View style={[yst.tanitim, { alignItems: 'center', paddingTop: 16 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
+    <View style={[yst.tanitim, yst.tanitimResim, { alignItems: 'center', paddingTop: 18 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
+      <PanoArka tur="altin" kose={18} />
       {yeni && (
-        <View style={{ position: 'absolute', top: -12, backgroundColor: '#e0402a', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 2, borderWidth: 2, borderColor: '#fff3c4' }}>
+        <View style={{ position: 'absolute', top: -12, backgroundColor: '#ff3b4e', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 2, borderWidth: 3, borderColor: '#ffffff' }}>
           <Text style={oy({ color: '#ffffff', fontSize: 15 })}>{t('YENİ!')}</Text>
         </View>
       )}
@@ -3571,8 +3572,6 @@ const yst = {
   gucSimgeYazi: { fontSize: 21, fontWeight: '900', color: '#2fae4f' },
   seriKutu: { marginTop: 8, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 6, minWidth: 250, justifyContent: 'space-between' },
   seriYazi: oy({ fontSize: 16, color: '#5a2c0c', marginRight: 8, flexShrink: 1 }),
-  basRozet: { position: 'absolute', right: -10, bottom: -6, minWidth: 30, height: 24, paddingHorizontal: 7, alignItems: 'center', justifyContent: 'center' },
-  basRozetYazi: oy({ fontSize: 13, color: '#5a2c0c' }),
   gucRozet: { position: 'absolute', right: -7, bottom: -5, minWidth: 22, height: 22, borderRadius: 11, backgroundColor: '#ff7a3d', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderWidth: 2, borderColor: '#ffffff' },
   gucRozetYazi: oy({ color: '#ffffff', fontSize: 13, fontWeight: '900' }),
   gucAd: { marginTop: 4, fontSize: 12, fontWeight: '800', color: '#24384a', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } },
@@ -3593,7 +3592,9 @@ const yst = {
   cubukDolu: { height: 8, borderRadius: 4 },
   kartHedef: oy({ fontSize: 19, fontWeight: '800', color: '#5a2c0c', marginTop: 10, textAlign: 'center' }),
   tanitim: { marginTop: 14, backgroundColor: '#fff6d8', borderRadius: 14, padding: 12, borderWidth: 2, borderColor: '#ffcf3a', maxWidth: 280 },
-  tanitimBaslik: oy({ fontSize: 17, color: '#c2410c', textAlign: 'center' }),
+  tanitimResim: { backgroundColor: 'transparent', borderWidth: 0, borderRadius: 0, paddingVertical: 14, paddingHorizontal: 16, maxWidth: 312 },
+  odulSayi: oy({ fontSize: 16, color: '#5a2c0c', marginLeft: 2 }),
+  tanitimBaslik: oy({ fontSize: 19, color: '#7a3a0c', textAlign: 'center' }),
   tanitimMetin: oy({ fontSize: 16, color: '#5a2c0c', textAlign: 'center', marginTop: 4 }),
   ikinciDugme: { backgroundColor: '#fbe9c8', borderRadius: 22, paddingVertical: 11, paddingHorizontal: 18, marginHorizontal: 6 },
   ikinciYazi: oy({ fontSize: 17, fontWeight: '800', color: '#7a3a0c' }),

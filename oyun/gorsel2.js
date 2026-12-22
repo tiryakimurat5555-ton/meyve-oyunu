@@ -36,6 +36,7 @@ export function ZeminResim({ H, r, c, ad, opak = 1, renk, children }) {
 export const NESNE_RESIM = {
   gunes: require('../assets/nesne/gunes.png'),
   ay: require('../assets/nesne/ay.png'),
+  ari: require('../assets/nesne/ari.png'),
   bulut: require('../assets/nesne/bulut.png'),
   isikKulesi: require('../assets/nesne/isik_kulesi.png'),
   istasyon: require('../assets/nesne/istasyon.png'),

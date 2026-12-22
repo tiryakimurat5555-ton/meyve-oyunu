@@ -92,7 +92,7 @@ export function DavetPaneli({ ilerleme, odulGeldi, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <ScrollView style={{ alignSelf: 'stretch', flex: 1 }} contentContainerStyle={{ flexGrow: 1, flexShrink: 0, justifyContent: 'center', alignItems: 'center', paddingVertical: 12 }} keyboardShouldPersistTaps="handled">
-            <GirisKart baslik={t('Arkadaşını Davet Et')}>
+            <GirisKart baslik={t('Arkadaşını davet et')}>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={ARAYUZ_RESIM.davetDostlar} boy={sik ? 64 : 112} />}
         <Text style={[dst.metin, sik && { fontSize: 15, lineHeight: 20 }]}>{t('Arkadaşın senin bağlantınla oyunu indirip {n}. seviyeyi geçince ikiniz de 2 saat sınırsız can kazanırsınız.', { n: DAVET_SEVIYE })}</Text>
         {kod ? (
@@ -111,7 +111,7 @@ export function DavetPaneli({ ilerleme, odulGeldi, kapat }) {
           <ActivityIndicator color="#8a5a2a" style={{ marginTop: 16 }} accessibilityLabel={t('Bekleniyor')} />
         ) : (
           <>
-            <Text style={dst.hata}>{davetHataMetni('ag')}</Text>
+            <Text style={st.kartUyari}>{davetHataMetni('ag')}</Text>
             <SekerDugme tur="tahta" kucuk etiket={t('Yeniden dene')} yazi={t('Yeniden dene')} onPress={yenile} />
           </>
         )}
@@ -143,7 +143,7 @@ export function DavetPaneli({ ilerleme, odulGeldi, kapat }) {
           )
         )}
         {mesgul && <ActivityIndicator color="#8a5a2a" style={{ marginTop: 10 }} accessibilityLabel={t('Bekleniyor')} />}
-        {!!hata && <Text style={dst.hata}>{hata}</Text>}
+        {!!hata && <Text style={st.kartUyari}>{hata}</Text>}
         {!!bilgi && !hata && <Text style={dst.bilgi}>{bilgi}</Text>}
         <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
       </GirisKart>
@@ -167,7 +167,7 @@ export function DavetBilgiKarti({ bilgi, kapat }) {
   }, []);
   return (
     <View style={st.perde} accessibilityViewIsModal>
-            <GirisKart baslik={odul ? t('Davet Ödülü') : t('Arkadaş Daveti')}>
+            <GirisKart baslik={odul ? t('Davet ödülü') : t('Arkadaş daveti')}>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={odul ? ARAYUZ_RESIM.kalpSonsuz : bilgi.tur === 'hata' ? ARAYUZ_RESIM.davetZarf : ARAYUZ_RESIM.davetDostlar} boy={odul ? 120 : 104} />}
         <Text style={dst.metin}>{metin}</Text>
         <SekerDugme etiket={t('Tamam')} yazi={t('Tamam')} onPress={kapat} />
@@ -179,14 +179,13 @@ export function DavetBilgiKarti({ bilgi, kapat }) {
 const dst = {
   metin: oy({ marginTop: 8, fontSize: 17, color: '#5a2c0c', textAlign: 'center', lineHeight: 24, maxWidth: 300 }),
   kodKutu: { marginTop: 12, paddingHorizontal: 30, paddingVertical: 14, alignItems: 'center', backgroundColor: RESIMLI_ARAYUZ ? 'transparent' : '#fff8e6', borderRadius: 16 },
-  kodBaslik: oy({ fontSize: 14, color: '#9a7a5a' }),
+  kodBaslik: oy({ fontSize: 14, color: '#8f6b48' }),
   kod: oy({ fontSize: 34, color: '#5a2c0c', letterSpacing: 5 }),
-  sayi: oy({ marginTop: 8, fontSize: 15, color: '#7a5a3a', textAlign: 'center' }),
+  sayi: oy({ marginTop: 8, fontSize: 15, color: '#8f6b48', textAlign: 'center' }),
   bagYazi: oy({ fontSize: 16, color: '#8a4a1a', textDecorationLine: 'underline' }),
   giris: {
     width: 220, height: 50, borderRadius: 14, borderWidth: 3, borderColor: '#c88442', backgroundColor: '#fffaf0',
     textAlign: 'center', fontSize: 24, fontWeight: '800', color: '#5a2c0c', letterSpacing: 3,
   },
-  hata: oy({ marginTop: 10, fontSize: 15, color: '#c0392b', textAlign: 'center', maxWidth: 290 }),
   bilgi: oy({ marginTop: 10, fontSize: 15, color: '#2f7a1f', textAlign: 'center', maxWidth: 290 }),
 };

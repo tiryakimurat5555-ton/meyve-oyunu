@@ -8,7 +8,7 @@ import { t } from './dil';
 import { cal } from './ses';
 import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
-import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
+import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin, BolumAdi } from './arayuz';
 import { CanGostergesi, gucSoz } from './Paneller';
 
 const GUC_SEVIYE = 5;
@@ -130,7 +130,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
 
       {/* Üst bilgi: yıldız ve güçlendiriciler */}
       <View style={{ marginTop: ek.top + 14, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center' }}>
-        {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} />}
+        {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} stil={{ marginHorizontal: 3, paddingHorizontal: 11 }} />}
         <View style={[ast.rozet, RESIMLI_ARAYUZ && ast.rozetResim]} accessible accessibilityLabel={t('Toplam {n} yıldız', { n: toplamYildiz })}>
           {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
           <Yildiz dolu boy={22} />
@@ -146,7 +146,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           >
             {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
             {['cekic', 'karistir', 'hamle3'].map((k) => (
-              <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 5 }}>
+              <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
                 <GucSimge ad={k} boy={22} />
                 <Text style={ast.rozetYazi}>{ilerleme.guc[k] || 0}</Text>
               </View>
@@ -172,9 +172,8 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           </>
         )}
         {RESIMLI_ARAYUZ ? (
-          <View style={{ marginTop: 6, height: 42, paddingHorizontal: 26, justifyContent: 'center', alignSelf: 'center' }}>
-            <DugmeArka uc={24} />
-            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={oy({ maxWidth: EG - 80, fontSize: 17, color: '#ffffff', textShadowColor: '#6b3a12', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 }, marginTop: -3 })}>{bolumAdi(bolumBul(siradaki))}</Text>
+          <View style={{ marginTop: 6 }}>
+            <BolumAdi ad={bolumAdi(bolumBul(siradaki))} enCok={EG - 80} />
           </View>
         ) : (
           <Text style={[ast.bolum, yaziRengi]}>{bolumAdi(bolumBul(siradaki))}</Text>
@@ -279,7 +278,7 @@ const ast = {
   logo: oy({ fontSize: 48, fontWeight: '900', color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 4 }, textAlign: 'center' }),
   bolum: oy({ marginTop: 4, fontSize: 17, fontWeight: '800', color: '#8f6b48' }),
   oyna: { paddingVertical: 14, paddingHorizontal: 64, borderRadius: 34, alignItems: 'center', borderBottomWidth: 6 },
-  rozetResim: { backgroundColor: 'transparent', paddingHorizontal: 16, paddingVertical: 9 },
+  rozetResim: { backgroundColor: 'transparent', marginHorizontal: 3, paddingHorizontal: 12, paddingVertical: 9 },
   oynaResim: { width: 236, height: 110, paddingBottom: 10, alignItems: 'center', justifyContent: 'center' },
   oynaYazi: oy({ color: '#ffffff', fontSize: 36, fontWeight: '900', textShadowColor: 'rgba(130,50,0,0.55)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   oynaAlt: oy({ color: '#fff4e0', fontSize: 16, fontWeight: '800', marginTop: -2 }),

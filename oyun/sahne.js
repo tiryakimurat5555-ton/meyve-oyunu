@@ -973,22 +973,12 @@ function Parilti({ x, sure, bas, renk, EY, hareket }) {
 // ---------- uçan arı (Arı Bahçesi): dalgalı yolla süzülen, kanat çırpan küçük arı ----------
 function UcanAri({ y, sure, bas, EG, yon, hareket }) {
   const v = useDongu(sure, hareket);
-  const kanat = useDongu(160, hareket);
   const t = Animated.modulo(Animated.add(v, bas), 1);
   const tx = t.interpolate({ inputRange: [0, 1], outputRange: yon > 0 ? [-30, EG + 30] : [EG + 30, -30] });
   const ty = t.interpolate({ inputRange: [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1], outputRange: [0, -14, 6, -16, 4, -12, 8, 0] });
-  const cirp = kanat.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 0.3, 1] });
   return (
-    <Animated.View style={{ position: 'absolute', left: 0, top: y, width: 24, height: 20, transform: [{ translateX: tx }, { translateY: ty }, { scaleX: yon }] }}>
-      <Animated.View style={{ position: 'absolute', left: 6, top: 0, width: 12, height: 9, transform: [{ scaleY: cirp }] }}>
-        <View style={{ position: 'absolute', left: 0, top: 0, width: 7, height: 9, borderRadius: 5, backgroundColor: 'rgba(220,240,255,0.9)', borderWidth: 1, borderColor: '#9cc3e0' }} />
-        <View style={{ position: 'absolute', left: 6, top: 1, width: 6, height: 8, borderRadius: 4, backgroundColor: 'rgba(220,240,255,0.9)', borderWidth: 1, borderColor: '#9cc3e0' }} />
-      </Animated.View>
-      <View style={{ position: 'absolute', left: 2, top: 7, width: 20, height: 12, borderRadius: 6, backgroundColor: '#ffd23f', borderWidth: 1, borderColor: '#5a3a00', overflow: 'hidden' }}>
-        <View style={{ position: 'absolute', left: 6, top: 0, bottom: 0, width: 3, backgroundColor: '#3b2a10' }} />
-        <View style={{ position: 'absolute', left: 12, top: 0, bottom: 0, width: 3, backgroundColor: '#3b2a10' }} />
-      </View>
-      <View style={{ position: 'absolute', left: 17, top: 11, width: 2.5, height: 2.5, borderRadius: 2, backgroundColor: '#1a1a1a' }} />
+    <Animated.View style={{ position: 'absolute', left: 0, top: y, width: 30, height: 30, transform: [{ translateX: tx }, { translateY: ty }, { scaleX: yon }] }}>
+      <Image source={ARI_RESIM} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
     </Animated.View>
   );
 }
@@ -1124,6 +1114,7 @@ function KarTanesi({ x, sure, bas, buyuk, EY, hareket }) {
 
 // ---------- kelebek ----------
 // Kelebek: kristal kelebek resmi (16 Aralık 2026; eski kodla çizim telefonda "duraklat" simgesine benziyordu), kanat çırpma = yatay sıkıştırma
+const ARI_RESIM = require('../assets/nesne/ari.png');
 const KELEBEK_RESIM = require('../assets/nesne/kelebek.png');
 function Kelebek({ y, sure, bas, renk, EG, yon, hareket }) {
   const v = useDongu(sure, hareket);

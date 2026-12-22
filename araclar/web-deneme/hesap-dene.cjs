@@ -9,7 +9,7 @@ fs.mkdirSync(O, { recursive: true });
 (async () => {
   const b = await chromium.launch();
   for (const bagli of [false, true]) {
-    const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+    const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: 'tr-TR' });
     const s = await c.newPage();
     const hatalar = [];
     s.on('pageerror', (e) => hatalar.push('PE ' + e.message));

@@ -19,11 +19,14 @@ var olan bir ekranla (ana ekran, Ayarlar, seviye giriş kartı) YAN YANA karşı
 - KUTU / ROZET: krem tahta çerçeve `PanoArka` (öne çıkacaksa tur "altin"). Beyaz yarı saydam yuvarlak köşeli kutu YOK (20 Aralık can rozeti böyleydi, düzeltildi).
 - SİMGELER: görünen her simge PNG (ARAYUZ_RESIM / NESNE_RESIM); emoji yalnız kodla çizim yedeğinde. Yeni simge gerekirse ElevenLabs'ta marka kiti (9SXtWKiOce6awPZueDP8)
   + stil düğümüyle şeffaf sayfa üret, kes (beyaz zemin gelirse renk farkı maskesi), assets/arayuz'a koy.
+- SEÇİLMİŞ PARÇALAR (22 Aralık 2026 tasarım denetimi; yenisini çizme, bunları kullan): Kapat / Vazgeç / Geri HER kartta tahta düğme (yeşil yalnız ilerleten iş; silme gibi tehlikeli onayda
+  yeşil = Vazgeç). Kart genişliği tek: kartGenislik(EG) (GirisKart kendisi verir). Başlıklar cümle düzeni ("Bulut kaydı", "Bulut Kaydı" değil). Güçlendirici dairesi GucDaire (altın kenarlı), menü
+  düğmesi TahtaDaire. Kaç tane rozeti SayiRozet (krem). Ödül adedi "×1" biçimi, süre "30 dk". Tanıtım / ödül kutusu PanoArka altın. Bölüm adı arayuz.js BolumAdi (tahta hap). Hata / uyarı yazısı
+  st.kartUyari (kırmızı), ikincil bilgi st.kartAlt (#8f6b48). Kalp hep kristal (arayuz/kalp, kalp_sure, kalp_kirik, kalp_sonsuz). Tam sayfa başlığı <KurdeleBaslik sayfa>; krem afiş yalnız oyun logosu.
 - YAZI: oy() ile PrismBahce; gövde kahve #5a2c0c, kurdele üstü beyaz + pembe gölge, yeşil düğme beyaz + yeşil gölge. Başlık iki satıra bölünmesin (numberOfLines 1 + küçülme).
 - YERLEŞİM: kartlar ortalı; kısa ekranda (iPhone SE, EY<700) ScrollView + küçük resim; tablet/iPad'de yeşil düğme SekerDugme'nin onLayout ölçüsüyle (YesilArka'ya dokunma).
 - VO: görsel kural VO için bozulmaz; etiket/gruplama üstüne eklenir (TASARIM İLKESİ).
-BİLİNEN FARKLILIKLAR (giderilince sil): "Bot: Kapalı/Açık" beyaz hap (yalnız geliştirme, herkese açık yayında gizlenecek). Web taklidinde yeşil düğme simgesi resmin
-altında kalır ve açılış animasyonunda düğme ölçüsü küçük alınır (telefonda yok; web görüntüsünde bunu hata sanma).
+BİLİNEN FARKLILIKLAR (giderilince sil): "Bot: Kapalı/Açık" beyaz hap (yalnız geliştirme, herkese açık yayında gizlenecek).
 
 ## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
 1. SEVİYELER: ÇİFT BÖLÜMLERİ BİTTİ (15 Aralık gece): 1280 bölüm, 12.800 seviye, 128 diyar (111-1280 çift/şenlik; kalite kurallarına uyan çiftler tükendi). Sonrası ancak yeni mekanikli elle bölümlerle. Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
@@ -320,6 +323,11 @@ ANDROID GERİ TUŞU (App geriRef + Oyun geriTusu; önceden her yerde uygulamadan
 güçlendiriciye basınca yazılı kutu; Günlük Ödül arka planı ana ekranla aynı sahne; çift tanıtımı kısa ("A + B", "İki bahçe bir arada!"); 106 şenlik bölümünün sahnesi adına uyar (Kar Tanesi kışta, Fener Alayı gecede…);
 hayvan/dev hedef simgesi tahtadaki tür; HEDEFSİZ NESNELER: seviyeKaynagi hedefTamamla (nota, hazine, mozaik, güneş/ay, terazi tahtadaysa hedefte; 210 seviye, denge.mjs ile yeniden: %46→%59).
 Yardımcı/engel olan hedefsiz nesneler (çark, kazan, çan, kuyruklu yıldız, örümcek…) bilerek öyle. DENEME: araclar/web-deneme/tur.cjs (bütün ekranlar, telefon + SE), geri-dene.cjs. TELEFONDA DENENMEDİ.
+
+## TASARIM DENETİMİ (22 Aralık 2026, Murat: "tasarımı baştan sona incele, birbirine uymayan yerleri düzelt")
+Bütün ekranlar telefon + SE boyunda yan yana karşılaştırıldı; kararlar GÖRSEL TUTARLILIK KURALLARI > SEÇİLMİŞ PARÇALAR'da. Yeni resimler araclar/tasarim-resimleri.py ile kredisiz üretildi: kalp (sonsuz kalpten),
+bulut_kayit (damlasız), kure (dil; önce emojiydi), nesne/ari (arı efekti; önce emojiydi). Ayarlar alt düğmeleri eşit boyda ikişerli; ana ekran rozetleri tek satır (SE + iki haneli sayılarla denendi).
+Web taklidi: onLayout artık offsetWidth (yeşil düğme küçük görünme hatası bitti), kısa ekranda güvenli alan 20/0; web'de düğme yazısı iki satıra bölünebilir (telefonda tek satır + küçülür). TELEFONDA DENENMEDİ.
 
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:

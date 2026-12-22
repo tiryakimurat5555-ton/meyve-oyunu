@@ -1,7 +1,7 @@
 // Günlük görevler kartı (21 Aralık 2026): üç görev (simge, metin, bal çubuğu, ödül ya da Al), altta üçü bitince sandık, yeni görevlere kalan süre.
 import React, { useEffect, useState } from 'react';
 import { Image, ScrollView, Text, View, useWindowDimensions } from 'react-native';
-import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, Hap3, PanoArka, MEYVELER, BombaHale, OZEL_RESIM } from './gorsel';
+import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, Hap3, PanoArka, kartGenislik, MEYVELER, BombaHale, OZEL_RESIM } from './gorsel';
 import { GucSimge, Sandik } from './arayuz';
 import { odulMetni } from './Paneller';
 import { bitti, gorevMetni, gorevOdulu, sandikOdulu } from './gorev';
@@ -46,7 +46,7 @@ function OdulSimge({ odul, boy = 30 }) {
       {Object.entries(odul).map(([k, n]) => (
         <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
           {k === 'basCizgili' ? <Image source={MEYVELER[0].satir} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} /> : <GucSimge ad={k} boy={boy} />}
-          <Text style={gst.odulSayi}>{k === 'sinirsiz' ? (n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })) : n}</Text>
+          <Text style={gst.odulSayi}>{k === 'sinirsiz' ? (n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })) : `×${n}`}</Text>
         </View>
       ))}
     </View>
@@ -83,7 +83,7 @@ function kalanSure() {
 export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
   const { width: EG, height: EY } = useWindowDimensions();
   const kisa = EY < 720;
-  const kartG = Math.min(EG - 40, 420);
+  const kartG = kartGenislik(EG);
   const [kalan, setKalan] = useState(kalanSure());
   useEffect(() => {
     const z = setInterval(() => setKalan(kalanSure()), 30000);
@@ -105,12 +105,12 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
           <View style={{ flex: 1, marginLeft: 8 }}>
             <Text style={gst.metin} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>{metin}</Text>
             <View style={{ marginTop: 4, justifyContent: 'center' }}>
-              <Cubuk oran={n / g.n} genislik={Math.max(90, kartG - 200)} />
+              <Cubuk oran={n / g.n} genislik={Math.max(90, kartG - 218)} />
               <Text style={[gst.sayi, { position: 'absolute', left: 0, right: 0, textAlign: 'center' }]}>{n}/{g.n}</Text>
             </View>
           </View>
         </View>
-        <View style={{ width: 78, marginLeft: 6, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', paddingBottom: kisa ? 22 : 28 }}>
+        <View style={{ width: 78, marginLeft: 6, alignItems: 'center', justifyContent: 'center' }}>
           {durum.alindi[i] ? (
             <Image source={ARAYUZ_RESIM.onay} style={{ width: 38, height: 38 }} resizeMode="contain" fadeDuration={0} accessible accessibilityLabel={t('ödül alındı')} />
           ) : tamam ? (
@@ -143,7 +143,7 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
   );
   return (
     <View style={st.perde} accessibilityViewIsModal>
-      <GirisKart baslik={t('Günlük görevler')} stil={{ width: kartG }}>
+      <GirisKart baslik={t('Günlük görevler')} >
         {kisa ? <ScrollView style={{ maxHeight: EY - 170 }} contentContainerStyle={{ paddingBottom: 6 }}>{icerik}</ScrollView> : icerik}
       </GirisKart>
     </View>
@@ -151,9 +151,9 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
 }
 
 const gst = {
-  satir: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 12, paddingRight: 6, marginTop: 8 },
+  satir: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 12, paddingRight: 6, marginTop: 8 },
   metin: oy({ fontSize: 16, color: '#5a2c0c' }),
-  sayi: oy({ fontSize: 13, color: '#ffffff', textShadowColor: '#6b3a12', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1 } }),
+  sayi: oy({ fontSize: 13, color: '#ffffff', textShadowColor: '#4a2208', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }),
   odulSayi: oy({ fontSize: 16, color: '#5a2c0c', marginLeft: 2 }),
   kalan: oy({ fontSize: 14, color: '#8f6b48', textAlign: 'center', marginTop: 8 }),
 };

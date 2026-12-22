@@ -106,7 +106,7 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
           )}
           {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} stil={{ paddingHorizontal: 6, marginRight: 4 }} />}
           <View style={[hst.yildiz, RESIMLI_ARAYUZ && { backgroundColor: 'transparent', borderWidth: 0, paddingHorizontal: 12, paddingVertical: 7 }]} accessible accessibilityLabel={t('Toplam {n} yıldız', { n: toplamYildiz })}>
-            {RESIMLI_ARAYUZ && <PanoArka tur="altin" kose={12} />}
+            {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
             <Yildiz dolu boy={18} />
             <Text style={hst.yildizYazi}>{toplamYildiz}</Text>
           </View>
@@ -269,7 +269,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart baslik={t('Diyar seç')}>
-        <ScrollView ref={kayma} style={{ maxHeight: listeY, minWidth: 280, marginTop: 10 }}>
+        <ScrollView ref={kayma} style={{ maxHeight: listeY, alignSelf: 'stretch', marginTop: 10 }}>
           {diyarlar.map((d, i) => {
             const durum = diyarDurumu(d, ilerleme.acik);
             const yildiz = diyarYildizi(d, ilerleme.yildiz);
@@ -484,9 +484,9 @@ const hst = {
   diyarDugmeResim: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 30 },
   diyarDugmeYaziResim: oy({ fontSize: 19, color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   diyarDugmeYazi: oy({ fontSize: 17, fontWeight: '900', color: '#5a2c0c' }),
-  satirResim: { backgroundColor: '#fff6e2', borderColor: '#e2c28e', paddingLeft: 6 },
+  satirResim: { backgroundColor: '#fdf0d8', borderWidth: 3, borderColor: '#c88442', paddingLeft: 6 },
   satir: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 10, marginBottom: 6, borderRadius: 14, backgroundColor: '#f6f9fb', borderWidth: 2, borderColor: '#e3eaf0' },
-  satirSecili: { borderColor: '#ffb000', backgroundColor: '#fff6dc' },
+  satirSecili: { borderColor: '#e8a317', backgroundColor: '#fff6dc' },
   satirAd: oy({ fontSize: 18, fontWeight: '900', color: '#5a2c0c' }),
   satirAlt: oy({ fontSize: 13, fontWeight: '700', color: '#8f6b48', marginTop: 2 }),
   satirYildiz: oy({ fontSize: 15, fontWeight: '900', color: '#5a2c0c', marginLeft: 4 }),
