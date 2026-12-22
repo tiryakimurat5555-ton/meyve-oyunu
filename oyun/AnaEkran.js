@@ -1,10 +1,11 @@
 // Ana ekran: logo, büyük Oyna düğmesi ve altta yuvarlak düğmeler (Harita, Günlük ödül, Arkadaş daveti, Ayarlar).
-import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviyeKaynagi';
 import { GOREV_SEVIYE } from './gorev';
 import { t } from './dil';
+import { cal } from './ses';
 import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin } from './arayuz';
@@ -81,6 +82,19 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   const dugmeBoy = Math.min(84, (Math.min(EG, 520) - 10 * (dugmeSay + 1)) / (dugmeSay + 0.4));
   const gorevAcikMi = ilerleme.acik >= GOREV_SEVIYE;
 
+  // Kilitli düğmeye basınca ne zaman açılacağı yazılır
+  const [not, setNot] = useState(null);
+  const notZaman = useRef(null);
+  useEffect(() => () => clearTimeout(notZaman.current), []);
+  const kilitNotu = (n) => {
+    const m = t('Seviye {n} ile açılır', { n });
+    setNot(m);
+    cal('gecersiz', 0.7);
+    AccessibilityInfo.announceForAccessibility(m);
+    clearTimeout(notZaman.current);
+    notZaman.current = setTimeout(() => setNot(null), 2200);
+  };
+
   // Oyna düğmesi nefes alır gibi büyüyüp küçülür
   const nefes = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -121,7 +135,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
           <Yildiz dolu boy={22} />
           <Text style={ast.rozetYazi}>
-            {toplamYildiz} / {seviyeSayisi() * 3}
+            {toplamYildiz}
           </Text>
         </View>
         {gucAcik && (
@@ -180,6 +194,13 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
         </Animated.View>
       </View>
 
+      {not && (
+        <View pointerEvents="none" style={{ position: 'absolute', bottom: ek.bottom + 28 + dugmeBoy * 1.15 + 10, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 12, zIndex: 5 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+          <PanoArka tur="altin" kose={14} />
+          <Text style={oy({ fontSize: 18, color: '#5a2c0c' })}>{not}</Text>
+        </View>
+      )}
+
       {/* Alttaki yuvarlak düğmeler: Harita, Günlük ödül (büyük), Arkadaş daveti, Ayarlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', marginBottom: ek.bottom + 28 }}>
         <AltDugme boy={dugmeBoy} yazi={t('Harita')} etiket={t('Harita, bütün seviyeler')} onPress={haritaAc} gece={gece}>
@@ -189,7 +210,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           boy={dugmeBoy * 1.15}
           yazi={t('Günlük ödül')}
           etiket={!gucAcik ? t('Günlük ödül, seviye {n} ile açılır', { n: GUC_SEVIYE }) : gunlukVar ? t('Günlük ödül, bugünün ödülü hazır') : t('Günlük ödül, bugünkü alındı')}
-          onPress={gucAcik ? gunlukAc : null}
+          onPress={gucAcik ? gunlukAc : () => kilitNotu(GUC_SEVIYE)}
           kilitli={!gucAcik}
           renk="#fff4cc"
           gece={gece}
@@ -206,7 +227,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             boy={dugmeBoy}
             yazi={t('Görevler')}
             etiket={!gorevAcikMi ? t('Günlük görevler, seviye {n} ile açılır', { n: GOREV_SEVIYE }) : gorevVar ? t('Günlük görevler, alınacak ödül var') : t('Günlük görevler')}
-            onPress={gorevAcikMi ? gorevAc : null}
+            onPress={gorevAcikMi ? gorevAc : () => kilitNotu(GOREV_SEVIYE)}
             kilitli={!gorevAcikMi}
             gece={gece}
           >
@@ -236,7 +257,6 @@ function AltDugme({ boy, yazi, etiket, onPress, kilitli, renk, gece, children })
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={etiket}
-      accessibilityState={{ disabled: !!kilitli }}
       onPress={onPress || undefined}
       style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 5 }, pressed && !kilitli && { transform: [{ scale: 0.93 }] }, kilitli && { opacity: 0.55 }]}
     >

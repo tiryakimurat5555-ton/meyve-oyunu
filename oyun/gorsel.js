@@ -1738,7 +1738,7 @@ export const st = StyleSheet.create({
     textShadowRadius: 2,
     textShadowOffset: { width: 3, height: 3 },
   },
-  perde: { ...TAM, backgroundColor: 'rgba(20,40,60,0.55)', alignItems: 'center', justifyContent: 'center' },
+  perde: { ...TAM, zIndex: 60, backgroundColor: 'rgba(20,40,60,0.55)', alignItems: 'center', justifyContent: 'center' },
   kartResim: { backgroundColor: 'transparent', borderWidth: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 34, paddingHorizontal: 38, minWidth: 300 },
   kart: {
     backgroundColor: '#ffffff',

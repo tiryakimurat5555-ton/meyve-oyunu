@@ -1064,12 +1064,12 @@ const ik = (e, ad) =>
     }
     return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>{e}</Text>;
   };
-export function DevIkon({ boy = 26 }) {
+export function DevIkon({ boy = 26, meyve }) {
   if (!RESIMLI_NESNE) return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>🍉</Text>;
   return (
     <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
       <Image source={NESNE_RESIM.devCerceve} style={{ position: 'absolute', width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />
-      <Image source={CILEK_RESIM} style={{ width: boy * 0.66, height: boy * 0.66 }} resizeMode="contain" fadeDuration={0} />
+      <Image source={meyve || CILEK_RESIM} style={{ width: boy * 0.66, height: boy * 0.66 }} resizeMode="contain" fadeDuration={0} />
     </View>
   );
 }
@@ -1107,7 +1107,13 @@ export const FirildakIkon = ik('🌀', 'firildak');
 export const GunesIkon = ik('☀️', 'gunes');
 export const AyIkon = ik('🌙', 'ay');
 export const KartIkon = ik('🃏', 'kart');
-export const HayvanIkon = ik('🐰', 'hy3');
+// Hedef simgesi tahtadaki ilk hayvanın resmi olsun (hep tavşan görünüyordu)
+const HAYVAN_IK = [0, 1, 2, 3, 4, 5].map((i) => ik(HAYVAN_E[i], 'hy' + i));
+export function HayvanIkon({ boy, seviye }) {
+  const tur = seviye && seviye.hayvanlar && seviye.hayvanlar[0] ? seviye.hayvanlar[0][2] : 3;
+  const I = HAYVAN_IK[tur] || HAYVAN_IK[3];
+  return <I boy={boy} />;
+}
 export const RecelIkon = ik('🍓', 'z:recel');
 export const FisekIkon = ik('🎆', 'fisek');
 export const BalikIkon = ik('🐟', 'balik');

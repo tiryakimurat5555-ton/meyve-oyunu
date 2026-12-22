@@ -7,6 +7,7 @@ import { st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Simge, Pa
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GUNLUK_ODUL, odulMetni, gucSoz } from './Paneller';
 import { GucSimge, Raf, Sandik, Sepet } from './arayuz';
+import { seviyeAl, sahneSirasi } from './seviyeKaynagi';
 import { t, K } from './dil';
 
 const AD = { cekic: K('{n} çekiç'), karistir: K('{n} karıştır'), hamle3: K('{n} artı 3 hamle'), can: K('{n} can') };
@@ -15,7 +16,8 @@ const AD = { cekic: K('{n} çekiç'), karistir: K('{n} karıştır'), hamle3: K(
 export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
-  const gece = geceMi(bolumNo(siradaki));
+  const sahne = sahneSirasi(seviyeAl(siradaki), bolumNo); // ana ekranla aynı sahne
+  const gece = geceMi(sahne);
   const [acildi, setAcildi] = useState(!durum.alinabilir);
   const [ucanlar, setUcanlar] = useState([]);
   const genislik = Math.min(EG - 24, 460);
@@ -112,7 +114,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
 
   return (
     <View style={[st.kok, { justifyContent: 'flex-start' }]}>
-      <Sahne bolum={bolumNo(siradaki)} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
+      <Sahne bolum={sahne} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
       <View style={{ width: '100%', height: ustY, marginTop: ek.top + 4, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('Geri, ana ekran')} onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12 }, RESIMLI_ARAYUZ ? null : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>
           {RESIMLI_ARAYUZ ? (

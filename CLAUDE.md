@@ -312,6 +312,15 @@ DİKKAT: elle seviyeler çift bölümlerine KAYNAK: hedef/düzen değişirse esk
 
 HEDEF KUTUSU (22 Aralık): 4+ hedefli 2257 seviyede üst kutular ekranın yanlarından taşıyordu → Oyun.js HedefKutusu ikiSira (22 px simge, 14 px sayı, iki sıra); 375 ve 390 genişlikte denendi.
 
+## OYUN GENEL DENETİMİ (22 Aralık 2026, Murat: "baştan sona incele, tutarsızlıkları saçma yerleri bul düzelt, gerçek bir oyuna dönüştür")
+DÜZELENLER: giriş kartında geri düğmesi (önceden çıkmak için Başla'ya basıp can kaybetmek gerekiyordu); Duraklatıldı kartında "Çıkarsan 1 can gider. Kazanma serin sıfırlanır." (Oyun cikisKaybi);
+kaybetme kartında puan yok, yeşil "Tekrar dene", "1 can gitti."; kartlarda kalan hedef cümle yerine KartHedefi (HedefKutusu); "Biraz kaldı!" yalnız azKaldi (≤%20) iken; teklif kartında elindeki +3 Hamle
+kullanılabilir; bölüm sonu ödülünde başlangıç güçlendiricisi de görünür; kart açıkken güçlendirici rafı karartmanın ÜSTÜNDE parlıyordu (zIndex; perde artık zIndex 60, raf içinde zIndex VERME); duraklatınca bot bekler;
+ANDROID GERİ TUŞU (App geriRef + Oyun geriTusu; önceden her yerde uygulamadan çıkıyordu); kazanınca can iadesi canIade (oynarken dolan can 5'i aştırıyordu); ana ekranda yıldız "n / 38400" → n; kilitli düğmeye ve boş
+güçlendiriciye basınca yazılı kutu; Günlük Ödül arka planı ana ekranla aynı sahne; çift tanıtımı kısa ("A + B", "İki bahçe bir arada!"); 106 şenlik bölümünün sahnesi adına uyar (Kar Tanesi kışta, Fener Alayı gecede…);
+hayvan/dev hedef simgesi tahtadaki tür; HEDEFSİZ NESNELER: seviyeKaynagi hedefTamamla (nota, hazine, mozaik, güneş/ay, terazi tahtadaysa hedefte; 210 seviye, denge.mjs ile yeniden: %46→%59).
+Yardımcı/engel olan hedefsiz nesneler (çark, kazan, çan, kuyruklu yıldız, örümcek…) bilerek öyle. DENEME: araclar/web-deneme/tur.cjs (bütün ekranlar, telefon + SE), geri-dene.cjs. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

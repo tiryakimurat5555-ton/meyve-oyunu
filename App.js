@@ -1,7 +1,7 @@
 import './oyun/yavas';
 // Meyve Oyunu (geçici ad). Ekranlar: ana ekran, harita, günlük ödül ve oyun. İlerleme, güçlendiriciler ve ayarlar telefonda saklanır.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, AppState, Image, Linking, View } from 'react-native';
+import { AccessibilityInfo, AppState, BackHandler, Image, Linking, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -32,7 +32,7 @@ import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
 import { basarimlariGuncelle, sayacEkle as basarimSay, seviyeIstatistigi } from './oyun/basarim';
-import { BOS_CAN, canEkle, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
+import { BOS_CAN, canDurumu, canEkle, canIade, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
 import { t, dilAyarla, dilDinle, dilKodu } from './oyun/dil';
 import { bildirimleriKur, izinIste } from './oyun/bildirim';
@@ -113,6 +113,7 @@ export default function App() {
   useEffect(() => dilDinle(setDilK), []);
   // Bu denemede can harcandı mı (kazanınca geri verilir)
   const harcanan = useRef(null);
+  const harcananOnce = useRef(0); // seviye başlamadan önceki can sayısı
   // Yarım seviye kaydı: Oyun hamle durulunca tahtayı verir; seviye bitince/çıkınca silinir
   const [yarim, setYarim] = useState(null);
   const yarimSil = () => {
@@ -141,7 +142,7 @@ export default function App() {
     if (!snap) return AsyncStorage.removeItem(YARIM_KAYIT).catch(() => {});
     const s = surenSeviye.current;
     if (!s || s.bot || s.no !== snap.no) return;
-    AsyncStorage.setItem(YARIM_KAYIT, JSON.stringify({ ...snap, seri: !!s.seri, harcanan: harcanan.current === snap.no })).catch(() => {});
+    AsyncStorage.setItem(YARIM_KAYIT, JSON.stringify({ ...snap, seri: !!s.seri, harcanan: harcanan.current === snap.no, canOnce: harcananOnce.current })).catch(() => {});
   };
 
   // Güncelleme yalnız ana ekrandayken arka planda yüklenir: seviye ortasında, haritada ya da günlük ödülde
@@ -434,7 +435,7 @@ export default function App() {
         Object.assign(yeni, odulVer(yeni, { cekic: 1, karistir: 1, hamle3: 1, can: 1, ...(no >= BAS_SEVIYE ? { [(no / 10) % 2 ? 'basCizgili' : 'basBomba']: 1 } : {}) }));
         yeni.bolumOdul = { ...onceki.bolumOdul, [no]: true };
       }
-      if (iade) yeni.can = canEkle(yeni.can, 1);
+      if (iade) yeni.can = canIade(yeni.can, harcananOnce.current);
       if (yeni.acik >= BAS_SEVIYE && !yeni.basHediye) Object.assign(yeni, basHediyeVer(yeni));
       return yeni;
     });
@@ -546,7 +547,9 @@ export default function App() {
     if (!botRef.current) olay({ t: 'b', n: no });
     // Kazanma serisi: seviye sürerken işaret; oyun bu işaretle açılırsa (seviye ortasında kapatıldı) seri sıfırlanır (21 Aralık 2026)
     if (surenSeviye.current.seri) kaydet((o) => ({ ...o, seriAcik: no }));
+    harcanan.current = null;
     if (!canGerekli(no)) return;
+    harcananOnce.current = canDurumu(ilerleme.can).n;
     harcanan.current = canHarca(ilerleme.can).harcandi ? no : null;
     kaydet((o) => ({ ...o, can: canHarca(o.can).can }));
   };
@@ -558,6 +561,7 @@ export default function App() {
     setYarim(null);
     surenSeviye.current = { no: y.no, guc: 0, bot: false, seri: !!y.seri };
     harcanan.current = y.harcanan ? y.no : null;
+    harcananOnce.current = y.canOnce || 0;
     setEkran({ ad: 'oyun', no: y.no, deneme: Date.now(), nereden: 'ana', devam: y });
   };
   // Vazgeç: seviye kaybedilmiş sayılır (can zaten başta harcanmıştı)
@@ -590,6 +594,26 @@ export default function App() {
   const devamKarti = yarim && ilerleme && ekran.ad === 'ana' && !acilis && (
     <DevamPaneli no={yarim.no} hamle={yarim.hamle} seri={!!yarim.seri && (ilerleme.seri || 0) > 0} devam={tikla(yarimDevam)} vazgec={tikla(yarimVazgec, 'dugme_geri')} />
   );
+
+  // Android geri tuşu (22 Aralık 2026): açık kartı kapatır, bir önceki ekrana döner; seviyede duraklatır. Ana ekranda uygulamadan çıkar.
+  const oyunGeri = useRef(null);
+  const geriRef = useRef(null);
+  geriRef.current = () => {
+    if (reklamKapi || acilis || !ilerleme) return !!reklamKapi;
+    const kapat = [[hesapAcik, setHesapAcik], [ayarAcik, setAyarAcik], [davetAcik, setDavetAcik], [gorevAcik, setGorevAcik]].find(([a]) => a);
+    if (canYok) setCanYok(null);
+    else if (kapat && ekran.ad === 'ana') kapat[1](false);
+    else if (yarim && ekran.ad === 'ana') return true;
+    else if (ekran.ad === 'oyun') return oyunGeri.current ? oyunGeri.current() : true;
+    else if (ekran.ad !== 'ana') setEkran({ ad: 'ana' });
+    else return false;
+    cal('dugme_geri');
+    return true;
+  };
+  useEffect(() => {
+    const d = BackHandler.addEventListener('hardwareBackPress', () => geriRef.current());
+    return () => d.remove();
+  }, []);
 
   let icerik = <View style={st.kok} />;
   const canKarti = canYok && ilerleme && (
@@ -648,6 +672,8 @@ export default function App() {
         guc={ilerleme.guc}
         gucHarca={gucHarca}
         basladi={() => seviyeBasladi(seviye.no)}
+        cikisKaybi={() => ({ can: harcanan.current === seviye.no, seri: !!(surenSeviye.current && surenSeviye.current.seri && (ilerleme.seri || 0) > 0) })}
+        geriTusu={oyunGeri}
         bolumOdulVar={seviye.no % 10 === 0 && !ilerleme.bolumOdul[seviye.no]}
         geriAd={ekran.nereden === 'harita' ? t('Harita') : t('Ana ekran')}
         denemeIstek={denemeIstek}

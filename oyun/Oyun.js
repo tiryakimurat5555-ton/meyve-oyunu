@@ -13,7 +13,7 @@ const BOT_GORUNUR = process.env.EXPO_PUBLIC_MAGAZA !== '1';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { Raf } from './arayuz';
 import { sahneSirasi, tanitimAl } from './seviyeKaynagi';
-import { TANITIM, acikHedef, hedefTamam, yildizHesapla } from './seviyeler';
+import { KALAN_HEDEF, TANITIM, acikHedef, hedefTamam, yildizHesapla } from './seviyeler';
 import { t, K, ilkBuyuk, ilkKucuk, liste, kelimeCevir } from './dil';
 const kelime = () => kelimeCevir(M.etkinKelime());
 
@@ -23,7 +23,7 @@ function yildizSoz(seviye, puan, tamam) {
 }
 import { cal, meyveSesi, titret } from './ses';
 import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
-import { BAS_GUC, SERI_EN_COK, seriOdulu } from './seri';
+import { BAS_SEVIYE, BAS_GUC, SERI_EN_COK, seriOdulu } from './seri';
 import { zorMu } from './zorluk';
 import {
   BuzIkon,
@@ -646,7 +646,7 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
@@ -659,6 +659,12 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const yenile = useCallback(() => setSurum((s) => s + 1), []);
   const [asama, setAsama] = useState(devam ? 'oyun' : 'giris'); // giris | oyun | senlik | sonuc (yarım kayıttan devamda doğrudan oyun)
   const [durakli, setDurakli] = useState(false);
+  // Boş güçlendiriciye basınca rafın üstünde kısa yazı
+  const [gucNotu, setGucNotu] = useState(null);
+  const gucNotuZaman = useRef(null);
+  useEffect(() => () => clearTimeout(gucNotuZaman.current), []);
+  // Bölüm sonu ödülünün başlangıç güçlendiricisi (App seviyeBitti ile aynı kural)
+  const basOdul = seviye.no >= BAS_SEVIYE ? ((seviye.no / 10) % 2 ? 'basCizgili' : 'basBomba') : null;
   const [puan, setPuan] = useState(devam ? devam.puan : 0);
   const [hamle, setHamle] = useState(devam ? devam.hamle : seviye.hamle);
   const [toplanan, setToplanan] = useState(devam ? devam.toplanan : {});
@@ -932,7 +938,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   useEffect(() => {
     let hedefZaman = 0;
     const id = setInterval(() => {
-      if (!botRef.current || mesgul.current || bittiRef.current || !izgara.current || asamaRef.current !== 'oyun') { hedefZaman = 0; return; }
+      if (!botRef.current || mesgul.current || bittiRef.current || !izgara.current || asamaRef.current !== 'oyun' || durakliRef.current) { hedefZaman = 0; return; }
       const simdi = Date.now();
       if (!hedefZaman) { hedefZaman = simdi + BOT_DUSUN_EN_AZ + Math.random() * (BOT_DUSUN_EN_COK - BOT_DUSUN_EN_AZ); return; }
       if (simdi < hedefZaman) return;
@@ -942,6 +948,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     }, BOT_ARA);
     return () => clearInterval(id);
   }, []);
+  const durakliRef = useRef(false);
+  durakliRef.current = durakli;
   const asamaRef = useRef('giris');
   asamaRef.current = asama;
 
@@ -1814,9 +1822,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const rekor = basarili && enIyi > 0 && p > enIyi;
     const bolumOdulu = basarili && bolumOdulVar;
     const kn = kayipNeden.current;
+    const kayip = (cikisKaybi && cikisKaybi()) || {};
     bitince &&
       bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, ist: istRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
-    setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current });
+    setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can });
     setAsama('sonuc');
     if (basarili) {
       cal('kazandin');
@@ -1916,6 +1925,22 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     setOdulDurum(m);
     duyur(m);
   };
+  // Teklif kartında elindeki +3 Hamle güçlendiricisi de kullanılabilir (reklam teklifi hakkı durur)
+  const teklifHamle3 = async () => {
+    if (asamaRef.current !== 'teklif' || odulDurum === 'yukle' || !(gucRef.current.hamle3 > 0)) return;
+    asamaRef.current = 'oyun';
+    gucHarca && gucHarca('hamle3');
+    hamleRef.current += 3;
+    setHamle(hamleRef.current);
+    setAsama('oyun');
+    cal('ozel_olustu');
+    titret('basari');
+    duyur(t('{n} hamle eklendi', { n: 3 }));
+    if (!hamleVar()) await karistir();
+    mesgul.current = false;
+    yenile();
+    ipucuKur();
+  };
   const teklifiReddet = () => {
     if (asamaRef.current !== 'teklif' || odulDurum === 'yukle') return;
     ekHamleRef.current = true;
@@ -1940,6 +1965,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       cal('gecersiz');
       titret('hata');
       duyur(t(GUC_AD[ad]));
+      setGucNotu(t(GUC_AD[ad]));
+      clearTimeout(gucNotuZaman.current);
+      gucNotuZaman.current = setTimeout(() => setGucNotu(null), 1800);
       return;
     }
     if (ad === 'cekic') {
@@ -2627,6 +2655,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     })
   ).current;
 
+  // Android geri tuşu: giriş ve sonuç kartında geri döner, oyunda duraklatır / devam eder, teklif ve şenlikte bir şey yapmaz
+  if (geriTusu) geriTusu.current = () => {
+    if (gucModuRef.current) gucModuAyarla(null);
+    else if (asama === 'giris' || asama === 'sonuc') geri();
+    else if (asama === 'oyun') setDurakli((d) => !d);
+    return true;
+  };
+
   if (typeof globalThis !== 'undefined' && globalThis.__denemeTahta) globalThis.__denemeOyun = { hamleYap, hucreDokun, gucBas, hamleAyarla: (n) => { hamleRef.current = n; setHamle(n); }, durum: () => ({ puan: puanRef.current, hamle: hamleRef.current, toplanan: toplananRef.current, t: turIzgarasi(), oz: ozIzgarasi(), engel: engelIzgarasi(), mesgul: mesgul.current, zemin: zemin.current }) };
 
   // ---------- çizim ----------
@@ -2814,8 +2850,13 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {/* Görenlerin oyunlarındaki gibi: güçlendiriciler ekranın en altında, tahta rafın üstünde (İpucu düğmesi yok; ipucu kendiliğinden, 5 sn hamlesizlikte) */}
       <View style={{ flex: 1 }} />
-      <View style={{ height: 22, justifyContent: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        <Text style={[yst.cekicYazi, !gucModu && { opacity: 0 }]}>{t('Kırmak istediğin parçaya dokun')}</Text>
+      <View style={{ height: 22, alignItems: 'center', justifyContent: 'flex-end' }} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        {gucModu || gucNotu ? (
+          <View style={{ paddingHorizontal: 20, paddingVertical: 9 }}>
+            <PanoArka tur="altin" kose={14} />
+            <Text numberOfLines={1} style={oy({ fontSize: 16, color: '#5a2c0c' })}>{(!gucModu && gucNotu) || t('Kırmak istediğin parçaya dokun')}</Text>
+          </View>
+        ) : null}
       </View>
       {seviye.no >= GUC_SEVIYE && (
         <View style={[yst.gucRaf, { width: Math.min(EG - 24, 420) }]}>
@@ -2832,6 +2873,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {asama === 'giris' && (
         <View style={st.perde} accessibilityViewIsModal>
+          <Pressable accessibilityRole="button" accessibilityLabel={`${t('Geri')}, ${ilkKucuk(geriAd)}`} onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12, top: ek.top + 4, zIndex: 3 }, pressed && { transform: [{ scale: 0.92 }] }]}>
+            <TahtaDaire boy={52}>
+              <Image source={ARAYUZ_RESIM.geri} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
+            </TahtaDaire>
+          </Pressable>
           <GirisKart baslik={t('Seviye {n}', { n: seviye.no })} zor={zorMu(seviye.no)}>
             {zorMu(seviye.no) && <ZorYazisi />}
             <HedefGorseli seviye={seviye} />
@@ -2866,7 +2912,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       {durakli && (
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart baslik={t('Duraklatıldı')}>
-            <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
+            <KartHedefi seviye={seviye} toplanan={toplanan} puan={puan} />
+            {asama === 'oyun' && cikisKaybi && (cikisKaybi().can || cikisKaybi().seri) ? (
+              <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{[cikisKaybi().can ? t('Çıkarsan 1 can gider.') : null, cikisKaybi().seri ? t('Kazanma serin sıfırlanır.') : null].filter(Boolean).join(' ')}</Text>
+            ) : null}
             <SekerDugme etiket={t('Devam et')} yazi={t('Devam et')} simge="oynat" onPress={() => { cal('dugme'); setDurakli(false); }} />
             <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge="ev" onPress={() => { cal('dugme_geri'); setDurakli(false); geri(); }} />
           </GirisKart>
@@ -2876,8 +2925,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       {asama === 'teklif' && (
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart baslik={t('Hamleler bitti')}>
-            <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
-            <Text style={[yst.kartHedef, { marginTop: 16 }]}>{t('Biraz kaldı! {n} hamle daha?', { n: EK_HAMLE })}</Text>
+            <KartHedefi seviye={seviye} toplanan={toplanan} puan={puan} />
+            <Text style={[yst.kartHedef, { marginTop: 12 }]}>{azKaldi(seviye, toplanan, puan) ? t('Biraz kaldı! {n} hamle daha?', { n: EK_HAMLE }) : t('{n} hamle daha ister misin?', { n: EK_HAMLE })}</Text>
             {odulDurum === 'yukle' ? (
               <View style={{ alignItems: 'center', marginTop: 18 }} accessible accessibilityLabel={t('Reklam yükleniyor')}>
                 <ActivityIndicator size="large" color="#5a2c0c" />
@@ -2889,6 +2938,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               <SekerDugme etiket={t('Artı {n} hamle, ücretsiz', { n: EK_HAMLE })} yazi={t('+{n} Hamle', { n: EK_HAMLE })} alt={t('Ücretsiz')} simge="hamle3" onPress={ekHamleAl} />
             )}
             {odulDurum && odulDurum !== 'yukle' ? <Text style={[st.kartAlt, { marginTop: 8, textAlign: 'center' }]}>{odulDurum}</Text> : null}
+            {odulDurum !== 'yukle' && guc.hamle3 > 0 ? (
+              <SekerDugme tur="tahta" etiket={t('Elindeki artı 3 hamleyi kullan, {n} tane var', { n: guc.hamle3 })} yazi={`${t('+{n} Hamle', { n: 3 })} (${guc.hamle3})`} simge="hamle3" onPress={teklifHamle3} />
+            ) : null}
             <SekerDugme tur="tahta" etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={() => {
                 cal('dugme_geri');
                 teklifiReddet();
@@ -2904,25 +2956,32 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               <SonucYildizlari sayi={sonuc.yildiz} />
             ) : (
               <>
-                {RESIMLI_ARAYUZ && canGerekli(seviye.no) && (
+                {RESIMLI_ARAYUZ && sonuc.canGitti && (
                   <Image source={ARAYUZ_RESIM.kalp_kirik} style={{ width: 84, height: 84, alignSelf: 'center', marginTop: 8 }} resizeMode="contain" fadeDuration={0} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
                 )}
-                <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{kalanMetni(seviye, toplanan, puan)}</Text>
+                {sonuc.canGitti ? <Text style={[st.kartAlt, { marginTop: 4, textAlign: 'center' }]}>{t('1 can gitti.')}</Text> : null}
+                <KartHedefi seviye={seviye} toplanan={toplanan} puan={puan} />
               </>
             )}
-            <Text style={st.kartPuan}>{sonuc.puan}</Text>
+            {sonuc.basarili && <Text style={st.kartPuan}>{sonuc.puan}</Text>}
             {sonuc.rekor && <Text style={st.kartAlt}>{t('Yeni rekor!')}</Text>}
             {sonuc.bolumOdulu && (
               <View style={yst.tanitim}>
                 <Text style={yst.tanitimBaslik}>{t('Bölüm tamamlandı!')}</Text>
                 {RESIMLI_ARAYUZ ? (
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }} accessible accessibilityLabel={t('Ödül: {liste}', { liste: [t('{n} çekiç', { n: 1 }), t('{n} karıştır', { n: 1 }), t('{n} artı 3 hamle', { n: 1 }), t('{n} can', { n: 1 })].join(', ') })}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }} accessible accessibilityLabel={t('Ödül: {liste}', { liste: [t('{n} çekiç', { n: 1 }), t('{n} karıştır', { n: 1 }), t('{n} artı 3 hamle', { n: 1 }), t('{n} can', { n: 1 }), basOdul === 'basCizgili' ? t('{n} başlangıç çizgilisi', { n: 1 }) : basOdul ? t('{n} başlangıç bombası', { n: 1 }) : null].filter(Boolean).join(', ') })}>
                     {['cekic', 'karistir', 'hamle3', 'kalp'].map((k) => (
                       <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 6 }}>
                         <Image source={ARAYUZ_RESIM[k]} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
                         <Text style={yst.hedefSayi}>1</Text>
                       </View>
                     ))}
+                    {basOdul ? (
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 6 }}>
+                        <BaslangicSimge ozel={basOdul === 'basBomba' ? 'bomba' : 'satir'} boy={30} />
+                        <Text style={yst.hedefSayi}>1</Text>
+                      </View>
+                    ) : null}
                   </View>
                 ) : (
                   <Text style={yst.tanitimMetin}>{t('Ödül: {liste}', { liste: '🔨 1   🔄 1   +3 1   ❤️ 1' })}</Text>
@@ -2932,9 +2991,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {sonuc.basarili && sonrakiVar ? (
               <SekerDugme etiket={t('Sonraki seviye')} yazi={t('Sonraki seviye')} simge="oynat" onPress={sonraki} />
             ) : null}
+            {!sonuc.basarili && RESIMLI_ARAYUZ ? <SekerDugme etiket={t('Tekrar dene')} yazi={t('Tekrar dene')} onPress={tekrar} /> : null}
             {RESIMLI_ARAYUZ ? (
               <View style={{ flexDirection: 'row' }}>
-                <SekerDugme tur="tahta" kucuk etiket={sonuc.basarili ? t('Tekrar oyna') : t('Tekrar dene')} yazi={sonuc.basarili ? t('Tekrar') : t('Tekrar dene')} onPress={tekrar} stil={{ marginHorizontal: 5 }} />
+                {sonuc.basarili && <SekerDugme tur="tahta" kucuk etiket={t('Tekrar oyna')} yazi={t('Tekrar')} onPress={tekrar} stil={{ marginHorizontal: 5 }} />}
                 <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge="ev" onPress={geri} stil={{ marginHorizontal: 5 }} />
               </View>
             ) : (
@@ -3168,7 +3228,30 @@ function ElGosterge({ a, b, H }) {
   );
 }
 
+// Kartlarda kalan hedef: üstteki hedef kutusunun aynısı (simge + sayı); ekran okuyucu "Hedef: ..." der
+function KartHedefi(p) {
+  return (
+    <View style={{ alignItems: 'center', marginTop: 12 }}>
+      <HedefKutusu {...p} />
+    </View>
+  );
+}
+// Hedefin en çok beşte biri kaldıysa "Biraz kaldı!" denir
+function azKaldi(seviye, toplanan, puan) {
+  const h = seviye.hedef;
+  if (h.puan) return puan >= h.puan * 0.8;
+  let top = 0, kalan = 0;
+  const ekle = (n, v) => { if (typeof n === 'number') { top += n; kalan += Math.max(0, Math.min(n, v)); } };
+  for (const [k, n] of Object.entries(h)) {
+    if (k === 'topla') Object.entries(n).forEach(([tur, m]) => ekle(m, m - (toplanan[tur] || 0)));
+    else ekle(n, KALAN_HEDEF.includes(k) ? (toplanan[k + 'Kalan'] == null ? n : toplanan[k + 'Kalan']) : n - (toplanan[k] || 0));
+  }
+  return kalan <= Math.max(2, top * 0.2);
+}
+
 function TanitimKutusu({ tanitim, resimler }) {
+  const kisaEkran = useWindowDimensions().height < 700;
+  const ciftBoy = kisaEkran ? 50 : 66;
   const resim = resimler.length > 0;
   const a = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -3196,12 +3279,12 @@ function TanitimKutusu({ tanitim, resimler }) {
               <React.Fragment key={i}>
                 {i > 0 && <Text style={oy({ fontSize: 28, color: '#7a3a0c', marginHorizontal: 6 })}>+</Text>}
                 {Array.isArray(r) ? (
-                  <View style={{ width: resimler.length > 1 ? 66 : 84, height: resimler.length > 1 ? 66 : 84 }}>
+                  <View style={{ width: resimler.length > 1 ? ciftBoy : 84, height: resimler.length > 1 ? ciftBoy : 84 }}>
                     <Image source={r[0]} style={{ position: 'absolute', left: '14%', top: '14%', width: '72%', height: '72%' }} resizeMode="contain" fadeDuration={0} />
                     <Image source={r[1]} style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }} resizeMode="contain" fadeDuration={0} />
                   </View>
                 ) : (
-                  <Image source={r} style={{ width: resimler.length > 1 ? 66 : 84, height: resimler.length > 1 ? 66 : 84 }} resizeMode="contain" fadeDuration={0} />
+                  <Image source={r} style={{ width: resimler.length > 1 ? ciftBoy : 84, height: resimler.length > 1 ? ciftBoy : 84 }} resizeMode="contain" fadeDuration={0} />
                 )}
               </React.Fragment>
             ))}
@@ -3209,7 +3292,7 @@ function TanitimKutusu({ tanitim, resimler }) {
         </Animated.View>
       )}
       <Text style={oy({ fontSize: 19, color: '#7a3a0c', textAlign: 'center', marginTop: resim ? 2 : 0 })}>{baslik}</Text>
-      <Text style={yst.tanitimMetin}>{ilkCumle(tanitim.metin)}</Text>
+      {tanitim.ozet && kisaEkran ? null : <Text style={yst.tanitimMetin}>{tanitim.ozet || ilkCumle(tanitim.metin)}</Text>}
     </View>
   );
 }
@@ -3307,7 +3390,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
           const k = e.kalanAnahtar ? (toplanan[e.k + 'Kalan'] == null ? h[e.k] : toplanan[e.k + 'Kalan']) : kalan(h[e.k], e.k);
           return (
             <View key={e.k} style={{ alignItems: 'center', marginHorizontal: 3 }}>
-              <e.Ikon boy={IK} />
+              <e.Ikon boy={IK} seviye={seviye} meyve={seviye.devler && MEYVELER[seviye.devler[0][2]] ? MEYVELER[seviye.devler[0][2]].resim : undefined} />
               <HedefSayi stil={[yst.hedefSayi, sayiStil, !k && { color: '#2f9e2a' }]} deger={k || '✓'} />
             </View>
           );
@@ -3378,7 +3461,7 @@ function HedefGorseli({ seviye }) {
         : null}
       {EK_HEDEF.filter((e) => h[e.k]).map((e) => (
         <View key={e.k} style={{ alignItems: 'center', marginHorizontal: 8 }}>
-          <e.Ikon boy={52} />
+          <e.Ikon boy={52} seviye={seviye} meyve={seviye.devler && MEYVELER[seviye.devler[0][2]] ? MEYVELER[seviye.devler[0][2]].resim : undefined} />
           <Text style={[yst.hedefSayi, { fontSize: 20 }]}>{h[e.k]}</Text>
         </View>
       ))}
@@ -3463,9 +3546,9 @@ const yst = {
     elevation: 7,
   },
   cerceveIc: { flex: 1, padding: 2.5, borderRadius: 17, backgroundColor: '#f6d7a0', alignItems: 'center', justifyContent: 'center' },
-  gucSatir: { flexDirection: 'row', justifyContent: 'center', zIndex: 2 },
+  gucSatir: { flexDirection: 'row', justifyContent: 'center' }, // zIndex VERME: kart açıkken düğmeler karartmanın üstüne çıkıyordu
   gucRaf: { alignSelf: 'center', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 14, marginBottom: 2 },
-  gucRafTahta: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 22, zIndex: 1 },
+  gucRafTahta: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 22 },
   gucDaire: {
     width: 54,
     height: 54,

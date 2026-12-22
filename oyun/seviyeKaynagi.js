@@ -84,6 +84,23 @@ export const seviyeNolari = (b) => {
   return l;
 };
 
+// Hedefi olmadan anlamsız kalan nesneler (22 Aralık 2026): nota, gizli hazine, mozaik, güneş/ay, terazi tahtadaysa hedefte de olur.
+// Bağışçısı bu hedefi taşımayan ~210 seviyede tahtada boşuna duruyorlardı; puan hedefliyse asıl hedef bu olur.
+function hedefTamamla(sv) {
+  const ek = {};
+  if (sv.notalar) ek.nota = sv.notalar.length;
+  if (sv.hazineler) ek.hazine = sv.hazineler.length;
+  if (sv.mozaik) ek.mozaik = sv.mozaik.join('').replace(/[^1-6]/g, '').length;
+  if (sv.gunesler) ek.gunes = sv.gunesler.length;
+  if (sv.aylar) ek.ay = sv.aylar.length;
+  if (sv.terazi) Object.assign(ek, { sol: 30, sag: 30 });
+  const eksik = Object.keys(ek).filter((k) => ek[k] && sv.hedef[k] == null);
+  if (!eksik.length) return sv;
+  const { puan, ...hedef } = sv.hedef;
+  for (const k of eksik) hedef[k] = ek[k];
+  return { ...sv, hedef };
+}
+
 // Seviye no → seviye nesnesi (yoksa null)
 const kivamli = new Set(); // hedef kıvamı uygulanmış elle seviyeler
 export function seviyeAl(no) {
@@ -95,6 +112,8 @@ export function seviyeAl(no) {
       ELLE.set(no, sv);
       kivamli.add(no);
     }
+    const tam = hedefTamamla(sv);
+    if (tam !== sv) ELLE.set(no, (sv = tam));
     return sv;
   }
   if (kurulan.has(no)) return kurulan.get(no);
@@ -104,6 +123,7 @@ export function seviyeAl(no) {
   const [a, b, hamle, y2, y3, tur, kv] = t.x;
   let sv = C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, BAGISCI, katalog);
   if (kv) sv = kivamUygula(sv, kv); // 7. öğe: hedef kıvamı [harf, çift sayısı]
+  sv = hedefTamamla(sv);
   sv.sahne = t.bolum.sahne;
   if (no === t.bolum.ilk) sv.tanitim = t.bolum.tanitim;
   sv.bolumAd = t.bolum.ad;
@@ -114,12 +134,12 @@ export function seviyeAl(no) {
 // Kıvamsız (ek engelsiz) ham seviye: yalnız ayar araçları kullanır (araclar/denge.mjs)
 export function seviyeHam(no) {
   const e = SEVIYELER.find((s) => s.no === no);
-  if (e) return { ...e, kivam: undefined };
+  if (e) return hedefTamamla({ ...e, kivam: undefined });
   const t = tarifler.get(no);
   if (!t) return null;
   if (!katalog) katalog = C.mekanikKatalogu(BAGISCI, ELLE_BOLUMLER);
   const [a, b, hamle, y2, y3, tur] = t.x;
-  return C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, BAGISCI, katalog);
+  return hedefTamamla(C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, BAGISCI, katalog));
 }
 
 // Sahne sırası: elle seviyelerde seviye numarasından, çift seviyelerinde ilk mekaniğin bölümünden
@@ -159,6 +179,9 @@ export function tanitimAl(seviye) {
       baslik: ce('İki bahçe bir arada: {ad}', { ad: `${a} + ${b}` }),
       metin: ce('Bu bölümde {a} ile {b} bölümlerinden tanıdığın kurallar birlikte. İkisinin hedefleri de aynı tahtada; birinin yardımıyla öbürünü çöz.', { a, b }),
       yeniler: x.yeniler,
+      // Görünen kısa hali (ekran okuyucu tam metni okur)
+      kisa: `${a} + ${b}`,
+      ozet: ce('İki bahçe bir arada!'),
     };
   }
   const y = seviye.yeni && TANITIM[seviye.yeni];

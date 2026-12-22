@@ -50,6 +50,12 @@ export function canEkle(can, k, t = Date.now()) {
   return { n, zaman: n < CAN_EN_COK ? d.zaman : null, sinirsiz: d.sinirsiz };
 }
 
+// Kazanınca harcanan canın iadesi: seviye başındaki sayıyı (en az 5) aşmaz; oynarken dolan can üstüne fazladan can vermez
+export function canIade(can, once, t = Date.now()) {
+  const d = canDurumu(can, t);
+  return d.n + 1 > Math.max(CAN_EN_COK, once || 0) ? kayitYap(d) : canEkle(can, 1, t);
+}
+
 // dk dakika sınırsız can ekle (sürüyorsa üstüne eklenir)
 export function sinirsizEkle(can, dk, t = Date.now()) {
   const d = canDurumu(can, t);

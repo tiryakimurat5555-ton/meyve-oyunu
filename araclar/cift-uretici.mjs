@@ -325,15 +325,15 @@ function yaz(n) {
 // 10'un katı bölüm ŞENLİK: sıradaki 10 uygun çiftin her birinden bir seviye (k. seviye k. çiftin k. seviyesi; zorluk eğrisi korunur).
 // Kullanılan çiftler dosyada kalır (cift / ciftler), sonraki partide atlanır. Bölüm numarası son bölümden devam eder (ilk parti 111).
 const SENLIK = [
-  { ad: 'Kristal Meyve Şenliği', sahne: 29 },
-  { ad: 'Gökkuşağı Bayramı', sahne: 39 },
-  { ad: 'Bahar Panayırı', sahne: 49 },
-  { ad: 'Yaz Gecesi Şenliği', sahne: 59 },
-  { ad: 'Altın Hasat Bayramı', sahne: 69 },
-  { ad: 'Fener Alayı', sahne: 79 },
-  { ad: 'Kar Tanesi Şenliği', sahne: 89 },
-  { ad: 'Yıldız Yağmuru Şenliği', sahne: 99 },
-  { ad: 'Bahçe Şöleni', sahne: 29 },
+  { ad: 'Kristal Meyve Şenliği', sahne: 9 },
+  { ad: 'Gökkuşağı Bayramı', sahne: 18 },
+  { ad: 'Bahar Panayırı', sahne: 0 },
+  { ad: 'Yaz Gecesi Şenliği', sahne: 8 },
+  { ad: 'Altın Hasat Bayramı', sahne: 29 },
+  { ad: 'Fener Alayı', sahne: 23 },
+  { ad: 'Kar Tanesi Şenliği', sahne: 3 },
+  { ad: 'Yıldız Yağmuru Şenliği', sahne: 48 },
+  { ad: 'Bahçe Şöleni', sahne: 18 },
 ];
 // Yüzün katı bölüm "<N> Bin Meyve Şenliği" (o bölüm N.000. seviyeyle biter); ötekiler listeden sırayla, liste dönünce sıra numarası eklenir
 // (120 Kristal Meyve Şenliği … 190 Yıldız Yağmuru, 200 İki Bin Meyve, 210 Bahçe Şöleni, 220 Kristal Meyve Şenliği 2 …).
