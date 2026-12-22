@@ -294,6 +294,13 @@ ilk hamle yerine el çıkar: M.enIyiHamle (hedefe en çok yarayan; yoksa ipucu h
 normal ipucu. VO'dan gizli (ekran okuyucu ipucu kendiliğinden okunmaz kuralı). Web: araclar/web-deneme/el-dene.cjs (globalThis.__denemeElKare sabit kare; 1 ve 41'de var, kazanılmış 41'de yok).
 ELEVENLABS KREDİSİ BİTTİ (21 Aralık, 77 kredi kaldı; plan ~12'sinde yenilenir): yeni resim üretilemez. OTA ile gelir. TELEFONDA DENENMEDİ.
 
+## ADİL BOT ÖLÇÜMÜ + VİDEO DÜZELTMELERİ (22 Aralık 2026, Murat 1-6. seviyelerin videosunu gönderdi)
+ÖLÇÜM HATASI: araclar/bot.mjs seçtiği hamlenin benzetimini (düşecek rastgele meyveler dahil) aynen uyguluyordu → bot geleceği görüyordu, BÜTÜN eski bot yüzdeleri iyimser.
+`ADIL=5` ortam değişkeni: hamle 5 rastgele düşüşün ortalamasıyla seçilir, sonra yeni rastgele düşüşle oynanır. BUNDAN SONRA DENGE ÖLÇÜMÜ ADIL=5 İLE. (Varsayılan hâlâ eski; kivam/zorlastir eski ölçümle ayarlandı.)
+Sonuç: 1-50 ort. %91 → ~%80; en kötüler puan hedefliler: 24 %92→%30, 29 %88→%28, 34 %87→%35. 51+ 50 örnek: %57 → %45. DENGE DEĞİŞMEDİ, Murat'a önerildi, onay bekliyor.
+Oyun: Garden Party tek satır + oyun yazısı (Ovgu), PanoArka/Hap3 parçaları 1 px üst üste (dikiş çizgisi), GirisKart resimler yüklenince açılır (en geç 350 ms), App SahneAlti (seviye geçişinde mavi parlama),
+M.enIyiHamle 3 düşüş ortalaması, 5. seviye tanıtımının ilk cümlesi kısa. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),
