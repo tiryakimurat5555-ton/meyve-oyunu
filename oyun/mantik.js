@@ -1185,7 +1185,8 @@ export const inenDegeri = (s, d0) => INEN_SAYAC.reduce((a, k) => a + (s.sayac[k]
 // Bot: hamle sonucunun hedefe katkısı
 export const HEDEF_AGIRLIK = { buz: 150, kasa: 150, kar: 150, sarmasik: 170, fici: 200, sis: 160, cicek: 180, saat: 220, mantar: 180, kafes: 300, bukalemun: 200, balon: 400, bal: 170, fener: 500, ari: 120, domino: 220, istiridye: 380, un: 140, sandik: 160, dev: 600, can: 400, toprak: 150, salyangoz: 500, kazan: 300, vagon: 500, lav: 170, hayalet: 220, boya: 400, toz: 150, sol: 40, sag: 40, kurdele: 150, kristal: 200, pompa: 260, kelebek: 450, kapi: 500, mozaik: 200, miknatis: 500, kaya: 160, karinca: 500, komur: 200, kavanoz: 0, ag: 170, orumcek: 450, nota: 300, hazine: 700, kostebek: 500, boru: 700, agac: 500, firildak: 260, gunes: 200, ay: 200, kart: 600, hayvan: 500, recel: 120, fisek: 450, balik: 450, labut: 400, yilan: 700, karadelik: 700, matruska: 500, devre: 800, sihir: 300, cit: 260, prizma: 800, bilardo: 600, kopuk: 160, renkkapi: 700, bataklik: 220, tavuk: 600, zincir: 700, saksagan: 600, misir: 500, kelime: 400, dondurma: 700, ok: 220, yumak: 500, ip: 170, saatbomba: 600, goktasi: 500, mum: 1500 };
 export function hamleDegeri(s, hedef, derin0 = 0) {
-  if (hedef.puan) return s.puan;
+  // Puan hedefinde oluşan özel meyve de değerlidir (sonraki hamlelerde puan getirir)
+  if (hedef.puan) return s.puan + (s.sayac.ozel_cizgili || 0) * 250 + (s.sayac.ozel_bomba || 0) * 400 + (s.sayac.ozel_gokkusagi || 0) * 600;
   let d = s.puan / 100;
   if (hedef.topla) d += Object.keys(hedef.topla).reduce((a, k) => a + (s.sayac.topla[k] || 0), 0) * 100;
   for (const k in HEDEF_AGIRLIK) if (hedef[k]) d += (s.sayac[k] || 0) * HEDEF_AGIRLIK[k];

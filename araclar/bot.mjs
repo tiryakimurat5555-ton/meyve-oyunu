@@ -1,7 +1,7 @@
 // Seviye botu: seviye-testi.mjs ile çift üreticisinin (cift-uretici.mjs) ortak oyun döngüsü.
 // Bot her hamlede adaylardan hedefe en çok katkı yapanı seçer; inen parça (tohum, civciv, anahtar...) seviyelerinde iki hamle ileri bakar.
 import * as M from '../oyun/mantik.js';
-import { hedefTamam, yildizHesapla } from '../oyun/seviyeler.js';
+import { acikHedef, hedefTamam, yildizHesapla } from '../oyun/seviyeler.js';
 
 // mulberry32: hızlı ve kaliteli rastgele üreteç (eski basit üreteç tekrarlı diziler verip sonuçları çarpıtıyordu)
 let tohum = Number(process.env.TOHUM || 99) >>> 0;
@@ -156,6 +156,96 @@ export function botOyna(sv, deneme, aday = 30, bas = null) {
   puanlar.sort((a, b) => a - b);
   return { gecen, puanlar, kayipNeden };
 }
+
+// EĞRİ ÖLÇÜMÜ (22 Aralık 2026): her oyun bol hamleyle (tavan) bir kez oynanır, kazanmak için gereken en az başlangıç hamlesi yazılır;
+// tek ölçüm bütün hamle sayılarının geçme oranını verir. Bot düşecek meyveleri görmez (adil, `adil` düşüş ortalaması).
+// Dönüş: oyun başına { gerek: en az hamle (Infinity = kazanamadı), puan, kullan: harcanan, puanlar: [hamle k sonunda puan] }
+export function egriOlc(sv, deneme, tavan, adil = 3, aday = 30) {
+  const cikti = [];
+  for (let d = 0; d < deneme; d++) {
+    M.seviyeKur(sv);
+    let { t, oz, engel, zemin } = M.duzenliTahta(sv.duzen, rnd);
+    let puan = 0;
+    const top = M.kalanlariYaz(M.baslangicToplanan(sv, engel), engel, zemin);
+    let kullan = 0;
+    let gerek = 0;
+    let yapilan = 0;
+    let bos = 0;
+    let kaybetti = false;
+    const puanlar = [0];
+    while (kullan < tavan && yapilan < tavan * 2 && !hedefTamam(sv, top, puan)) {
+      const gercek = t;
+      let g = M.gorunurTahta(gercek, engel);
+      let hl = M.tumHamleler(g, oz, engel, zemin);
+      if (!hl.length && g !== gercek) {
+        g = gercek;
+        hl = M.tumHamleler(g, oz, engel, zemin);
+      }
+      if (!hl.length) {
+        if (++bos > 50) break;
+        const k = M.karistir(t, rnd);
+        for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) if (M.serbestMi(engel[r][c]) && !oz[r][c]) t[r][c] = k[r][c];
+        continue;
+      }
+      gerek = Math.max(gerek, kullan + 1);
+      const adaylar = hl.length <= aday ? hl : Array.from({ length: aday }, () => hl[Math.floor(rnd() * hl.length)]);
+      const d0 = M.inenDerinligi(g);
+      const hedef = acikHedef(sv.hedef, top);
+      const inen = M.inenHedefMi(hedef);
+      const sonuclar = [];
+      for (const h of adaylar) {
+        let s = null;
+        let deger = 0;
+        let indi = 0;
+        for (let i = 0; i < adil; i++) {
+          s = oyna(g, oz, engel, h[0], h[1], sv.ozel, zemin);
+          deger += M.hamleDegeri(s, hedef, d0) / adil;
+          if (inen && M.inenToplandi(s.sayac)) indi++;
+        }
+        sonuclar.push({ h, s, deger, indi: indi === adil });
+      }
+      sonuclar.sort((a, b) => b.deger - a.deger);
+      let en = sonuclar[0];
+      if (inen && !en.indi) {
+        let en2 = null;
+        for (const x of sonuclar.slice(0, 6)) {
+          let iki = 0;
+          const dd = M.inenDerinligi(x.s.t);
+          for (const h2 of M.tumHamleler(x.s.t, x.s.oz, x.s.engel, x.s.zemin).slice(0, 20)) {
+            const s2 = oyna(x.s.t, x.s.oz, x.s.engel, h2[0], h2[1], sv.ozel, x.s.zemin);
+            iki = Math.max(iki, M.inenDegeri(s2, dd));
+          }
+          const tp = x.deger + iki * 0.8;
+          if (!en2 || tp > en2.tp) en2 = { tp, h: x.h };
+        }
+        en = en2;
+      }
+      const s = oyna(gercek, oz, engel, en.h[0], en.h[1], sv.ozel, zemin);
+      ({ t, oz, engel, zemin } = s);
+      puan += s.puan;
+      M.sayacEkle(top, s.sayac);
+      kullan += 1 - (s.sayac.kumsaati || 0) * M.KUM_HAMLE + (s.sayac.yasak ? 1 : 0);
+      yapilan++;
+      const k = M.hamleSonrasiKurallar({ t, oz, engel, zemin }, sv, { yapilan, kesilen: s.sayac, top, puan, hedefTamam, sonHamle: en.h }, rnd);
+      ({ t, oz, engel, zemin } = k.durum);
+      puan += k.puan;
+      M.sayacEkle(top, k.sayac);
+      M.kalanlariYaz(top, engel, zemin);
+      kullan += k.ceza || 0;
+      puanlar.push(puan);
+      if (k.kaybetti) {
+        kaybetti = true;
+        break;
+      }
+    }
+    const ok = !kaybetti && hedefTamam(sv, top, puan);
+    cikti.push({ gerek: ok ? gerek : Infinity, puan, kullan, puanlar });
+  }
+  return cikti;
+}
+export const egriOran = (e, h) => e.filter((x) => x.gerek <= h).length / e.length;
+// h hamleyle kazanan oyunların şenlikli puanları (artan)
+export const egriPuanlar = (e, h) => e.filter((x) => x.gerek <= h).map((x) => x.puan + Math.min(15, Math.max(0, h - x.kullan)) * 220 + Math.max(0, h - x.kullan - 15) * 100).sort((a, b) => a - b);
 
 // Geçen botların puanlarından yıldız eşikleri: 2★ ≈ %40'lık, 3★ ≈ %75'lik (250'ye yuvarlı)
 export function yildizEsikleri(puanlar) {

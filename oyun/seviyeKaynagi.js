@@ -9,6 +9,12 @@ import * as C from './cift';
 import { kivamUygula } from './kivam';
 import { t as ce, dilKodu } from './dil';
 
+// Çift bölümlerinin kaynak aldığı seviyeler: sonradan hafifletilenlerin eski hedef/düzeni (yoksa ileri seviyeler değişir ya da kurulamaz)
+const BAGISCI = SEVIYELER.map((s) => {
+  if (!s.bagis) return s;
+  const { bagis, ...y } = s;
+  return { ...y, ...bagis };
+});
 const ELLE = new Map(SEVIYELER.map((s) => [s.no, s]));
 const RENK_YEDEK = '#7ab04a';
 
@@ -94,15 +100,26 @@ export function seviyeAl(no) {
   if (kurulan.has(no)) return kurulan.get(no);
   const t = tarifler.get(no);
   if (!t) return null;
-  if (!katalog) katalog = C.mekanikKatalogu(SEVIYELER, ELLE_BOLUMLER);
+  if (!katalog) katalog = C.mekanikKatalogu(BAGISCI, ELLE_BOLUMLER);
   const [a, b, hamle, y2, y3, tur, kv] = t.x;
-  let sv = C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, SEVIYELER, katalog);
+  let sv = C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, BAGISCI, katalog);
   if (kv) sv = kivamUygula(sv, kv); // 7. öğe: hedef kıvamı [harf, çift sayısı]
   sv.sahne = t.bolum.sahne;
   if (no === t.bolum.ilk) sv.tanitim = t.bolum.tanitim;
   sv.bolumAd = t.bolum.ad;
   kurulan.set(no, sv);
   return sv;
+}
+
+// Kıvamsız (ek engelsiz) ham seviye: yalnız ayar araçları kullanır (araclar/denge.mjs)
+export function seviyeHam(no) {
+  const e = SEVIYELER.find((s) => s.no === no);
+  if (e) return { ...e, kivam: undefined };
+  const t = tarifler.get(no);
+  if (!t) return null;
+  if (!katalog) katalog = C.mekanikKatalogu(BAGISCI, ELLE_BOLUMLER);
+  const [a, b, hamle, y2, y3, tur] = t.x;
+  return C.ciftSeviyesi({ no, a, b, hamle, yildiz: [y2, y3], tur }, BAGISCI, katalog);
 }
 
 // Sahne sırası: elle seviyelerde seviye numarasından, çift seviyelerinde ilk mekaniğin bölümünden

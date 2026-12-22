@@ -13,7 +13,7 @@ const BOT_GORUNUR = process.env.EXPO_PUBLIC_MAGAZA !== '1';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { Raf } from './arayuz';
 import { sahneSirasi, tanitimAl } from './seviyeKaynagi';
-import { TANITIM, hedefTamam, yildizHesapla } from './seviyeler';
+import { TANITIM, acikHedef, hedefTamam, yildizHesapla } from './seviyeler';
 import { t, K, ilkBuyuk, ilkKucuk, liste, kelimeCevir } from './dil';
 const kelime = () => kelimeCevir(M.etkinKelime());
 
@@ -937,7 +937,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       if (!hedefZaman) { hedefZaman = simdi + BOT_DUSUN_EN_AZ + Math.random() * (BOT_DUSUN_EN_COK - BOT_DUSUN_EN_AZ); return; }
       if (simdi < hedefZaman) return;
       hedefZaman = 0;
-      const h = M.enIyiHamle(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), seviye.hedef, seviye.ozel, 30, zemin.current);
+      const h = M.enIyiHamle(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), acikHedef(seviye.hedef, toplananRef.current), seviye.ozel, 30, zemin.current);
       if (h) fonk.current.hamleYap(h[0], h[1]);
     }, BOT_ARA);
     return () => clearInterval(id);
@@ -1081,7 +1081,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     if (!izgara.current || bittiRef.current) return;
     let h = null;
     try {
-      h = M.enIyiHamle(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), seviye.hedef, seviye.ozel, 30, zemin.current);
+      h = M.enIyiHamle(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), acikHedef(seviye.hedef, toplananRef.current), seviye.ozel, 30, zemin.current);
     } catch (e) {}
     if (!h) h = seviye.citler || seviye.oklar ? M.tumHamleler(turIzgarasi(), ozIzgarasi(), engelIzgarasi(), zemin.current)[0] : M.hamleBul(turIzgarasi(), ozIzgarasi(), kilitIzgarasi());
     if (!h) return ipucuKur();

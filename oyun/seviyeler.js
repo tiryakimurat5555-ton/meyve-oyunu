@@ -5,62 +5,63 @@
 // duzen: 8 satır; '.' boş, 'b' buzlu meyve, 'k' kasa, 'K' iki katlı kasa, 's' kar, 'S' iki katlı kar, 't' tohum, 'v' sarmaşık, 'g' sis, 'x' delik, 'f' fıçı (3 kat), 'F' ödüllü fıçı
 // (hedefteki buz/kasa/kar katı/tohum sayısı düzendekiyle aynı olmalı)
 // ozel: hangi özel parçalar oluşabilir; yeni: bu seviyede tanıtılan özel parça
+// bagis: seviye sonradan hafifletildi; çift bölümleri (cift.js) hâlâ bu eski hedef/düzeni kaynak alır (seviyeKaynagi BAGISCI)
 export const SEVIYELER = [
   { no: 1, hamle: 20, tur: 5, hedef: { topla: { 0: 10 } }, yildiz: [1500, 2500], ozel: {} },
   { no: 2, hamle: 20, tur: 5, hedef: { topla: { 1: 12, 4: 12 } }, yildiz: [2000, 3000], ozel: {} },
   { no: 3, hamle: 18, tur: 5, hedef: { puan: 1500 }, yildiz: [2200, 3200], ozel: {} },
   { no: 4, hamle: 20, tur: 6, hedef: { topla: { 2: 15 } }, yildiz: [2500, 3800], ozel: { cizgili: true }, yeni: 'cizgili' },
-  { no: 5, hamle: 22, tur: 6, hedef: { topla: { 3: 20, 5: 20 } }, yildiz: [3000, 4500], ozel: { cizgili: true }, yeni: 'guc' },
-  { no: 6, hamle: 20, tur: 6, hedef: { puan: 3000 }, yildiz: [4000, 5500], ozel: { cizgili: true, bomba: true }, yeni: 'bomba' },
-  { no: 7, hamle: 20, tur: 6, hedef: { topla: { 0: 25 } }, yildiz: [3000, 4500], ozel: { cizgili: true, bomba: true } },
+  { no: 5, hamle: 26, tur: 6, hedef: { topla: { 3: 20, 5: 20 } }, yildiz: [3000, 4500], ozel: { cizgili: true }, yeni: 'guc' },
+  { no: 6, hamle: 24, tur: 6, hedef: { puan: 3000 }, yildiz: [4000, 5500], ozel: { cizgili: true, bomba: true }, yeni: 'bomba' },
+  { no: 7, hamle: 27, tur: 6, hedef: { topla: { 0: 25 } }, yildiz: [3000, 4500], ozel: { cizgili: true, bomba: true } },
   { no: 8, hamle: 22, tur: 6, hedef: { topla: { 1: 15, 2: 15, 4: 15 } }, yildiz: [3500, 5000], ozel: { cizgili: true, bomba: true } },
-  { no: 9, hamle: 22, tur: 6, hedef: { puan: 3500 }, yildiz: [4500, 6000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, yeni: 'gokkusagi' },
+  { no: 9, hamle: 26, tur: 6, hedef: { puan: 3500 }, yildiz: [4500, 6000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, yeni: 'gokkusagi' },
   // ---- 11-30: Murat 25 Kasım 2026'da taslağı onayladı (buz 11'de, kasa 16'da, iki katlı kasa 23'te tanıtılır);
   // bot ölçümünden sonra 16, 18, 20, 23, 27, 29, 30 kolaylaştırıldı ve buz komşu eşleşmeyle kırılır hale geldi (onaylandı);
   // sağlam rastgele üreteçle yeniden ölçünce 16 (34), 23 (34), 24 (26), 27 (38) hamleye çıkarıldı. Yıldızlar bottan.
   // Yıldız eşikleri bot ölçümüyle belirlenir (2★ ≈ botların %40'ı, 3★ ≈ %75'i).
-  { no: 10, hamle: 28, tur: 6, hedef: { topla: { 5: 30, 3: 30 } }, yildiz: [5000, 7000], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 10, hamle: 33, tur: 6, hedef: { topla: { 5: 30, 3: 30 } }, yildiz: [5000, 7000], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
   { no: 11, hamle: 22, tur: 6, hedef: { buz: 8 }, yildiz: [4250, 4750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '..bbbb..', '..bbbb..', '........', '........', '........'], yeni: 'buz' },
-  { no: 12, hamle: 22, tur: 6, hedef: { topla: { 1: 20, 2: 15 } }, yildiz: [5000, 6000], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 13, hamle: 20, tur: 6, hedef: { buz: 12 }, yildiz: [4250, 5000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '..bbbb..', '..bbbb..', '..bbbb..'] },
-  { no: 14, hamle: 24, tur: 6, hedef: { puan: 4000 }, yildiz: [6250, 7250], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 15, hamle: 22, tur: 6, hedef: { buz: 15, topla: { 0: 15 } }, yildiz: [4750, 5750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '.bbbbb..', '........', '.bbbbb..', '........', '.bbbbb..', '........'] },
-  { no: 16, hamle: 34, tur: 6, hedef: { kasa: 8 }, yildiz: [6750, 8250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '........', 'kkkkkkkk'], yeni: 'kasa' },
-  { no: 17, hamle: 22, tur: 6, hedef: { topla: { 4: 25 } }, yildiz: [5000, 6250], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 18, hamle: 32, tur: 6, hedef: { kasa: 12 }, yildiz: [6250, 7500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '.kkkkkk.', '.kkkkkk.'] },
-  { no: 19, hamle: 24, tur: 6, hedef: { buz: 16 }, yildiz: [4750, 5250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..bbbb..', '..bbbb..', '..bbbb..', '..bbbb..', '........', '........'] },
-  { no: 20, hamle: 36, tur: 6, hedef: { kasa: 10, buz: 10 }, yildiz: [7000, 8750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '.bbbbb..', '..bbbbb.', '........', '........', '...kk...', 'kkkkkkkk'] },
-  { no: 21, hamle: 22, tur: 6, hedef: { topla: { 3: 30 } }, yildiz: [5250, 6500], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 22, hamle: 24, tur: 6, hedef: { buz: 14, topla: { 5: 20 } }, yildiz: [5250, 6250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '.bbbbbbb', 'bbbbbbb.', '........', '........', '........'] },
-  { no: 23, hamle: 34, tur: 6, hedef: { kasa: 6 }, yildiz: [7250, 8500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '..KKKK..', '...KK...'], yeni: 'kasa2' },
-  { no: 24, hamle: 26, tur: 6, hedef: { puan: 6000 }, yildiz: [7750, 8750], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 25, hamle: 26, tur: 6, hedef: { buz: 20 }, yildiz: [5000, 5750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '..bbbb..', '..bbbb..', '..bbbb..', '..bbbb..', '..bbbb..', '........', '........'] },
-  { no: 26, hamle: 22, tur: 6, hedef: { topla: { 2: 25, 1: 25 } }, yildiz: [5500, 6750], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 27, hamle: 38, tur: 6, hedef: { kasa: 10 }, yildiz: [7750, 9750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '...kk...', 'kkKKKKkk'] },
-  { no: 28, hamle: 26, tur: 6, hedef: { buz: 18, kasa: 10 }, yildiz: [5500, 6750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '........', '........', '..kkkk..', '.kkkkkk.'] },
-  { no: 29, hamle: 28, tur: 6, hedef: { puan: 7000 }, yildiz: [8750, 9750], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 30, hamle: 34, tur: 6, hedef: { buz: 24, kasa: 12 }, yildiz: [6750, 8250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '........', '..kKKk..', 'kkkkkkkk'] },
+  { no: 12, hamle: 22, tur: 6, hedef: { topla: { 1: 20, 2: 15 } }, yildiz: [4000, 5000], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 13, hamle: 20, tur: 6, hedef: { buz: 12 }, yildiz: [4000, 4500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '..bbbb..', '..bbbb..', '..bbbb..'] },
+  { no: 14, hamle: 28, tur: 6, hedef: { puan: 4000 }, yildiz: [6250, 7250], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 15, hamle: 22, tur: 6, hedef: { buz: 15, topla: { 0: 15 } }, yildiz: [4250, 5250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '.bbbbb..', '........', '.bbbbb..', '........', '.bbbbb..', '........'] },
+  { no: 16, hamle: 37, tur: 6, hedef: { kasa: 8 }, yildiz: [6250, 7500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '........', 'kkkkkkkk'], yeni: 'kasa' },
+  { no: 17, hamle: 24, tur: 6, hedef: { topla: { 4: 25 } }, yildiz: [4250, 5250], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 18, hamle: 34, tur: 6, hedef: { kasa: 12 }, yildiz: [5750, 7000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '.kkkkkk.', '.kkkkkk.'] },
+  { no: 19, hamle: 24, tur: 6, hedef: { buz: 16 }, yildiz: [4500, 5000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..bbbb..', '..bbbb..', '..bbbb..', '..bbbb..', '........', '........'] },
+  { no: 20, hamle: 38, tur: 6, hedef: { kasa: 10, buz: 10 }, yildiz: [6750, 7750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '.bbbbb..', '..bbbbb.', '........', '........', '...kk...', 'kkkkkkkk'] },
+  { no: 21, hamle: 27, tur: 6, hedef: { topla: { 3: 30 } }, yildiz: [5000, 6250], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 22, hamle: 24, tur: 6, hedef: { buz: 14, topla: { 5: 20 } }, yildiz: [4500, 5500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '.bbbbbbb', 'bbbbbbb.', '........', '........', '........'] },
+  { no: 23, hamle: 37, tur: 6, hedef: { kasa: 6 }, yildiz: [6250, 7250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '..KKKK..', '...KK...'], yeni: 'kasa2' },
+  { no: 24, hamle: 30, tur: 6, hedef: { puan: 4750 }, yildiz: [7000, 8250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, bagis: { hedef: { puan: 6000 } } },
+  { no: 25, hamle: 26, tur: 6, hedef: { buz: 20 }, yildiz: [4750, 5250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '..bbbb..', '..bbbb..', '..bbbb..', '..bbbb..', '..bbbb..', '........', '........'] },
+  { no: 26, hamle: 26, tur: 6, hedef: { topla: { 2: 25, 1: 25 } }, yildiz: [4500, 6000], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 27, hamle: 40, tur: 6, hedef: { kasa: 10 }, yildiz: [6750, 8750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', '........', '...kk...', 'kkkKKkkk'], bagis: { hedef: { kasa: 10 }, duzen: ['........', '........', '........', '........', '........', '........', '...kk...', 'kkKKKKkk'] } },
+  { no: 28, hamle: 34, tur: 6, hedef: { buz: 18, kasa: 10 }, yildiz: [5500, 6750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '........', '........', '..kkkk..', '.kkkkkk.'] },
+  { no: 29, hamle: 32, tur: 6, hedef: { puan: 5000 }, yildiz: [7250, 8500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, bagis: { hedef: { puan: 7000 } } },
+  { no: 30, hamle: 41, tur: 6, hedef: { buz: 24, kasa: 10 }, yildiz: [6750, 7500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '........', '..kKKk..', '.kkkkkk.'], bagis: { hedef: { buz: 24, kasa: 12 }, duzen: ['........', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '........', '..kKKk..', 'kkkkkkkk'] } },
   // ---- 4. bölüm: Kış Bahçesi (kar) ve 5. bölüm: Çiçek Bahçesi (tohum) ----
-  { no: 31, hamle: 20, tur: 6, hedef: { kar: 8 }, yildiz: [4250, 5000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '..ssss..', '..ssss..', '........', '........', '........'], yeni: 'kar' },
-  { no: 32, hamle: 24, tur: 6, hedef: { kar: 16 }, yildiz: [5000, 5750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..ssss..', '..ssss..', '..ssss..', '..ssss..', '........', '........'] },
-  { no: 33, hamle: 25, tur: 6, hedef: { kar: 12, topla: { 4: 20 } }, yildiz: [5500, 6750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', 'ssssssss', '..ssss..', '........'] },
-  { no: 34, hamle: 25, tur: 6, hedef: { puan: 6000 }, yildiz: [7750, 8750], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 35, hamle: 26, tur: 6, hedef: { kar: 24 }, yildiz: [5500, 6500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..ssss..', '.sSSSSs.', '.sSSSSs.', '........', '........', '........'], yeni: 'kar2' },
-  { no: 36, hamle: 32, tur: 6, hedef: { kar: 16, buz: 8 }, yildiz: [7000, 8250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', 'ssssssss', '........', '..bbbb..', '..bbbb..', '........', 'ssssssss', '........'] },
-  { no: 37, hamle: 43, tur: 6, hedef: { kar: 20 }, yildiz: [9500, 11500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['ss....ss', 's......s', '........', '...SS...', '...SS...', '........', 's......s', 'ss....ss'] },
-  { no: 38, hamle: 30, tur: 6, hedef: { kar: 16, kasa: 8 }, yildiz: [6000, 7250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', 'ssssssss', 'ssssssss', '........', '........', '..kkkk..', '.kk..kk.'] },
-  { no: 39, hamle: 24, tur: 6, hedef: { topla: { 0: 25, 2: 25 } }, yildiz: [5750, 6750], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 40, hamle: 46, tur: 6, hedef: { kar: 40 }, yildiz: [9750, 11250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', 'ssSSSSss', 'ssSSSSss', 'ssssssss', 'ssssssss'] },
-  { no: 41, hamle: 20, tur: 6, hedef: { tohum: 1 }, yildiz: [4000, 4750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '...t....', '........', '........', '........', '........'], yeni: 'tohum' },
-  { no: 42, hamle: 24, tur: 6, hedef: { tohum: 2 }, yildiz: [5250, 6250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..t..t..', '........', '........', '........', '........', '........'] },
-  { no: 43, hamle: 28, tur: 6, hedef: { tohum: 2, topla: { 3: 20 } }, yildiz: [6250, 7250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '.t....t.', '........', '........', '........', '........', '........'] },
-  { no: 44, hamle: 28, tur: 6, hedef: { puan: 5000 }, yildiz: [8250, 9500], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 45, hamle: 34, tur: 6, hedef: { tohum: 2, kar: 12 }, yildiz: [6250, 8000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '...tt...', '........', '........', '........', '........', 'ssssssss', '..ssss..'] },
-  { no: 46, hamle: 38, tur: 6, hedef: { tohum: 3, buz: 8 }, yildiz: [8000, 9750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', 't..t..t.', '........', 'bb....bb', 'bb....bb', '........', '........', '........'] },
-  { no: 47, hamle: 34, tur: 6, hedef: { tohum: 2, kasa: 8 }, yildiz: [6750, 8750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '..t..t..', '........', '........', '........', '........', '.kkkkkk.', '.k....k.'] },
-  { no: 48, hamle: 24, tur: 6, hedef: { topla: { 1: 28, 5: 28 } }, yildiz: [6000, 7000], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
-  { no: 49, hamle: 47, tur: 6, hedef: { tohum: 4 }, yildiz: [9000, 10750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', 't.t..t.t', '........', '........', '........', '........', '........', '........'] },
-  { no: 50, hamle: 43, tur: 6, hedef: { tohum: 3, kar: 20 }, yildiz: [8250, 10250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.t..t..t', '........', '........', '........', 'ssSSSSss', 'ssssssss', '........'] },
+  { no: 31, hamle: 20, tur: 6, hedef: { kar: 8 }, yildiz: [3750, 4250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '..ssss..', '..ssss..', '........', '........', '........'], yeni: 'kar' },
+  { no: 32, hamle: 24, tur: 6, hedef: { kar: 16 }, yildiz: [4500, 5250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..ssss..', '..ssss..', '..ssss..', '..ssss..', '........', '........'] },
+  { no: 33, hamle: 27, tur: 6, hedef: { kar: 12, topla: { 4: 20 } }, yildiz: [4750, 6000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '........', 'ssssssss', '..ssss..', '........'] },
+  { no: 34, hamle: 29, tur: 6, hedef: { puan: 4500 }, yildiz: [6500, 8000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, bagis: { hedef: { puan: 6000 } } },
+  { no: 35, hamle: 26, tur: 6, hedef: { kar: 24 }, yildiz: [4750, 5500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..ssss..', '.sSSSSs.', '.sSSSSs.', '........', '........', '........'], yeni: 'kar2' },
+  { no: 36, hamle: 36, tur: 6, hedef: { kar: 16, buz: 8 }, yildiz: [6000, 7250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', 'ssssssss', '........', '..bbbb..', '..bbbb..', '........', 'ssssssss', '........'] },
+  { no: 37, hamle: 30, tur: 6, hedef: { kar: 16 }, yildiz: [5250, 6250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.s....s.', '.s....s.', '...SS...', '...SS...', '.s....s.', '.s....s.', '........'], bagis: { hedef: { kar: 20 }, duzen: ['ss....ss', 's......s', '........', '...SS...', '...SS...', '........', 's......s', 'ss....ss'] } },
+  { no: 38, hamle: 32, tur: 6, hedef: { kar: 16, kasa: 8 }, yildiz: [5750, 6750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', 'ssssssss', 'ssssssss', '........', '........', '..kkkk..', '.kk..kk.'] },
+  { no: 39, hamle: 25, tur: 6, hedef: { topla: { 0: 25, 2: 25 } }, yildiz: [4250, 5750], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 40, hamle: 46, tur: 6, hedef: { kar: 28 }, yildiz: [7750, 9250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '..ssss..', 'ssSSSSss', 'ssssssss', '..ssss..'], bagis: { hedef: { kar: 40 }, duzen: ['........', '........', '........', '........', 'ssSSSSss', 'ssSSSSss', 'ssssssss', 'ssssssss'] } },
+  { no: 41, hamle: 20, tur: 6, hedef: { tohum: 1 }, yildiz: [4000, 4500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '...t....', '........', '........', '........', '........'], yeni: 'tohum' },
+  { no: 42, hamle: 32, tur: 6, hedef: { tohum: 2 }, yildiz: [5250, 6250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '..t..t..', '........', '........', '........', '........'], bagis: { hedef: { tohum: 2 }, duzen: ['........', '........', '..t..t..', '........', '........', '........', '........', '........'] } },
+  { no: 43, hamle: 41, tur: 6, hedef: { tohum: 2, topla: { 3: 10 } }, yildiz: [6250, 7250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '........', '.t....t.', '........', '........', '........'], bagis: { hedef: { tohum: 2, topla: { 3: 20 } }, duzen: ['........', '........', '.t....t.', '........', '........', '........', '........', '........'] } },
+  { no: 44, hamle: 32, tur: 6, hedef: { puan: 4750 }, yildiz: [7250, 8500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, bagis: { hedef: { puan: 5000 } } },
+  { no: 45, hamle: 45, tur: 6, hedef: { tohum: 2, kar: 12 }, yildiz: [6250, 8000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '...tt...', '........', '........', '........', '........', 'ssssssss', '..ssss..'] },
+  { no: 46, hamle: 44, tur: 6, hedef: { tohum: 2, buz: 8 }, yildiz: [7250, 8750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.t....t.', '........', 'bb....bb', 'bb....bb', '........', '........', '........'], bagis: { hedef: { tohum: 3, buz: 8 }, duzen: ['........', 't..t..t.', '........', 'bb....bb', 'bb....bb', '........', '........', '........'] } },
+  { no: 47, hamle: 45, tur: 6, hedef: { tohum: 2, kasa: 8 }, yildiz: [6750, 8250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '..t..t..', '........', '........', '........', '........', '.kkkkkk.', '.k....k.'] },
+  { no: 48, hamle: 30, tur: 6, hedef: { topla: { 1: 28, 5: 28 } }, yildiz: [5250, 6750], ozel: { cizgili: true, bomba: true, gokkusagi: true } },
+  { no: 49, hamle: 47, tur: 6, hedef: { tohum: 3 }, yildiz: [8000, 9000], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '.t..t.t.', '........', '........', '........', '........', '........', '........'], bagis: { hedef: { tohum: 4 }, duzen: ['........', 't.t..t.t', '........', '........', '........', '........', '........', '........'] } },
+  { no: 50, hamle: 43, tur: 6, hedef: { tohum: 2, kar: 16 }, yildiz: [7250, 8250], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '..t..t..', '........', '........', '........', 'ssSSSSss', '..ssss..', '........'], bagis: { hedef: { tohum: 3, kar: 20 }, duzen: ['........', '.t..t..t', '........', '........', '........', 'ssSSSSss', 'ssssssss', '........'] } },
   // ---- 6. bölüm: Tropik Bahçe (sarmaşık) ----
   { no: 51, hamle: 19, kivam: ['b', 15], tur: 6, hedef: { sarmasik: 4 }, yildiz: [4500, 5500], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '........', '...vv...', '...vv...', '........', '........', '........'], yeni: 'sarmasik' },
   { no: 52, hamle: 18, kivam: ['b', 14], tur: 6, hedef: { sarmasik: 6 }, yildiz: [3500, 4750], ozel: { cizgili: true, bomba: true, gokkusagi: true }, duzen: ['........', '........', '..vvv...', '..vvv...', '........', '........', '........', '........'] },
@@ -1349,5 +1350,17 @@ export function hedefTamam(seviye, toplanan, puan) {
     } else if ((toplanan[k] || 0) < n) return false;
   }
   return Object.entries(h.topla || {}).every(([tur, n]) => (toplanan[tur] || 0) >= n);
+}
+// Botun/gösteren elin baktığı hedef: tamamlanan parçalar düşer (dolan rengi toplamaya devam etmesin, insan da öbür hedefe geçer)
+export function acikHedef(hedef, toplanan) {
+  if (hedef.puan) return hedef;
+  const y = {};
+  for (const [k, n] of Object.entries(hedef)) {
+    if (k === 'topla') {
+      const e = Object.entries(n).filter(([tur, m]) => (toplanan[tur] || 0) < m);
+      if (e.length) y.topla = Object.fromEntries(e);
+    } else if (KALAN_HEDEF.includes(k) || typeof n !== 'number' || (toplanan[k] || 0) < n) y[k] = n;
+  }
+  return y;
 }
 export const KALAN_HEDEF = ['sarmasik', 'mantar', 'bal', 'sandik', 'lav', 'toprak', 'ag', 'recel'];
