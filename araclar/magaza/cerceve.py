@@ -9,10 +9,10 @@ OYUN = os.path.normpath(os.path.join(KOK, '..', '..'))
 FONT = os.path.join(OYUN, 'assets', 'font', 'PrismBahce.ttf')
 # en, boy, pencere eni (oran), pencere üstü (1080'e göre), üstten kesilen durum çubuğu (kaynak eninin oranı), alttan kesilen (oran)
 CIHAZ = {
-    'telefon': (1080, 1920, 0.815, 470, 0.075, 0.03),   # Google Play telefon
-    'tablet': (1440, 2560, 0.84, 400, 0.025, 0.06),     # Google Play 7 ve 10 inç
-    'max': (1320, 2868, 0.86, 440, 0.0, 0.0),           # App Store iPhone 6,9 inç
-    'ipad': (2064, 2752, 0.82, 262, 0.0, 0.0),          # App Store iPad 13 inç
+    'telefon': (1080, 1920, 0.815, 470, 0.081, 0.03),   # Google Play telefon
+    'tablet': (1440, 2560, 0.84, 400, 0.034, 0.034),     # Google Play 7 ve 10 inç
+    'max': (1320, 2868, 0.86, 440, 0.083, 0.055),           # App Store iPhone 6,9 inç
+    'ipad': (2064, 2752, 0.82, 262, 0.026, 0.026),          # App Store iPad 13 inç
 }
 W, H, S = 1080, 1920, 1.0
 ZEMINLER = {  # üst, alt renk
