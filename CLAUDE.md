@@ -310,6 +310,8 @@ DİKKAT: elle seviyeler çift bölümlerine KAYNAK: hedef/düzen değişirse esk
 51+: hedefOran aynı; 12.750 seviye. normal ort. %50 → %59 (hamle ~19→21), zor %29 → %39 (hamle ~15→17); %20 altı 834 seviyeden 0'a (ölçümde). Yıldızlar yeniden, 3★ en çok 2★'ın 2 katı
 (eskiden 800.000 puan isteyen seviye vardı). Bağımsız tohumla 220 örnek: normal %60, zor %40, kazananda yıldız 1/2/3 = %41/34/25. Yarım kayıt eski hedefliyse geçersiz olur (yalnız hedefi değişen 1-50). TELEFONDA DENENMEDİ.
 
+HEDEF KUTUSU (22 Aralık): 4+ hedefli 2257 seviyede üst kutular ekranın yanlarından taşıyordu → Oyun.js HedefKutusu ikiSira (22 px simge, 14 px sayı, iki sıra); 375 ve 390 genişlikte denendi.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

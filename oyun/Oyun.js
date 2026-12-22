@@ -3215,8 +3215,10 @@ function TanitimKutusu({ tanitim, resimler }) {
 }
 
 // Hedef sayısı; hedef tamamlanınca (değer '✓') görenlerin oyunlarındaki gibi yeşil onay rozeti resmi
+const KUCUK_SAYI = { fontSize: 14 };
 function HedefSayi({ stil, deger }) {
-  if (deger === '✓' && RESIMLI_ARAYUZ) return <Image source={ARAYUZ_RESIM.onay} style={{ width: 26, height: 26 }} resizeMode="contain" fadeDuration={0} />;
+  const b = Array.isArray(stil) && stil.includes(KUCUK_SAYI) ? 17 : 26;
+  if (deger === '✓' && RESIMLI_ARAYUZ) return <Image source={ARAYUZ_RESIM.onay} style={{ width: b, height: b }} resizeMode="contain" fadeDuration={0} />;
   return <Text style={stil}>{deger}</Text>;
 }
 
@@ -3247,12 +3249,14 @@ function HedefKutusu({ seviye, toplanan, puan }) {
   }
   const kalan = (n, k) => Math.max(0, n - (toplanan[k] || 0));
   const adet = Object.keys(h).filter((k) => k !== 'topla').length + Object.keys(h.topla || {}).length;
-  const IK = RESIMLI_ARAYUZ ? (adet <= 1 ? 40 : adet === 2 ? 32 : 26) : 24;
-  const sayiStil = RESIMLI_ARAYUZ && adet <= 2 ? { fontSize: 20 } : null;
+  const IK = RESIMLI_ARAYUZ ? (adet <= 1 ? 40 : adet === 2 ? 32 : adet === 3 ? 25 : 22) : 24;
+  // 4+ hedef tek sırada ekranın yanlarından taşıyordu (22 Aralık 2026): küçük simgeyle iki sıra
+  const ikiSira = RESIMLI_ARAYUZ && adet >= 4;
+  const sayiStil = RESIMLI_ARAYUZ && adet <= 2 ? { fontSize: 20 } : ikiSira ? KUCUK_SAYI : null;
   return (
-    <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
+    <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim, adet >= 3 && { paddingHorizontal: 11 }, ikiSira && { paddingVertical: 8 }]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
-            <View style={{ flexDirection: 'row', marginTop: 2 }}>
+            <View style={[{ flexDirection: 'row', marginTop: 2 }, ikiSira && { flexWrap: 'wrap', justifyContent: 'center', marginTop: 0, width: Math.ceil(adet / 2) * 33 }]}>
         {h.buz ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <BuzIkon boy={IK} />
