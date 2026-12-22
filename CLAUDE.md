@@ -297,9 +297,18 @@ ELEVENLABS KREDİSİ BİTTİ (21 Aralık, 77 kredi kaldı; plan ~12'sinde yenile
 ## ADİL BOT ÖLÇÜMÜ + VİDEO DÜZELTMELERİ (22 Aralık 2026, Murat 1-6. seviyelerin videosunu gönderdi)
 ÖLÇÜM HATASI: araclar/bot.mjs seçtiği hamlenin benzetimini (düşecek rastgele meyveler dahil) aynen uyguluyordu → bot geleceği görüyordu, BÜTÜN eski bot yüzdeleri iyimser.
 `ADIL=5` ortam değişkeni: hamle 5 rastgele düşüşün ortalamasıyla seçilir, sonra yeni rastgele düşüşle oynanır. BUNDAN SONRA DENGE ÖLÇÜMÜ ADIL=5 İLE. (Varsayılan hâlâ eski; kivam/zorlastir eski ölçümle ayarlandı.)
-Sonuç: 1-50 ort. %91 → ~%80; en kötüler puan hedefliler: 24 %92→%30, 29 %88→%28, 34 %87→%35. 51+ 50 örnek: %57 → %45. DENGE DEĞİŞMEDİ, Murat'a önerildi, onay bekliyor.
+Sonuç: 1-50 ort. %91 → ~%80; en kötüler puan hedefliler: 24 %92→%30, 29 %88→%28, 34 %87→%35. 51+ 50 örnek: %57 → %45. Uygulandı: aşağıda DENGE v2.
 Oyun: Garden Party tek satır + oyun yazısı (Ovgu), PanoArka/Hap3 parçaları 1 px üst üste (dikiş çizgisi), GirisKart resimler yüklenince açılır (en geç 350 ms), App SahneAlti (seviye geçişinde mavi parlama),
 M.enIyiHamle 3 düşüş ortalaması, 5. seviye tanıtımının ilk cümlesi kısa. TELEFONDA DENENMEDİ.
+
+## DENGE v2: ADİL BOTLA YENİDEN AYAR (22 Aralık 2026, Murat "İkisini de yap") — GÜNCEL DENGE BU, ZORLUK EĞRİSİ / HEDEF KIVAMI'ndaki bot yüzdeleri ESKİ (iyimser) ölçüm
+ARAÇ araclar/denge.mjs (+ bot.mjs egriOlc: oyun bol hamleyle bir kez oynanır, kazanmak için gereken en az hamle yazılır → tek ölçüm bütün hamle sayılarının oranı). Paralel
+.github/workflows/denge.yml (72 parça, ~25 dk) → araclar/denge/z*.json → `bun araclar/denge.mjs uygula araclar/denge/*.json`. zorlastir.mjs / kivam.mjs / seviye-testi eski (geleceği gören) ölçüm: DENGE İÇİN KULLANMA.
+BOT: puan hedefinde oluşan özel meyve değerli (250/400/600), acikHedef (seviyeler.js): tamamlanan hedefi toplamaya devam etmez (oyundaki bot + gösteren el de).
+1-50: yalnız kolaylaştı, hepsi ≥%86 (24 %56→%87: 30 hamle, 4750 puan). 37, 40, 43, 46, 49, 50, 27, 30, 42 hafifletildi (hamle yığmak yerine hedef). Yıldız eşikleri yalnız düştü.
+DİKKAT: elle seviyeler çift bölümlerine KAYNAK: hedef/düzen değişirse eski hali `bagis: { hedef, duzen }` alanında kalmalı (seviyeKaynagi BAGISCI), yoksa ileri seviyeler değişir ya da kurulamaz (2328 çöküyordu).
+51+: hedefOran aynı; 12.750 seviye. normal ort. %50 → %59 (hamle ~19→21), zor %29 → %39 (hamle ~15→17); %20 altı 834 seviyeden 0'a (ölçümde). Yıldızlar yeniden, 3★ en çok 2★'ın 2 katı
+(eskiden 800.000 puan isteyen seviye vardı). Bağımsız tohumla 220 örnek: normal %60, zor %40, kazananda yıldız 1/2/3 = %41/34/25. Yarım kayıt eski hedefliyse geçersiz olur (yalnız hedefi değişen 1-50). TELEFONDA DENENMEDİ.
 
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
