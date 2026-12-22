@@ -482,8 +482,8 @@ const TANITIM_RESIM = {
   kar2: () => TAS_RESIM.kar,
   tohum: () => TAS_RESIM.tohum,
   guc: () => ARAYUZ_RESIM.cekic,
-  cizgili: () => OZEL_RESIM.cizgili,
-  bomba: () => OZEL_RESIM.halka,
+  cizgili: () => MEYVELER[0].satir || OZEL_RESIM.cizgili,
+  bomba: () => (OZEL_RESIM.halka && MEYVELER[1].resim ? [MEYVELER[1].resim, OZEL_RESIM.halka] : OZEL_RESIM.halka),
   gokkusagi: () => OZEL_RESIM.gokkusagi,
   buz: () => TAS_RESIM.buz,
   kasa: () => TAS_RESIM.kasa,
@@ -3195,14 +3195,21 @@ function TanitimKutusu({ tanitim, resimler }) {
             {resimler.map((r, i) => (
               <React.Fragment key={i}>
                 {i > 0 && <Text style={oy({ fontSize: 28, color: '#7a3a0c', marginHorizontal: 6 })}>+</Text>}
-                <Image source={r} style={{ width: resimler.length > 1 ? 66 : 84, height: resimler.length > 1 ? 66 : 84 }} resizeMode="contain" fadeDuration={0} />
+                {Array.isArray(r) ? (
+                  <View style={{ width: resimler.length > 1 ? 66 : 84, height: resimler.length > 1 ? 66 : 84 }}>
+                    <Image source={r[0]} style={{ position: 'absolute', left: '14%', top: '14%', width: '72%', height: '72%' }} resizeMode="contain" fadeDuration={0} />
+                    <Image source={r[1]} style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }} resizeMode="contain" fadeDuration={0} />
+                  </View>
+                ) : (
+                  <Image source={r} style={{ width: resimler.length > 1 ? 66 : 84, height: resimler.length > 1 ? 66 : 84 }} resizeMode="contain" fadeDuration={0} />
+                )}
               </React.Fragment>
             ))}
           </View>
         </Animated.View>
       )}
       <Text style={oy({ fontSize: 19, color: '#7a3a0c', textAlign: 'center', marginTop: resim ? 2 : 0 })}>{baslik}</Text>
-      <Text style={[yst.tanitimMetin, { fontSize: 14 }]}>{ilkCumle(tanitim.metin)}</Text>
+      <Text style={yst.tanitimMetin}>{ilkCumle(tanitim.metin)}</Text>
     </View>
   );
 }
@@ -3499,8 +3506,8 @@ const yst = {
   cubukDolu: { height: 8, borderRadius: 4 },
   kartHedef: oy({ fontSize: 19, fontWeight: '800', color: '#5a2c0c', marginTop: 10, textAlign: 'center' }),
   tanitim: { marginTop: 14, backgroundColor: '#fff6d8', borderRadius: 14, padding: 12, borderWidth: 2, borderColor: '#ffcf3a', maxWidth: 280 },
-  tanitimBaslik: { fontSize: 16, fontWeight: '900', color: '#c2410c', textAlign: 'center' },
-  tanitimMetin: { fontSize: 15, fontWeight: '600', color: '#3d4f5f', textAlign: 'center', marginTop: 4 },
+  tanitimBaslik: oy({ fontSize: 17, color: '#c2410c', textAlign: 'center' }),
+  tanitimMetin: oy({ fontSize: 16, color: '#5a2c0c', textAlign: 'center', marginTop: 4 }),
   ikinciDugme: { backgroundColor: '#fbe9c8', borderRadius: 22, paddingVertical: 11, paddingHorizontal: 18, marginHorizontal: 6 },
   ikinciYazi: oy({ fontSize: 17, fontWeight: '800', color: '#7a3a0c' }),
 };
