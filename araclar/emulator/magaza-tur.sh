@@ -1,7 +1,7 @@
 #!/bin/bash
 # Mağaza ekran görüntüleri (22 Aralık 2026): deneme paketi EXPO_PUBLIC_MAGAZA_TUR=1 ile 6 dilde kendi turunu oynar;
 # bu betik o anki adımın adıyla sürekli görüntü alır → ham/<dil>/<adım>_NNN.jpg
-# Kullanım: magaza-tur.sh android <apk> | magaza-tur.sh ios <app> <max|ipad>
+# Kullanım: magaza-tur.sh android <apk> <enxboy> <yoğunluk> | magaza-tur.sh ios <app> <max|ipad>
 set -u
 TUR="$1"; PAKET="$2"; PKG=com.murat5561.prismorchard; OUT=ham; mkdir -p "$OUT"; KAYIT="$OUT/kayit.txt"; : > "$KAYIT"
 not() { echo "$(date +%H:%M:%S) $*" | tee -a "$KAYIT"; }
@@ -14,6 +14,7 @@ if [ "$TUR" = android ]; then
   dm() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" > /dev/null 2>&1; }
   dm enter; dm clock -e hhmm 0941; dm battery -e level 100 -e plugged false
   dm network -e wifi show -e level 4 -e fully true; dm network -e mobile hide; dm notifications -e visible false
+  [ -n "${3:-}" ] && { adb shell wm size "$3"; adb shell wm density "$4"; sleep 4; adb shell wm size; adb shell wm density; }
   adb logcat -G 4M; adb logcat -c
   adb logcat -s ReactNativeJS:V > /tmp/js.txt 2>/dev/null &
   adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1

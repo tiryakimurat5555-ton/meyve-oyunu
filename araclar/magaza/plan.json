@@ -1,29 +1,22 @@
 [
  {
-  "kaynak": {
-   "en": "oyun_9_007",
-   "tr": "oyun_1_016",
-   "es": "oyun_31_025",
-   "pt": "oyun_9_023",
-   "de": "oyun_1_001",
-   "fr": "oyun_1_037"
-  },
-  "y0": 90,
+  "sahne": "patla",
   "zemin": "pembe",
+  "kaynak": {},
   "meyveler": [
    [
     "cilek",
-    -75,
-    330,
-    230,
-    18
+    "sol",
+    "ust",
+    225,
+    14
    ],
    [
     "limon",
-    905,
-    1560,
-    230,
-    -14
+    "sag",
+    "alt",
+    225,
+    -12
    ]
   ],
   "baslik": {
@@ -33,32 +26,35 @@
    "pt": "Estoure frutas de cristal brilhantes!",
    "de": "Lass funkelnde Kristallfrüchte platzen!",
    "fr": "Éclate des fruits de cristal étincelants !"
+  },
+  "yakin": {
+   "tablet": [
+    1.45,
+    0.03
+   ],
+   "ipad": [
+    1.45,
+    0.03
+   ]
   }
  },
  {
-  "kaynak": {
-   "en": "oyun_9_017",
-   "tr": "oyun_1_055",
-   "es": "oyun_1_025",
-   "pt": "oyun_1_040",
-   "de": "oyun_9_017",
-   "fr": "oyun_1_043"
-  },
-  "y0": 90,
+  "sahne": "kombo",
   "zemin": "lila",
+  "kaynak": {},
   "meyveler": [
    [
     "uzum",
-    905,
-    340,
-    230,
-    -16
+    "sag",
+    "ust",
+    225,
+    -14
    ],
    [
     "portakal",
-    -75,
-    1580,
-    230,
+    "sol",
+    "alt",
+    225,
     12
    ]
   ],
@@ -69,26 +65,36 @@
    "pt": "Crie combos deslumbrantes!",
    "de": "Zaubere glänzende Kombos!",
    "fr": "Crée des combos éblouissants !"
+  },
+  "yakin": {
+   "tablet": [
+    1.45,
+    0.03
+   ],
+   "ipad": [
+    1.45,
+    0.03
+   ]
   }
  },
  {
-  "kaynak": "harita_2",
-  "y0": 480,
+  "sahne": "harita",
   "zemin": "nane",
+  "kaynak": {},
   "meyveler": [
    [
     "elma",
-    -75,
-    360,
-    220,
+    "sol",
+    "ust",
+    225,
     14
    ],
    [
     "cilek",
-    905,
-    1600,
-    220,
-    -10
+    "sag",
+    "alt",
+    225,
+    -12
    ]
   ],
   "baslik": {
@@ -101,22 +107,22 @@
   }
  },
  {
-  "kaynak": "tanitim_241",
-  "y0": 170,
+  "sahne": "tanitim",
   "zemin": "gece",
+  "kaynak": {},
   "meyveler": [
    [
     "erik",
-    905,
-    330,
-    220,
+    "sag",
+    "ust",
+    225,
     -14
    ],
    [
     "uzum",
-    -75,
-    1600,
-    220,
+    "sol",
+    "alt",
+    225,
     12
    ]
   ],
@@ -127,32 +133,35 @@
    "pt": "Uma surpresa nova em cada episódio",
    "de": "Jede Episode eine neue Überraschung",
    "fr": "Une nouvelle surprise à chaque épisode"
+  },
+  "yakin": {
+   "tablet": [
+    1.5,
+    0.2
+   ],
+   "ipad": [
+    1.5,
+    0.2
+   ]
   }
  },
  {
-  "kaynak": {
-   "en": "oyun_31_010",
-   "tr": "oyun_31_012",
-   "es": "oyun_31_007",
-   "pt": "oyun_31_019",
-   "de": "oyun_31_005",
-   "fr": "oyun_31_017"
-  },
-  "y0": 90,
+  "sahne": "gece",
   "zemin": "mavi",
+  "kaynak": {},
   "meyveler": [
    [
     "limon",
-    -75,
-    350,
-    220,
+    "sol",
+    "ust",
+    225,
     14
    ],
    [
     "erik",
-    905,
-    1590,
-    220,
+    "sag",
+    "alt",
+    225,
     -12
    ]
   ],
@@ -163,32 +172,35 @@
    "pt": "Descubra jardins mágicos",
    "de": "Entdecke magische Gärten",
    "fr": "Découvre des jardins magiques"
+  },
+  "yakin": {
+   "tablet": [
+    1.45,
+    0.03
+   ],
+   "ipad": [
+    1.45,
+    0.03
+   ]
   }
  },
  {
-  "kaynak": {
-   "en": "oyun_9_021",
-   "tr": "oyun_1_038",
-   "es": "oyun_1_030",
-   "pt": "oyun_1_036",
-   "de": "oyun_1_046",
-   "fr": "oyun_1_048"
-  },
-  "y0": 120,
+  "sahne": "senlik",
   "zemin": "altin",
+  "kaynak": {},
   "meyveler": [
    [
     "portakal",
-    905,
-    340,
-    230,
+    "sag",
+    "ust",
+    225,
     -14
    ],
    [
     "cilek",
-    -75,
-    1590,
-    230,
+    "sol",
+    "alt",
+    225,
     12
    ]
   ],
@@ -199,26 +211,36 @@
    "pt": "Ganhe todas as estrelas!",
    "de": "Sammle alle Sterne!",
    "fr": "Gagne toutes les étoiles !"
+  },
+  "yakin": {
+   "tablet": [
+    1.5,
+    0.2
+   ],
+   "ipad": [
+    1.5,
+    0.2
+   ]
   }
  },
  {
-  "kaynak": "gunluk_2",
-  "y0": 90,
+  "sahne": "gunluk",
   "zemin": "pembe",
+  "kaynak": {},
   "meyveler": [
    [
     "elma",
-    905,
-    340,
-    220,
-    -12
+    "sag",
+    "ust",
+    225,
+    -14
    ],
    [
     "uzum",
-    -75,
-    1600,
-    220,
-    14
+    "sol",
+    "alt",
+    225,
+    12
    ]
   ],
   "baslik": {
@@ -228,35 +250,55 @@
    "pt": "Prêmios diários e baús do tesouro",
    "de": "Tägliche Belohnungen und Schatztruhen",
    "fr": "Récompenses quotidiennes et coffres au trésor"
+  },
+  "yakin": {
+   "tablet": [
+    1.3,
+    0.0
+   ],
+   "ipad": [
+    1.3,
+    0.0
+   ]
   }
  },
  {
-  "kaynak": "ana_2",
-  "y0": 220,
+  "sahne": "gorev",
   "zemin": "nane",
+  "kaynak": {},
   "meyveler": [
    [
     "cilek",
-    -75,
-    340,
-    220,
+    "sol",
+    "ust",
+    225,
     14
    ],
    [
     "limon",
-    905,
-    1600,
-    220,
+    "sag",
+    "alt",
+    225,
     -12
    ]
   ],
   "baslik": {
-   "en": "Play anytime, even offline!",
-   "tr": "İstediğin zaman oyna, internetsiz de!",
-   "es": "¡Juega cuando quieras, incluso sin conexión!",
-   "pt": "Jogue quando quiser, até sem internet!",
-   "de": "Spiel jederzeit, auch offline!",
-   "fr": "Joue quand tu veux, même hors ligne !"
+   "en": "Fresh quests every day!",
+   "tr": "Her gün yeni görevler!",
+   "es": "¡Misiones nuevas cada día!",
+   "pt": "Missões novas todo dia!",
+   "de": "Jeden Tag neue Aufgaben!",
+   "fr": "De nouvelles quêtes chaque jour !"
+  },
+  "yakin": {
+   "tablet": [
+    1.5,
+    0.2
+   ],
+   "ipad": [
+    1.5,
+    0.2
+   ]
   }
  }
 ]

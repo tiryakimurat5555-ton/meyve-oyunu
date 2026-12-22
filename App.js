@@ -42,6 +42,7 @@ const YARIM_KAYIT = 'meyve-yarim-v1';
 import { GOREV_KAYIT, GOREV_SEVIYE, gorevDurumu, gorevIlerlet, gorevMetni, gorevOdulu, sandikOdulu, seviyeSayaclari, alinacakVar, gunAnahtari } from './oyun/gorev';
 import { GorevPaneli } from './oyun/GorevPaneli';
 const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
+const MAGAZA_GOREV = () => ({ gun: gunAnahtari(), liste: [{ k: 'tur0', n: 35 }, { k: 'cizgili', n: 4 }, { k: 'yildiz', n: 6 }], ilerleme: [35, 3, 4], alindi: [false, false, false], sandik: false });
 const AYAR_KAYIT = 'meyve-ayar-v1';
 // Dil: önce telefonun dili (açılış animasyonu sürerken), kayıtlı seçim gelince o (18 Aralık 2026)
 dilAyarla('oto');
@@ -209,7 +210,7 @@ export default function App() {
             yuklenen.can = { n: 5, zaman: null, sinirsiz: 0 };
             yuklenen.gunluk = { son: dun(), seri: 3 };
             yuklenen.basHediye = true;
-            setGorev({ gun: gunAnahtari(), liste: [{ k: 'tur0', n: 35 }, { k: 'cizgili', n: 4 }, { k: 'yildiz', n: 6 }], ilerleme: [35, 3, 4], alindi: [false, false, false], sandik: false });
+            setGorev(MAGAZA_GOREV());
           }
         }
         // Seviye öncesi güçlendirici hediyesi (20 Aralık 2026): 25. seviyeye ulaşmış oyuncuya bir kez 2'şer
@@ -563,6 +564,9 @@ export default function App() {
       await bekle(20);
       for (const dil of ['en', 'tr', 'es', 'pt', 'de', 'fr']) {
         await yaz('x');
+        // Her dil aynı görünsün: önceki dilin harcadığı canlar ve görev ilerlemesi geri alınır
+        kaydet((o) => ({ ...o, acik: 58, can: { n: 5, zaman: null, sinirsiz: 0 } }));
+        setGorev(MAGAZA_GOREV());
         git('ekran/ana'); git('dil/' + dil);
         await bekle(6);
         for (const [ad, yol] of [['ana', 'ekran/ana'], ['harita', 'ekran/harita'], ['gunluk', 'ekran/gunluk'], ['gorev', 'ekran/gorev'], ['tanitim', 'seviye/241']]) {

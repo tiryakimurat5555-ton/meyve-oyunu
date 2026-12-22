@@ -1,12 +1,20 @@
 # Mağaza ekran görüntüsü çerçeveleyici (18 Aralık 2026): ham emülatör görüntüsü + renkli zemin + büyük başlık + süs meyveleri → 1080x1920
-# Kullanım: python3 cerceve.py <plan.json> <ham kök klasörü (içinde <dil>/)> <çıkış kökü> [dil ...]
+# 22 Aralık 2026: dört cihaz ölçüsü (CIHAZ). Ölçüler 1080 genişliğe göre yazılır, S ile büyür.
+# Kullanım: python3 cerceve.py <plan.json> <cihaz: telefon|tablet|max|ipad> <ham kök klasörü (içinde <dil>/)> <çıkış kökü> [dil ...]
 import json, math, os, random, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 KOK = os.path.dirname(os.path.abspath(__file__))
 OYUN = os.path.normpath(os.path.join(KOK, '..', '..'))
 FONT = os.path.join(OYUN, 'assets', 'font', 'PrismBahce.ttf')
-W, H = 1080, 1920
+# en, boy, pencere eni (oran), pencere üstü (1080'e göre), üstten kesilen durum çubuğu (kaynak eninin oranı), alttan kesilen (oran)
+CIHAZ = {
+    'telefon': (1080, 1920, 0.815, 470, 0.075, 0.03),   # Google Play telefon
+    'tablet': (1440, 2560, 0.84, 400, 0.025, 0.06),     # Google Play 7 ve 10 inç
+    'max': (1320, 2868, 0.86, 440, 0.0, 0.0),           # App Store iPhone 6,9 inç
+    'ipad': (2064, 2752, 0.82, 262, 0.0, 0.0),          # App Store iPad 13 inç
+}
+W, H, S = 1080, 1920, 1.0
 ZEMINLER = {  # üst, alt renk
     'pembe': ((255, 196, 226), (255, 132, 186)),
     'mavi': ((196, 230, 255), (104, 168, 255)),
@@ -35,7 +43,7 @@ def parilti(im, tohum, n=26):
     kat = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(kat)
     for _ in range(n):
-        x, y, s = r.randrange(W), r.randrange(H), r.randrange(6, 22)
+        x, y, s = r.randrange(W), r.randrange(H), round(r.randrange(6, 22) * S)
         a = r.randrange(120, 230)
         d.polygon([(x, y - s), (x + s * .22, y - s * .22), (x + s, y), (x + s * .22, y + s * .22), (x, y + s),
                    (x - s * .22, y + s * .22), (x - s, y), (x - s * .22, y - s * .22)], fill=(255, 255, 255, a))
@@ -55,11 +63,14 @@ def satirlara_bol(metin, font, en):
         else:
             satirlar.append(s); s = k
     satirlar.append(s)
+    if len(satirlar) == 2:  # iki satırı dengele (tek sözcük alta düşmesin)
+        satirlar = min(([' '.join(kelimeler[:i]), ' '.join(kelimeler[i:])] for i in range(1, len(kelimeler))
+                        if kelimeler[i] not in ('!', '?')), key=lambda c: max(font.getlength(c[0]), font.getlength(c[1])))
     return satirlar
 
-def baslik(im, metin, ust, alt_sinir):
-    en = W - 110
-    for boy in range(118, 50, -4):
+def baslik(im, metin, ust, alt_sinir, buyuk=118):
+    en = W - round(110 * S)
+    for boy in range(round(buyuk * S), round(40 * S), -4):
         f = ImageFont.truetype(FONT, boy)
         satirlar = satirlara_bol(metin, f, en)
         yuk = len(satirlar) * boy * 1.06
@@ -71,7 +82,7 @@ def baslik(im, metin, ust, alt_sinir):
     y = ust + (alt_sinir - ust - yuk) / 2
     for s in satirlar:
         x = (W - f.getlength(s)) / 2
-        dg.text((x, y + 10), s, font=f, fill=(60, 20, 0, 150), stroke_width=12, stroke_fill=(60, 20, 0, 150))
+        dg.text((x, y + 10 * S), s, font=f, fill=(60, 20, 0, 150), stroke_width=round(12 * S), stroke_fill=(60, 20, 0, 150))
         dy.text((x, y), s, font=f, fill=(255, 255, 255, 255), stroke_width=max(6, boy // 12), stroke_fill=(90, 44, 12, 255))
         y += boy * 1.06
     im.alpha_composite(golge.filter(ImageFilter.GaussianBlur(8)))
@@ -83,42 +94,58 @@ def suslu_meyve(im, ad, x, y, boy, aci):
     g = Image.new('RGBA', m.size, (0, 0, 0, 0))
     g.putalpha(m.getchannel('A').point(lambda v: v * 0.35))
     g = g.filter(ImageFilter.GaussianBlur(10))
-    im.alpha_composite(g, (x + 8, y + 18))
-    im.alpha_composite(m, (x, y))
+    kat = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    kat.paste(g, (x + 8, y + 18))
+    im.alpha_composite(kat)
+    kat = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    kat.paste(m, (x, y))
+    im.alpha_composite(kat)
 
-def yap(oge, ham, dil, cikis, sira):
+def yap(oge, cihaz, ham, dil, cikis, sira):
+    _, _, oran, py, ust_kes, alt_kes = CIHAZ[cihaz]
     ust, alt = ZEMINLER[oge.get('zemin', 'mavi')]
     im = gradyan(ust, alt).convert('RGBA')
     parilti(im, sira * 7 + 3)
-    # ekran görüntüsü penceresi
-    pw = 880
-    py = 470
-    ph = H - py + 60          # alttan taşar (telefon ekranı aşağı devam ediyor hissi)
-    ka = oge['kaynak'][dil] if isinstance(oge['kaynak'], dict) else oge['kaynak']
+    pw, py = round(W * oran), round(py * S)
+    ka = oge['kaynak'][cihaz][dil]
     kaynak = Image.open(os.path.join(ham, dil, ka + '.jpg')).convert('RGB')
     k = pw / kaynak.width
-    y0 = oge.get('y0', 90)
-    kes = kaynak.crop((0, y0, kaynak.width, min(kaynak.height, y0 + round(ph / k))))
+    y0 = round(kaynak.width * ust_kes)
+    y1 = kaynak.height - round(kaynak.width * alt_kes)
+    z = oge.get('yakin', {}).get(cihaz)  # tablette küçük kalan sahne: [büyütme, üstten kaydırma (kaynak boyunun oranı)]
+    if z:
+        en, by = round(kaynak.width / z[0]), round(kaynak.height * z[1])
+        kaynak = kaynak.crop(((kaynak.width - en) // 2, by, (kaynak.width + en) // 2, min(y1, by + round((y1 - y0) / z[0]))))
+        k, y0, y1 = pw / kaynak.width, 0, kaynak.height
+    kes = kaynak.crop((0, y0, kaynak.width, min(y1, y0 + round((H - py + 60 * S) / k))))
     kes = kes.resize((pw, round(kes.height * k)), Image.LANCZOS)
     ph = kes.height
     px = (W - pw) // 2
+    s = lambda v: round(v * S)
     golge = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(golge).rounded_rectangle((px - 6, py + 4, px + pw + 6, py + ph + 30), 60, fill=(40, 20, 60, 140))
-    im.alpha_composite(golge.filter(ImageFilter.GaussianBlur(26)))
-    kenar = 12
+    ImageDraw.Draw(golge).rounded_rectangle((px - s(6), py + s(4), px + pw + s(6), py + ph + s(30)), s(60), fill=(40, 20, 60, 140))
+    im.alpha_composite(golge.filter(ImageFilter.GaussianBlur(s(26))))
+    r = 52 if cihaz in ('telefon', 'max') else 34
+    kenar = s(12)
     cer = Image.new('RGBA', (pw + kenar * 2, ph + kenar * 2), (255, 255, 255, 255))
-    im.paste(cer, (px - kenar, py - kenar), yuvarlak_maske(pw + kenar * 2, ph + kenar * 2, 62))
-    im.paste(kes, (px, py), yuvarlak_maske(pw, ph, 52))
-    for (ad, x, y, b, a) in oge.get('meyveler', []):
+    im.paste(cer, (px - kenar, py - kenar), yuvarlak_maske(pw + kenar * 2, ph + kenar * 2, s(r + 10)))
+    im.paste(kes, (px, py), yuvarlak_maske(pw, ph, s(r)))
+    # süs meyveleri: biri başlığın altında pencere köşesinde, öbürü altta karşı kenarda
+    kb = 1.0 if cihaz in ('telefon', 'max') else 0.72
+    for (ad, yan, yer, b, a) in oge.get('meyveler', []):
+        b = s(b * kb)
+        x = -round(b * 0.33) if yan == 'sol' else W - round(b * 0.76)
+        y = py - round(b * 0.58) if yer == 'ust' else H - round(b * 1.45)
         suslu_meyve(im, ad, x, y, b, a)
-    baslik(im, oge['baslik'][dil], 40, py - 30)
+    baslik(im, oge['baslik'][dil], s(34), py - s(28), 118 if cihaz != 'ipad' else 92)
     os.makedirs(os.path.join(cikis, dil), exist_ok=True)
-    im.convert('RGB').save(os.path.join(cikis, dil, f'{sira}.jpg'), quality=92)
+    im.convert('RGB').save(os.path.join(cikis, dil, f'{sira}.jpg'), quality=92, dpi=(72, 72))
 
 if __name__ == '__main__':
-    plan = json.load(open(sys.argv[1]))
-    diller = sys.argv[4:] or ['en', 'tr', 'es', 'pt', 'de', 'fr']
-    for dil in diller:
+    plan, cihaz = json.load(open(sys.argv[1])), sys.argv[2]
+    W, H = CIHAZ[cihaz][:2]
+    S = W / 1080
+    for dil in sys.argv[5:] or ['en', 'tr', 'es', 'pt', 'de', 'fr']:
         for i, oge in enumerate(plan, 1):
-            yap(oge, sys.argv[2], dil, sys.argv[3], i)
-        print(dil, 'tamam')
+            yap(oge, cihaz, sys.argv[3], dil, sys.argv[4], i)
+        print(cihaz, dil, 'tamam')
