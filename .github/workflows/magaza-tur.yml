@@ -4,6 +4,11 @@ name: Magaza ekran turu
 
 on:
   workflow_dispatch:
+    inputs:
+      sahneler:
+        description: 'Yalniz bu sahneler (bosluklu: ana harita gunluk gorev tanitim patla kombo bomba gece senlik)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -12,6 +17,7 @@ env:
   EXPO_PUBLIC_DENEME: '1'
   EXPO_PUBLIC_MAGAZA: '1'
   EXPO_PUBLIC_MAGAZA_TUR: '1'
+  EXPO_PUBLIC_TUR_SAHNE: ${{ inputs.sahneler }}
   CI: '1'
 
 jobs:
@@ -79,10 +85,10 @@ jobs:
           python3 araclar/emulator/magaza-kaydet.py
           for d in en tr es pt de fr; do
             [ -d ham/$d ] || continue
-            cp ham/kayit.txt ham/$d/; ( cd ham/$d; git init -q -b magaza-${{ matrix.cihaz }}-$d; git config user.name github-actions; git config user.email actions@github.com
+            cp ham/kayit.txt ham/$d/; ( cd ham/$d; git init -q -b magaza-${{ matrix.cihaz }}${{ inputs.sahneler && 'ek' || '' }}-$d; git config user.name github-actions; git config user.email actions@github.com
             git add -A; git commit -qm "Magaza ham ${{ matrix.cihaz }} $d ${GITHUB_SHA}"
             git config http.postBuffer 524288000
-            git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" magaza-${{ matrix.cihaz }}-$d )
+            git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" magaza-${{ matrix.cihaz }}${{ inputs.sahneler && 'ek' || '' }}-$d )
           done
           tail -5 ham/kayit.txt
 

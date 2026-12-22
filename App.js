@@ -560,6 +560,18 @@ export default function App() {
     const bekle = (sn) => new Promise((c) => setTimeout(c, (sn * 1000 * kat) / yavas));
     const yaz = (ad) => { console.log('TURADIM ' + ad); return AsyncStorage.setItem('deneme-adim', ad).catch(() => {}); };
     const git = (yol) => denemeRef.current('prismorchard://' + yol);
+    // Yalnız seçilen sahneler (boşluklu liste; boşsa hepsi)
+    const secili = (process.env.EXPO_PUBLIC_TUR_SAHNE || '').split(/\s+/).filter(Boolean);
+    const cek = (ad) => !secili.length || secili.includes(ad);
+    // Hazır hamle meyveler düşerken yapılırsa sayılmaz: tahta durulana dek bekle
+    const durul = async () => {
+      for (let i = 0; i < 60; i++) {
+        const o = globalThis.__denemeOyun;
+        if (o && !o.durum().mesgul) break;
+        await bekle(1);
+      }
+      await bekle(1.5);
+    };
     (async () => {
       await bekle(20);
       for (const dil of ['en', 'tr', 'es', 'pt', 'de', 'fr']) {
@@ -570,6 +582,7 @@ export default function App() {
         git('ekran/ana'); git('dil/' + dil);
         await bekle(6);
         for (const [ad, yol] of [['ana', 'ekran/ana'], ['harita', 'ekran/harita'], ['gunluk', 'ekran/gunluk'], ['gorev', 'ekran/gorev'], ['tanitim', 'seviye/241']]) {
+          if (!cek(ad)) continue;
           git(yol);
           await bekle(9);
           await yaz(dil + '_' + ad);
@@ -577,19 +590,22 @@ export default function App() {
           await yaz('x');
         }
         for (const [ad, yol, hamle] of [['patla', 'vitrin/gc/9', '4344'], ['kombo', 'vitrin/gg/24', '3334'], ['bomba', 'vitrin/bb/34', '5354']]) {
+          if (!cek(ad)) continue;
+          globalThis.__denemeOyun = null;
           git(yol);
           await bekle(7);
           git('ekran/basla');
           await bekle(9);
+          await durul();
           await yaz(dil + '_' + ad);
           git('hamle/' + hamle);
-          await bekle(24);
+          await bekle(30);
           await yaz('x');
         }
-        git('seviye/234'); await bekle(7); git('ekran/basla'); await bekle(9);
-        await yaz(dil + '_gece'); await bekle(6); git('ekran/bot'); await bekle(14); git('ekran/botsuz'); await yaz('x');
-        git('seviye/57'); await bekle(7); git('ekran/basla'); await bekle(9);
-        await yaz(dil + '_senlik'); git('ekran/kazan'); await bekle(50); await yaz('x');
+        if (cek('gece')) { git('seviye/234'); await bekle(7); git('ekran/basla'); await bekle(9);
+        await yaz(dil + '_gece'); await bekle(6); git('ekran/bot'); await bekle(14); git('ekran/botsuz'); await yaz('x'); }
+        if (cek('senlik')) { git('seviye/57'); await bekle(7); git('ekran/basla'); await bekle(9);
+        await yaz(dil + '_senlik'); git('ekran/kazan'); await bekle(50); await yaz('x'); }
       }
       await yaz('bitti');
     })();

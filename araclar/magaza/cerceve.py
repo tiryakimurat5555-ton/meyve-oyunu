@@ -110,7 +110,7 @@ def yap(oge, cihaz, ham, dil, cikis, sira):
     ka = oge['kaynak'][cihaz][dil]
     kaynak = Image.open(os.path.join(ham, dil, ka + '.jpg')).convert('RGB')
     k = pw / kaynak.width
-    y0 = round(kaynak.width * ust_kes)
+    y0 = round(kaynak.width * (oge.get('ustten', {}).get(cihaz) or ust_kes))  # 'ustten': sahneye özel üst kırpma
     y1 = kaynak.height - round(kaynak.width * alt_kes)
     z = oge.get('yakin', {}).get(cihaz)  # tablette küçük kalan sahne: [büyütme, üstten kaydırma (kaynak boyunun oranı)]
     if z:

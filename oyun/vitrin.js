@@ -3,7 +3,7 @@
 import * as M from './mantik';
 
 const SAHNE = {
-  gc: { yer: [[4, 3, M.GOKKUSAGI, 'gokkusagi'], [4, 4, 0, 'satir'], [1, 6, 0, 'sutun'], [6, 1, 0, 'satir']], hamle: '4344' },
+  gc: { yer: [[4, 3, M.GOKKUSAGI, 'gokkusagi'], [4, 4, 0, 'satir'], [1, 6, 0, 'sutun'], [6, 1, 0, 'satir'], [0, 1, 0, null], [2, 2, 0, null], [2, 5, 0, null], [3, 7, 0, null], [5, 5, 0, null], [5, 0, 0, null], [7, 3, 0, null], [7, 6, 0, null]], hamle: '4344' },
   gg: { yer: [[3, 3, M.GOKKUSAGI, 'gokkusagi'], [3, 4, M.GOKKUSAGI, 'gokkusagi'], [1, 1, 2, 'bomba'], [6, 6, 4, 'satir']], hamle: '3334' },
   bb: { yer: [[5, 3, 1, 'bomba'], [5, 4, 3, 'bomba'], [2, 2, 5, 'sutun']], hamle: '5354' },
   cb: { yer: [[3, 4, 2, 'sutun'], [3, 5, 2, 'bomba'], [6, 1, 0, 'satir']], hamle: '3435' },
