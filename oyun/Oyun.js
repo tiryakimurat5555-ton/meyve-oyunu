@@ -648,10 +648,15 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca: gucHarcaDis, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
+  const gucKullanildi = useRef(false);
+  const gucHarca = (ad) => {
+    gucKullanildi.current = true;
+    gucHarcaDis && gucHarcaDis(ad);
+  };
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const TAHTA = Math.floor(Math.min(EG - 20, EY * 0.58, 560));
@@ -1815,6 +1820,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     duyur(mesaj);
   };
 
+  // Hiç hamle yapılmadan ve güçlendirici harcanmadan çıkış bedava (can ve seri geri gelir): yanlışlıkla Başla'ya basan can kaybetmesin
+  const bedavaCikis = () => asamaRef.current === 'oyun' && !devam && !gucKullanildi.current && hamleRef.current === seviye.hamle;
   // ---------- seviye sonu ----------
   const sonucuGoster = async (basarili) => {
     bittiRef.current = true;
@@ -2883,7 +2890,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
           <GirisKart baslik={t('Seviye {n}', { n: seviye.no })} zor={zorMu(seviye.no)}>
             {zorMu(seviye.no) && <ZorYazisi />}
             <HedefGorseli seviye={seviye} />
-            {RESIMLI_ARAYUZ && !seviye.hedef.puan ? (
+            {RESIMLI_ARAYUZ ? (
               // Görenler hedefi simgelerden okur; ekran okuyucu cümleyi yine duyar
               <View accessible accessibilityLabel={`${hedefMetni(seviye)}, ${t('{n} hamle', { n: seviye.hamle })}`} style={{ width: 1, height: 1 }} />
             ) : (
@@ -2915,11 +2922,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart baslik={t('Duraklatıldı')}>
             <KartHedefi seviye={seviye} toplanan={toplanan} puan={puan} />
-            {asama === 'oyun' && cikisKaybi && (cikisKaybi().can || cikisKaybi().seri) ? (
+            {asama === 'oyun' && !bedavaCikis() && cikisKaybi && (cikisKaybi().can || cikisKaybi().seri) ? (
               <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{[cikisKaybi().can ? t('Çıkarsan 1 can gider.') : null, cikisKaybi().seri ? t('Kazanma serin sıfırlanır.') : null].filter(Boolean).join(' ')}</Text>
             ) : null}
             <SekerDugme etiket={t('Devam et')} yazi={t('Devam et')} simge="oynat" onPress={() => { cal('dugme'); setDurakli(false); }} />
-            <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge="ev" onPress={() => { cal('dugme_geri'); setDurakli(false); geri(); }} />
+            <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge="ev" onPress={() => { cal('dugme_geri'); setDurakli(false); geri(bedavaCikis()); }} />
           </GirisKart>
         </View>
       )}
@@ -3425,7 +3432,13 @@ function HedefKutusu({ seviye, toplanan, puan }) {
 // Seviye başı kartındaki büyük hedef görseli
 function HedefGorseli({ seviye }) {
   const h = seviye.hedef;
-  if (h.puan) return null;
+  if (h.puan)
+    return RESIMLI_ARAYUZ ? (
+      <View style={{ alignItems: 'center', marginTop: 12 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <Yildiz dolu boy={46} />
+        <Text style={[yst.hedefSayi, { fontSize: 20 }]}>{h.puan}</Text>
+      </View>
+    ) : null;
   return (
     <View style={{ flexDirection: 'row', marginTop: 12 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {h.buz ? (

@@ -125,7 +125,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   const yaziRengi = gece ? { color: '#ffffff' } : null;
 
   return (
-    <View style={[st.kok, { justifyContent: 'flex-start' }]}>
+    <View style={[st.kok, { backgroundColor: 'transparent', justifyContent: 'flex-start' }]}>
       <Sahne bolum={sahne} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
 
       {/* Üst bilgi: yıldız ve güçlendiriciler */}

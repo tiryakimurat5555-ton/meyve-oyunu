@@ -20,7 +20,7 @@ const tikla = (f, ses = 'dugme') => (...a) => {
   cal(ses);
   return f && f(...a);
 };
-import { st } from './oyun/gorsel';
+import { st, Beliren } from './oyun/gorsel';
 import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme } from './oyun/Paneller';
@@ -169,10 +169,19 @@ export default function App() {
     }
   }, [ilerleme]);
   // Seviyeden bitmeden çıkılırsa (geri, tekrar, sonraki) çıkış olayı
-  const seviyedenCik = () => {
+  // bedava: hiç hamle yapılmadan çıkıldı; can geri gelir, seri bozulmaz
+  const seviyedenCik = (bedava = false) => {
     yarimSil();
     const s = surenSeviye.current;
     surenSeviye.current = null;
+    if (bedava) {
+      const iade = s && harcanan.current === s.no;
+      const once = harcananOnce.current;
+      harcanan.current = null;
+      if (s && !s.bot && !botRef.current) olay({ t: 'c', n: s.no, g: s.guc }, true);
+      kaydet((o) => ({ ...o, seriAcik: null, can: iade ? canIade(o.can, once) : o.can }));
+      return;
+    }
     if (s && !s.bot && !botRef.current) olay({ t: 'c', n: s.no, g: s.guc }, true);
     // Kazanma serisi: sıradaki seviyeden ortada çıkmak kaybetmek sayılır
     if (s && s.seri) kaydet((o) => ({ ...o, seri: 0, takildi: s.no, seriAcik: null }));
@@ -655,8 +664,8 @@ export default function App() {
         enIyi={ilerleme.enIyi[seviye.no] || 0}
         sonrakiVar={seviye.no < seviyeSayisi()}
         bitince={seviyeBitti}
-        geri={tikla(() => {
-          seviyedenCik();
+        geri={tikla((bedava) => {
+          seviyedenCik(bedava === true);
           reklamliGec(() => setEkran({ ad: ekran.nereden || 'ana' }));
         }, 'dugme_geri')}
         sonraki={tikla(() => {
@@ -690,8 +699,9 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <React.Fragment key={dilK}>
-        {ekran.ad === 'oyun' && ilerleme && yaziHazir && <SahneAlti kaynak={sahneResmi(sahneSirasi(seviyeAl(ekran.no), bolumNo))} />}
-        {icerik}
+        {/* Bütün ekranların altında hep duran sahne: ekran değişirken açık mavi parlama olmasın (22 Aralık 2026, Murat'ın videosu) */}
+        {ilerleme && yaziHazir && <SahneAlti kaynak={sahneResmi(sahneSirasi(seviyeAl(ekran.ad === 'oyun' ? ekran.no : Math.min(ilerleme.acik, seviyeSayisi())), bolumNo))} />}
+        {ilerleme && yaziHazir ? <Beliren key={ekran.ad + (ekran.deneme || '')} bekle={ekran.ad === 'harita' ? 220 : 130}>{icerik}</Beliren> : icerik}
         {canKarti}
         {devamKarti}
         {gorevKarti}

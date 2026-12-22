@@ -329,6 +329,15 @@ Bütün ekranlar telefon + SE boyunda yan yana karşılaştırıldı; kararlar G
 bulut_kayit (damlasız), kure (dil; önce emojiydi), nesne/ari (arı efekti; önce emojiydi). Ayarlar alt düğmeleri eşit boyda ikişerli; ana ekran rozetleri tek satır (SE + iki haneli sayılarla denendi).
 Web taklidi: onLayout artık offsetWidth (yeşil düğme küçük görünme hatası bitti), kısa ekranda güvenli alan 20/0; web'de düğme yazısı iki satıra bölünebilir (telefonda tek satır + küçülür). TELEFONDA DENENMEDİ.
 
+## TELEFON VİDEOSU DÜZELTMELERİ (22 Aralık 2026 akşam, Murat'ın 129 sn ekran kaydı: ana, günlük, ayarlar, harita, diyar seç, seviye 29)
+Video tasarım denetiminin telefonda doğru göründüğünü doğruladı. Bulunup düzelenler: (1) ekran değişirken ~100 ms açık mavi parlama → App SahneAlti artık HER ekranın altında hep duruyor (AnaEkran/Günlük kökü
+saydam) + gorsel.js Beliren (130 ms bekle + 200 ms solma; harita 220); (2) kart önce yalnız yazılarla açılıyordu (çerçeve resmi ~600 ms'de geldi, yedek süre 350 ms'ydi) → çerçeve yüklenince +140 ms, yedek 1200 ms;
+(3) açılış animasyonunda "Prism Orchard" sistem yazısıyla kalıyordu → Text key/opacity yazı tipi hazır olunca; (4) harita zemini: her ikinci resim TERS döşeniyordu (baş aşağı ağaçlar) → araclar/harita-dose.py
+ile 14 tema dikişsiz (1080x1292, HARITA_ORAN), geçişler gecis_<tema>.png (çizgi çizgi görünüyordu), üstteki mavi şerit ve alttaki boş çayır gitti (özgün 1080x1912 resimler git geçmişinde: 73076a3);
+(5) Diyar seç listesi kurdelenin altında kesiliyordu; (6) Ayarlar'da düğme sayısı tekse ilk düğme satırı doldurur; (7) puan hedefli seviyenin giriş kartı da simgeli (yıldız + sayı; VO cümlesi aynı);
+(8) BEDAVA ÇIKIŞ: hiç hamle yapılmadan ve güçlendirici harcanmadan çıkılırsa can ve seri geri gelir (Oyun bedavaCikis → geri(true) → App seviyedenCik(true)); (9) VO: kart açılınca imleç kurdele başlığına
+gider (KurdeleBaslik, 900 ms, sendAccessibilityEvent 'focus'; önce arkadaki tahta karesinde kalıyordu). Web: bedava-cikis-dene.cjs. (1)(2)(3)(9) webde ölçülemez, TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

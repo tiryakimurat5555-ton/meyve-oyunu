@@ -10,7 +10,7 @@ import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari, bolumAdi } from './seviyeKaynagi';
 import { t } from './dil';
-import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, DugmeArka, TahtaDaire, Simge , SekerDugme, HARITA_ZEMIN } from './gorsel';
+import { Yildiz, GirisKart, st, TAS_RESIM, RESIMLI_TAS, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, PanoArka, DugmeArka, TahtaDaire, Simge , SekerDugme, HARITA_ZEMIN, HARITA_ORAN } from './gorsel';
 import { geceMi, gokRenk, haritaTemasi, sahneKucuk } from './sahne';
 import { Tabela } from './arayuz';
 import { CanGostergesi } from './Paneller';
@@ -79,7 +79,7 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
           sec={sec}
           EG={EG}
           ustBaslik={ustBaslik}
-          altBosluk={ek.bottom + 40 + Math.round(EY * 0.28)}
+          altBosluk={ek.bottom + 40 + Math.round(EY * 0.06)}
         />
       )}
 
@@ -201,9 +201,11 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
   const ustRenk = RESIMLI_ARAYUZ ? HARITA_ZEMIN[ustTema][1] : gokRenk(bantlar[0].bi)[0];
   const altRenk = RESIMLI_ARAYUZ ? HARITA_ZEMIN[altTema][1] : gokRenk(bantlar[bantlar.length - 1].bi)[1];
   return (
-    <ScrollView ref={kayma} onContentSizeChange={() => setTimeout(siradakineKay, 30)} style={{ width: '100%', flex: 1 }} contentContainerStyle={{ paddingTop: ustBaslik, alignItems: 'center' }}>
+    <ScrollView ref={kayma} onContentSizeChange={() => setTimeout(siradakineKay, 30)} style={{ width: '100%', flex: 1, backgroundColor: ustRenk }} contentContainerStyle={{ alignItems: 'center' }}>
+      {/* Üst çubuğun altında kalan pay da harita zemini (önce düz açık mavi şerit görünüyordu) */}
+      <View style={{ width: EG, height: ustBaslik, backgroundColor: ustRenk, overflow: 'hidden' }}>{RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={ustBaslik} tema={ustTema} renk={gokRenk(bantlar[0].bi)[0]} faz={bantlar[0].yukseklik + DUGME_Y} />}</View>
       {sonraki ? (
-        <DiyarDugmesi d={sonraki} yon="sonraki" acik={sonraki.ilk <= ilerleme.acik} onPress={() => git(1)} EG={EG} renk={ustRenk} tema={ustTema} />
+        <DiyarDugmesi d={sonraki} yon="sonraki" acik={sonraki.ilk <= ilerleme.acik} onPress={() => git(1)} EG={EG} renk={ustRenk} tema={ustTema} bantRenk={gokRenk(bantlar[0].bi)[0]} faz={bantlar[0].yukseklik} />
       ) : (
         <View style={{ width: EG, height: DUGME_Y, alignItems: 'center', justifyContent: 'center', backgroundColor: ustRenk }}>
           <Text style={hst.yakinda}>{t('Yeni seviyeler yakında')}</Text>
@@ -219,24 +221,24 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
           ilerleme={ilerleme}
           siradaki={siradaki}
           sec={sec}
-          ustRenk={RESIMLI_ARAYUZ && i > 0 ? HARITA_ZEMIN[haritaTemasi(bantlar[i - 1].bi)][1] : null}
-          altRenk={RESIMLI_ARAYUZ && i < bantlar.length - 1 ? HARITA_ZEMIN[haritaTemasi(bantlar[i + 1].bi)][1] : null}
+          ustRenk={RESIMLI_ARAYUZ && i > 0 ? haritaTemasi(bantlar[i - 1].bi) : null}
+          altRenk={RESIMLI_ARAYUZ && i < bantlar.length - 1 ? haritaTemasi(bantlar[i + 1].bi) : null}
         />
       ))}
-      {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={altRenk} tema={altTema} />}
-      <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk, overflow: 'hidden' }}>{RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={altBosluk} tema={altTema} ustten />}</View>
+      {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={altRenk} tema={altTema} bantRenk={gokRenk(bantlar[bantlar.length - 1].bi)[0]} />}
+      <View style={{ width: EG, height: altBosluk, backgroundColor: altRenk, overflow: 'hidden' }}>{RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={altBosluk} tema={altTema} renk={gokRenk(bantlar[bantlar.length - 1].bi)[0]} ustten faz={onceki ? DUGME_Y : 0} />}</View>
     </ScrollView>
   );
 }
 
-function DiyarDugmesi({ d, yon, acik, onPress, EG, renk, tema }) {
+function DiyarDugmesi({ d, yon, acik, onPress, EG, renk, tema, bantRenk, faz = 0 }) {
   const yazi = RESIMLI_ARAYUZ
     ? `${yon === 'onceki' ? '▼' : '▲'} ${t('{n}. Diyar', { n: d.no })}`
     : `${yon === 'onceki' ? '▼' : acik ? '▲' : '🔒'} ${yon === 'onceki' ? t('Önceki diyar: {ad}', { ad: t('{n}. Diyar', { n: d.no }) }) : t('Sonraki diyar: {ad}', { ad: t('{n}. Diyar', { n: d.no }) })}`;
   const etiket = `${yon === 'onceki' ? t('Önceki diyar') : t('Sonraki diyar')}, ${t('{n}. Diyar', { n: d.no })}, ${t('seviye {a} ile {b} arası', { a: d.ilk, b: d.son })}${acik ? '' : ', ' + t('kilitli')}`;
   return (
     <View style={{ width: EG, height: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: renk, overflow: 'hidden' }}>
-      {RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={64} tema={tema} />}
+      {RESIMLI_ARAYUZ && <CayirZemin EG={EG} yukseklik={64} tema={tema} renk={bantRenk} ustten={yon === 'onceki'} faz={faz} />}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={etiket}
@@ -260,7 +262,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   // Liste ekranın boyuna göre uzar: başlık, Kapat düğmesi ve kart kenarları dışında kalan yer
   const { height: EY } = useWindowDimensions();
   const ek = useSafeAreaInsets();
-  const listeY = Math.max(280, EY - ek.top - ek.bottom - 300); // kurdele başlık kartı 40 px aşağı iter
+  const listeY = Math.max(280, EY - ek.top - ek.bottom - 318); // kurdele başlık kartı 40 px aşağı iter
   const SATIR_Y = 74;
   useEffect(() => {
     const t = setTimeout(() => kayma.current && kayma.current.scrollTo({ y: Math.max(0, (di - 2) * SATIR_Y), animated: false }), 50);
@@ -269,7 +271,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart baslik={t('Diyar seç')}>
-        <ScrollView ref={kayma} style={{ maxHeight: listeY, alignSelf: 'stretch', marginTop: 10 }}>
+        <ScrollView ref={kayma} style={{ maxHeight: listeY, alignSelf: 'stretch', marginTop: 28 }}>
           {diyarlar.map((d, i) => {
             const durum = diyarDurumu(d, ilerleme.acik);
             const yildiz = diyarYildizi(d, ilerleme.yildiz);
@@ -360,8 +362,8 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk
         ))
       )}
       {/* Bantlar arası yumuşak geçiş: komşu bandın rengi kenara doğru koyulaşır (resimlerin birleştiği yerde keskin çizgi görünmesin) */}
-      {ustRenk ? <Gecis renk={ustRenk} ust EG={EG} /> : null}
-      {altRenk ? <Gecis renk={altRenk} EG={EG} /> : null}
+      {ustRenk ? <Gecis tema={ustRenk} ust EG={EG} /> : null}
+      {altRenk ? <Gecis tema={altRenk} EG={EG} /> : null}
       <View style={{ width: genislik, height: bt.yukseklik }} {...gizle}>
         {/* Tabela yolun başında (bandın altında). VoiceOver ekranı yukarıdan okur: bölüm başlığı bandın tepesinde görünmez bir öğe */}
         <View style={{ position: 'absolute', bottom: 14, left: 0, right: 0, alignItems: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -379,26 +381,23 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk
   );
 }
 
-function Gecis({ renk, ust, EG }) {
-  const N = 12, Y = 44;
+function Gecis({ tema, ust, EG }) {
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, width: EG, height: Y, [ust ? 'top' : 'bottom']: 0 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      {Array.from({ length: N }, (_, k) => (
-        <View key={k} style={{ position: 'absolute', left: 0, width: EG, height: Y / N + 0.5, [ust ? 'top' : 'bottom']: (k * Y) / N, backgroundColor: renk, opacity: 0.5 * (1 - k / N) ** 1.6 }} />
-      ))}
-    </View>
+    <Image source={HARITA_ZEMIN[tema][2]} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, width: EG, height: 80, [ust ? 'top' : 'bottom']: 0, transform: ust ? [] : [{ scaleY: -1 }] }} importantForAccessibility="no" accessibilityElementsHidden />
   );
 }
 
-// Bandın zemin resmi, alttan yukarı döşenir; her ikincisi ters (dikiş görünmesin). Yalnız çayırda bölüm rengiyle hafif boyanır (öteki temalar zaten kendi renginde).
-function CayirZemin({ EG, yukseklik, tema = 'cayir', renk, ustten }) {
+// Bandın zemin resmi, alttan yukarı dikişsiz döşenir. Yalnız çayırda bölüm rengiyle hafif boyanır (öteki temalar zaten kendi renginde).
+// faz: üstündeki / altındaki parçanın boyu; komşu şeritler resmin kaldığı yerden sürer (birleşme çizgisi olmasın)
+function CayirZemin({ EG, yukseklik, tema = 'cayir', renk, ustten, faz = 0 }) {
   const [resim] = HARITA_ZEMIN[tema] || HARITA_ZEMIN.cayir;
-  const H = Math.round((EG * 1912) / 1080);
-  const n = Math.ceil(yukseklik / H);
+  const H = Math.round(EG * HARITA_ORAN);
+  const f = faz % H;
+  const n = Math.ceil((yukseklik + f) / H);
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik, overflow: 'hidden' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {Array.from({ length: n }, (_, i) => (
-        <Image key={i} source={resim} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: ustten ? i * H : yukseklik - (i + 1) * H, width: EG, height: H, transform: (ustten ? i % 2 === 0 : i % 2) ? [{ scaleY: -1 }] : [] }} />
+        <Image key={i} source={resim} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: ustten ? i * H - f : yukseklik + f - (i + 1) * H, width: EG, height: H }} />
       ))}
       {tema === 'cayir' && renk && <View style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik, backgroundColor: renk, opacity: 0.16 }} />}
     </View>

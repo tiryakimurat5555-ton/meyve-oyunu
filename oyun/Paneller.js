@@ -416,6 +416,9 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
   );
   // Alttaki tahta düğmeler hep aynı boyda, ikişerli dizilir
   const altDugme = { width: altG, minWidth: altG, height: sik ? 48 : 54, paddingHorizontal: 12, marginHorizontal: 4, marginTop: sik ? 5 : 9 };
+  // Sayı tekse ilk düğme satırı tek başına doldurur (altta yalnız kalan düğme olmasın)
+  const tekMi = (2 + (HESAP_VAR && hesapAc ? 1 : 0) + (BASARIM_VAR ? 1 : 0) + (gizlilikGerekli ? 1 : 0)) % 2 === 1;
+  const genisDugme = { ...altDugme, width: altG * 2 + 8, minWidth: altG * 2 + 8 };
   // Bulut kaydı (17 Aralık 2026): yalnızca Apple/Google girişi olan derlemede görünür
   const bulutDugme = HESAP_VAR && hesapAc ? (
     <SekerDugme
@@ -426,7 +429,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       yazi={t('Bulut kaydı')}
       onayli={!!hesap}
       onPress={hesapAc}
-      stil={altDugme}
+      stil={tekMi ? genisDugme : altDugme}
     />
   ) : null;
   // Başarımlar (19 Aralık 2026): telefonun kendi Game Center / Play Games ekranı; yalnızca yerel modülü olan derlemede görünür
@@ -438,7 +441,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       etiket={SIRALAMA_VAR ? t('Kupalar: başarımlar ve sıralamalar') : t('Başarımlar')}
       yazi={SIRALAMA_VAR ? t('Kupalar') : t('Başarımlar')}
       onPress={() => { cal('dugme'); if (SIRALAMA_VAR) setKupaAcik(true); else basarimlariGoster(); }}
-      stil={altDugme}
+      stil={tekMi && !bulutDugme ? genisDugme : altDugme}
     />
   ) : null;
   if (!RESIMLI_ARAYUZ)

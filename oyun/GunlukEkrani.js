@@ -112,7 +112,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
   };
 
   return (
-    <View style={[st.kok, { justifyContent: 'flex-start' }]}>
+    <View style={[st.kok, { backgroundColor: 'transparent', justifyContent: 'flex-start' }]}>
       <Sahne bolum={sahne} EG={EG} EY={EY} gunesX={EG - 34} gunesY={ek.top + 20} gunesBoy={50} />
       <View style={{ width: '100%', height: ustY, marginTop: ek.top + 4, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
         <Pressable accessibilityRole="button" accessibilityLabel={t('Geri, ana ekran')} onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12 }, RESIMLI_ARAYUZ ? null : gst.geri, pressed && (RESIMLI_ARAYUZ ? { transform: [{ scale: 0.92 }] } : { opacity: 0.6 })]}>

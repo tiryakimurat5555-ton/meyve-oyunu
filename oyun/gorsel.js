@@ -1,6 +1,6 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 // Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
 // assets/font/PrismBahce.ttf: Lilita One'dan türetildi, Türkçe ş ğ İ eklendi (App.js useFonts ile yüklenir).
@@ -1309,14 +1309,42 @@ export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
   return <Text style={{ fontSize: boy, color: dolu ? renk : '#d3dbe3', lineHeight: boy * 1.15, textShadowColor: dolu ? '#c26a00' : 'transparent', textShadowRadius: 1, textShadowOffset: { width: 1, height: 1 } }}>★</Text>;
 }
 
+// Yeni ekran kısa bir solmayla gelir: resimler hazır olmadan yalnız yazılar görünmesin (altında aynı sahne durur: App SahneAlti)
+export function Beliren({ children, bekle = 130 }) {
+  const a = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    Animated.sequence([Animated.delay(bekle), Animated.timing(a, { toValue: 1, duration: 200, useNativeDriver: true })]).start();
+    // Yedek: animasyon bir sebeple yarıda kalırsa ekran görünmez kalmasın
+    const z = setTimeout(() => a.setValue(1), bekle + 900);
+    return () => clearTimeout(z);
+  }, []);
+  return <Animated.View style={[TAM, { opacity: a }]}>{children}</Animated.View>;
+}
+
 // baslik: kartın başlığı. Resimli arayüzde BÜTÜN kartlar aynı pembe saten kurdeleyle başlar (KurdeleBaslik, kartın üstüne taşar);
 // yeni kart eklerken başlığı GirisKart'a baslik olarak ver, kart içine düz Text başlık yazma (20 Aralık 2026, Murat).
 // sayfa: tam ekran sayfanın başlığı (Günlük ödül); kartın üstüne taşma payı olmadan, biraz küçük
 export function KurdeleBaslik({ yazi, zor, sayfa }) {
+  const baslikRef = useRef(null);
+  // Ekran okuyucu: kart açılınca imleç başlığa gelir (önce arkadaki tahtada / düğmede kalıyordu)
+  useEffect(() => {
+    if (sayfa) return;
+    let canli = true;
+    let z = null;
+    AccessibilityInfo.isScreenReaderEnabled().then((a) => {
+      if (!a || !canli) return;
+      z = setTimeout(() => {
+        try {
+          if (baslikRef.current && AccessibilityInfo.sendAccessibilityEvent) AccessibilityInfo.sendAccessibilityEvent(baslikRef.current, 'focus');
+        } catch (e) {}
+      }, 900);
+    }).catch(() => {});
+    return () => { canli = false; clearTimeout(z); };
+  }, []);
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <Text ref={baslikRef} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
@@ -1335,15 +1363,15 @@ export function GirisKart({ children, stil, baslik, zor }) {
   };
   useEffect(() => {
     if (!resimli) basla();
-    // Resimler yüklenmeden kart açılmasın (önce yalnız yazılar görünüyordu); en geç 350 ms
-    const z = setTimeout(basla, 350);
+    // Resimler yüklenmeden kart açılmasın; Murat'ın iPhone'unda çerçeve ~600 ms'de geliyordu, 350 ms'de açılınca yarım saniye yalnız yazılar görünüyordu
+    const z = setTimeout(basla, 1200);
     return () => clearTimeout(z);
   }, []);
   return (
     <Animated.View
       style={[st.kart, resimli && st.kartResim, resimli && { width: kartGenislik(EG) }, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
-      {resimli && <PanoArka tur="krem" kose={40} hazir={() => setTimeout(basla, 50)} />}
+      {resimli && <PanoArka tur="krem" kose={40} hazir={() => setTimeout(basla, 140)} />}
       {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
       {children}
     </Animated.View>
@@ -1919,21 +1947,22 @@ export const ARAYUZ_RESIM = {
   cayir: require('../assets/sahne/harita_cayir.jpg'),
 };
 // Harita bandı zeminleri (16 Aralık 2026): tema adı → resim + ortalama renk (resim yüklenene kadar ve şeritlerde)
+export const HARITA_ORAN = 1292 / 1080; // zemin resimleri dikişsiz döşenir (araclar/harita-dose.py)
 export const HARITA_ZEMIN = {
-  cayir: [require('../assets/sahne/harita_cayir.jpg'), '#9ab24b'],
-  sonbahar: [require('../assets/sahne/harita_sonbahar.jpg'), '#b2963c'],
-  hasat: [require('../assets/sahne/harita_hasat.jpg'), '#deae55'],
-  kis: [require('../assets/sahne/harita_kis.jpg'), '#cdd2dc'],
-  tropik: [require('../assets/sahne/harita_tropik.jpg'), '#809b3b'],
-  kiraz: [require('../assets/sahne/harita_kiraz.jpg'), '#a1a761'],
-  aksam: [require('../assets/sahne/harita_aksam.jpg'), '#a28d3e'],
-  gece: [require('../assets/sahne/harita_gece.jpg'), '#234957'],
-  kristal: [require('../assets/sahne/harita_kristal.jpg'), '#afccb3'],
-  orman: [require('../assets/sahne/harita_orman.jpg'), '#73863e'],
-  gol: [require('../assets/sahne/harita_gol.jpg'), '#99af63'],
-  kumsal: [require('../assets/sahne/harita_kumsal.jpg'), '#ceba85'],
-  uzay: [require('../assets/sahne/harita_uzay.jpg'), '#4d487b'],
-  senlik: [require('../assets/sahne/harita_senlik.jpg'), '#a8ad5c'],
+  cayir: [require('../assets/sahne/harita_cayir.jpg'), '#9ab24b', require('../assets/sahne/gecis_cayir.png')],
+  sonbahar: [require('../assets/sahne/harita_sonbahar.jpg'), '#b2963c', require('../assets/sahne/gecis_sonbahar.png')],
+  hasat: [require('../assets/sahne/harita_hasat.jpg'), '#deae55', require('../assets/sahne/gecis_hasat.png')],
+  kis: [require('../assets/sahne/harita_kis.jpg'), '#cdd2dc', require('../assets/sahne/gecis_kis.png')],
+  tropik: [require('../assets/sahne/harita_tropik.jpg'), '#809b3b', require('../assets/sahne/gecis_tropik.png')],
+  kiraz: [require('../assets/sahne/harita_kiraz.jpg'), '#a1a761', require('../assets/sahne/gecis_kiraz.png')],
+  aksam: [require('../assets/sahne/harita_aksam.jpg'), '#a28d3e', require('../assets/sahne/gecis_aksam.png')],
+  gece: [require('../assets/sahne/harita_gece.jpg'), '#234957', require('../assets/sahne/gecis_gece.png')],
+  kristal: [require('../assets/sahne/harita_kristal.jpg'), '#afccb3', require('../assets/sahne/gecis_kristal.png')],
+  orman: [require('../assets/sahne/harita_orman.jpg'), '#73863e', require('../assets/sahne/gecis_orman.png')],
+  gol: [require('../assets/sahne/harita_gol.jpg'), '#99af63', require('../assets/sahne/gecis_gol.png')],
+  kumsal: [require('../assets/sahne/harita_kumsal.jpg'), '#ceba85', require('../assets/sahne/gecis_kumsal.png')],
+  uzay: [require('../assets/sahne/harita_uzay.jpg'), '#4d487b', require('../assets/sahne/gecis_uzay.png')],
+  senlik: [require('../assets/sahne/harita_senlik.jpg'), '#a8ad5c', require('../assets/sahne/gecis_senlik.png')],
 };
 // Tek simge resmi (kare)
 export function Simge({ ad, boy = 24, stil }) {

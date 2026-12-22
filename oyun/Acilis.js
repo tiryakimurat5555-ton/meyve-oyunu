@@ -124,11 +124,13 @@ export default function Acilis({ bitti, hazir = true }) {
           >
             <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: afisG, height: afisY }} resizeMode="stretch" fadeDuration={0} />
             <View style={{ width: afisG * 0.6, marginTop: -afisY * 0.2, alignItems: 'center' }}>
+              {/* key: yazı tipi sonradan yüklenince metin yeniden çizilsin (telefonda sistem yazısıyla kalıyordu) */}
               <Text
+                key={hazir ? 'oyun' : 'bekle'}
                 numberOfLines={1}
                 adjustsFontSizeToFit
                 minimumFontScale={0.5}
-                style={oy({ fontSize: Math.round(afisG * 0.092), color: '#7a3a0c', textAlign: 'center', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}
+                style={oy({ opacity: hazir ? 1 : 0, fontSize: Math.round(afisG * 0.092), color: '#7a3a0c', textAlign: 'center', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}
               >
                 Prism Orchard
               </Text>
