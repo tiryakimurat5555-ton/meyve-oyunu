@@ -1007,6 +1007,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     if (denemeIstek.ad === 'basla' && asamaRef.current === 'giris') basla();
     if (denemeIstek.ad === 'durakla') setDurakli(true);
     if (denemeIstek.ad === 'devam') setDurakli(false);
+    // Mağaza çekimi: hedef tamamlanmış gibi şenlik + sonuç kartı (yalnız deneme paketi)
+    if (denemeIstek.ad === 'kazan' && asamaRef.current === 'oyun') { mesgul.current = true; if (seviye.yildiz) puanEkle(seviye.yildiz[1]); senlik(); }
   }, [denemeIstek && denemeIstek.n]);
   // Bot açıkken tam otomatik: "Başla"ya basar; seviye bitince sonucu gösterip sonrakine geçer ya da tekrar dener
   useEffect(() => {

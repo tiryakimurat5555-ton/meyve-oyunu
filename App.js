@@ -205,9 +205,11 @@ export default function App() {
             yuklenen.acik = 58;
             yuklenen.yildiz = {};
             for (let i = 1; i < 58; i++) yuklenen.yildiz[i] = i % 7 === 3 ? 2 : 3;
-            yuklenen.guc = { cekic: 3, karistir: 2, hamle3: 4 };
+            yuklenen.guc = { cekic: 3, karistir: 2, hamle3: 4, basCizgili: 2, basBomba: 1 };
             yuklenen.can = { n: 5, zaman: null, sinirsiz: 0 };
             yuklenen.gunluk = { son: dun(), seri: 3 };
+            yuklenen.basHediye = true;
+            setGorev({ gun: gunAnahtari(), liste: [{ k: 'tur0', n: 35 }, { k: 'cizgili', n: 4 }, { k: 'yildiz', n: 6 }], ilerleme: [35, 3, 4], alindi: [false, false, false], sandik: false });
           }
         }
         // Seviye öncesi güçlendirici hediyesi (20 Aralık 2026): 25. seviyeye ulaşmış oyuncuya bir kez 2'şer
@@ -498,8 +500,8 @@ export default function App() {
     const d = /prismorchard:\/\/dil\/([a-z]+)/i.exec(url || '');
     if (d) { ayarDegistir({ dil: d[1] }); return; }
     // Mağaza videosu: hazır tahta + elle hamle (yalnız deneme paketi)
-    const v = /prismorchard:\/\/vitrin\/([a-z]+)/i.exec(url || '');
-    if (v && DENEME) { globalThis.__denemeTahta = vitrinTahtasi(v[1]); setAcilis(false); oyna(9, 'ana'); return; }
+    const v = /prismorchard:\/\/vitrin\/([a-z]+)(?:\/(\d+))?/i.exec(url || '');
+    if (v && DENEME) { globalThis.__denemeTahta = vitrinTahtasi(v[1]); setAcilis(false); setGorevAcik(false); oyna(Number(v[2] || 9), 'ana'); return; }
     const hm = /prismorchard:\/\/hamle\/(\d)(\d)(\d)(\d)/i.exec(url || '');
     if (hm && DENEME) { const o = globalThis.__denemeOyun; if (o) o.hamleYap([+hm[1], +hm[2]], [+hm[3], +hm[4]]); return; }
     const m = /prismorchard:\/\/(seviye|ekran)\/([a-z0-9]+)/i.exec(url || '');
@@ -508,8 +510,11 @@ export default function App() {
     setCanYok(null);
     setAyarAcik(false);
     setHesapAcik(false);
-    if (['basla', 'durakla', 'devam'].includes(m[2])) { setDenemeIstek((d) => ({ ad: m[2], n: ((d && d.n) || 0) + 1 })); return; }
+    setGorevAcik(false);
+    if (['basla', 'durakla', 'devam', 'kazan'].includes(m[2])) { setDenemeIstek((d) => ({ ad: m[2], n: ((d && d.n) || 0) + 1 })); return; }
     if (m[2] === 'bot') { setBot(true); return; }
+    if (m[2] === 'botsuz') { setBot(false); return; }
+    if (m[2] === 'gorev' && DENEME) { setEkran({ ad: 'ana' }); setGorevAcik(true); return; }
     if (m[1] === 'seviye') { globalThis.__denemeTahta = null; oyna(Number(m[2]), 'ana'); return; }
     if (m[2] === 'ayarlar') { setEkran({ ad: 'ana' }); setAyarAcik(true); return; }
     if (m[2] === 'hesap') { setEkran({ ad: 'ana' }); setAyarAcik(true); setHesapAcik(true); return; }
@@ -543,6 +548,47 @@ export default function App() {
       await AsyncStorage.setItem('deneme-adim', 'bitti').catch(() => {});
     })();
     return undefined;
+  }, [ilerleme]);
+  // Mağaza ekran görüntüsü turu (22 Aralık 2026): altı dilde aynı sahneler. Her adım 'deneme-adim' kaydına (iPhone) ve
+  // günlüğe (Android) yazılır; dışarıdaki betik (araclar/emulator/magaza-tur.sh) sürekli görüntü alır.
+  useEffect(() => {
+    if (!DENEME || process.env.EXPO_PUBLIC_MAGAZA_TUR !== '1' || !ilerleme || turBasladi.current) return;
+    turBasladi.current = true;
+    const yavas = Math.max(1, Number(process.env.EXPO_PUBLIC_YAVAS || 1)); // yavas.js bütün zamanlayıcıları uzatır: burada geri böl
+    const kat = Number(process.env.EXPO_PUBLIC_TUR_KAT || 1);
+    const bekle = (sn) => new Promise((c) => setTimeout(c, (sn * 1000 * kat) / yavas));
+    const yaz = (ad) => { console.log('TURADIM ' + ad); return AsyncStorage.setItem('deneme-adim', ad).catch(() => {}); };
+    const git = (yol) => denemeRef.current('prismorchard://' + yol);
+    (async () => {
+      await bekle(20);
+      for (const dil of ['en', 'tr', 'es', 'pt', 'de', 'fr']) {
+        await yaz('x');
+        git('ekran/ana'); git('dil/' + dil);
+        await bekle(6);
+        for (const [ad, yol] of [['ana', 'ekran/ana'], ['harita', 'ekran/harita'], ['gunluk', 'ekran/gunluk'], ['gorev', 'ekran/gorev'], ['tanitim', 'seviye/241']]) {
+          git(yol);
+          await bekle(9);
+          await yaz(dil + '_' + ad);
+          await bekle(7);
+          await yaz('x');
+        }
+        for (const [ad, yol, hamle] of [['patla', 'vitrin/gc/9', '4344'], ['kombo', 'vitrin/gg/24', '3334'], ['bomba', 'vitrin/bb/34', '5354']]) {
+          git(yol);
+          await bekle(7);
+          git('ekran/basla');
+          await bekle(9);
+          await yaz(dil + '_' + ad);
+          git('hamle/' + hamle);
+          await bekle(24);
+          await yaz('x');
+        }
+        git('seviye/234'); await bekle(7); git('ekran/basla'); await bekle(9);
+        await yaz(dil + '_gece'); await bekle(6); git('ekran/bot'); await bekle(14); git('ekran/botsuz'); await yaz('x');
+        git('seviye/57'); await bekle(7); git('ekran/basla'); await bekle(9);
+        await yaz(dil + '_senlik'); git('ekran/kazan'); await bekle(50); await yaz('x');
+      }
+      await yaz('bitti');
+    })();
   }, [ilerleme]);
   useEffect(() => {
     if (!DENEME) return undefined;
@@ -642,7 +688,7 @@ export default function App() {
           haritaAc={tikla(() => setEkran({ ad: 'harita' }))}
           gunlukAc={tikla(() => setEkran({ ad: 'gunluk' }))}
           ayarlarAc={tikla(() => setAyarAcik(true))}
-          davetAc={DENEME ? null : tikla(() => setDavetAcik(true))}
+          davetAc={DENEME && process.env.EXPO_PUBLIC_MAGAZA !== '1' ? null : tikla(() => setDavetAcik(true))}
           gunlukVar={gunlukDurum().alinabilir}
           gorevAc={tikla(() => setGorevAcik(true))}
           gorevVar={ilerleme.acik >= GOREV_SEVIYE && alinacakVar(gorevGuncel())}
