@@ -59,7 +59,7 @@ export const BASARIMLAR = [
   { k: 'gun30', s: 'gun', h: 30 },
   { k: 'guc10', s: 'guc', h: 10 },
   { k: 'guc100', s: 'guc', h: 100 },
-  { k: 'sonhamle', s: 'sonhamle', h: 1, tek: true, gizli: true },
+  { k: 'sonhamle', s: 'sonhamle2', h: 1, tek: true, gizli: true },
   { k: 'ikinci', s: 'ikinci', h: 1, tek: true, gizli: true },
   { k: 'gece', s: 'gece', h: 1, tek: true, gizli: true },
   { k: 'bulut', s: 'bulut', h: 1, tek: true, gizli: true },
@@ -251,7 +251,7 @@ export function seviyeIstatistigi(ist, { basarili, kalan, ek, puan }) {
     if (ist.senlik) e.senlik = 1;
   }
   if (basarili) {
-    if (kalan === 0) e['max:sonhamle'] = 1;
+    if (kalan === 0) e['max:sonhamle2'] = 1; // eski 'sonhamle' sayacı her galibiyette artıyordu (22 Aralık 2026)
     if (ek) e['max:ikinci'] = 1;
     const saat = new Date().getHours();
     if (saat < 5) e['max:gece'] = 1;

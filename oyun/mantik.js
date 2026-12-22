@@ -878,6 +878,8 @@ export function duzenliTahta(duzen, rnd = Math.random) {
           }
         }
     yeniDuzen(t, oz, engel, zemin, duzen);
+    // Hazır özel meyveler: seviye.hazir = [[r, c, 'satir'|'sutun'|'bomba']] (22 Aralık 2026, Fener Bahçesi: nişan alıp fener yakmak için)
+    for (const [r, c, o] of (etkinSeviye && etkinSeviye.hazir) || []) if (renkli(t[r][c]) && engel[r][c] == null) oz[r][c] = o;
     const kilit = engel.map((s) => s.map((e) => !serbestMi(e)));
     if (!eslesmeleriBul(t).length && hamleBul(t, oz, kilit)) return { t, oz, engel, zemin };
   }

@@ -338,6 +338,15 @@ ile 14 tema dikişsiz (1080x1292, HARITA_ORAN), geçişler gecis_<tema>.png (çi
 (8) BEDAVA ÇIKIŞ: hiç hamle yapılmadan ve güçlendirici harcanmadan çıkılırsa can ve seri geri gelir (Oyun bedavaCikis → geri(true) → App seviyedenCik(true)); (9) VO: kart açılınca imleç kurdele başlığına
 gider (KurdeleBaslik, 900 ms, sendAccessibilityEvent 'focus'; önce arkadaki tahta karesinde kalıyordu). Web: bedava-cikis-dene.cjs. (1)(2)(3)(9) webde ölçülemez, TELEFONDA DENENMEDİ.
 
+## SUNUCU VERİSİ + FENER SEVİYELERİ (22 Aralık 2026 gece, Murat "3 ve 5")
+VERİ (ozet.json 22 Aralık): 6 kayıt; 1 iPhone (Murat, 25+ seviye), 5 Android hepsi yalnız 1. seviyeyi açmış, hiç bitirmemiş (büyük olasılıkla Google'ın yükleme sonrası otomatik denemesi; kanıt yok). Hata kaydı 0.
+Yani İNSAN TEST KULLANICISI verisi YOK; denge hâlâ yalnız bota dayanıyor. HATA DÜZELDİ: kazanınca `kalan` hep 0 gidiyordu (şenlik hamleyi sıfırlıyor) → Oyun kazanKalan; "son hamle" gizli başarımı her galibiyette
+açılıyordu → yeni sayaç sonhamle2. 22 Aralık öncesi ortKalan verisi geçersiz.
+OKUMA DİKKAT: ~/prism-sunucu-wt orphan dal; `git pull` KULLANMA (Deneme main'i içine karıştırdı): `git fetch origin prism-sunucu && git reset --hard FETCH_HEAD`, sonra `git push origin HEAD:prism-sunucu`.
+FENER 231-240: yeni alan seviye.hazir = [[r,c,'satir'|'sutun'|'bomba']] (mantik.duzenliTahta etkinSeviye'den okur; cift.js TEMEL_ALAN'da, çift bölümlerine geçmez): seviye hazır özel meyveyle başlar, oyuncu fenere nişan alır.
+Hamle 36/45/38/55/32/45/43/55 → 14/22/17/17/26/24/24/20 (231-237, 240; 238, 239 aynı); adil bot %60-74, bağımsız tohum 100 oyun. Eski hedef/düzen `bagis`'te; öteki 12.792 seviye özet karşılaştırmasıyla birebir aynı.
+Web: araclar/web-deneme/fener-dene.cjs. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

@@ -653,6 +653,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
   const gucKullanildi = useRef(false);
+  const kazanKalan = useRef(null);
   const gucHarca = (ad) => {
     gucKullanildi.current = true;
     gucHarcaDis && gucHarcaDis(ad);
@@ -1833,7 +1834,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const kn = kayipNeden.current;
     const kayip = (cikisKaybi && cikisKaybi()) || {};
     bitince &&
-      bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, ist: istRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
+      bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: basarili && kazanKalan.current != null ? kazanKalan.current : Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, ist: istRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
     setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can });
     setAsama('sonuc');
     if (basarili) {
@@ -1851,6 +1852,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   // Hedef tamamlanınca kalan hamleler çizgili meyveye dönüşüp patlar
   const senlik = async () => {
     setAsama('senlik');
+    kazanKalan.current = Math.max(0, hamleRef.current || 0); // şenlik hamleleri sıfırlar; istatistik ve "son hamle" başarımı gerçek kalanı ister
     setOvgu({ id: ++sonKimlik, metin: 'Garden Party!' });
     istRef.current.senlik = true;
     cal('ovgu_garden');
