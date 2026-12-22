@@ -233,12 +233,12 @@ export default {
     "Les graines n'éclatent pas. Fais éclater les fruits en dessous pour que la graine descende. Quand elle atteint la dernière ligne, elle fleurit !",
   ],
   "Güçlendiriciler": ["Boosters", "Potenciadores", "Reforços", "Booster", "Bonus"],
-  "Tahtanın altındaki Çekiç tek bir parçayı kırar, Karıştır meyveleri karıştırır, +3 Hamle seviyene 3 hamle ekler. Hiçbiri hamle harcamaz.": [
-    "Below the board, the Hammer breaks a single piece, Shuffle mixes up the fruits and +3 Moves adds 3 moves to your level. None of them use up a move.",
-    "Debajo del tablero, el Martillo rompe una sola pieza, Mezclar mezcla las frutas y +3 Movimientos añade 3 movimientos a tu nivel. Ninguno gasta un movimiento.",
-    "Embaixo do tabuleiro, o Martelo quebra uma única peça, Embaralhar mistura as frutas e +3 Jogadas acrescenta 3 jogadas ao seu nível. Nenhum deles gasta jogada.",
-    "Unter dem Brett zerschlägt der Hammer ein einzelnes Teil, Mischen mischt die Früchte und +3 Züge gibt deinem Level 3 Züge dazu. Keiner davon kostet einen Zug.",
-    "Sous le plateau, le Marteau casse une seule pièce, Mélanger mélange les fruits et +3 coups ajoute 3 coups à ton niveau. Aucun ne coûte de coup.",
+  "Yardımcıların tahtanın altında. Çekiç tek bir parçayı kırar, Karıştır meyveleri karıştırır, +3 Hamle seviyene 3 hamle ekler. Hiçbiri hamle harcamaz.": [
+    "Your helpers are below the board. The Hammer breaks a single piece, Shuffle mixes up the fruits and +3 Moves adds 3 moves to your level. None of them use up a move.",
+    "Tus ayudas están debajo del tablero. El Martillo rompe una sola pieza, Mezclar mezcla las frutas y +3 Movimientos añade 3 movimientos a tu nivel. Ninguno gasta un movimiento.",
+    "Suas ajudas ficam embaixo do tabuleiro. O Martelo quebra uma única peça, Embaralhar mistura as frutas e +3 Jogadas acrescenta 3 jogadas ao seu nível. Nenhum deles gasta jogada.",
+    "Deine Helfer liegen unter dem Brett. Der Hammer zerschlägt ein einzelnes Teil, Mischen mischt die Früchte und +3 Züge gibt deinem Level 3 Züge dazu. Keiner davon kostet einen Zug.",
+    "Tes aides sont sous le plateau. Le Marteau casse une seule pièce, Mélanger mélange les fruits et +3 coups ajoute 3 coups à ton niveau. Aucun ne coûte de coup.",
   ],
   "Çizgili meyve": ["Striped fruit", "Fruta rayada", "Fruta listrada", "Streifenfrucht", "Fruit rayé"],
   "4 meyveyi yan yana getir. Çizgili meyve patlayınca bütün satırı ya da sütunu temizler.": [

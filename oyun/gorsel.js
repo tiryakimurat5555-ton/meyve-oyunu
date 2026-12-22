@@ -1322,14 +1322,23 @@ export function KurdeleBaslik({ yazi, zor }) {
 export function GirisKart({ children, stil, baslik, zor }) {
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
+  const basladi = useRef(false);
+  const basla = () => {
+    if (basladi.current) return;
+    basladi.current = true;
     Animated.spring(t, { toValue: 1, speed: 12, bounciness: 12, useNativeDriver: true }).start();
+  };
+  useEffect(() => {
+    if (!resimli) basla();
+    // Resimler yüklenmeden kart açılmasın (önce yalnız yazılar görünüyordu); en geç 350 ms
+    const z = setTimeout(basla, 350);
+    return () => clearTimeout(z);
   }, []);
   return (
     <Animated.View
       style={[st.kart, resimli && st.kartResim, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
-      {resimli && <PanoArka tur="krem" kose={40} />}
+      {resimli && <PanoArka tur="krem" kose={40} hazir={() => setTimeout(basla, 50)} />}
       {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
       {children}
     </Animated.View>
@@ -1589,8 +1598,10 @@ export function Ovgu({ metin, bitti }) {
   return (
     <View style={st.ovguKap} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       <Animated.Text
+        numberOfLines={1}
         style={[
           st.ovgu,
+          metin.length > 10 && { fontSize: 38 },
           {
             opacity: t.interpolate({ inputRange: [0, 0.3, 1, 2], outputRange: [0, 1, 1, 0] }),
             transform: [{ scale: t.interpolate({ inputRange: [0, 1, 2], outputRange: [0.3, 1, 1.3] }) }, { rotate: '-6deg' }],
@@ -1718,8 +1729,10 @@ export const st = StyleSheet.create({
   },
   ovguKap: { ...TAM, alignItems: 'center', justifyContent: 'center' },
   ovgu: {
-    fontSize: 46,
-    fontWeight: '900',
+    fontSize: 50,
+    fontFamily: OYUN_YAZI,
+    fontWeight: 'normal',
+    textAlign: 'center',
     color: '#ffcf1f',
     textShadowColor: '#c2410c',
     textShadowRadius: 2,
@@ -1965,13 +1978,16 @@ export function TahtaDaire({ boy = 52, children }) {
 }
 const P9 = (k) => ({ source: k, resizeMode: 'stretch', fadeDuration: 0 });
 // Kutunun arkasını dolduran çerçeve (köşeler sabit, kenarlar ve orta uzar)
-export function PanoArka({ tur = 'krem', kose = 18 }) {
+export function PanoArka({ tur = 'krem', kose = 18, hazir }) {
+  const say = useRef(0);
   const p = PANO[tur] || PANO.krem;
+  // Parçalar 1 px üst üste biner: büyütme animasyonundan sonra aralarında ince koyu çizgi (dikiş) görünüyordu
+  const yukle = () => { if (++say.current === 9 && hazir) hazir(); };
   const satir = (a, b, c, boy) => (
-    <View style={boy == null ? { flexDirection: 'row', flex: 1, minHeight: 0 } : { flexDirection: 'row', height: boy }}>
-      <Image {...P9(a)} style={{ width: kose, height: '100%' }} />
-      <Image {...P9(b)} style={{ flex: 1, height: '100%' }} />
-      <Image {...P9(c)} style={{ width: kose, height: '100%' }} />
+    <View style={boy == null ? { flexDirection: 'row', flex: 1, minHeight: 0, marginVertical: -1 } : { flexDirection: 'row', height: boy }}>
+      <Image {...P9(a)} onLoad={yukle} style={{ width: kose, height: '100%' }} />
+      <Image {...P9(b)} onLoad={yukle} style={{ flex: 1, height: '100%', marginHorizontal: -1 }} />
+      <Image {...P9(c)} onLoad={yukle} style={{ width: kose, height: '100%' }} />
     </View>
   );
   return (
@@ -1999,7 +2015,7 @@ export function Hap3({ parca, w, h, oranUc }) {
   return (
     <View pointerEvents="none" style={{ flexDirection: 'row', width: w, height: h }}>
       <Image {...P9(parca[0])} style={{ width: uc, height: h }} />
-      <Image {...P9(parca[1])} style={{ width: Math.max(0, w - 2 * uc), height: h }} />
+      <Image {...P9(parca[1])} style={{ width: Math.max(0, w - 2 * uc) + 2, height: h, marginHorizontal: -1 }} />
       <Image {...P9(parca[2])} style={{ width: uc, height: h }} />
     </View>
   );

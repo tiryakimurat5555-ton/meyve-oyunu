@@ -2635,7 +2635,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const N = M.SUTUN;
 
   return (
-    <View style={[st.kok, { paddingTop: ek.top + 4, paddingBottom: ek.bottom + 8, justifyContent: 'flex-start' }]}>
+    <View style={[st.kok, { backgroundColor: 'transparent', paddingTop: ek.top + 4, paddingBottom: ek.bottom + 8, justifyContent: 'flex-start' }]}>
       <Sahne bolum={sahneSirasi(seviye, bolumNo)} EG={EG} EY={EY} />
 
       <View style={yst.ustSatir}>

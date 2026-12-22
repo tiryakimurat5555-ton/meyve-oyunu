@@ -1484,8 +1484,12 @@ export function enIyiHamle(t0, oz, engel, hedef, izinli, enFazla = 30, zemin = n
   const derin0 = inenDerinligi(t);
   const adayDeger = [];
   for (const h of adaylar) {
-    const s = hamleSonucu(t, oz, engel, h[0], h[1], izinli, Math.random, zemin);
-    let deger = hamleDegeri(s, hedef, derin0);
+    // Düşecek meyveler bilinmez: üç rastgele düşüşün ortalaması (tek denemede şanslı zincir kötü hamleyi iyi gösteriyordu)
+    let s = null, deger = 0;
+    for (let i = 0; i < 3; i++) {
+      s = hamleSonucu(t, oz, engel, h[0], h[1], izinli, Math.random, zemin);
+      deger += hamleDegeri(s, hedef, derin0) / 3;
+    }
     deger += Math.random() * 0.01; // eşitlikte çeşitlilik
     adayDeger.push({ deger, h, s });
     if (!en || deger > en.deger) en = { deger, h };

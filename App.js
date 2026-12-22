@@ -1,7 +1,7 @@
 import './oyun/yavas';
 // Meyve Oyunu (geçici ad). Ekranlar: ana ekran, harita, günlük ödül ve oyun. İlerleme, güçlendiriciler ve ayarlar telefonda saklanır.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, AppState, Linking, View } from 'react-native';
+import { AccessibilityInfo, AppState, Image, Linking, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -11,7 +11,8 @@ import Acilis from './oyun/Acilis';
 import AnaEkran from './oyun/AnaEkran';
 import HaritaEkrani from './oyun/HaritaEkrani';
 import GunlukEkrani from './oyun/GunlukEkrani';
-import { seviyeAl, seviyeSayisi, seviyeVarMi } from './oyun/seviyeKaynagi';
+import { sahneSirasi, seviyeAl, seviyeSayisi, seviyeVarMi } from './oyun/seviyeKaynagi';
+import { bolumNo, sahneResmi } from './oyun/sahne';
 import { cal, muzik, muzikAyari, muzikDuzeyi, sesAyari, sesDuzeyi, sesleriHazirla, titresimAyari, titret } from './oyun/ses';
 
 // Menü düğmelerinin tık sesi: ileri giden düğmeler 'dugme', geri dönen / kapatan düğmeler 'dugme_geri'
@@ -83,6 +84,15 @@ function odulVer(o, odul) {
     else guc[k] = (guc[k] || 0) + n;
   }
   return { ...o, guc, can };
+}
+
+// Seviyeler arasında kalan arka plan: Oyun yeniden kurulurken kendi sahnesi yüklenene dek açık mavi parlama oluyordu
+function SahneAlti({ kaynak }) {
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: '#bfe7ff' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Image source={kaynak} style={{ position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' }} resizeMode="cover" fadeDuration={0} />
+    </View>
+  );
 }
 
 export default function App() {
@@ -654,6 +664,7 @@ export default function App() {
     <SafeAreaProvider>
       <StatusBar style="dark" />
       <React.Fragment key={dilK}>
+        {ekran.ad === 'oyun' && ilerleme && yaziHazir && <SahneAlti kaynak={sahneResmi(sahneSirasi(seviyeAl(ekran.no), bolumNo))} />}
         {icerik}
         {canKarti}
         {devamKarti}

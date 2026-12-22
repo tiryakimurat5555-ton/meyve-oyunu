@@ -56,6 +56,14 @@ export function seviyeDenetle(sv) {
 }
 
 // Bir seviyeyi `deneme` kez oynar. Dönüş: { gecen, puanlar (geçen oyunların şenlikli puanı), kayipNeden }
+// ADIL=1: bot, düşecek yeni meyveleri ÖNCEDEN GÖRMEZ (22 Aralık 2026). Eski ölçüm seçtiği hamlenin şanslı benzetimini aynen uyguluyordu
+// (30 aday içinden en iyi zinciri alıyordu), gerçek oyuncudan çok daha iyi çıkıyordu. K = bir hamle kaç rastgele düşüşle ortalanıyor.
+const ADIL = Number(process.env.ADIL || 0);
+const oynaAdil = (t, oz, engel, h, sv, zemin, d0) => {
+  let s = null, deger = 0;
+  for (let i = 0; i < ADIL; i++) { s = oyna(t, oz, engel, h[0], h[1], sv.ozel, zemin); deger += M.hamleDegeri(s, sv.hedef, d0); }
+  return { s, deger: deger / ADIL };
+};
 export function botOyna(sv, deneme, aday = 30, bas = null) {
   let gecen = 0;
   const puanlar = [];
@@ -95,8 +103,9 @@ export function botOyna(sv, deneme, aday = 30, bas = null) {
       const sonuclar = [];
       let en = null;
       for (const h of adaylar) {
-        const s = oyna(t, oz, engel, h[0], h[1], sv.ozel, zemin);
-        const deger = M.hamleDegeri(s, sv.hedef, d0);
+        let s, deger;
+        if (ADIL) ({ s, deger } = oynaAdil(t, oz, engel, h, sv, zemin, d0));
+        else { s = oyna(t, oz, engel, h[0], h[1], sv.ozel, zemin); deger = M.hamleDegeri(s, sv.hedef, d0); }
         sonuclar.push({ h, s, deger });
         if (!en || deger > en.deger) en = { deger, s, h };
       }
@@ -117,7 +126,7 @@ export function botOyna(sv, deneme, aday = 30, bas = null) {
         }
         if (en2) en = en2;
       }
-      if (t !== gercek) en.s = oyna(gercek, oz, engel, en.h[0], en.h[1], sv.ozel, zemin);
+      if (ADIL || t !== gercek) en.s = oyna(gercek, oz, engel, en.h[0], en.h[1], sv.ozel, zemin);
       ({ t, oz, engel, zemin } = en.s);
       puan += en.s.puan;
       M.sayacEkle(top, en.s.sayac);
