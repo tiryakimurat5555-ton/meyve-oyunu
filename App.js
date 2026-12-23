@@ -23,13 +23,13 @@ const tikla = (f, ses = 'dugme') => (...a) => {
 import { st, Beliren } from './oyun/gorsel';
 import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
-import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme } from './oyun/Paneller';
+import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme, odulMetni } from './oyun/Paneller';
 import { HesapPaneli } from './oyun/HesapPaneli';
 import { DavetPaneli, DavetBilgiKarti } from './oyun/DavetPaneli';
 import { reklamGoster, reklamIzinleri, reklamOnYukle, reklamSeviyesi } from './oyun/reklam';
 import { DAVET_SEVIYE, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
-import { kayitBirlestir, kayitTemizle } from './oyun/kayitBirlestir';
+import { kayitBirlestir, kayitTemizle, sandikSayisi } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
 import { basarimlariGuncelle, sayacEkle as basarimSay, seviyeIstatistigi } from './oyun/basarim';
 import { BOS_CAN, canDurumu, canEkle, canIade, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
@@ -41,6 +41,8 @@ const KAYIT = 'meyve-ilerleme-v1';
 const YARIM_KAYIT = 'meyve-yarim-v1';
 import { GOREV_KAYIT, GOREV_SEVIYE, gorevDurumu, gorevIlerlet, gorevMetni, gorevOdulu, sandikOdulu, seviyeSayaclari, alinacakVar, gunAnahtari } from './oyun/gorev';
 import { GorevPaneli } from './oyun/GorevPaneli';
+import { SandikPaneli } from './oyun/SandikPaneli';
+import { SANDIK_SEVIYE, kayipHamlesi, sandikDurumu, toplamYildiz, yildizSandikOdulu } from './oyun/yildizSandigi';
 const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
 const MAGAZA_GOREV = () => ({ gun: gunAnahtari(), liste: [{ k: 'tur0', n: 35 }, { k: 'cizgili', n: 4 }, { k: 'yildiz', n: 6 }], ilerleme: [35, 3, 4], alindi: [false, false, false], sandik: false });
 const AYAR_KAYIT = 'meyve-ayar-v1';
@@ -226,6 +228,7 @@ export default function App() {
         else AsyncStorage.removeItem(YARIM_KAYIT).catch(() => {});
         // Seviye ortasında kapatılan (ve devam edilemeyen) oyun: kazanma serisi kaybetmiş gibi sıfırlanır
         if (yuklenen.seriAcik && !(y && y.no === yuklenen.seriAcik)) Object.assign(yuklenen, { seri: 0, takildi: yuklenen.seriAcik, seriAcik: null });
+        yuklenen.yildizSandik = sandikSayisi(yuklenen);
         setIlerleme(yuklenen);
       })
       .catch(() => setIlerleme(BOS));
@@ -426,7 +429,11 @@ export default function App() {
     if (s && s.no === no && s.seri && !botRef.current) {
       kaydet((o) => (basarili ? { ...o, seri: Math.min(99, (o.seri || 0) + 1), takildi: o.takildi === no ? null : o.takildi, seriAcik: null } : { ...o, seri: 0, takildi: no, seriAcik: null }));
     }
-    if (!basarili) return;
+    // Takılana yardım (23 Aralık 2026): hiç geçilmemiş seviyede üst üste kayıplar sayılır, 3 ve 5 kayıptan sonra ek hamle
+    if (!basarili) {
+      if (!botRef.current && !(s && s.bot)) kaydet((o) => (o.yildiz[no] ? o : { ...o, kayip: { no, n: o.kayip && o.kayip.no === no ? o.kayip.n + 1 : 1 } }));
+      return;
+    }
     // Davet: davet edilen 10. seviyeyi geçtiyse ödül sunucuda oluşur; olay gönderildikten biraz sonra sorulur
     if (no >= DAVET_SEVIYE && !(s && s.bot) && !botRef.current) setTimeout(() => davetKontrol(true), 5000);
     // Kazanınca seviye başında düşülen can geri verilir
@@ -438,6 +445,7 @@ export default function App() {
       const yeni = {
         ...onceki,
         ...(reklamBorcu && !onceki.yildiz[no] ? { reklam: no } : {}),
+        ...(onceki.kayip && onceki.kayip.no === no ? { kayip: null } : {}),
         acik: Math.max(onceki.acik, Math.min(seviyeSayisi(), no + 1)),
         yildiz: { ...onceki.yildiz, [no]: Math.max(onceki.yildiz[no] || 0, yildiz) },
         enIyi: { ...onceki.enIyi, [no]: Math.max(onceki.enIyi[no] || 0, puan) },
@@ -663,6 +671,21 @@ export default function App() {
     cal('kazandin', 0.8);
     titret('basari');
   };
+  const [sandikAcik, setSandikAcik] = useState(false);
+  const sandikD = ilerleme ? sandikDurumu(toplamYildiz(ilerleme), ilerleme.yildizSandik) : null;
+  const yildizSandikAl = () => {
+    if (!sandikD || !sandikD.hazir) return null;
+    const odul = yildizSandikOdulu(sandikD.sira, ilerleme.acik);
+    // Aynı sandık iki kez açılmasın: sıra değiştiyse dokunma
+    kaydet((o) => ((o.yildizSandik || 0) !== sandikD.sira ? o : { ...odulVer(o, odul), yildizSandik: sandikD.sira + 1 }));
+    cal('kazandin', 0.8);
+    titret('basari');
+    setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Kazandın: {odul}', { odul: odulMetni(odul) })), 600);
+    return odul;
+  };
+  const sandikKarti = sandikAcik && ilerleme && ekran.ad === 'ana' && (
+    <SandikPaneli durum={sandikD} acik={ilerleme.acik} ac={yildizSandikAl} kapat={tikla(() => setSandikAcik(false), 'dugme_geri')} />
+  );
   const gorevKarti = gorevAcik && ilerleme && ekran.ad === 'ana' && (
     <GorevPaneli durum={gorevGuncel()} acik={ilerleme.acik} al={gorevAl} sandikAl={gorevSandikAl} kapat={tikla(() => setGorevAcik(false), 'dugme_geri')} />
   );
@@ -675,7 +698,7 @@ export default function App() {
   const geriRef = useRef(null);
   geriRef.current = () => {
     if (reklamKapi || acilis || !ilerleme) return !!reklamKapi;
-    const kapat = [[hesapAcik, setHesapAcik], [ayarAcik, setAyarAcik], [davetAcik, setDavetAcik], [gorevAcik, setGorevAcik]].find(([a]) => a);
+    const kapat = [[hesapAcik, setHesapAcik], [ayarAcik, setAyarAcik], [davetAcik, setDavetAcik], [gorevAcik, setGorevAcik], [sandikAcik, setSandikAcik]].find(([a]) => a);
     if (canYok) setCanYok(null);
     else if (kapat && ekran.ad === 'ana') kapat[1](false);
     else if (yarim && ekran.ad === 'ana') return true;
@@ -690,6 +713,7 @@ export default function App() {
     return () => d.remove();
   }, []);
 
+  const surenSv = useRef({});
   let icerik = <View style={st.kok} />;
   const canKarti = canYok && ilerleme && (
     <CanYokPaneli can={ilerleme.can} oyna={tikla(() => oyna(canYok.no, canYok.nereden))} kapat={tikla(() => setCanYok(null), 'dugme_geri')} canKazan={() => kaydet((o) => ({ ...o, can: canEkle(o.can, 1) }))} />
@@ -711,6 +735,7 @@ export default function App() {
           davetAc={DENEME && process.env.EXPO_PUBLIC_MAGAZA !== '1' ? null : tikla(() => setDavetAcik(true))}
           gunlukVar={gunlukDurum().alinabilir}
           gorevAc={tikla(() => setGorevAcik(true))}
+          sandikAc={tikla(() => setSandikAcik(true))}
           gorevVar={ilerleme.acik >= GOREV_SEVIYE && alinacakVar(gorevGuncel())}
         />
         {ayarlar}
@@ -722,12 +747,19 @@ export default function App() {
   if (ilerleme && yaziHazir && ekran.ad === 'gunluk')
     icerik = <GunlukEkrani durum={gunlukDurum()} guc={ilerleme.guc} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} al={gunlukAl} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
   if (ilerleme && yaziHazir && ekran.ad === 'oyun') {
-    const seviye = seviyeAl(ekran.no);
+    // Ek hamle seviye açılırken bir kez hesaplanır (bitince sayaç değişse de aynı oyun aynı kalır)
+    if (surenSv.current.d !== ekran.deneme) {
+      const sv = seviyeAl(ekran.no);
+      const k = !bot && !ilerleme.yildiz[sv.no] && ilerleme.kayip && ilerleme.kayip.no === sv.no ? kayipHamlesi(ilerleme.kayip.n) : 0;
+      surenSv.current = { d: ekran.deneme, sv: k ? { ...sv, hamle: sv.hamle + k } : sv };
+    }
+    const seviye = surenSv.current.sv;
     icerik = (
       <Oyun
         key={ekran.deneme}
         seviye={seviye}
         enIyi={ilerleme.enIyi[seviye.no] || 0}
+        sandik={ilerleme.acik >= SANDIK_SEVIYE ? { toplam: toplamYildiz(ilerleme), alinan: ilerleme.yildizSandik || 0, eski: ilerleme.yildiz[seviye.no] || 0 } : null}
         sonrakiVar={seviye.no < seviyeSayisi()}
         bitince={seviyeBitti}
         geri={tikla((bedava) => {
@@ -771,6 +803,7 @@ export default function App() {
         {canKarti}
         {devamKarti}
         {gorevKarti}
+        {sandikKarti}
         {reklamKapi && reklamKapi.asama === 'yukle' && <ReklamBekleme />}
         {reklamKapi && reklamKapi.asama === 'internet' && (
           <InternetYokPaneli

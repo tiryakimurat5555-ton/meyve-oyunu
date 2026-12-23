@@ -1,5 +1,17 @@
 // Menüler, paneller, harita, günlük ödül, hesap. [en, es, pt, de, fr]
 export default {
+  // Yıldız sandığı (23 Aralık 2026)
+  "Yıldız sandığı": ["Star chest", "Cofre de estrellas", "Baú de estrelas", "Sternentruhe", "Coffre aux étoiles"],
+  "Büyük yıldız sandığı": ["Big star chest", "Gran cofre de estrellas", "Grande baú de estrelas", "Große Sternentruhe", "Grand coffre aux étoiles"],
+  "Yıldız sandığı hazır": ["Star chest is ready", "El cofre de estrellas está listo", "O baú de estrelas está pronto", "Die Sternentruhe ist bereit", "Le coffre aux étoiles est prêt"],
+  "Yıldız sandığı hazır, aç": ["Star chest is ready, open", "El cofre de estrellas está listo, abrir", "O baú de estrelas está pronto, abrir", "Die Sternentruhe ist bereit, öffnen", "Le coffre aux étoiles est prêt, ouvrir"],
+  "Yıldız sandığı, {m} yıldızdan {n} tanesi toplandı": ["Star chest, {n} of {m} stars collected", "Cofre de estrellas, {n} de {m} estrellas reunidas", "Baú de estrelas, {n} de {m} estrelas reunidas", "Sternentruhe, {n} von {m} Sternen gesammelt", "Coffre aux étoiles, {n} étoiles sur {m} récoltées"],
+  "Yeni kazandığın her yıldız sandığı doldurur.": ["Every new star you earn fills the chest.", "Cada estrella nueva que ganas llena el cofre.", "Cada estrela nova que você ganha enche o baú.", "Jeder neue Stern füllt die Truhe.", "Chaque nouvelle étoile gagnée remplit le coffre."],
+  "Kazandın: {odul}": ["You won: {odul}", "Has ganado: {odul}", "Você ganhou: {odul}", "Gewonnen: {odul}", "Tu as gagné : {odul}"],
+  "İçinde: {odul}": ["Inside: {odul}", "Dentro: {odul}", "Dentro: {odul}", "Darin: {odul}", "À l'intérieur : {odul}"],
+  "Kazandın!": ["You won!", "¡Has ganado!", "Você ganhou!", "Gewonnen!", "Gagné !"],
+  "İçinde": ["Inside", "Dentro", "Dentro", "Darin", "À l'intérieur"],
+  "Sıradaki sandık": ["Next chest", "Siguiente cofre", "Próximo baú", "Nächste Truhe", "Coffre suivant"],
   "Harita": ["Map", "Mapa", "Mapa", "Karte", "Carte"],
   "Ana ekran": ["Home screen", "Pantalla principal", "Tela inicial", "Startbildschirm", "Écran d'accueil"],
   "{sayi} Meyve Şenliği": ["{sayi} Fruit Festival", "Festival de las {sayi} frutas", "Festival das {sayi} frutas", "{sayi}-Früchte-Fest", "Fête des {sayi} fruits"],

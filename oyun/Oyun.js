@@ -1,4 +1,6 @@
 // Oyun ekranı: bir seviyeyi oynatır. Görenler kaydırarak, VoiceOver kullananlar dokunarak oynar.
+import { SandikDolus } from './SandikPaneli';
+import { SANDIK_YILDIZ } from './yildizSandigi';
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
@@ -648,7 +650,7 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca: gucHarcaDis, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca: gucHarcaDis, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null, sandik = null }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
@@ -1835,15 +1837,18 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const bolumOdulu = basarili && bolumOdulVar;
     const kn = kayipNeden.current;
     const kayip = (cikisKaybi && cikisKaybi()) || {};
+    // Yıldız sandığı: bu kazançla eklenen yıldızlar (değerler kayıttan ÖNCE alınır)
+    const sd = basarili && sandik ? { onceki: sandik.toplam, yeni: sandik.toplam + Math.max(0, yildiz - sandik.eski), alinan: sandik.alinan } : null;
+    const sandikHazir = sd && sd.yeni - sd.alinan * SANDIK_YILDIZ >= SANDIK_YILDIZ;
     bitince &&
       bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: basarili && kazanKalan.current != null ? kazanKalan.current : Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, ist: istRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
-    setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can });
+    setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can, sandik: sd });
     setAsama('sonuc');
     if (basarili) {
       cal('kazandin');
       setTimeout(() => cal('ovgu_level'), 250);
       titret('basari');
-      duyur(t('Seviye {n} tamam!', { n: seviye.no }) + ' ' + t('{n} yıldız', { n: yildiz }) + '. ' + t('Puanın {n}.', { n: p }) + (rekor ? ' ' + t('Yeni rekor!') : '') + (bolumOdulu ? ' ' + t('Bölüm tamamlandı! Her güçlendiriciden 1 tane ve 1 can kazandın.') : ''));
+      duyur(t('Seviye {n} tamam!', { n: seviye.no }) + ' ' + t('{n} yıldız', { n: yildiz }) + '. ' + t('Puanın {n}.', { n: p }) + (rekor ? ' ' + t('Yeni rekor!') : '') + (bolumOdulu ? ' ' + t('Bölüm tamamlandı! Her güçlendiriciden 1 tane ve 1 can kazandın.') : '') + (sandikHazir ? ' ' + t('Yıldız sandığı hazır') + '.' : ''));
     } else {
       cal('kaybettin');
       titret('hata');
@@ -2978,6 +2983,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             )}
             {sonuc.basarili && <Text style={st.kartPuan}>{sonuc.puan}</Text>}
             {sonuc.rekor && <Text style={st.kartAlt}>{t('Yeni rekor!')}</Text>}
+            {sonuc.sandik && <SandikDolus {...sonuc.sandik} />}
             {sonuc.bolumOdulu && (
               <View style={[yst.tanitim, RESIMLI_ARAYUZ && yst.tanitimResim]}>
                 {RESIMLI_ARAYUZ && <PanoArka tur="altin" kose={18} />}

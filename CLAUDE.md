@@ -364,6 +364,16 @@ Oyunlar > Bulmaca + Gündelik, 8 iPhone + 8 iPad görüntüsü. İncelemeye GÖN
 APP STORE'DA KALAN: yeni derlemeyi bağla, fiyat (ücretsiz) + ülkeler (Galaktik'te Çin hariç), yaş derecesi, içerik hakları, inceleme iletişimi, gizlilik etiketi (Murat ASC'de), başarım + sıralamaları sürüme ekle.
 PLAY: listeAdres ile 7 dil KAYDEDILDI (telefon 8, tablet 7+10 inç 8'er, web sitesi GitHub Pages). DİKKAT: play-islem `kuru` girdisi yalnız "evet" kabul eder; "true" yazınca gerçekten kaydeder. listeAdres'te metin=<site> verilmezse site silinir.
 
+## YILDIZ SANDIĞI + TAKILANA YARDIM (23 Aralık 2026, Murat "Yap")
+KARŞILAŞTIRMA RAPORU (23 Aralık): https://claude.ai/artifact/Va4xhffFKkdU81a9BoujxS (benzer oyunlara göre eksikler; önerilip SEÇİLMEYENLER: süreli etkinlik, para, "reklamları kaldır", ilk zorunlu reklamı 30-40'a almak).
+oyun/yildizSandigi.js (saf): her 20 yeni yıldızda bir sandık, SANDIK_SEVIYE 5'ten görünür. Yıldız harcanmaz; ilerleme.yildizSandik = açılan sandık sayısı. Ödüller beşli döner: çekiç+can / karıştır+15 dk sınırsız /
++3 hamle+can / başlangıç çizgilisi+15 dk / BÜYÜK (çekiç, karıştır, +3, başlangıç bombası, 60 dk); 21'den önce can, 25'ten önce başlangıç meyvesi yerine çekiç/karıştır. Eski oyuncuya en çok 3 sandık (kayitBirlestir sandikSayisi:
+alan yoksa floor(yıldız/20)-3). BULUT: yildizSandik birleştirmede en büyüğü; aynı dosya sunucuda da güncellendi. oyun/SandikPaneli.js: SandikSatiri (ana ekranda Oyna'nın üstünde krem pano + çubuk; hazırken altın + zıplar),
+SandikPaneli (kart; içindekiler, Sandığı aç, Sıradaki sandık), SandikDolus (kazanma kartında çubuk, yeni yıldızlar uçar). GorevPaneli Cubuk/OdulSimge artık dışa açık (basBomba simgesi eklendi).
+TAKILANA YARDIM: hiç geçilmemiş aynı seviyede 3 kayıptan sonra +2, 5'ten sonra +4 hamle (ilerleme.kayip {no, n}; kazanınca ya da başka seviyede kaybedince sıfırlanır; bot sayılmaz; ortada çıkmak sayılmaz). Oyuncuya söylenmez;
+App.js surenSv seviyenin hamlesi artmış kopyasını verir (kart ve VO doğru sayıyı söyler). ÖLÇÜM (araclar/yardim-olc.mjs, adil bot, 120 seviye × 20 oyun): normal %56 → +2 %64 → +4 %71; zor %39 → %46 → %56.
+Sandık ~10 seviyede bir güçlendirici demek: tek seviyede +3 hamle ≈ +11 puan, ortalamada ~+1 puan (hesap, ayrıca ölçülmedi). Web: araclar/web-deneme/sandik-dene.cjs (telefon, SE, tablet, 5 dil). OTA ile gelir. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),

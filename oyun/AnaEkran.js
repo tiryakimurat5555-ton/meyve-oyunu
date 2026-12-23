@@ -10,6 +10,8 @@ import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, Pano
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin, BolumAdi } from './arayuz';
 import { CanGostergesi, gucSoz } from './Paneller';
+import { SandikSatiri } from './SandikPaneli';
+import { SANDIK_SEVIYE, sandikDurumu } from './yildizSandigi';
 
 const GUC_SEVIYE = 5;
 
@@ -68,7 +70,7 @@ function ResimliLogo({ EG, EY }) {
   );
 }
 
-export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar }) {
+export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
@@ -179,7 +181,14 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           <Text style={[ast.bolum, yaziRengi]}>{bolumAdi(bolumBul(siradaki))}</Text>
         )}
 
-        <Animated.View style={{ marginTop: 22, transform: [{ scale: nefes.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
+        {/* Yıldız sandığı (23 Aralık 2026): Oyna'nın hemen üstünde dolan sandık */}
+        {sandikAc && ilerleme.acik >= SANDIK_SEVIYE && (
+          <View style={{ marginTop: EY < 720 ? 6 : 14 }}>
+            <SandikSatiri durum={sandikDurumu(toplamYildiz, ilerleme.yildizSandik)} onPress={sandikAc} />
+          </View>
+        )}
+
+        <Animated.View style={{ marginTop: EY < 720 ? 10 : 18, transform: [{ scale: nefes.interpolate({ inputRange: [0, 1], outputRange: [1, 1.05] }) }] }}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('Oyna, seviye {n}', { n: siradaki })}

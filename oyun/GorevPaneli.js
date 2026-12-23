@@ -40,20 +40,20 @@ function GorevSimge({ k, boy = 44 }) {
   return r(ARAYUZ_RESIM.yildizDolu);
 }
 
-function OdulSimge({ odul, boy = 30 }) {
+export function OdulSimge({ odul, boy = 30, sar = false }) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', ...(sar ? { flexWrap: 'wrap', justifyContent: 'center' } : {}) }}>
       {Object.entries(odul).map(([k, n]) => (
         <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
-          {k === 'basCizgili' ? <Image source={MEYVELER[0].satir} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} /> : <GucSimge ad={k} boy={boy} />}
-          <Text style={gst.odulSayi}>{k === 'sinirsiz' ? (n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })) : `×${n}`}</Text>
+          {k === 'basCizgili' ? <Image source={MEYVELER[0].satir} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} /> : k === 'basBomba' ? <GorevSimge k="bomba" boy={boy} /> : <GucSimge ad={k} boy={boy} />}
+          <Text style={[gst.odulSayi, k === 'sinirsiz' && { marginLeft: 5 }]}>{k === 'sinirsiz' ? (n >= 60 ? t('{n} sa', { n: n / 60 }) : t('{n} dk', { n })) : `×${n}`}</Text>
         </View>
       ))}
     </View>
   );
 }
 
-function Cubuk({ oran, genislik }) {
+export function Cubuk({ oran, genislik }) {
   const H = 24, IH = 14, ic = 5;
   const icW = genislik - 2 * ic;
   const dolW = Math.max(oran > 0 ? IH : 0, icW * Math.min(1, oran));

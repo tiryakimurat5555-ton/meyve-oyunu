@@ -34,9 +34,17 @@ export function kayitTemizle(k) {
     gunluk: { son: typeof g.son === 'string' ? g.son.slice(0, 12) : null, seri: tam(Number(g.seri), 0, 7) || 0 },
     bolumOdul,
     can: { n: tam(Number(c.n), 0, 99) ?? 5, zaman: c.zaman == null ? null : tam(Number(c.zaman), 0, 9e15), sinirsiz: tam(Number(c.sinirsiz), 0, 9e15) || 0 },
+    yildizSandik: k.yildizSandik == null ? null : tam(Number(k.yildizSandik), 0, 9999),
     z: tam(Number(k.z), 0, 9e15) || 0,
   };
 }
+
+// Açılmış yıldız sandığı sayısı (23 Aralık 2026). Sandıktan önceki kayıtta yoktur: eski yıldızlar için en çok 3 sandık verilir.
+export const sandikSayisi = (k) => {
+  if (k.yildizSandik != null) return k.yildizSandik;
+  const toplam = Object.values(k.yildiz || {}).reduce((t, v) => t + (v || 0), 0);
+  return Math.max(0, Math.floor(toplam / 20) - 3);
+};
 
 export function kayitBirlestir(a, b) {
   if (!a) return kayitTemizle(b);
@@ -57,6 +65,7 @@ export function kayitBirlestir(a, b) {
     gunluk: yeni.gunluk,
     bolumOdul: { ...a.bolumOdul, ...b.bolumOdul },
     can: yeni.can,
+    yildizSandik: Math.max(sandikSayisi(a), sandikSayisi(b)),
     z: Math.max(a.z, b.z),
   };
 }
