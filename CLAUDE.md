@@ -389,8 +389,7 @@ oyun/AlbumEkrani.js: tam sayfa (kök TAM), kurdele, doluluk çubuğu, 5 sekme (s
 AlbumHaberi: tanıtım seviyesi ilk kez geçilince kazanma kartının üstünden altın "Albüme eklendi!" iner. Ana ekranda rozetlerin altında sağda yan düğme (seviye 5'ten; alt sıra dolu). Meyve sayıları basarim.js tur0-5 (bugünden sayar, bot sayılmaz).
 SAYFA ÖDÜLÜ (23 Aralık, Murat "Ekle"): tamamlanan her sayfa BİR KEZ 1 çekiç + 30 dk sınırsız can (acik ≤ 20: 1 çekiç + 1 karıştır); sayfanın altında şerit (SayfaOdulu; hazırken altın + "Al"), sekmede ve ana ekranda "!".
 Alınanlar ilerleme.albumOdul {sayfa: true}; kayitBirlestir'de birleşim (istemci + sunucu aynı dosya). Meyveler sayfası 9. seviye geçilince dolar; hayvanlar 961, sürprizler 1061, engeller 1071, yardımcılar 1081.
-BEKLEYEN: sunucudaki kayitBirlestir (prism-sunucu 51de45f) dala gönderildi ama CANLIYA ÇIKMADI: 23 Aralık'ta Deneme (özel depo) GitHub Actions ödeme/harcama sınırı yüzünden iş başlatmıyor. Açılınca prism-sunucu iş akışını yeniden çalıştır.
-O zamana dek tek etkisi: başka telefona geçen oyuncu sayfa ödülünü yeniden alabilir. DENEME NOTU: file:// sayfasında reload bazen
+Sunucudaki kayitBirlestir CANLI (prism-sunucu 51de45f, 23 Aralık akşam; öğlen Deneme'nin GitHub Actions ödeme/harcama sınırı işleri durdurmuştu, sonra düzeldi). DENEME NOTU: file:// sayfasında reload bazen
 localStorage'ı siler (oyun hatası değil), kaydı yeni sayfaya elle taşı. 
 TELEFON VİDEOSU (23 Aralık 17:08, Murat, 236 sn, ödül şeridinden ÖNCEKİ sürüm): albüm, kartlar, sekmeler, kilitli kart notu, kaydırma ve VO etiketleri düzgün. DÜZELEN: kart kapanınca VO imleci boşta kalıyordu →
 gorsel.js okuyucuOdak(oge, bekle) (KurdeleBaslik da kullanır): imleç açılan karta, ödül alınınca şeride gider. Sayfa ödülü ve imleç düzeltmesi TELEFONDA DENENMEDİ.
