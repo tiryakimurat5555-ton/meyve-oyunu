@@ -31,6 +31,18 @@ const C = { tel: [390, 844], se: [375, 667], tablet: [820, 1180] };
     { const l = await et(s, '.'); await bas(s, l[l.length - 3]); } await s.screenshot({ path: `${O}/dolu_${c}_kart.png` });
     await s.context().close();
   }
+  // Sayfa ödülü: Al bir kez verir, yeniden açılışta alınmış kalır; 21'den önce karıştır
+  for (const [c, acik, album] of [['tel', 30, 30], ['se', 30, 30], ['tel', 12, 12], ['se', 1200, 1200]]) {
+    const s = await ac(c, { acik, album }, acik > 1000 ? 'de-DE' : 'tr-TR'); const de = acik > 1000;
+    const oku = () => s.evaluate(() => { const i = JSON.parse(localStorage.getItem('meyve-ilerleme-v1')); return JSON.stringify([i.guc, i.can, i.albumOdul]); });
+    console.log('ödül', c, acik, await et(s, de ? 'album' : 'albümü'), await oku()); await bas(s, de ? 'Früchtealbum' : 'Meyve albümü'); await s.screenshot({ path: `${O}/odul_${c}_${acik}_1.png` });
+    console.log(await et(s, de ? 'Belohnung' : 'ödül|Ödül'));
+    await s.locator(`[aria-label^="${de ? 'Belohnung abholen' : 'Ödülü al'}"]`).first().dblclick({ force: true }); await s.waitForTimeout(1500);
+    await s.screenshot({ path: `${O}/odul_${c}_${acik}_2.png` }); console.log(await oku(), await et(s, de ? 'elohnung' : 'ödül|Ödül'));
+    if (acik === 30) { await bas(s, 'Engeller'); await s.screenshot({ path: `${O}/odul_${c}_${acik}_3.png` }); console.log(await et(s, 'ödül')); const il = await s.evaluate(() => JSON.parse(localStorage.getItem('meyve-ilerleme-v1'))); /* reload bazen tarayıcının kaydını siliyor: yeni sayfaya elle taşı */ const y = await ac(c, il); console.log('yeniden', await et(y, 'albümü')); await bas(y, 'Meyve albümü'); console.log(await et(y, 'Ödülü al|ödülü')); await y.context().close(); }
+    await s.context().close();
+  }
+  if (process.env.ODUL) return b.close();
   // İlk kez geçilen tanıtım seviyesi: kazanma kartının üstünde "Albüme eklendi!"
   const s = await ac('tel', { acik: 4, yildiz: {} });
   console.log('seviye 4 düğme', await et(s, 'albümü'));

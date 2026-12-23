@@ -1,9 +1,11 @@
 // Meyve albümü (23 Aralık 2026, Murat "Beşi yapalım"): karşılaşılan meyveler, engeller, hayvanlar ve sürprizler sayfa sayfa toplanır.
 // Ayrı kayıt gerekmez: kart, onu tanıtan seviye geçilince (ilerleme.acik > seviye) bulunmuş sayılır; eski oyuncunun kartları hazır gelir.
 // ilerleme.album = albüm en son açıldığındaki `acik`: arada bulunanlar "yeni" görünür (yalnız telefonda, bulut kaydına girmez).
-// Ödül yok; oyunun dengesine dokunmaz. Ad ve açıklama tanıtım metninden (TANITIM) gelir, yeni mekanik eklenince buraya anahtarını ekle.
+// SAYFA ÖDÜLÜ (23 Aralık, Murat "Ekle"): tamamlanan her sayfa bir kez 1 çekiç + 30 dk sınırsız can verir; alınanlar ilerleme.albumOdul {sayfa: true}
+// (bulut kaydında birleşim: iki kez alınmaz). Ad ve açıklama tanıtım metninden (TANITIM) gelir, yeni mekanik eklenince buraya anahtarını ekle.
 import { SEVIYELER, TANITIM } from './seviyeler';
 import { t, K } from './dil';
+import { CANSIZ_SEVIYE } from './can';
 
 export const ALBUM_SEVIYE = 5;
 
@@ -36,6 +38,12 @@ export const bulunanSayisi = (acik) => ALBUM.reduce((n, s) => n + s.kartlar.filt
 // son: albümün son açıldığı `acik` (yoksa hiç açılmamış)
 export const yeniMi = (x, acik, son) => son != null && bulundu(x, acik) && !bulundu(x, son);
 export const yeniVar = (acik, son) => (son == null ? true : bulunanSayisi(acik) > bulunanSayisi(son));
+
+// Sayfa ödülü. İlk 20 seviyede can harcanmadığı için sınırsız can yerine karıştır verilir (yıldız sandığındaki gibi).
+export const sayfaOdulu = (acik) => (acik > CANSIZ_SEVIYE ? { cekic: 1, sinirsiz: 30 } : { cekic: 1, karistir: 1 });
+export const sayfaTamam = (s, acik) => s.kartlar.every((x) => bulundu(x, acik));
+export const odulHazir = (s, acik, alinan) => sayfaTamam(s, acik) && !(alinan && alinan[s.k]);
+export const odulVar = (acik, alinan) => ALBUM.some((s) => odulHazir(s, acik, alinan));
 
 export function kartYazisi(x) {
   if (x.meyve != null) return { ad: t(MEYVE[x.meyve].ad), metin: t(MEYVE[x.meyve].metin) };

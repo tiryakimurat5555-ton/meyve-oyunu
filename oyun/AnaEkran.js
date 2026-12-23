@@ -71,7 +71,7 @@ function ResimliLogo({ EG, EY }) {
   );
 }
 
-export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc, albumAc, albumVar }) {
+export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc, albumAc, albumVar, albumOdul }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
@@ -114,7 +114,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   // Günlük ödül düğmesindeki parlayan nokta
   const nokta = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    if (!gunlukVar && !gorevVar && !albumVar) return;
+    if (!gunlukVar && !gorevVar && !albumVar && !albumOdul) return;
     const d = Animated.loop(
       Animated.sequence([
         Animated.timing(nokta, { toValue: 1, duration: 500, useNativeDriver: true }),
@@ -123,7 +123,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
     );
     d.start();
     return () => d.stop();
-  }, [gunlukVar, gorevVar, albumVar]);
+  }, [gunlukVar, gorevVar, albumVar, albumOdul]);
 
   const yaziRengi = gece ? { color: '#ffffff' } : null;
 
@@ -161,11 +161,11 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
       {/* Meyve albümü (23 Aralık 2026): rozetlerin altında, logonun sağında yan düğme (alt sıra dolu) */}
       {albumAc && ilerleme.acik >= ALBUM_SEVIYE && (
         <View style={{ width: '100%', maxWidth: 560, height: 0, alignItems: 'flex-end', zIndex: 3 }}>
-          <Pressable accessibilityRole="button" accessibilityLabel={albumVar ? t('Meyve albümü, yeni kart var') : t('Meyve albümü')} onPress={albumAc} hitSlop={6}
+          <Pressable accessibilityRole="button" accessibilityLabel={albumOdul ? t('Meyve albümü, sayfa ödülün hazır') : albumVar ? t('Meyve albümü, yeni kart var') : t('Meyve albümü')} onPress={albumAc} hitSlop={6}
             style={({ pressed }) => [{ marginTop: 10, marginRight: 12 }, pressed && { transform: [{ scale: 0.93 }] }]}>
             <YuvarlakZemin boy={Math.min(66, EG * 0.165)}>
               <Simge ad="album" boy={Math.min(66, EG * 0.165) * 0.74} />
-              {albumVar && (
+              {(albumVar || albumOdul) && (
                 <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
                   <Text style={ast.noktaYazi}>!</Text>
                 </Animated.View>

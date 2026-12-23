@@ -24,6 +24,8 @@ export function kayitTemizle(k) {
   for (const ad of ['cekic', 'karistir', 'hamle3', 'basCizgili', 'basBomba']) guc[ad] = tam(Number(nesne(k.guc)[ad]), 0, 9999) ?? 0;
   const bolumOdul = {};
   for (const [b, v] of Object.entries(nesne(k.bolumOdul))) if (v && tam(Number(b), 1, SEVIYE_EN_COK) && Object.keys(bolumOdul).length < 5000) bolumOdul[b] = true;
+  const albumOdul = {}; // ödülü alınmış albüm sayfaları (23 Aralık 2026)
+  for (const [s, v] of Object.entries(nesne(k.albumOdul))) if (v && /^[a-z]{1,12}$/.test(s) && Object.keys(albumOdul).length < 20) albumOdul[s] = true;
   const g = nesne(k.gunluk);
   const c = nesne(k.can);
   return {
@@ -34,6 +36,7 @@ export function kayitTemizle(k) {
     gunluk: { son: typeof g.son === 'string' ? g.son.slice(0, 12) : null, seri: tam(Number(g.seri), 0, 7) || 0 },
     bolumOdul,
     can: { n: tam(Number(c.n), 0, 99) ?? 5, zaman: c.zaman == null ? null : tam(Number(c.zaman), 0, 9e15), sinirsiz: tam(Number(c.sinirsiz), 0, 9e15) || 0 },
+    albumOdul,
     yildizSandik: k.yildizSandik == null ? null : tam(Number(k.yildizSandik), 0, 9999),
     z: tam(Number(k.z), 0, 9e15) || 0,
   };
@@ -65,6 +68,7 @@ export function kayitBirlestir(a, b) {
     gunluk: yeni.gunluk,
     bolumOdul: { ...a.bolumOdul, ...b.bolumOdul },
     can: yeni.can,
+    albumOdul: { ...a.albumOdul, ...b.albumOdul },
     yildizSandik: Math.max(sandikSayisi(a), sandikSayisi(b)),
     z: Math.max(a.z, b.z),
   };

@@ -32,7 +32,7 @@ import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle, sandikSayisi } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
 import AlbumEkrani from './oyun/AlbumEkrani';
-import { yeniVar } from './oyun/album';
+import { ALBUM, odulHazir, odulVar, sayfaOdulu, yeniVar } from './oyun/album';
 import { basarimlariGuncelle, sayacEkle as basarimSay, seviyeIstatistigi } from './oyun/basarim';
 import { BOS_CAN, canDurumu, canEkle, canIade, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
@@ -699,6 +699,16 @@ export default function App() {
   const oyunGeri = useRef(null);
   const albumGeri = useRef(null);
   // Albüm açılınca bulunanlar görülmüş sayılır; "yeni" işaretleri o açılış boyunca eski değere (son) göre durur
+  // Tamamlanan albüm sayfasının ödülü (sayfa başına bir kez)
+  const albumOdulAl = (k) => {
+    const s = ALBUM.find((x) => x.k === k);
+    if (!s || !odulHazir(s, ilerleme.acik, ilerleme.albumOdul)) return;
+    const odul = sayfaOdulu(ilerleme.acik);
+    kaydet((o) => (o.albumOdul && o.albumOdul[k] ? o : { ...odulVer(o, odul), albumOdul: { ...o.albumOdul, [k]: true } }));
+    cal('kazandin', 0.8);
+    titret('basari');
+    setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Kazandın: {odul}', { odul: odulMetni(odul) })), 600);
+  };
   const albumAc = () => {
     setEkran({ ad: 'album', son: ilerleme.album });
     if (ilerleme.album !== ilerleme.acik) kaydet((o) => ({ ...o, album: o.acik }));
@@ -747,6 +757,7 @@ export default function App() {
           sandikAc={tikla(() => setSandikAcik(true))}
           albumAc={tikla(albumAc)}
           albumVar={yeniVar(ilerleme.acik, ilerleme.album)}
+          albumOdul={odulVar(ilerleme.acik, ilerleme.albumOdul)}
           gorevVar={ilerleme.acik >= GOREV_SEVIYE && alinacakVar(gorevGuncel())}
         />
         {ayarlar}
@@ -758,7 +769,7 @@ export default function App() {
   if (ilerleme && yaziHazir && ekran.ad === 'gunluk')
     icerik = <GunlukEkrani durum={gunlukDurum()} guc={ilerleme.guc} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} al={gunlukAl} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
   if (ilerleme && yaziHazir && ekran.ad === 'album')
-    icerik = <AlbumEkrani acik={ilerleme.acik} son={ekran.son} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} geriTusu={albumGeri} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
+    icerik = <AlbumEkrani acik={ilerleme.acik} alinan={ilerleme.albumOdul} odulAl={albumOdulAl} son={ekran.son} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} geriTusu={albumGeri} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
   if (ilerleme && yaziHazir && ekran.ad === 'oyun') {
     // Ek hamle seviye açılırken bir kez hesaplanır (bitince sayaç değişse de aynı oyun aynı kalır)
     if (surenSv.current.d !== ekran.deneme) {

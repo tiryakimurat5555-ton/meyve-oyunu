@@ -387,7 +387,9 @@ oyun/album.js (saf): 109 kart, 5 sayfa: Meyveler 9 (6 meyve + çizgili, bomba, g
 eski oyuncununkiler hazır). ilerleme.album = albüm son açıldığındaki acik → arada bulunanlar "!" (yalnız telefonda). Albümde olmayan: guc, kar2, fici_odul. YENİ MEKANİK EKLENİNCE anahtarını SAYFALAR'a ekle.
 oyun/AlbumEkrani.js: tam sayfa (kök TAM), kurdele, doluluk çubuğu, 5 sekme (seçili GucDaire altın, ötekiler TahtaDaire), krem pano sayfa, kart → GirisKart (büyük resim, açıklama = tanıtım metni, ilk görünüş; meyvelerde "N tane patlattın").
 AlbumHaberi: tanıtım seviyesi ilk kez geçilince kazanma kartının üstünden altın "Albüme eklendi!" iner. Ana ekranda rozetlerin altında sağda yan düğme (seviye 5'ten; alt sıra dolu). Meyve sayıları basarim.js tur0-5 (bugünden sayar, bot sayılmaz).
-ÖDÜL YOK (denge kararı Murat'ın; önerildi). oyun/tanitimResmi.js: mekanik büyük resimleri (Oyun.js'ten taşındı, albümle ortak). araclar/album-resimleri.py: album.png simgesi + 11 al_*.png (ok, yasak, kelime, dev, ikiz, kristal, köpük,
+SAYFA ÖDÜLÜ (23 Aralık, Murat "Ekle"): tamamlanan her sayfa BİR KEZ 1 çekiç + 30 dk sınırsız can (acik ≤ 20: 1 çekiç + 1 karıştır); sayfanın altında şerit (SayfaOdulu; hazırken altın + "Al"), sekmede ve ana ekranda "!".
+Alınanlar ilerleme.albumOdul {sayfa: true}; kayitBirlestir'de birleşim (istemci + sunucu aynı dosya). Meyveler sayfası 9. seviye geçilince, ötekiler ancak ~900-1100. seviyelerde dolar. DENEME NOTU: file:// sayfasında reload bazen
+localStorage'ı siler (oyun hatası değil), kaydı yeni sayfaya elle taşı. oyun/tanitimResmi.js: mekanik büyük resimleri (Oyun.js'ten taşındı, albümle ortak). araclar/album-resimleri.py: album.png simgesi + 11 al_*.png (ok, yasak, kelime, dev, ikiz, kristal, köpük,
 bomba, zincir, şelale, yankı) var olan resimlerden, kredisiz; giriş kartı tanıtımlarında da bunlar görünür. Web: araclar/web-deneme/album-dene.cjs (telefon, SE, tablet, Almanca). OTA ile gelir. TELEFONDA DENENMEDİ.
 
 ## 3B BAHÇE: ŞİMDİLİK VAZGEÇİLDİ (23 Aralık 2026 15:56, Murat: "Bu plandan şimdilik vazgeçelim. Eklediğin butonu da kaldır oyundan")

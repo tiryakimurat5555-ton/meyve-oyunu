@@ -5,9 +5,10 @@ import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, Text
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { st, oy, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire } from './gorsel';
 import Sahne, { bolumNo } from './sahne';
-import { Cubuk } from './GorevPaneli';
+import { Cubuk, OdulSimge } from './GorevPaneli';
+import { odulMetni } from './Paneller';
 import { tanitimResmi } from './tanitimResmi';
-import { ALBUM, KART_SAYISI, bulundu, bulunanSayisi, kartYazisi, yeniMi } from './album';
+import { ALBUM, KART_SAYISI, bulundu, bulunanSayisi, kartYazisi, odulHazir, sayfaOdulu, yeniMi } from './album';
 import { meyveSayilari } from './basarim';
 import { seviyeAl, sahneSirasi } from './seviyeKaynagi';
 import { cal } from './ses';
@@ -95,12 +96,32 @@ function KartPaneli({ x, sayi, kapat }) {
   );
 }
 
-export default function AlbumEkrani({ acik, son, siradaki, geri, geriTusu }) {
+// Sayfanın altındaki ödül şeridi: tamamlanmadan ödülü gösterir, tamamlanınca altın olur ve "Al" çıkar, alınınca onay işareti
+function SayfaOdulu({ sayfa, acik, alinan, al }) {
+  const alindi = !!(alinan && alinan[sayfa.k]);
+  const hazir = odulHazir(sayfa, acik, alinan);
+  const odul = sayfaOdulu(acik);
+  const etiket = alindi ? t('Sayfa ödülü alındı') : hazir ? t('Sayfa tamamlandı, ödül: {odul}', { odul: odulMetni(odul) }) : t('Sayfayı tamamlayınca ödül: {odul}', { odul: odulMetni(odul) });
+  return (
+    <View style={ast.odul}>
+      <PanoArka tur={hazir ? 'altin' : 'krem'} kose={14} />
+      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: hazir ? 'center' : 'flex-start' }} accessible accessibilityLabel={etiket}>
+        {!hazir && <Text style={ast.odulYazi} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{t('Sayfa ödülü')}</Text>}
+        {!alindi && <OdulSimge odul={odul} boy={28} />}
+        {alindi && <Simge ad="onay" boy={32} />}
+      </View>
+      {hazir && <SekerDugme kucuk etiket={t('Ödülü al: {odul}', { odul: odulMetni(odul) })} yazi={t('Al')} onPress={() => al(sayfa.k)} stil={{ marginTop: 0, marginLeft: 6, minWidth: 78, height: 44, paddingHorizontal: 14 }} />}
+    </View>
+  );
+}
+
+export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri, geriTusu }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const sahne = sahneSirasi(seviyeAl(siradaki), bolumNo); // ana ekranla aynı sahne
-  // Yeni kart olan ilk sayfa açılır; yoksa meyveler
-  const [sira, setSira] = useState(() => Math.max(0, ALBUM.findIndex((s) => s.kartlar.some((x) => yeniMi(x, acik, son)))));
+  // Ödülü bekleyen ya da yeni kartı olan ilk sayfa açılır; yoksa meyveler
+  const isaretli = (s) => odulHazir(s, acik, alinan) || s.kartlar.some((x) => yeniMi(x, acik, son));
+  const [sira, setSira] = useState(() => Math.max(0, ALBUM.findIndex(isaretli)));
   const [bakilan, setBakilan] = useState(null);
   const [sayilar, setSayilar] = useState([]);
   const kaydirma = useRef(null);
@@ -164,14 +185,14 @@ export default function AlbumEkrani({ acik, son, siradaki, geri, geriTusu }) {
                 key={s.k}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: secili }}
-                accessibilityLabel={t('{ad}, {n} karttan {k} tanesi', { ad: t(s.ad), n: s.kartlar.length, k }) + (s.kartlar.some((x) => yeniMi(x, acik, son)) ? ', ' + t('yeni kart') : '')}
+                accessibilityLabel={t('{ad}, {n} karttan {k} tanesi', { ad: t(s.ad), n: s.kartlar.length, k }) + (odulHazir(s, acik, alinan) ? ', ' + t('ödül hazır') : isaretli(s) ? ', ' + t('yeni kart') : '')}
                 onPress={() => { if (secili) return; cal('dugme'); setSira(i); if (kaydirma.current) kaydirma.current.scrollTo({ y: 0, animated: false }); }}
                 style={({ pressed }) => [{ marginHorizontal: 3 }, secili && { transform: [{ scale: 1.12 }] }, pressed && { transform: [{ scale: 0.93 }] }]}
               >
                 <Daire boy={sekmeBoy}>
                   <Image source={sayfaResmi(s.k)} style={{ width: sekmeBoy * 0.56, height: sekmeBoy * 0.56 }} resizeMode="contain" fadeDuration={0} />
                 </Daire>
-                {s.kartlar.some((x) => yeniMi(x, acik, son)) && <Nokta stil={{ right: -3, top: -3 }} />}
+                {isaretli(s) && <Nokta stil={{ right: -3, top: -3 }} />}
               </Pressable>
             );
           })}
@@ -190,11 +211,12 @@ export default function AlbumEkrani({ acik, son, siradaki, geri, geriTusu }) {
               ))}
             </View>
           </ScrollView>
+          <SayfaOdulu sayfa={sayfa} acik={acik} alinan={alinan} al={odulAl} />
         </View>
       </View>
 
       {not && (
-        <View pointerEvents="none" style={{ position: 'absolute', bottom: ek.bottom + 40, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 12, zIndex: 5 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <View pointerEvents="none" style={{ position: 'absolute', bottom: ek.bottom + 96, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 12, zIndex: 5 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <PanoArka tur="altin" kose={14} />
           <Text style={oy({ fontSize: 18, color: '#5a2c0c' })}>{not}</Text>
         </View>
@@ -239,6 +261,8 @@ const ast = {
   sayi: oy({ fontSize: 14, color: '#ffffff', textShadowColor: '#4a2208', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }),
   sayfaAd: oy({ fontSize: 22, color: '#5a2c0c' }),
   sayfaSayi: oy({ fontSize: 18, color: '#8f6b48' }),
+  odul: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingHorizontal: 14, paddingVertical: 6, marginTop: 6 },
+  odulYazi: oy({ flex: 1, fontSize: 17, color: '#5a2c0c' }),
   tabak: { alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff6df', borderWidth: 3, borderColor: '#e0b070' },
   tabakKilitli: { backgroundColor: '#efdcb8', borderColor: '#dcc196' },
   ad: oy({ fontSize: 14, lineHeight: 17, minHeight: 34, color: '#5a2c0c', textAlign: 'center', marginTop: 4, paddingHorizontal: 2 }),
