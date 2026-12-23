@@ -348,14 +348,21 @@ Hamle 36/45/38/55/32/45/43/55 → 14/22/17/17/26/24/24/20 (231-237, 240; 238, 23
 Web: araclar/web-deneme/fener-dene.cjs. TELEFONDA DENENMEDİ.
 
 ## MAĞAZA GÖRSELLERİ v2 (22 Aralık 2026 gece, Murat "Tüm mağaza görüntülerini hazırla") — GÜNCEL SET BU, 18 Aralık'takiler ve magaza-ekran.yml ESKİ
-HAZIR, MAĞAZALARA GÖNDERİLMEDİ (Play testi bitince, Murat söyleyince). Bütün set `magaza-gorseller` dalında (main'de yalnız telefon): play/ekran (1080x1920), play/tablet (1440x2560; 7+10 inç), appstore/iphone-69 (1320x2868),
+İKİ MAĞAZA SAYFASINA DA YAZILDI (23 Aralık, aşağıda MAĞAZA SAYFALARI). Bütün set `magaza-gorseller` dalında (main'de yalnız telefon): play/ekran (1080x1920), play/tablet (1440x2560; 7+10 inç), appstore/iphone-69 (1320x2868),
 appstore/ipad-13 (2064x2752); 6 dil (es iki kez: es-419 / es-MX) × 8: patlama, kombo, harita, tanıtım, gece bahçesi (234), 3 yıldız, günlük ödül, günlük görevler. "İnternetsiz oyna" görseli KALDIRILDI (reklamlı sürümde
 her 10 seviyede internet gerekiyor; mağaza metninde de bu söz yok). Öne çıkan görsel, simge ve video aynı kaldı.
-PLAY'E GÖNDERME: play-islem islem=listeAdres hedef=https://raw.githubusercontent.com/tiryakimurat5555-ton/meyve-oyunu/magaza-gorseller/play (Deneme prism play.mjs artık tablet/<dil> görüntülerini de yükler; DENENMEDİ).
-App Store'a yükleme aracı henüz yok (ASC API appScreenshots; ekran türleri iPhone 6,9 + iPad 13).
+PLAY'E GÖNDERME: play-islem islem=listeAdres hedef=https://raw.githubusercontent.com/tiryakimurat5555-ton/meyve-oyunu/magaza-gorseller/play (Deneme prism play.mjs artık tablet/<dil> görüntülerini de yükler; 23 Aralık çalıştı).
 YENİDEN ÜRETME: .github/workflows/magaza-tur.yml (girdi sahneler, ör. "patla kombo" → dallar magaza-<cihaz>ek-<dil>; boşsa hepsi → magaza-<cihaz>-<dil>), ~1 saat. Tek Android emülatörü `wm size/density` ile dört cihazın nokta ölçüsünde
 (iPhone simülatörü kare başına 30 sn sürüyordu; gerçek iPhone simülatör karesiyle yan yana yerleşim aynı, durum çubuğu kırpılır). App.js EXPO_PUBLIC_MAGAZA_TUR turu + EXPO_PUBLIC_YAVAS ağır çekim; hazır hamle tahta durulunca yapılır.
 Sonra kareler araclar/magaza/plan.json `kaynak`ta seçilir (tablet/iPad yakınlaştırma `yakin`), `python3 araclar/magaza/cerceve.py plan.json <telefon|tablet|max|ipad> <ham> <çıkış>`.
+
+## MAĞAZA SAYFALARI (23 Aralık 2026, Murat: "Asıl üretime başvurmadık ama mağaza sayfalarını şimdiden hazırlayabilir miyiz")
+METİNLER: araclar/magaza/metin_yap.py Play listelerini (günlük görev, seri, davet bölümü; "rahat zorluk" sözü çıktı) günceller, App Store metinlerini magaza/appstore/metin.json'a üretir (TalkBack yok, Game Center satırı var).
+Değişince liste/*.txt ve metin.json'u `magaza-gorseller` dalına da kopyala (raw önbelleği ~5 dk).
+APP STORE (taslak, 1.0.0 PREPARE_FOR_SUBMISSION, releaseType MANUAL): Deneme prism-ios `islem=magaza` (araclar/prism_magaza.mjs; magaza-durum yalnız okur): 7 yerel × ad, alt başlık, açıklama, anahtar, tanıtım, destek/gizlilik adresi,
+Oyunlar > Bulmaca + Gündelik, 8 iPhone + 8 iPad görüntüsü. İncelemeye GÖNDERMEZ.
+APP STORE'DA KALAN: yeni derlemeyi bağla, fiyat (ücretsiz) + ülkeler (Galaktik'te Çin hariç), yaş derecesi, içerik hakları, inceleme iletişimi, gizlilik etiketi (Murat ASC'de), başarım + sıralamaları sürüme ekle.
+PLAY: listeAdres ile 7 dil KAYDEDILDI (telefon 8, tablet 7+10 inç 8'er, web sitesi GitHub Pages). DİKKAT: play-islem `kuru` girdisi yalnız "evet" kabul eder; "true" yazınca gerçekten kaydeder. listeAdres'te metin=<site> verilmezse site silinir.
 
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
