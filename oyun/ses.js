@@ -15,7 +15,8 @@ const HAVUZ = IOS ? 3 : 2;
 const SIK = /^(meyve_|zincir_|takas|secim|gecersiz|cizgi|bomba|buz|kasa_vur|kasa_kir|sarmasik_kes|pling)/;
 const havuzBoyu = (ad) => (SIK.test(ad) ? HAVUZ : 1);
 const havuzlar = {};
-const ayar = IOS ? { keepAudioSessionActive: true } : undefined;
+// updateInterval: çalan her ses yarım saniyede bir JS'ye konum bildiriyordu (hiç kullanılmıyor); 60 sn (pil, 23 Aralık 2026)
+const ayar = IOS ? { keepAudioSessionActive: true, updateInterval: 60000 } : { updateInterval: 60000 };
 function havuzKur(ad) {
   if (havuzlar[ad] || !SES_DOSYALARI[ad]) return;
   havuzlar[ad] = [];
@@ -67,10 +68,14 @@ export async function sesleriHazirla() {
   }
 }
 
-// iPhone: sessiz döngü çalarken ses kanalı açık kalır
+// iPhone: sessiz döngü çalarken ses kanalı açık kalır. Müzik çalıyorsa kanalı zaten o açık tutar: sessiz döngü durur (pil)
 function oturumuAcikTut() {
   if (!sessiz) return;
   try {
+    if (muzikSimdiki) {
+      if (sessiz.playing) sessiz.pause();
+      return;
+    }
     sessiz.volume = 1;
     if (!sessiz.playing) sessiz.play();
   } catch (e) {}
@@ -152,6 +157,7 @@ function muzikUygula() {
   if (muzikSimdiki) {
     const eski = muzikSimdiki.p;
     muzikSimdiki = null;
+    if (!ad) oturumuAcikTut();
     sesYumusat(eski, 0, 600, () => {
       try { eski.pause(); eski.remove(); } catch (e) {}
     });
@@ -163,6 +169,7 @@ function muzikUygula() {
     p.volume = 0;
     p.play();
     muzikSimdiki = { ad, p };
+    oturumuAcikTut();
     sesYumusat(p, muzikHedef(), 900);
   } catch (e) {}
 }

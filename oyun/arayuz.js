@@ -105,7 +105,7 @@ export function Sandik({ boy = 110, acik = false, parlak = false }) {
 }
 
 // ---------- Ahşap raf ----------
-export function Raf({ genislik }) {
+export const Raf = React.memo(function Raf({ genislik }) {
   if (RESIMLI_ARAYUZ) {
     const H = 30, uc = (H * 27) / 60;
     return (
@@ -127,7 +127,7 @@ export function Raf({ genislik }) {
       </View>
     </View>
   );
-}
+});
 
 // ---------- Ana ekran düğme simgeleri ----------
 export function HaritaSimge({ boy = 40 }) {

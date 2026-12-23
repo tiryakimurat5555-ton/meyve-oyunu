@@ -82,6 +82,7 @@ import {
   MEYVELER,
   Ovgu,
   Parca,
+  parcaImza,
   Patlama,
   PuanYazisi,
   SeciliHalka,
@@ -840,6 +841,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   }, []);
 
   useEffect(() => {
+    if (!bot) return undefined; // bot kapalıyken zamanlayıcı da çalışmaz (pil)
     let hedefZaman = 0;
     const id = setInterval(() => {
       if (!botRef.current || mesgul.current || bittiRef.current || !izgara.current || asamaRef.current !== 'oyun' || durakliRef.current) { hedefZaman = 0; return; }
@@ -851,7 +853,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       if (h) fonk.current.hamleYap(h[0], h[1]);
     }, BOT_ARA);
     return () => clearInterval(id);
-  }, []);
+  }, [bot]);
   const durakliRef = useRef(false);
   durakliRef.current = durakli;
   const asamaRef = useRef('giris');
@@ -2650,20 +2652,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         <View style={yst.cerceveIc}>
         <View style={{ width: TAHTA, height: TAHTA, overflow: 'hidden', borderRadius: 12, backgroundColor: 'rgba(255,236,200,0.28)' }} {...(vo ? {} : pan.panHandlers)}>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-            {izgara.current.map((satir, r) =>
-              satir.map((id, c) => (parcalar.current.get(id) || {}).tur === M.DELIK ? (
-                // Delik: tahta orada yok; çerçevenin ahşabı görünür (komşu delikler birleşip tahtaya şekil verir)
-                <View key={`z${r}-${c}`} style={{ position: 'absolute', left: c * H - 0.5, top: r * H - 0.5, width: H + 1, height: H + 1, backgroundColor: '#c88442' }}>
-                  <View style={{ position: 'absolute', left: 0, right: 0, top: H * 0.33, height: 1.5, backgroundColor: 'rgba(140,80,30,0.35)' }} />
-                  <View style={{ position: 'absolute', left: 0, right: 0, top: H * 0.7, height: 1.5, backgroundColor: 'rgba(140,80,30,0.3)' }} />
-                </View>
-              ) : (
-                <View
-                  key={`z${r}-${c}`}
-                  style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: H - 3, height: H - 3, borderRadius: H * 0.22, backgroundColor: (r + c) % 2 ? 'rgba(255,246,226,0.7)' : 'rgba(255,255,255,0.84)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.75)' }}
-                />
-              ))
-            )}
+            <Kareler H={H} delik={izgara.current.map((satir) => satir.map((id) => ((parcalar.current.get(id) || {}).tur === M.DELIK ? 'x' : '.')).join('')).join('|')} />
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
             {seviye.ayna ? <View style={{ position: 'absolute', left: H * 4 - 2, top: 0, width: 4, height: H * 8, backgroundColor: 'rgba(120,200,255,0.55)', borderRadius: 2 }} /> : null}
@@ -2690,7 +2679,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
           {secili && <SeciliHalka r={secili[0]} c={secili[1]} H={H} />}
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
             {liste.map((p) => (
-              <Parca key={p.id} p={p} H={H} />
+              <Parca key={p.id} p={p} H={H} imza={parcaImza(p)} />
             ))}
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -2949,7 +2938,28 @@ function KoseSusu({ sag }) {
     </View>
   );
 }
-function CerceveSusu() {
+// Tahtanın kareleri: yalnız ölçü ya da delikler değişince yeniden çizilir
+const Kareler = React.memo(function Kareler({ H, delik }) {
+  return (
+    <>
+    {delik.split('|').map((satir, r) =>
+      [...satir].map((k, c) => k === 'x' ? (
+        // Delik: tahta orada yok; çerçevenin ahşabı görünür (komşu delikler birleşip tahtaya şekil verir)
+        <View key={`z${r}-${c}`} style={{ position: 'absolute', left: c * H - 0.5, top: r * H - 0.5, width: H + 1, height: H + 1, backgroundColor: '#c88442' }}>
+          <View style={{ position: 'absolute', left: 0, right: 0, top: H * 0.33, height: 1.5, backgroundColor: 'rgba(140,80,30,0.35)' }} />
+          <View style={{ position: 'absolute', left: 0, right: 0, top: H * 0.7, height: 1.5, backgroundColor: 'rgba(140,80,30,0.3)' }} />
+        </View>
+      ) : (
+        <View
+          key={`z${r}-${c}`}
+          style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: H - 3, height: H - 3, borderRadius: H * 0.22, backgroundColor: (r + c) % 2 ? 'rgba(255,246,226,0.7)' : 'rgba(255,255,255,0.84)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.75)' }}
+        />
+      ))
+    )}
+    </>
+  );
+});
+const CerceveSusu = React.memo(function CerceveSusu() {
   return (
     <View style={[TAM, { overflow: 'visible' }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       <View style={{ position: 'absolute', left: 16, right: 16, top: 1.5, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.55)' }} />
@@ -2958,7 +2968,7 @@ function CerceveSusu() {
       <KoseSusu sag />
     </View>
   );
-}
+});
 
 // Güçlendirici / ipucu düğmesi: yuvarlak, altında adı, köşesinde kaç tane kaldığı
 // Başlangıç özel meyvesi simgesi: tahtadaki parçalarla aynı görünüm (çizgili çilek / bombalı portakal)

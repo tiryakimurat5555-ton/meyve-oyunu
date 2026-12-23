@@ -1,5 +1,5 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Text } from './Yazi';
 
@@ -936,7 +936,7 @@ function KarZeminKod({ H, kat, r, c }) {
 
 // Karın meyvenin ÜSTÜNDE görünen kısmı: hücrenin alt kenarında kar yığını ve kenarda buzlu çerçeve.
 // Meyvenin yüzünü kapatmaz (yalnız alt %30); iki katlıda yığın daha yüksek ve mavimsi.
-export function KarUst({ H, kat, r, c }) {
+export const KarUst = React.memo(function KarUst({ H, kat, r, c }) {
   const b = H - 3;
   const iki = kat >= 2;
   const y = b * (iki ? 0.34 : 0.26);
@@ -950,7 +950,7 @@ export function KarUst({ H, kat, r, c }) {
       {iki && <View style={{ position: 'absolute', left: b * 0.06, top: b * 0.06, width: b * 0.16, height: b * 0.16, borderRadius: b, backgroundColor: 'rgba(255,255,255,0.85)', borderWidth: 1, borderColor: '#cfe6f7' }} />}
     </View>
   );
-}
+});
 
 // Tohum: tombul kahverengi tohum, tepesinde iki yapraklı filiz, sevimli yüz
 function TohumKod({ H }) {
@@ -1397,7 +1397,18 @@ export function GirisKart({ children, stil, baslik, zor, okuma }) {
 }
 
 // ---------- parçalar ----------
-export function Parca({ p, H }) {
+// Pil (23 Aralık 2026): parça değişmediyse (parcaImza aynı) yeniden çizilmez; önceden her puan/hamle değişiminde 64 parçanın hepsi yeniden kuruluyordu.
+// Hareketler p.poz, p.olcek… Animated değerleriyle yürür, yeniden çizim gerektirmez. p yerinde değiştirildiği için imza prop olarak verilir.
+export function parcaImza(p) {
+  let s = '';
+  for (const k in p) {
+    const v = p[k];
+    if (v !== null && typeof v !== 'object' && typeof v !== 'function') s += k + v + ',';
+  }
+  return s;
+}
+export const Parca = React.memo(ParcaCizim, (a, b) => a.p === b.p && a.H === b.H && a.imza === b.imza);
+function ParcaCizim({ p, H }) {
   if (p.H !== H) {
     p.H = H;
     p.tx = Animated.multiply(p.poz.x, H);
@@ -1692,6 +1703,7 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk, children }) {
     return () => clearInterval(id);
   }, [deger]);
   const atis = useRef(new Animated.Value(0)).current;
+  const boy = useMemo(() => Animated.add(olcek, Animated.multiply(atis, 0.08)), []);
   useEffect(() => {
     if (!vurgu) return;
     const d = Animated.loop(
@@ -1710,7 +1722,7 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk, children }) {
   }, [vurgu]);
   return (
     <Animated.View
-      style={[st.kutu, buyuk && st.kutuBuyuk, RESIMLI_ARAYUZ && st.kutuResim, RESIMLI_ARAYUZ && buyuk && st.kutuBuyukResim, { transform: [{ scale: Animated.add(olcek, Animated.multiply(atis, 0.08)) }] }]}
+      style={[st.kutu, buyuk && st.kutuBuyuk, RESIMLI_ARAYUZ && st.kutuResim, RESIMLI_ARAYUZ && buyuk && st.kutuBuyukResim, { transform: [{ scale: boy }] }]}
       accessible
       accessibilityLabel={etiket}
     >
@@ -1875,7 +1887,7 @@ export function Fici({ H, kat = 3, odul = false }) {
   );
 }
 // Kar (zemin): kare kar yastığı; iki katlıda mavimsi kalın kenar
-export function KarZemin({ H, kat, r, c }) {
+export const KarZemin = React.memo(function KarZemin({ H, kat, r, c }) {
   if (!RESIMLI_TAS) return <KarZeminKod H={H} kat={kat} r={r} c={c} />;
   const b = H - 2;
   const iki = kat >= 2;
@@ -1885,7 +1897,7 @@ export function KarZemin({ H, kat, r, c }) {
       {iki && <View style={{ ...TAM, borderRadius: H * 0.24, borderWidth: 3.5, borderColor: 'rgba(110,180,235,0.9)' }} />}
     </View>
   );
-}
+});
 // Tohum: filizlenmiş parlak tohum
 export function Tohum({ H }) {
   if (!RESIMLI_TAS) return <TohumKod H={H} />;
@@ -2054,7 +2066,7 @@ export function SayiRozet({ yazi, tur = 'krem' }) {
 }
 const P9 = (k) => ({ source: k, resizeMode: 'stretch', fadeDuration: 0 });
 // Kutunun arkasını dolduran çerçeve (köşeler sabit, kenarlar ve orta uzar)
-export function PanoArka({ tur = 'krem', kose = 18, hazir }) {
+export const PanoArka = React.memo(function PanoArka({ tur = 'krem', kose = 18, hazir }) {
   const say = useRef(0);
   const p = PANO[tur] || PANO.krem;
   // Parçalar 1 px üst üste biner: büyütme animasyonundan sonra aralarında ince koyu çizgi (dikiş) görünüyordu
@@ -2073,7 +2085,7 @@ export function PanoArka({ tur = 'krem', kose = 18, hazir }) {
       {satir(p.bl, p.b, p.br, kose)}
     </View>
   );
-}
+});
 // Tahta düğmenin arkası (yuvarlak uçlar sabit, orta uzar)
 export function DugmeArka({ uc = 20 }) {
   return (
