@@ -388,7 +388,9 @@ eski oyuncununkiler hazır). ilerleme.album = albüm son açıldığındaki acik
 oyun/AlbumEkrani.js: tam sayfa (kök TAM), kurdele, doluluk çubuğu, 5 sekme (seçili GucDaire altın, ötekiler TahtaDaire), krem pano sayfa, kart → GirisKart (büyük resim, açıklama = tanıtım metni, ilk görünüş; meyvelerde "N tane patlattın").
 AlbumHaberi: tanıtım seviyesi ilk kez geçilince kazanma kartının üstünden altın "Albüme eklendi!" iner. Ana ekranda rozetlerin altında sağda yan düğme (seviye 5'ten; alt sıra dolu). Meyve sayıları basarim.js tur0-5 (bugünden sayar, bot sayılmaz).
 SAYFA ÖDÜLÜ (23 Aralık, Murat "Ekle"): tamamlanan her sayfa BİR KEZ 1 çekiç + 30 dk sınırsız can (acik ≤ 20: 1 çekiç + 1 karıştır); sayfanın altında şerit (SayfaOdulu; hazırken altın + "Al"), sekmede ve ana ekranda "!".
-Alınanlar ilerleme.albumOdul {sayfa: true}; kayitBirlestir'de birleşim (istemci + sunucu aynı dosya). Meyveler sayfası 9. seviye geçilince, ötekiler ancak ~900-1100. seviyelerde dolar. DENEME NOTU: file:// sayfasında reload bazen
+Alınanlar ilerleme.albumOdul {sayfa: true}; kayitBirlestir'de birleşim (istemci + sunucu aynı dosya). Meyveler sayfası 9. seviye geçilince dolar; hayvanlar 961, sürprizler 1061, engeller 1071, yardımcılar 1081.
+BEKLEYEN: sunucudaki kayitBirlestir (prism-sunucu 51de45f) dala gönderildi ama CANLIYA ÇIKMADI: 23 Aralık'ta Deneme (özel depo) GitHub Actions ödeme/harcama sınırı yüzünden iş başlatmıyor. Açılınca prism-sunucu iş akışını yeniden çalıştır.
+O zamana dek tek etkisi: başka telefona geçen oyuncu sayfa ödülünü yeniden alabilir. DENEME NOTU: file:// sayfasında reload bazen
 localStorage'ı siler (oyun hatası değil), kaydı yeni sayfaya elle taşı. oyun/tanitimResmi.js: mekanik büyük resimleri (Oyun.js'ten taşındı, albümle ortak). araclar/album-resimleri.py: album.png simgesi + 11 al_*.png (ok, yasak, kelime, dev, ikiz, kristal, köpük,
 bomba, zincir, şelale, yankı) var olan resimlerden, kredisiz; giriş kartı tanıtımlarında da bunlar görünür. Web: araclar/web-deneme/album-dene.cjs (telefon, SE, tablet, Almanca). OTA ile gelir. TELEFONDA DENENMEDİ.
 
