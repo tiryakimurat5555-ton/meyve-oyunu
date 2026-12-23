@@ -1,5 +1,8 @@
 // Oyun ekranı: bir seviyeyi oynatır. Görenler kaydırarak, VoiceOver kullananlar dokunarak oynar.
 import { SandikDolus } from './SandikPaneli';
+import { tanitimResmi } from './tanitimResmi';
+import { albumKarti } from './album';
+import { AlbumHaberi } from './AlbumEkrani';
 import { SANDIK_YILDIZ } from './yildizSandigi';
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -390,118 +393,6 @@ function karliAd(kat, adB) {
   return ilkBuyuk(s);
 }
 
-// Yeni mekanik tanıtımında gösterilen büyük resim (görenler resimden anlar; metnin ilk cümlesi yazılır, ekran okuyucu tamamını duyar)
-const TANITIM_RESIM = {
-  delik: () => NESNE_RESIM.tnDelik,
-  cicek: () => NESNE_RESIM.tnCicek,
-  bant: () => NESNE_RESIM.tnRuzgar,
-  kapi: () => NESNE_RESIM.tnAkinti,
-  uzay: () => NESNE_RESIM.tnUzay,
-  panayir: () => NESNE_RESIM.tnPanayir,
-  terazi: () => NESNE_RESIM.tnTerazi,
-  kuyruklu: () => NESNE_RESIM.tnKuyruklu,
-  portal: () => NESNE_RESIM.tnPortal,
-  dondurma: () => NESNE_RESIM.dondurma0,
-  robot: () => NESNE_RESIM.robot,
-  yumak: () => NESNE_RESIM.yumak,
-  saatbomba: () => NESNE_RESIM.bomba,
-  yapboz: () => NESNE_RESIM.yapboz,
-  goktasi: () => NESNE_RESIM.tasBlok,
-  mum: () => NESNE_RESIM.mum1,
-  bilardo: () => NESNE_RESIM.bilardo,
-  kopuk: () => NESNE_RESIM.kopuk,
-  renkkapi: () => NESNE_RESIM.kapi,
-  bataklik: () => ZEMIN_RESIM.batak,
-  tavuk: () => NESNE_RESIM.tavuk,
-  zincir: () => NESNE_RESIM.zincir,
-  saksagan: () => NESNE_RESIM.saksagan,
-  misir: () => NESNE_RESIM.misir,
-  yilan: () => NESNE_RESIM.yilan,
-  karadelik: () => NESNE_RESIM.karadelik,
-  matruska: () => NESNE_RESIM.matruska,
-  kumsaati: () => ARAYUZ_RESIM.hamle3,
-  devre: () => NESNE_RESIM.ampul1,
-  sapka: () => NESNE_RESIM.sapka,
-  cit: () => NESNE_RESIM.cit,
-  prizma: () => NESNE_RESIM.prizma,
-  kart: () => NESNE_RESIM.kart,
-  hayvan: () => NESNE_RESIM.hy0,
-  recel: () => ZEMIN_RESIM.recel,
-  fisek: () => NESNE_RESIM.fisek,
-  balik: () => NESNE_RESIM.balik,
-  bowling: () => NESNE_RESIM.labut,
-  pist: () => ZEMIN_RESIM.pist,
-  karanlik: () => NESNE_RESIM.atesb,
-  orumcek: () => NESNE_RESIM.orumcek,
-  nota: () => ZEMIN_RESIM.nota,
-  hazine: () => NESNE_RESIM.sandikAltin,
-  kostebek: () => NESNE_RESIM.kostebek,
-  boru: () => NESNE_RESIM.boru,
-  fidan: () => NESNE_RESIM.fidan3,
-  firildak: () => NESNE_RESIM.firildak,
-  gunduz: () => NESNE_RESIM.gunes,
-  ejderha: () => NESNE_RESIM.ejderha,
-  su: () => NESNE_RESIM.damla,
-  tirtil: () => NESNE_RESIM.tirtil,
-  gizlikapi: () => NESNE_RESIM.cit,
-  mozaik: () => ZEMIN_RESIM.mozaik,
-  miknatis: () => NESNE_RESIM.miknatis,
-  selale: () => NESNE_RESIM.damla,
-  karinca: () => NESNE_RESIM.karinca,
-  firtina: () => NESNE_RESIM.paratoner,
-  ayi: () => NESNE_RESIM.ayi,
-  dev: () => MEYVELER[0].resim,
-  kurdele: () => NESNE_RESIM.kurdele,
-  kristal: () => NESNE_RESIM.kkapak0,
-  can: () => NESNE_RESIM.can,
-  bulut: () => NESNE_RESIM.bulut,
-  salyangoz: () => NESNE_RESIM.salyangoz,
-  kazan: () => NESNE_RESIM.kazan,
-  vagon: () => NESNE_RESIM.vagon,
-  lav: () => NESNE_RESIM.lavKare,
-  hayalet: () => NESNE_RESIM.hayalet,
-  boya: () => NESNE_RESIM.kova,
-  isik: () => NESNE_RESIM.isikKulesi,
-  sincap: () => NESNE_RESIM.sincap,
-  sandik: () => NESNE_RESIM.sandikAltin,
-  cark: () => NESNE_RESIM.un,
-  kartopu: () => NESNE_RESIM.kartopu,
-  istiridye: () => NESNE_RESIM.ist1,
-  domino: () => NESNE_RESIM.domino,
-  kovan: () => NESNE_RESIM.kovan,
-  fener: () => NESNE_RESIM.fener1,
-  kurbaga: () => NESNE_RESIM.kurbaga,
-  bal: () => ZEMIN_RESIM.bal,
-  siparis: () => ARAYUZ_RESIM.sepet,
-  balon: () => NESNE_RESIM.balon,
-  bukalemun: () => NESNE_RESIM.bukalemunBas,
-  kafes: () => NESNE_RESIM.kafes,
-  civciv: () => NESNE_RESIM.civciv,
-  mantar: () => NESNE_RESIM.mantar,
-  saat: () => NESNE_RESIM.saat,
-  sis: () => TAS_RESIM.sis,
-  fici: () => TAS_RESIM.fici,
-  fici_odul: () => TAS_RESIM.fici,
-  sarmasik: () => NESNE_RESIM.sarmasik,
-  kar: () => TAS_RESIM.kar,
-  kar2: () => TAS_RESIM.kar,
-  tohum: () => TAS_RESIM.tohum,
-  guc: () => ARAYUZ_RESIM.cekic,
-  cizgili: () => MEYVELER[0].satir || OZEL_RESIM.cizgili,
-  bomba: () => (OZEL_RESIM.halka && MEYVELER[1].resim ? [MEYVELER[1].resim, OZEL_RESIM.halka] : OZEL_RESIM.halka),
-  gokkusagi: () => OZEL_RESIM.gokkusagi,
-  buz: () => TAS_RESIM.buz,
-  kasa: () => TAS_RESIM.kasa,
-  kasa2: () => TAS_RESIM.kasa2,
-  yanki: () => NESNE_RESIM.ayna,
-  ayna: () => NESNE_RESIM.aynaCubuk,
-  kum: () => ZEMIN_RESIM.kum,
-  toz: () => ZEMIN_RESIM.toz,
-};
-function tanitimResmi(yeni) {
-  const f = yeni && TANITIM_RESIM[yeni];
-  try { return f ? f() : null; } catch (e) { return null; }
-}
 function ilkCumle(m) {
   const i = m.search(/[.!?](\s|$)/);
   return i > 0 ? m.slice(0, i + 1) : m;
@@ -1843,7 +1734,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const sandikHazir = sd && sd.yeni - sd.alinan * SANDIK_YILDIZ >= SANDIK_YILDIZ;
     bitince &&
       bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: basarili && kazanKalan.current != null ? kazanKalan.current : Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, ist: istRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
-    setSonuc({ basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can, sandik: sd });
+    setSonuc({ albumKarti: basarili && !enIyi ? albumKarti(seviye.yeni) : null, basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can, sandik: sd });
     setAsama('sonuc');
     if (basarili) {
       cal('kazandin');
@@ -2971,6 +2862,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         </View>
       )}
 
+      {asama === 'sonuc' && sonuc && sonuc.basarili && sonuc.albumKarti && <AlbumHaberi x={sonuc.albumKarti} />}
       {asama === 'sonuc' && sonuc && (
         <View style={st.perde} accessibilityViewIsModal>
           <GirisKart baslik={sonuc.basarili ? t('Seviye {n} tamam!', { n: seviye.no }) : t(sonuc.neden || 'Hamleler bitti')}>

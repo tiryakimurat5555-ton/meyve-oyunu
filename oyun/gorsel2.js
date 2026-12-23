@@ -34,6 +34,17 @@ export function ZeminResim({ H, r, c, ad, opak = 1, renk, children }) {
   );
 }
 export const NESNE_RESIM = {
+  alOk: require('../assets/nesne/al_ok.png'),
+  alDev: require('../assets/nesne/al_dev.png'),
+  alIkiz: require('../assets/nesne/al_ikiz.png'),
+  alKristal: require('../assets/nesne/al_kristal.png'),
+  alKopuk: require('../assets/nesne/al_kopuk.png'),
+  alBomba: require('../assets/nesne/al_bomba.png'),
+  alZincir: require('../assets/nesne/al_zincir.png'),
+  alSelale: require('../assets/nesne/al_selale.png'),
+  alYasak: require('../assets/nesne/al_yasak.png'),
+  alYanki: require('../assets/nesne/al_yanki.png'),
+  alKelime: require('../assets/nesne/al_kelime.png'),
   gunes: require('../assets/nesne/gunes.png'),
   ay: require('../assets/nesne/ay.png'),
   ari: require('../assets/nesne/ari.png'),

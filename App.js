@@ -31,6 +31,8 @@ import { DAVET_SEVIYE, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkA
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle, sandikSayisi } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
+import AlbumEkrani from './oyun/AlbumEkrani';
+import { yeniVar } from './oyun/album';
 import { basarimlariGuncelle, sayacEkle as basarimSay, seviyeIstatistigi } from './oyun/basarim';
 import { BOS_CAN, canDurumu, canEkle, canIade, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
@@ -695,6 +697,12 @@ export default function App() {
 
   // Android geri tuşu (22 Aralık 2026): açık kartı kapatır, bir önceki ekrana döner; seviyede duraklatır. Ana ekranda uygulamadan çıkar.
   const oyunGeri = useRef(null);
+  const albumGeri = useRef(null);
+  // Albüm açılınca bulunanlar görülmüş sayılır; "yeni" işaretleri o açılış boyunca eski değere (son) göre durur
+  const albumAc = () => {
+    setEkran({ ad: 'album', son: ilerleme.album });
+    if (ilerleme.album !== ilerleme.acik) kaydet((o) => ({ ...o, album: o.acik }));
+  };
   const geriRef = useRef(null);
   geriRef.current = () => {
     if (reklamKapi || acilis || !ilerleme) return !!reklamKapi;
@@ -703,6 +711,7 @@ export default function App() {
     else if (kapat && ekran.ad === 'ana') kapat[1](false);
     else if (yarim && ekran.ad === 'ana') return true;
     else if (ekran.ad === 'oyun') return oyunGeri.current ? oyunGeri.current() : true;
+    else if (ekran.ad === 'album' && albumGeri.current && albumGeri.current()) {}
     else if (ekran.ad !== 'ana') setEkran({ ad: 'ana' });
     else return false;
     cal('dugme_geri');
@@ -736,6 +745,8 @@ export default function App() {
           gunlukVar={gunlukDurum().alinabilir}
           gorevAc={tikla(() => setGorevAcik(true))}
           sandikAc={tikla(() => setSandikAcik(true))}
+          albumAc={tikla(albumAc)}
+          albumVar={yeniVar(ilerleme.acik, ilerleme.album)}
           gorevVar={ilerleme.acik >= GOREV_SEVIYE && alinacakVar(gorevGuncel())}
         />
         {ayarlar}
@@ -746,6 +757,8 @@ export default function App() {
     icerik = <HaritaEkrani ilerleme={ilerleme} sec={tikla((no) => oyna(no, 'harita'))} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
   if (ilerleme && yaziHazir && ekran.ad === 'gunluk')
     icerik = <GunlukEkrani durum={gunlukDurum()} guc={ilerleme.guc} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} al={gunlukAl} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
+  if (ilerleme && yaziHazir && ekran.ad === 'album')
+    icerik = <AlbumEkrani acik={ilerleme.acik} son={ekran.son} siradaki={Math.min(ilerleme.acik, seviyeSayisi())} geriTusu={albumGeri} geri={tikla(() => setEkran({ ad: 'ana' }), 'dugme_geri')} />;
   if (ilerleme && yaziHazir && ekran.ad === 'oyun') {
     // Ek hamle seviye açılırken bir kez hesaplanır (bitince sayaç değişse de aynı oyun aynı kalır)
     if (surenSv.current.d !== ekran.deneme) {

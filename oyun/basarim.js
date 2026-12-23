@@ -191,6 +191,11 @@ async function bildir(ilerleme) {
   if (degisti) yaz();
 }
 
+export async function meyveSayilari() {
+  await yukle();
+  return [0, 1, 2, 3, 4, 5].map((i) => sayac['tur' + i] || 0);
+}
+
 // Oyun içi sayaç artırma: { cizgili: 2, meyve: 31 } gibi; 'max:' önekiyle en büyüğü tutulur (seri)
 export async function sayacEkle(ekler) {
   await yukle();
@@ -243,6 +248,8 @@ export function seviyeIstatistigi(ist, { basarili, kalan, ek, puan }) {
   const e = {};
   if (ist) {
     e.meyve = ist.meyve || 0;
+    // Albümde meyve başına sayı (23 Aralık 2026'dan beri)
+    for (let i = 0; i < 6; i++) if (ist.tur && ist.tur[i]) e['tur' + i] = ist.tur[i];
     e.cizgili = ist.cizgili || 0;
     e.bomba = ist.bomba || 0;
     e.gokkusagi = ist.gokkusagi || 0;

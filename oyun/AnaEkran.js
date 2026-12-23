@@ -11,6 +11,7 @@ import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin, BolumAdi } from './arayuz';
 import { CanGostergesi, gucSoz } from './Paneller';
 import { SandikSatiri } from './SandikPaneli';
+import { ALBUM_SEVIYE } from './album';
 import { SANDIK_SEVIYE, sandikDurumu } from './yildizSandigi';
 
 const GUC_SEVIYE = 5;
@@ -70,7 +71,7 @@ function ResimliLogo({ EG, EY }) {
   );
 }
 
-export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc }) {
+export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc, albumAc, albumVar }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
@@ -113,7 +114,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   // Günlük ödül düğmesindeki parlayan nokta
   const nokta = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    if (!gunlukVar && !gorevVar) return;
+    if (!gunlukVar && !gorevVar && !albumVar) return;
     const d = Animated.loop(
       Animated.sequence([
         Animated.timing(nokta, { toValue: 1, duration: 500, useNativeDriver: true }),
@@ -122,7 +123,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
     );
     d.start();
     return () => d.stop();
-  }, [gunlukVar, gorevVar]);
+  }, [gunlukVar, gorevVar, albumVar]);
 
   const yaziRengi = gece ? { color: '#ffffff' } : null;
 
@@ -156,6 +157,23 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           </View>
         )}
       </View>
+
+      {/* Meyve albümü (23 Aralık 2026): rozetlerin altında, logonun sağında yan düğme (alt sıra dolu) */}
+      {albumAc && ilerleme.acik >= ALBUM_SEVIYE && (
+        <View style={{ width: '100%', maxWidth: 560, height: 0, alignItems: 'flex-end', zIndex: 3 }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={albumVar ? t('Meyve albümü, yeni kart var') : t('Meyve albümü')} onPress={albumAc} hitSlop={6}
+            style={({ pressed }) => [{ marginTop: 10, marginRight: 12 }, pressed && { transform: [{ scale: 0.93 }] }]}>
+            <YuvarlakZemin boy={Math.min(66, EG * 0.165)}>
+              <Simge ad="album" boy={Math.min(66, EG * 0.165) * 0.74} />
+              {albumVar && (
+                <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
+                  <Text style={ast.noktaYazi}>!</Text>
+                </Animated.View>
+              )}
+            </YuvarlakZemin>
+          </Pressable>
+        </View>
+      )}
 
       {/* Logo (oyunun adı seçilince PNG logo gelecek) */}
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
