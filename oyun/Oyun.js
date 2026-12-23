@@ -125,6 +125,7 @@ const GUC_SEVIYE = 5; // güçlendiriciler bu seviyeden itibaren açılır
 const EK_HAMLE = 5; // kaybedince bir kez verilen ek hamle
 const SENLIK_EN_FAZLA = 15;
 const SENLIK_PUAN = 100; // kalan hamle başına; ölçüm araclar/senlik-olc.mjs, yıldız eşikleri kalan hamleyi 220 sayar (patlama + 100)
+const SENLIK_FAZLA_PUAN = 200; // 15'ten sonraki her artan hamle (23 Aralık 2026, Murat onayladı: hızlı kazanan az yıldız alıyordu; araclar/yildiz-hizli-olc.mjs)
 const BOT_ARA = 150; // bot denetim aralığı (ms)
 // Gören oyuncu temposu: tahta durulduktan sonra 1,6-3,2 sn düşünüp oynar
 const BOT_DUSUN_EN_AZ = 1600, BOT_DUSUN_EN_COK = 3200;
@@ -1759,6 +1760,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     duyur(t('Hedef tamam! Kalan hamleler şenliğe dönüşüyor.'));
     await bekle(700);
     const donusecek = Math.min(SENLIK_EN_FAZLA, hamleRef.current);
+    const fazla = Math.max(0, hamleRef.current - SENLIK_EN_FAZLA);
     const hucreler = [];
     for (let i = 0; i < donusecek; i++) {
       const adaylar = [];
@@ -1783,7 +1785,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       await bekle(110);
     }
     // Bahçe şenliğinde kalan hamle puanı: dönüşmeyen hamleler de sayılır
-    puanEkle(Math.max(0, hamleRef.current) * SENLIK_PUAN);
+    const ekPuan = fazla * SENLIK_FAZLA_PUAN + Math.max(0, hamleRef.current - fazla) * SENLIK_PUAN;
+    if (ekPuan > 0) {
+      puanEkle(ekPuan);
+      efektEkle({ tip: 'puan', x: 3.5, y: 3.5, metin: '+' + ekPuan, renk: '#ff7a3d' });
+    }
     hamleRef.current = 0;
     setHamle(0);
     // Tahtadaki bütün özel parçalar da patlar

@@ -13,7 +13,7 @@ const W = path.resolve(process.argv[2]); const O = process.argv[3]; fs.mkdirSync
   for (let k = 0; k < 900; k++) {
     await s.waitForTimeout(130);
     const d = await s.evaluate(() => globalThis.__denemeOyun && (({ puan, hamle }) => ({ puan, hamle }))(globalThis.__denemeOyun.durum()));
-    if (d && d.puan >= 3800 && d.puan < 5000 && !global.ayarli) { global.ayarli = 1; await s.evaluate(() => globalThis.__denemeOyun.hamleAyarla(20)); }
+    if (d && d.puan >= 3800 && d.puan < 5000 && !global.ayarli) { global.ayarli = 1; await s.evaluate((n) => globalThis.__denemeOyun.hamleAyarla(+n), process.env.HAMLE || 20); }
     if (d && d.puan >= 5000 && (!son || son.puan !== d.puan || son.hamle !== d.hamle)) { console.log(JSON.stringify(d)); if (i < 40) await s.screenshot({ path: `${O}/s${String(i++).padStart(2, '0')}.png` }); }
     son = d;
     if (await s.locator('[aria-label="Sonraki seviye"]').count()) break;
