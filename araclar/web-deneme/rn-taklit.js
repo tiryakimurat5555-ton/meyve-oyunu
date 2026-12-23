@@ -370,7 +370,7 @@ const Pressable = React.forwardRef(function Pressable(p, ref) {
 });
 
 const ScrollView = React.forwardRef(function ScrollView(p, ref) {
-  const dis = React.useRef(null);
+  const dis = useYerlesim(p);
   React.useImperativeHandle(ref, () => ({
     scrollTo: ({ y }) => {
       if (dis.current) dis.current.scrollTop = y;

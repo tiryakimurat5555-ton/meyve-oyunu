@@ -21,7 +21,7 @@ export default {
   "{ad}, {n} karttan {k} tanesi": ["{ad}, {k} of {n} cards", "{ad}, {k} de {n} cartas", "{ad}, {k} de {n} cartas", "{ad}, {k} von {n} Karten", "{ad}, {k} cartes sur {n}"],
   "Albümde {n} kart var, {k} tanesi bulundu": ["The album has {n} cards, {k} found", "El álbum tiene {n} cartas, {k} encontradas", "O álbum tem {n} cartas, {k} encontradas", "Das Album hat {n} Karten, {k} gefunden", "L'album compte {n} cartes, {k} trouvées"],
   "Sayfa ödülü": ["Page reward", "Premio de la página", "Prêmio da página", "Seitenbelohnung", "Prix de la page"],
-  "Sayfa ödülü alındı": ["Page reward claimed", "Premio de la página cobrado", "Prêmio da página recebido", "Seitenbelohnung abgeholt", "Prix de la page récupéré"],
+  "Sayfa ödülü alındı: {odul}": ["Page reward claimed: {odul}", "Premio de la página cobrado: {odul}", "Prêmio da página recebido: {odul}", "Seitenbelohnung abgeholt: {odul}", "Prix de la page récupéré : {odul}"],
   "Sayfa tamamlandı, ödül: {odul}": ["Page complete, reward: {odul}", "Página completa, premio: {odul}", "Página completa, prêmio: {odul}", "Seite vollständig, Belohnung: {odul}", "Page complète, prix : {odul}"],
   "Sayfayı tamamlayınca ödül: {odul}": ["Reward for completing the page: {odul}", "Premio por completar la página: {odul}", "Prêmio por completar a página: {odul}", "Belohnung für die volle Seite: {odul}", "Prix une fois la page complète : {odul}"],
   "ödül hazır": ["reward ready", "premio listo", "prêmio pronto", "Belohnung bereit", "prix disponible"],

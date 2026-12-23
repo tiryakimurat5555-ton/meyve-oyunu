@@ -25,7 +25,7 @@ const Nokta = ({ stil }) => (
   </View>
 );
 
-function Kart({ x, acik, son, boy, en, ac, odakRef }) {
+function Kart({ x, acik, son, boy, en, ac, odakRef, ara }) {
   const var_ = bulundu(x, acik);
   const yeni = yeniMi(x, acik, son);
   const { ad } = kartYazisi(x);
@@ -47,7 +47,7 @@ function Kart({ x, acik, son, boy, en, ac, odakRef }) {
       accessibilityRole="button"
       accessibilityLabel={var_ ? ad + (yeni ? ', ' + t('yeni kart') : '') : t('Kilitli kart, seviye {n} geçilince açılır', { n: x.seviye })}
       onPress={() => ac(x)}
-      style={({ pressed }) => [{ width: en, alignItems: 'center', marginBottom: 12 }, pressed && { transform: [{ scale: 0.94 }] }]}
+      style={({ pressed }) => [{ width: en, alignItems: 'center', marginBottom: ara }, pressed && { transform: [{ scale: 0.94 }] }]}
     >
       <View style={[ast.tabak, { width: boy, height: boy, borderRadius: boy * 0.24 }, !var_ && ast.tabakKilitli]}>
         <Animated.View style={{ transform: [{ translateY: zipla.interpolate({ inputRange: [0, 1], outputRange: [0, -7] }) }] }}>
@@ -111,7 +111,7 @@ function SayfaOdulu({ sayfa, acik, alinan, al }) {
     if (o.k === sayfa.k && !o.alindi && alindi) return okuyucuOdak(() => serit.current, 400);
     return undefined;
   }, [sayfa.k, alindi]);
-  const etiket = alindi ? t('Sayfa ödülü alındı') : hazir ? t('Sayfa tamamlandı, ödül: {odul}', { odul: odulMetni(odul) }) : t('Sayfayı tamamlayınca ödül: {odul}', { odul: odulMetni(odul) });
+  const etiket = alindi ? t('Sayfa ödülü alındı: {odul}', { odul: odulMetni(odul) }) : hazir ? t('Sayfa tamamlandı, ödül: {odul}', { odul: odulMetni(odul) }) : t('Sayfayı tamamlayınca ödül: {odul}', { odul: odulMetni(odul) });
   return (
     <View style={ast.odul}>
       <PanoArka tur={hazir ? 'altin' : 'krem'} kose={14} />
@@ -166,8 +166,14 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
   const genislik = Math.min(EG - 24, 620);
   const sutun = genislik > 520 ? 5 : 3;
   const en = Math.floor((genislik - 40) / sutun);
-  const boy = Math.min(92, en - 18);
   const sayfa = ALBUM[sira];
+  // Üç sıralık sayfa (Meyveler) kaydırmadan sığsın: az taşıyorsa kartlar biraz küçülür (telefonda son sıranın adı şeridin altında kesiliyordu).
+  // Uzun sayfalarda yarım görünen sıra kalır, kaydırılacağını gösterir.
+  const [listeB, setListeB] = useState(0);
+  const tamBoy = Math.min(92, en - 18);
+  const sigan = Math.floor((listeB - 14) / 3) - 38 - 6;
+  const kucult = listeB > 0 && Math.ceil(sayfa.kartlar.length / sutun) === 3 && sigan < tamBoy + 6 && sigan >= 72;
+  const boy = kucult ? Math.min(tamBoy, sigan) : tamBoy;
   const toplam = bulunanSayisi(acik);
   const sekmeBoy = Math.min(62, (genislik - 30) / 5);
 
@@ -224,10 +230,10 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
             <Text style={ast.sayfaAd}>{t(sayfa.ad)}</Text>
             <Text style={ast.sayfaSayi}>{sayfa.kartlar.filter((x) => bulundu(x, acik)).length}/{sayfa.kartlar.length}</Text>
           </View>
-          <ScrollView ref={kaydirma} style={{ flex: 1, minHeight: 0 }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 6 }}>
+          <ScrollView ref={kaydirma} onLayout={(e) => setListeB(e.nativeEvent.layout.height)} style={{ flex: 1, minHeight: 0 }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 6 }}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: en * sutun, alignSelf: 'center' }}>
               {sayfa.kartlar.map((x) => (
-                <Kart key={x.k} x={x} acik={acik} son={son} boy={boy} en={en} ac={kartAc} odakRef={(o) => { kartRef.current[x.k] = o; }} />
+                <Kart key={x.k} x={x} acik={acik} son={son} boy={boy} en={en} ara={kucult ? 6 : 12} ac={kartAc} odakRef={(o) => { kartRef.current[x.k] = o; }} />
               ))}
             </View>
           </ScrollView>
