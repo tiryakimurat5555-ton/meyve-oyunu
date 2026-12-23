@@ -374,7 +374,13 @@ TAKILANA YARDIM: hiç geçilmemiş aynı seviyede 3 kayıptan sonra +2, 5'ten so
 App.js surenSv seviyenin hamlesi artmış kopyasını verir (kart ve VO doğru sayıyı söyler). ÖLÇÜM (araclar/yardim-olc.mjs, adil bot, 120 seviye × 20 oyun): normal %56 → +2 %64 → +4 %71; zor %39 → %46 → %56.
 Sandık ~10 seviyede bir güçlendirici demek: tek seviyede +3 hamle ≈ +11 puan, ortalamada ~+1 puan (hesap, ayrıca ölçülmedi). Web: araclar/web-deneme/sandik-dene.cjs (telefon, SE, tablet, 5 dil). OTA ile gelir.
 23 Aralık 09:15 Murat'ın iPhone videosu (66 sn): iki sandık açıldı, ödüller sayaca geçti (çekiç 5→6, karıştır 0→1, 15 dk sınırsız), VO ödülü okuyor. Düzelen: sandık açılınca kart kısalıp zıplıyordu (çubuk ve düğme kayboluyordu)
-→ çubuk ve düğme yeri sabit. Kazanma kartındaki yıldız uçuşu ve takılana yardım TELEFONDA DENENMEDİ. VO SESİNİ YAZIYA DÖKME: kayıtta VO sesi varsa faster-whisper (pip; model huggingface'ten iner) kısa parçalarla.
+→ çubuk ve düğme yeri sabit. Takılana yardım TELEFONDA DENENMEDİ. VO SESİNİ YAZIYA DÖKME: kayıtta VO sesi varsa faster-whisper (pip; model huggingface'ten iner) kısa parçalarla.
+
+## ŞENLİK PUANI DÜZELTMESİ (23 Aralık 2026, Murat'ın 09:30 videosu: seviye 29'u 18 hamle artırıp 7130 puanla 1 yıldız aldı)
+HATA: yıldız eşikleri kalan hamleyi 220 puan sayıyordu (bot.mjs), oyunda ise şenlik tahtayı bir kez temizlediği için kazanç ~1450'de doyuyordu (15 hamle: varsayım 3300, gerçek ~1450). Çok hamle artıran az yıldız alıyordu.
+DÜZELTME: Oyun.js SENLIK_PUAN 100: çizgiliye dönüşen her hamle de +100 (meyvenin üstünde "+100"); fazlası zaten 100'dü. ÖLÇÜM araclar/senlik-olc.mjs (ARALIK=ilk-son-adet), kazananda yıldız 1/2/3:
+1-50 %67/26/7 → %44/33/23 (tasarım 37/37/26); 51+ %48/32/21 → %33/37/31 (tasarım 44/31/25). Eşikler değişmedi. Yıldızla dolan sandık ve yıldız başarımları da hızlanır. Web: senlik-dene.cjs (7 hamle → +700).
+VİDEODA DOĞRULANAN: kazanma kartında yıldız sandığa uçuyor, çubuk 1/20 → 2/20, ana ekran 42 yıldız, VO "Yıldız sandığı, 20 yıldızdan 2 tanesi toplandı". "+100" TELEFONDA DENENMEDİ.
 
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:

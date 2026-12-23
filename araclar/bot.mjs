@@ -239,7 +239,7 @@ export function egriOlc(sv, deneme, tavan, adil = 3, aday = 30) {
       }
     }
     const ok = !kaybetti && hedefTamam(sv, top, puan);
-    cikti.push({ gerek: ok ? gerek : Infinity, puan, kullan, puanlar });
+    cikti.push({ gerek: ok ? gerek : Infinity, puan, kullan, puanlar, son: { t, oz, engel, zemin } });
   }
   return cikti;
 }

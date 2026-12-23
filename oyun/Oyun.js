@@ -120,6 +120,7 @@ const IPUCU_SURE = 5000;
 const GUC_SEVIYE = 5; // güçlendiriciler bu seviyeden itibaren açılır
 const EK_HAMLE = 5; // kaybedince bir kez verilen ek hamle
 const SENLIK_EN_FAZLA = 15;
+const SENLIK_PUAN = 100; // kalan hamle başına; ölçüm araclar/senlik-olc.mjs, yıldız eşikleri kalan hamleyi 220 sayar (patlama + 100)
 const BOT_ARA = 150; // bot denetim aralığı (ms)
 // Gören oyuncu temposu: tahta durulduktan sonra 1,6-3,2 sn düşünüp oynar
 const BOT_DUSUN_EN_AZ = 1600, BOT_DUSUN_EN_COK = 3200;
@@ -1880,6 +1881,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       hucreler.push([r, c]);
       efektEkle({ tip: 'donusum', r, c });
       parlayarakDonustur(p).start();
+      // Kalan her hamle +100 (23 Aralık 2026): patlamalar tahtayı bir kez temizleyebildiği için çok hamle artırmanın karşılığı yoktu
+      puanEkle(SENLIK_PUAN);
+      efektEkle({ tip: 'puan', x: c, y: r, metin: '+' + SENLIK_PUAN, renk: MEYVELER[p.tur] ? MEYVELER[p.tur].renk : '#ff7a3d' });
       cal('pling', 0.8);
       hamleRef.current -= 1;
       setHamle(hamleRef.current);
@@ -1887,7 +1891,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       await bekle(110);
     }
     // Bahçe şenliğinde kalan hamle puanı: dönüşmeyen hamleler de sayılır
-    puanEkle(Math.max(0, hamleRef.current) * 100);
+    puanEkle(Math.max(0, hamleRef.current) * SENLIK_PUAN);
     hamleRef.current = 0;
     setHamle(0);
     // Tahtadaki bütün özel parçalar da patlar
