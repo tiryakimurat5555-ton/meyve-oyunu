@@ -544,7 +544,7 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca: gucHarcaDis, bolumOdulVar = false, geriAd = t('Ana ekran'), basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null, sandik = null }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca: gucHarcaDis, bolumOdulVar = false, geriAd = t('Ana ekran'), geriSimge = 'ev', basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null, sandik = null }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
@@ -1736,17 +1736,19 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     const sandikHazir = sd && sd.yeni - sd.alinan * SANDIK_YILDIZ >= SANDIK_YILDIZ;
     bitince &&
       bitince({ no: seviye.no, basarili, yildiz, puan: p, kalan: basarili && kazanKalan.current != null ? kazanKalan.current : Math.max(0, hamleRef.current || 0), ek: !!ekHamleRef.current, ist: istRef.current, neden: !kn ? 'hamle' : kn === 'Saat doldu' ? 'saat' : kn === 'Su tahtayı bastı' ? 'su' : 'diger' });
-    setSonuc({ albumKarti: basarili && !enIyi ? albumKarti(seviye.yeni) : null, basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can, sandik: sd });
+    // Yıldız ve puan ayrı duyurulmaz: imleç başlığa gelince duyuru yarıda kesiliyordu, bilgi başlığın etiketinde
+    const okuma = basarili
+      ? t('Seviye {n} tamam!', { n: seviye.no }) + ' ' + t('{n} yıldız', { n: yildiz }) + '. ' + t('Puanın {n}.', { n: p }) + (rekor ? ' ' + t('Yeni rekor!') : '') + (bolumOdulu ? ' ' + t('Bölüm tamamlandı! Her güçlendiriciden 1 tane ve 1 can kazandın.') : '') + (sandikHazir ? ' ' + t('Yıldız sandığı hazır') + '.' : '')
+      : `${t(kayipNeden.current || 'Hamleler bitti')}. ${kalanMetni(seviye, toplananRef.current, p)}. ${t('Tekrar dene.')}`;
+    setSonuc({ okuma, albumKarti: basarili && !enIyi ? albumKarti(seviye.yeni) : null, basarili, yildiz, puan: p, rekor, bolumOdulu, neden: kayipNeden.current, canGitti: !basarili && !!kayip.can, sandik: sd });
     setAsama('sonuc');
     if (basarili) {
       cal('kazandin');
       setTimeout(() => cal('ovgu_level'), 250);
       titret('basari');
-      duyur(t('Seviye {n} tamam!', { n: seviye.no }) + ' ' + t('{n} yıldız', { n: yildiz }) + '. ' + t('Puanın {n}.', { n: p }) + (rekor ? ' ' + t('Yeni rekor!') : '') + (bolumOdulu ? ' ' + t('Bölüm tamamlandı! Her güçlendiriciden 1 tane ve 1 can kazandın.') : '') + (sandikHazir ? ' ' + t('Yıldız sandığı hazır') + '.' : ''));
     } else {
       cal('kaybettin');
       titret('hata');
-      duyur(`${t(kayipNeden.current || 'Hamleler bitti')}. ${kalanMetni(seviye, toplananRef.current, p)}. ${t('Tekrar dene.')}`);
     }
   };
 
@@ -2837,7 +2839,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               <Text style={[st.kartAlt, { marginTop: 10, textAlign: 'center' }]}>{[cikisKaybi().can ? t('Çıkarsan 1 can gider.') : null, cikisKaybi().seri ? t('Kazanma serin sıfırlanır.') : null].filter(Boolean).join(' ')}</Text>
             ) : null}
             <SekerDugme etiket={t('Devam et')} yazi={t('Devam et')} simge="oynat" onPress={() => { cal('dugme'); setDurakli(false); }} />
-            <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge="ev" onPress={() => { cal('dugme_geri'); setDurakli(false); geri(bedavaCikis()); }} />
+            <SekerDugme tur="tahta" etiket={geriAd} yazi={geriAd} simge={geriSimge} onPress={() => { cal('dugme_geri'); setDurakli(false); geri(bedavaCikis()); }} />
           </GirisKart>
         </View>
       )}
@@ -2872,7 +2874,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       {asama === 'sonuc' && sonuc && sonuc.basarili && sonuc.albumKarti && <AlbumHaberi x={sonuc.albumKarti} />}
       {asama === 'sonuc' && sonuc && (
         <View style={st.perde} accessibilityViewIsModal>
-          <GirisKart baslik={sonuc.basarili ? t('Seviye {n} tamam!', { n: seviye.no }) : t(sonuc.neden || 'Hamleler bitti')}>
+          <GirisKart okuma={sonuc.okuma} baslik={sonuc.basarili ? t('Seviye {n} tamam!', { n: seviye.no }) : t(sonuc.neden || 'Hamleler bitti')}>
             {sonuc.basarili ? (
               <SonucYildizlari sayi={sonuc.yildiz} />
             ) : (
@@ -2918,7 +2920,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {RESIMLI_ARAYUZ ? (
               <View style={{ flexDirection: 'row' }}>
                 {sonuc.basarili && <SekerDugme tur="tahta" kucuk etiket={t('Tekrar oyna')} yazi={t('Tekrar')} onPress={tekrar} stil={{ marginHorizontal: 5 }} />}
-                <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge="ev" onPress={geri} stil={{ marginHorizontal: 5 }} />
+                <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge={geriSimge} onPress={geri} stil={{ marginHorizontal: 5 }} />
               </View>
             ) : (
               <View style={{ flexDirection: 'row', marginTop: 12 }}>

@@ -411,7 +411,14 @@ KÖK NEDEN: Murat'ın telefonunda yazı büyüklüğü ~1,3 kat; oyun yazıları
 Deneme: araclar/web-deneme/yazi-dene.cjs (window.__yaziOlcek 1.35; büyüyen yazı listesi BOŞ olmalı). Ayrıca 5 ödüllü satır biraz sıkıştı, puan çubuğunun orta parçasındaki dikiş gitti (cubuk_bos_orta).
 VİDEODA DOĞRULANAN: ee5a35f üst kutular, köşe çiçekleri, "+100" şenlik puanı, bölüm sonu ödülü (çekiç 8→9…), yıldız sandığı 2→3, Kış Bahçesi'ne geçiş.
 UYGULANDI (23 Aralık 21:02, Murat "Yap"): şenlikte 15'ten sonraki her artan hamle 100 yerine 200 puan (Oyun.js SENLIK_FAZLA_PUAN; toplamı tahtanın ortasında "+N" görünür; yıldız eşikleri değişmedi). Sebep: bot 30'u 23 hamle artırıp 1 yıldız aldı. ÖLÇÜM (araclar/yildiz-hizli-olc.mjs, adil bot), 11-50'de
-hamlelerin ≥%40'ını artırıp kazananda yıldız 1/2/3: şimdi 75/57/32 → fazlası 200 puan olursa 43/67/54 (300: 28/47/89). 51+ neredeyse etkilenmez. Web: HAMLE=30 senlik-dene.cjs. TELEFONDA DENENMEDİ.
+hamlelerin ≥%40'ını artırıp kazananda yıldız 1/2/3: şimdi 75/57/32 → fazlası 200 puan olursa 43/67/54 (300: 28/47/89). 51+ neredeyse etkilenmez. Web: HAMLE=30 senlik-dene.cjs. Telefonda görüldü (seviye 31 videosu).
+
+## SEVİYE 31 VİDEOSU (23 Aralık 2026 21:17, Murat, 47 sn, yazısız)
+TELEFONDA DOĞRULANAN: yazı boyu sabit (hiçbir şey taşmıyor), onay gelince simge kaymıyor, puan çubuğu dikişsiz, şenlikte 15×"+100" ve ortada "+400" (17 hamle arttı; 4150 puan, 2 yıldız), "Albüme eklendi! Kar", kazanma serisinin
+başlangıç çizgilisi, el ile gösterme, sandık 3→5.
+DÜZELEN: (1) sonuç kartında VO yıldız ve puanı hiç okumadı: imleç "Tekrar" düğmesine düştü, duyuru kesildi → ayrı duyuru yok; GirisKart/KurdeleBaslik `okuma` (başlığın etiketi "Seviye 31 tamam! 2 yıldız. Puanın 4150."),
+imleç başlığa 900 ve 1800 ms'de iki kez; gorsel.js siraliDuyur (queue: true) → "Günlük görev tamamlandı" ve "Albüme eklendi" okunanı kesmez. (2) haritadan girilen seviyede "Harita" düğmesinde ev simgesi vardı → geriSimge.
+(3) bot seviye bitmeden kapatılınca oyun bot oyunu sayılmıyordu (görev, başarım, sunucu verisi ilerliyordu) → bot bir kez açıldıysa s.bot; seri değişmez. Web: araclar/web-deneme/sonuc-dene.cjs (VO=1). TELEFONDA DENENMEDİ.
 
 ## 3B BAHÇE: ŞİMDİLİK VAZGEÇİLDİ (23 Aralık 2026 15:56, Murat: "Bu plandan şimdilik vazgeçelim. Eklediğin butonu da kaldır oyundan")
 Düğme, oyun/bahce.js ve çevirileri oyundan KALDIRILDI. Kaynak bahce/ ve sayfa docs/bahce duruyor (oyundan bağlantı yok). Murat istemeden geri açma. Dönülürse öneri: aynı three.js kodu + expo-gl (SDK 58: ~58.0.3), yeni mağaza

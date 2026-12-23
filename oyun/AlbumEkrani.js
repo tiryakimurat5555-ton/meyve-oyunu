@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { st, oy, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak } from './gorsel';
+import { st, oy, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
 import Sahne, { bolumNo } from './sahne';
 import { Cubuk, OdulSimge } from './GorevPaneli';
 import { odulMetni } from './Paneller';
@@ -266,7 +266,7 @@ export function AlbumHaberi({ x }) {
     }, 900);
     const z3 = setTimeout(() => Animated.timing(a, { toValue: 0, duration: 320, useNativeDriver: true }).start(), 4300);
     const z4 = setTimeout(() => setBitti(true), 5400);
-    const z2 = setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Albüme eklendi: {ad}', { ad })), 5200);
+    const z2 = setTimeout(() => siraliDuyur(t('Albüme eklendi: {ad}', { ad })), 5200);
     return () => [z1, z2, z3, z4].forEach(clearTimeout);
   }, []);
   if (bitti) return null;

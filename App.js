@@ -20,7 +20,7 @@ const tikla = (f, ses = 'dugme') => (...a) => {
   cal(ses);
   return f && f(...a);
 };
-import { st, Beliren } from './oyun/gorsel';
+import { st, Beliren, siraliDuyur } from './oyun/gorsel';
 import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme, odulMetni } from './oyun/Paneller';
@@ -420,7 +420,7 @@ export default function App() {
       gorevYaz(gd);
       if (yeniBiten.length) {
         const ad = yeniBiten.map((i) => t(gorevMetni(gd.liste[i]), { n: gd.liste[i].n })).join(', ');
-        setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Günlük görev tamamlandı: {ad}', { ad })), 2500);
+        setTimeout(() => siraliDuyur(t('Günlük görev tamamlandı: {ad}', { ad })), 2500);
       }
     }
     if (s && s.no === no && !s.bot && !botRef.current) {
@@ -428,7 +428,8 @@ export default function App() {
       else olay({ t: 'y', n: no, r: neden || 'hamle', e: ek ? 1 : 0, g: s.guc }, true);
     }
     // Kazanma serisi (yalnız sıradaki seviyede; bot oyunları sayılmaz)
-    if (s && s.no === no && s.seri && !botRef.current) {
+    if (s && s.no === no && s.seri && (s.bot || botRef.current)) kaydet((o) => ({ ...o, seriAcik: null }));
+    else if (s && s.no === no && s.seri) {
       kaydet((o) => (basarili ? { ...o, seri: Math.min(99, (o.seri || 0) + 1), takildi: o.takildi === no ? null : o.takildi, seriAcik: null } : { ...o, seri: 0, takildi: no, seriAcik: null }));
     }
     // Takılana yardım (23 Aralık 2026): hiç geçilmemiş seviyede üst üste kayıplar sayılır, 3 ve 5 kayıptan sonra ek hamle
@@ -799,7 +800,11 @@ export default function App() {
           oyna(seviye.no);
         })}
         bot={bot}
-        botDegistir={tikla(setBot)}
+        botDegistir={tikla((v) => {
+          // Bot bir kez açıldıysa seviye bot oyunu sayılır (bitmeden kapatılsa da)
+          if (v && surenSeviye.current) surenSeviye.current.bot = true;
+          setBot(v);
+        })}
         guc={ilerleme.guc}
         gucHarca={gucHarca}
         basladi={() => seviyeBasladi(seviye.no)}
@@ -807,6 +812,7 @@ export default function App() {
         geriTusu={oyunGeri}
         bolumOdulVar={seviye.no % 10 === 0 && !ilerleme.bolumOdul[seviye.no]}
         geriAd={ekran.nereden === 'harita' ? t('Harita') : t('Ana ekran')}
+        geriSimge={ekran.nereden === 'harita' ? 'harita' : 'ev'}
         denemeIstek={denemeIstek}
         seri={!bot && seviye.no >= SERI_ILK && seviye.no === ilerleme.acik ? ilerleme.seri || 0 : null}
         basAcik={seviye.no >= BAS_SEVIYE && ilerleme.acik >= BAS_SEVIYE}

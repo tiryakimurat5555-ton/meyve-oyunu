@@ -1328,38 +1328,48 @@ export function Beliren({ children, bekle = 130 }) {
 // yeni kart eklerken başlığı GirisKart'a baslik olarak ver, kart içine düz Text başlık yazma (20 Aralık 2026, Murat).
 // sayfa: tam ekran sayfanın başlığı (Günlük ödül); kartın üstüne taşma payı olmadan, biraz küçük
 // Ekran okuyucu açıksa imleci `bekle` ms sonra verilen öğeye götürür (kart açılınca başlığa, kapanınca açan öğeye). Dönen işlev iptal eder.
-export function okuyucuOdak(oge, bekle) {
+// Sıraya giren duyuru: o an okunan sözü (ör. kart başlığını) kesmez, bitince okunur
+export function siraliDuyur(metin) {
+  if (AccessibilityInfo.announceForAccessibilityWithOptions) AccessibilityInfo.announceForAccessibilityWithOptions(metin, { queue: true });
+  else AccessibilityInfo.announceForAccessibility(metin);
+}
+// yeniden: iOS imleci bizden sonra kendisi bir düğmeye taşıyabiliyor (seviye sonu, 23 Aralık 2026 21:17 videosu); bu süre sonra bir kez daha
+export function okuyucuOdak(oge, bekle, yeniden) {
   let canli = true;
   let z = null;
+  let z2 = null;
   AccessibilityInfo.isScreenReaderEnabled().then((a) => {
     if (!a || !canli) return;
-    z = setTimeout(() => {
+    const git = () => {
       try {
         const o = oge();
         if (o && AccessibilityInfo.sendAccessibilityEvent) AccessibilityInfo.sendAccessibilityEvent(o, 'focus');
       } catch (e) {}
-    }, bekle);
+    };
+    z = setTimeout(git, bekle);
+    if (yeniden) z2 = setTimeout(git, bekle + yeniden);
   }).catch(() => {});
-  return () => { canli = false; clearTimeout(z); };
+  return () => { canli = false; clearTimeout(z); clearTimeout(z2); };
 }
-export function KurdeleBaslik({ yazi, zor, sayfa }) {
+// okuma: ekran okuyucunun başlıkta okuyacağı uzun metin (sonuç kartı: yıldız ve puan da)
+export function KurdeleBaslik({ yazi, zor, sayfa, okuma }) {
   const baslikRef = useRef(null);
   // Ekran okuyucu: kart açılınca imleç başlığa gelir (önce arkadaki tahtada / düğmede kalıyordu)
   useEffect(() => {
     if (sayfa) return;
-    return okuyucuOdak(() => baslikRef.current, 900);
+    return okuyucuOdak(() => baslikRef.current, 900, okuma ? 900 : 0);
   }, []);
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text ref={baslikRef} accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
 // Bütün kartlar aynı genişlikte (22 Aralık 2026: 350-392 arası değişiyordu, Ayarlar ekran kenarına yapışıyordu)
 export const KART_BOSLUK = 25;
 export const kartGenislik = (EG) => Math.min(EG - 18, 376);
-export function GirisKart({ children, stil, baslik, zor }) {
+export function GirisKart({ children, stil, baslik, zor, okuma }) {
   const { width: EG } = useWindowDimensions();
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
@@ -1380,7 +1390,7 @@ export function GirisKart({ children, stil, baslik, zor }) {
       style={[st.kart, resimli && st.kartResim, resimli && { width: kartGenislik(EG) }, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
       {resimli && <PanoArka tur="krem" kose={40} hazir={() => setTimeout(basla, 140)} />}
-      {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
+      {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} okuma={okuma} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
       {children}
     </Animated.View>
   );
