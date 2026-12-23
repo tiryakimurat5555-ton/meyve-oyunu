@@ -2931,35 +2931,12 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 }
 
 // Tahta çerçevesinin süsleri: üstte parlak şerit, köşelerde yaprak ve çiçek (yalnızca görsel)
-function Yaprakcik({ x, y, aci, boy = 1, renk = '#5cb85c' }) {
+// Köşe süsü: sarmaşık yaprağı + kristal çiçek (resim). Tahta ekran kenarına dayandığı için süs İÇERİDE durur, kenarda kesilmesin.
+function KoseSusu({ sag }) {
   return (
-    <View
-      style={{
-        position: 'absolute',
-        left: x,
-        top: y,
-        width: 30 * boy,
-        height: 16 * boy,
-        backgroundColor: renk,
-        borderTopLeftRadius: 16 * boy,
-        borderBottomRightRadius: 16 * boy,
-        borderTopRightRadius: 2,
-        borderBottomLeftRadius: 2,
-        transform: [{ rotate: `${aci}deg` }],
-      }}
-    >
-      <View style={{ position: 'absolute', left: 4 * boy, right: 4 * boy, top: 7.5 * boy, height: 1.5, backgroundColor: 'rgba(255,255,255,0.45)' }} />
-    </View>
-  );
-}
-function Cicekcik({ x, y, renk }) {
-  return (
-    <View style={{ position: 'absolute', left: x, top: y, width: 26, height: 26 }}>
-      {[0, 72, 144, 216, 288].map((a) => {
-        const r = ((a - 90) * Math.PI) / 180;
-        return <View key={a} style={{ position: 'absolute', left: 13 + Math.cos(r) * 6.5 - 6.5, top: 13 + Math.sin(r) * 6.5 - 6.5, width: 13, height: 13, borderRadius: 6.5, backgroundColor: renk, borderWidth: 1, borderColor: 'rgba(0,0,0,0.06)' }} />;
-      })}
-      <View style={{ position: 'absolute', left: 8.5, top: 8.5, width: 9, height: 9, borderRadius: 4.5, backgroundColor: '#ffcf33' }} />
+    <View style={[{ position: 'absolute', top: -17, width: 44, height: 30 }, sag ? { right: 1, transform: [{ scaleX: -1 }] } : { left: 1 }]}>
+      <Image source={ARAYUZ_RESIM.koseYaprak} style={{ position: 'absolute', left: 17, top: 1, width: 25, height: 25, transform: [{ rotate: '62deg' }] }} resizeMode="contain" fadeDuration={0} />
+      <Image source={ARAYUZ_RESIM.koseCicek} style={{ position: 'absolute', left: 0, top: 0, width: 28, height: 28 }} resizeMode="contain" fadeDuration={0} />
     </View>
   );
 }
@@ -2968,16 +2945,8 @@ function CerceveSusu() {
     <View style={[TAM, { overflow: 'visible' }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       <View style={{ position: 'absolute', left: 16, right: 16, top: 1.5, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.55)' }} />
       <View style={{ position: 'absolute', left: 16, right: 16, bottom: 1.5, height: 2, borderRadius: 2, backgroundColor: 'rgba(60,30,0,0.25)' }} />
-      {/* sol üst köşe */}
-      <Yaprakcik x={-14} y={-6} aci={-25} />
-      <Yaprakcik x={4} y={-16} aci={-70} boy={0.85} renk="#4aa847" />
-      <Cicekcik x={-9} y={-11} renk="#ff9cc6" />
-      {/* sağ üst köşe */}
-      <View style={{ position: 'absolute', right: 0, top: 0, width: 1, height: 1 }}>
-        <Yaprakcik x={-16} y={-6} aci={205} />
-        <Yaprakcik x={-32} y={-16} aci={250} boy={0.85} renk="#4aa847" />
-        <Cicekcik x={-17} y={-11} renk="#ffffff" />
-      </View>
+      <KoseSusu />
+      <KoseSusu sag />
     </View>
   );
 }
@@ -3214,9 +3183,11 @@ function TanitimKutusu({ tanitim, resimler }) {
 // Hedef sayısı; hedef tamamlanınca (değer '✓') görenlerin oyunlarındaki gibi yeşil onay rozeti resmi
 const KUCUK_SAYI = { fontSize: 14 };
 function HedefSayi({ stil, deger }) {
-  const b = Array.isArray(stil) && stil.includes(KUCUK_SAYI) ? 17 : 26;
+  // Sayı ile onay işareti aynı yükseklikte: hedef tamamlanınca kutu ve yanındaki sayı kıpırdamaz
+  const d = Array.isArray(stil) ? stil : [stil];
+  const b = d.includes(KUCUK_SAYI) ? 17 : d.some((x) => x && x.fontSize === 20) ? 26 : 21;
   if (deger === '✓' && RESIMLI_ARAYUZ) return <Image source={ARAYUZ_RESIM.onay} style={{ width: b, height: b }} resizeMode="contain" fadeDuration={0} />;
-  return <Text style={stil}>{deger}</Text>;
+  return <Text style={[stil, RESIMLI_ARAYUZ && { lineHeight: b }]}>{deger}</Text>;
 }
 
 function HedefKutusu({ seviye, toplanan, puan }) {
@@ -3229,7 +3200,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
         {RESIMLI_ARAYUZ && <PanoArka />}
         {RESIMLI_ARAYUZ ? (
           // Öteki hedeflerle aynı düzen: üstte simge, altta sayı (puan çubuğu zaten sağdaki puan kutusunda; 20 Aralık 2026 kutu boyu eşitlendi)
-          <View style={{ alignItems: 'center', marginTop: 2 }}>
+          <View style={{ alignItems: 'center' }}>
             <Image source={ARAYUZ_RESIM.yildizDolu} style={{ width: 40, height: 40 }} resizeMode="contain" fadeDuration={0} />
             <HedefSayi stil={[yst.hedefSayi, { fontSize: 20 }, oran >= 1 && { color: '#2f9e2a' }]} deger={oran >= 1 ? '✓' : h.puan} />
           </View>
@@ -3253,7 +3224,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
   return (
     <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim, adet >= 3 && { paddingHorizontal: 11 }, ikiSira && { paddingVertical: 8 }]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
-            <View style={[{ flexDirection: 'row', marginTop: 2 }, ikiSira && { flexWrap: 'wrap', justifyContent: 'center', marginTop: 0, width: Math.ceil(adet / 2) * 33 }]}>
+            <View style={[{ flexDirection: 'row', alignItems: 'flex-end' }, ikiSira && { flexWrap: 'wrap', justifyContent: 'center', marginTop: 0, width: Math.ceil(adet / 2) * 33 }]}>
         {h.buz ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <BuzIkon boy={IK} />
@@ -3505,7 +3476,7 @@ const yst = {
   botAcik: { backgroundColor: '#2fae4f' },
   seviyeBaslik: oy({ fontSize: 24, fontWeight: '900', color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2.5 } }),
   geceYazi: { color: '#ffffff', textShadowColor: '#1c2559', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 } },
-  hedefKutu: { minWidth: 110, paddingHorizontal: 10 },
+  hedefKutu: { minWidth: 110, paddingHorizontal: 10 }, // boy: st.kutuResim minHeight (puan kutusuyla aynı)
   hedefSayi: oy({ fontSize: 16, fontWeight: '900', color: '#5a2c0c', textShadowColor: 'rgba(255,255,255,0.9)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1.5 } }),
   cubuk: { width: 86, height: 8, borderRadius: 4, backgroundColor: '#e6edf3', marginTop: 4, overflow: 'hidden' },
   cubukDolu: { height: 8, borderRadius: 4 },

@@ -399,6 +399,12 @@ bilgiyi imlecin gittiği öğenin etiketine koy. Bu ikisi ve kart kapanınca iml
 oyun/tanitimResmi.js: mekanik büyük resimleri (Oyun.js'ten taşındı, albümle ortak). araclar/album-resimleri.py: album.png simgesi + 11 al_*.png (ok, yasak, kelime, dev, ikiz, kristal, köpük,
 bomba, zincir, şelale, yankı) var olan resimlerden, kredisiz; giriş kartı tanıtımlarında da bunlar görünür. Web: araclar/web-deneme/album-dene.cjs (telefon, SE, tablet, Almanca). OTA ile gelir. TELEFONDA DENENMEDİ.
 
+## OYUN EKRANI ÜST KUTULARI + KÖŞE SÜSLERİ (23 Aralık 2026, Murat'ın 20:26 seviye 30 ekran görüntüsü, yazısız)
+Bulunup düzelenler: (1) iki hedefin sayıları farklı hizadaydı (24 aşağıda, 10 yukarıda) → gorsel.js IkonKutu (Buz/Kasa/Fıçı/Tohum simgesi hep verilen boyda kutu), HedefSayi sabit satır yüksekliği (onay işaretiyle aynı);
+(2) puan çubuğunun sağ ucu düz kesikti ve bal dolgusunun sol ucunda kahverengi parça vardı (16 Aralık'ta yanlış kesilmiş PNG'ler; sandık, görev, albüm çubukları da) → cubuk_bos_sag, cubuk_dolu_sol/orta yeniden;
+(3) hedef ve puan kutusu farklı boydaydı → st.kutuResim minHeight 92; (4) tahta köşelerindeki kodla çizilmiş çiçekler ekran kenarında kesiliyordu ve resimli tarza uymuyordu → KoseSusu (assets/arayuz/kose_cicek, kose_yaprak:
+arılı çiçek + sarmaşıktan). Hepsi araclar/cerceve-resimleri.py ile kredisiz. Web: araclar/web-deneme/ust-dene.cjs (30, 24, 7831, 91; SE; iPad). Seviye 30 sayıları doğru (24 buz, 10 kasa, 41 hamle). TELEFONDA DENENMEDİ.
+
 ## 3B BAHÇE: ŞİMDİLİK VAZGEÇİLDİ (23 Aralık 2026 15:56, Murat: "Bu plandan şimdilik vazgeçelim. Eklediğin butonu da kaldır oyundan")
 Düğme, oyun/bahce.js ve çevirileri oyundan KALDIRILDI. Kaynak bahce/ ve sayfa docs/bahce duruyor (oyundan bağlantı yok). Murat istemeden geri açma. Dönülürse öneri: aynı three.js kodu + expo-gl (SDK 58: ~58.0.3), yeni mağaza
 derlemesiyle; Godot (@borndotcom/react-native-godot) son sürümü Kasım 2025, RN 0.88 riski. Aşağısı denemenin geçmişi.

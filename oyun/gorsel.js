@@ -1290,17 +1290,19 @@ export function KarIkon({ boy = 26 }) {
     </View>
   );
 }
+// Hedef simgeleri aynı boyda kutuda durur (resim biraz taşabilir): yan yana iki hedefin sayıları aynı hizada kalsın
+const IkonKutu = ({ boy, children }) => <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>{children}</View>;
 export function TohumIkon({ boy = 26 }) {
-  return <Tohum H={boy * 1.05} />;
+  return <IkonKutu boy={boy}><Tohum H={boy * 1.05} /></IkonKutu>;
 }
 export function BuzIkon({ boy = 26 }) {
-  return <TasResmi kaynak={TAS_RESIM.buz} boy={boy * 1.1} />;
+  return <IkonKutu boy={boy}><TasResmi kaynak={TAS_RESIM.buz} boy={boy * 1.1} /></IkonKutu>;
 }
 export function KasaIkon({ boy = 26 }) {
-  return <Kasa H={boy / 0.9} kat={1} />;
+  return <IkonKutu boy={boy}><Kasa H={boy / 0.9} kat={1} /></IkonKutu>;
 }
 export function FiciIkon({ boy = 26 }) {
-  return <Fici H={boy / 0.9} kat={3} />;
+  return <IkonKutu boy={boy}><Fici H={boy / 0.9} kat={3} /></IkonKutu>;
 }
 
 // ---------- Yıldızlar ----------
@@ -1730,7 +1732,7 @@ export const st = StyleSheet.create({
     elevation: 3,
   },
   kutuBuyuk: { paddingVertical: 10, minWidth: 104, borderWidth: 3, borderColor: '#ffcf3a' },
-  kutuResim: { backgroundColor: 'transparent', borderRadius: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 10, paddingHorizontal: 16 },
+  kutuResim: { minHeight: 92, justifyContent: 'center', backgroundColor: 'transparent', borderRadius: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 10, paddingHorizontal: 16 },
   kutuBuyukResim: { borderWidth: 0, paddingVertical: 13 },
   kutuBaslik: oy({ fontSize: 14, fontWeight: '800', color: '#9a5820', letterSpacing: 0.5 }),
   kutuDeger: oy({ fontSize: 26, fontWeight: '900', color: '#5a2c0c', textShadowColor: 'rgba(255,255,255,0.9)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1.5 } }),
@@ -1923,6 +1925,8 @@ export const ARAYUZ_RESIM = {
   davetHediye: require('../assets/arayuz/davet_hediye.png'),
   gorev: require('../assets/arayuz/gorev.png'),
   album: require('../assets/arayuz/album.png'),
+  koseCicek: require('../assets/arayuz/kose_cicek.png'),
+  koseYaprak: require('../assets/arayuz/kose_yaprak.png'),
   siralama: require('../assets/arayuz/siralama.png'),
   el: require('../assets/arayuz/el.png'),
   davetDostlar: require('../assets/arayuz/davet_dostlar.png'),
