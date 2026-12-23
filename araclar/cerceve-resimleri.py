@@ -5,6 +5,8 @@ A = 'assets/arayuz/'; N = 'assets/nesne/'
 ac = lambda p: Image.open(p).convert('RGBA')
 # Boş oluk: sağ uç eksik kesilmişti → sol ucun aynası
 ImageOps.mirror(ac(A + 'cubuk_bos_sol.png')).save(A + 'cubuk_bos_sag.png')
+u = ac(A + 'cubuk_bos_sol.png')  # orta = ucun bitişik sütunu: dikiş görünmez
+u.crop((u.width - 1, 0, u.width, u.height)).resize((16, u.height)).save(A + 'cubuk_bos_orta.png')
 # Bal dolgusu: sol uçta kahverengi bir parça vardı → sağ ucun aynası; orta = sağ ucun düz başlangıcı
 s = ac(A + 'cubuk_dolu_sag.png')
 ImageOps.mirror(s).save(A + 'cubuk_dolu_sol.png')

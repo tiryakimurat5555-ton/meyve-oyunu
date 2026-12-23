@@ -1,7 +1,8 @@
 // Meyve albümü sayfası (23 Aralık 2026): üstte doluluk, altında beş bölüm düğmesi, krem albüm sayfasında kartlar.
 // Karta dokununca büyük resmi ve açıklaması açılır; bulunmamış kart gölge gibi soluk durur, hangi seviyede açılacağı yazar.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { st, oy, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak } from './gorsel';
 import Sahne, { bolumNo } from './sahne';

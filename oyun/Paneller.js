@@ -1,6 +1,7 @@
 // Ayarlar paneli (ekranın üstünde kart) ve günlük ödül tablosu. Günlük ödül sayfası GunlukEkrani.js'te.
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Image, Linking, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Image, Linking, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
 import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik, kartGenislik } from './gorsel';

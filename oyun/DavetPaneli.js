@@ -2,7 +2,8 @@
 // davet sayıları, yeni oyuncu için "Davet kodun var mı?" alanı. DavetBilgiKarti: kod kabulü ve ödül duyuruları.
 // Gören oyuncu için: sarılan kristal meyveler, büyük kod, yeşil şeker düğme. VO aynı öğeleri okur.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Text, TextInput } from './Yazi';
 import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM, RESIMLI_ARAYUZ, PanoArka } from './gorsel';
 import { cal } from './ses';
 import { t } from './dil';

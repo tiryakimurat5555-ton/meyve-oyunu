@@ -1,6 +1,7 @@
 // Ana ekran: logo, büyük Oyna düğmesi ve altta yuvarlak düğmeler (Harita, Günlük ödül, Arkadaş daveti, Ayarlar).
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Pressable, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviyeKaynagi';
 import { GOREV_SEVIYE } from './gorev';

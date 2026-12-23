@@ -1,7 +1,8 @@
 // 33-49. bölümlerin parça ve tahta çizimleri (kodla; PNG gelince yerlerine geçecek). gorsel.js'teki Parca bunları kullanır.
 // Burada gorsel.js içe aktarılmaz (döngü olmasın); meyve resmi gereken çizimlere resim prop olarak verilir.
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, View } from 'react-native';
+import { Text } from './Yazi';
 
 const TAM2 = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
 // Nesne taşları resimli (16 Aralık 2026; ElevenLabs Seedream, 7 sayfa × 8, assets/nesne 256 px şeffaf). false → eski emoji/kod çizimleri.

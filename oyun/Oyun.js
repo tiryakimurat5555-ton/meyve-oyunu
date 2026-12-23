@@ -6,7 +6,8 @@ import { AlbumHaberi } from './AlbumEkrani';
 import { SANDIK_YILDIZ } from './yildizSandigi';
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
 import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
@@ -2887,14 +2888,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                 {RESIMLI_ARAYUZ ? (
                   <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 4 }} accessible accessibilityLabel={t('Ödül: {liste}', { liste: [t('{n} çekiç', { n: 1 }), t('{n} karıştır', { n: 1 }), t('{n} artı 3 hamle', { n: 1 }), t('{n} can', { n: 1 }), basOdul === 'basCizgili' ? t('{n} başlangıç çizgilisi', { n: 1 }) : basOdul ? t('{n} başlangıç bombası', { n: 1 }) : null].filter(Boolean).join(', ') })}>
                     {['cekic', 'karistir', 'hamle3', 'kalp'].map((k) => (
-                      <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
-                        <Image source={ARAYUZ_RESIM[k]} style={{ width: 30, height: 30 }} resizeMode="contain" fadeDuration={0} />
+                      <View key={k} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: basOdul ? 3 : 4 }}>
+                        <Image source={ARAYUZ_RESIM[k]} style={{ width: basOdul ? 27 : 30, height: basOdul ? 27 : 30 }} resizeMode="contain" fadeDuration={0} />
                         <Text style={yst.odulSayi}>×1</Text>
                       </View>
                     ))}
                     {basOdul ? (
-                      <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 4 }}>
-                        <BaslangicSimge ozel={basOdul === 'basBomba' ? 'bomba' : 'satir'} boy={30} />
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: basOdul ? 3 : 4 }}>
+                        <BaslangicSimge ozel={basOdul === 'basBomba' ? 'bomba' : 'satir'} boy={27} />
                         <Text style={yst.odulSayi}>×1</Text>
                       </View>
                     ) : null}
@@ -3502,7 +3503,7 @@ function ZorYazisi() {
     return () => d.stop();
   }, []);
   return (
-    <Animated.Text
+    <Animated.Text allowFontScaling={false}
       accessibilityRole="text"
       style={[oy({ fontSize: 26, color: '#7a1fc2', textAlign: 'center', marginTop: 2, marginBottom: 4, textShadowColor: '#ffffff', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }), { transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.1] }) }] }]}
     >

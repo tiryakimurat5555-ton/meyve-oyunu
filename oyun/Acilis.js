@@ -2,7 +2,8 @@
 // Ağaç büyür, dallarından altı kristal meyve parlayarak saçılır ve aşağı düşer, afiş inip "Prism Orchard" belirir, kristal çan çalar.
 // Yaklaşık 2,8 sn; ekrana dokunan geçer. Ekran okuyucu açıkken de aynen oynar (tek öğe "Prism Orchard"); yalnız hareketi azalt açıksa animasyonsuz.
 import React, { useEffect, useRef } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Pressable, useWindowDimensions, View } from 'react-native';
+import { Text } from './Yazi';
 import { ARAYUZ_RESIM, MEYVELER, oy } from './gorsel';
 import { cal } from './ses';
 import { t } from './dil';

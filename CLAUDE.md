@@ -405,6 +405,14 @@ Bulunup düzelenler: (1) iki hedefin sayıları farklı hizadaydı (24 aşağıd
 (3) hedef ve puan kutusu farklı boydaydı → st.kutuResim minHeight 92; (4) tahta köşelerindeki kodla çizilmiş çiçekler ekran kenarında kesiliyordu ve resimli tarza uymuyordu → KoseSusu (assets/arayuz/kose_cicek, kose_yaprak:
 arılı çiçek + sarmaşıktan). Hepsi araclar/cerceve-resimleri.py ile kredisiz. Web: araclar/web-deneme/ust-dene.cjs (30, 24, 7831, 91; SE; iPad). Seviye 30 sayıları doğru (24 buz, 10 kasa, 41 hamle). TELEFONDA DENENMEDİ.
 
+## YAZI BOYU SABİT + SEVİYE 30 VİDEOSU (23 Aralık 2026 20:42, Murat, 118 sn, yazısız)
+KÖK NEDEN: Murat'ın telefonunda yazı büyüklüğü ~1,3 kat; oyun yazıları da büyüyordu (web hep 1,0 idi, görünmedi): bölüm ödülü satırı altın çerçeveden taştı, onay işareti gelince buz simgesi ~7 pt aşağı kaydı.
+→ oyun/Yazi.js: Text / TextInput allowFontScaling={false}. KURAL: yeni dosyada Text'i 'react-native'den DEĞİL ./Yazi'den al; Animated.Text'e allowFontScaling={false} yaz.
+Deneme: araclar/web-deneme/yazi-dene.cjs (window.__yaziOlcek 1.35; büyüyen yazı listesi BOŞ olmalı). Ayrıca 5 ödüllü satır biraz sıkıştı, puan çubuğunun orta parçasındaki dikiş gitti (cubuk_bos_orta).
+VİDEODA DOĞRULANAN: ee5a35f üst kutular, köşe çiçekleri, "+100" şenlik puanı, bölüm sonu ödülü (çekiç 8→9…), yıldız sandığı 2→3, Kış Bahçesi'ne geçiş.
+ÖNERİLDİ, ONAY BEKLİYOR: hızlı kazanana az yıldız. Şenlikte 15'ten sonraki her artan hamle 100 puan; bot 30'u 23 hamle artırıp 1 yıldız aldı. ÖLÇÜM (araclar/yildiz-hizli-olc.mjs, adil bot), 11-50'de
+hamlelerin ≥%40'ını artırıp kazananda yıldız 1/2/3: şimdi 75/57/32 → fazlası 200 puan olursa 43/67/54 (300: 28/47/89). 51+ neredeyse etkilenmez. Öneri 200.
+
 ## 3B BAHÇE: ŞİMDİLİK VAZGEÇİLDİ (23 Aralık 2026 15:56, Murat: "Bu plandan şimdilik vazgeçelim. Eklediğin butonu da kaldır oyundan")
 Düğme, oyun/bahce.js ve çevirileri oyundan KALDIRILDI. Kaynak bahce/ ve sayfa docs/bahce duruyor (oyundan bağlantı yok). Murat istemeden geri açma. Dönülürse öneri: aynı three.js kodu + expo-gl (SDK 58: ~58.0.3), yeni mağaza
 derlemesiyle; Godot (@borndotcom/react-native-godot) son sürümü Kasım 2025, RN 0.88 riski. Aşağısı denemenin geçmişi.

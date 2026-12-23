@@ -6,7 +6,8 @@
 // önceki / sonraki diyar düğmeleri. Açılınca sıradaki seviyenin diyarı gösterilir ve sıradaki seviyeye kayar.
 // VoiceOver: diyar adı ve bölüm adları başlık, seviyeler sırayla ("Seviye 47, sıradaki").
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari, bolumAdi } from './seviyeKaynagi';
 import { t } from './dil';

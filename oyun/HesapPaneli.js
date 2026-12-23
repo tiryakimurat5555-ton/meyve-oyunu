@@ -1,7 +1,8 @@
 // Bulut kaydı paneli (17 Aralık 2026): Ayarlar > Bulut kaydı. Apple ya da Google hesabını bağla, bağlantıyı kes, hesabı sil.
 // Gören oyuncu için: büyük bulut resmi, kısa açıklama, Apple'ın kendi düğmesi ve Google'ın beyaz "G" düğmesi. VO aynı öğeleri okur.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, View } from 'react-native';
+import { Text } from './Yazi';
 import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM } from './gorsel';
 import { cal } from './ses';
 import { t } from './dil';

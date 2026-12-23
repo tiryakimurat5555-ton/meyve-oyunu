@@ -1,7 +1,8 @@
 // Ana ekran, harita ve günlük ödül için kodla çizilen arayüz parçaları.
 // Higgsfield PNG'leri gelince her bileşen kendi PNG'sini çizer; PNG yoksa bu kod çizimleri yedek olarak kalır.
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, View } from 'react-native';
+import { Text } from './Yazi';
 import { oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, DugmeArka } from './gorsel';
 
 // ---------- Güçlendirici simgeleri (PNG gelene kadar emoji / yazı) ----------

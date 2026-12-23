@@ -1,6 +1,7 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 
 // Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
 // assets/font/PrismBahce.ttf: Lilita One'dan türetildi, Türkçe ş ğ İ eklendi (App.js useFonts ile yüklenir).
@@ -1607,7 +1608,7 @@ export function PuanYazisi({ e, H, bitti }) {
     Animated.timing(t, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(() => bitti(e.id));
   }, []);
   return (
-    <Animated.Text
+    <Animated.Text allowFontScaling={false}
       style={[
         st.puanYazi,
         {
@@ -1637,7 +1638,7 @@ export function Ovgu({ metin, bitti }) {
   }, []);
   return (
     <View style={st.ovguKap} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <Animated.Text
+      <Animated.Text allowFontScaling={false}
         numberOfLines={1}
         style={[
           st.ovgu,

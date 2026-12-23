@@ -332,9 +332,16 @@ const View = React.forwardRef(function View(p, ref) {
   );
 });
 
+// window.__yaziOlcek: telefonun büyük yazı ayarı (ör. 1.35); allowFontScaling={false} olan yazı büyümez, olmayan window.__buyuyen'e yazılır
 const Text = React.forwardRef(function Text(p, ref) {
+  const k = window.__yaziOlcek && p.allowFontScaling !== false ? window.__yaziOlcek : 1;
+  const c = css(p.style);
+  if (k !== 1) {
+    (window.__buyuyen = window.__buyuyen || {})[JSON.stringify(p.children)] = 1;
+    for (const a of ['fontSize', 'lineHeight']) if (c[a]) c[a] = parseFloat(c[a]) * k + 'px';
+  }
   return (
-    <span ref={ref} style={{ display: 'block', position: 'relative', whiteSpace: 'pre-wrap', ...css(p.style), ...dokunma(p) }} {...erisim(p)}>
+    <span ref={ref} style={{ display: 'block', position: 'relative', whiteSpace: 'pre-wrap', ...c, ...dokunma(p) }} {...erisim(p)}>
       {p.children}
     </span>
   );

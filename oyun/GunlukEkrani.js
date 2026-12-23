@@ -1,6 +1,7 @@
 // Günlük ödül sayfası: rafta 7 hasır sepet (7. gün hazine sandığı). Bugünün sepeti parlar; "Aç" ile ödül fırlar.
 import React, { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'react-native';
 import { st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Simge, PanoArka, KurdeleBaslik } from './gorsel';

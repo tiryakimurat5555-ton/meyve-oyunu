@@ -1,6 +1,7 @@
 // Yıldız sandığının görünen parçaları (23 Aralık 2026): ana ekrandaki satır, sonuç kartındaki dolan çubuk ve açılış kartı.
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, Pressable, Text, View } from 'react-native';
+import { Animated, Easing, Image, Pressable, View } from 'react-native';
+import { Text } from './Yazi';
 import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM, PanoArka } from './gorsel';
 import { Sandik } from './arayuz';
 import { Cubuk, OdulSimge } from './GorevPaneli';

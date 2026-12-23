@@ -1,6 +1,7 @@
 // Günlük görevler kartı (21 Aralık 2026): üç görev (simge, metin, bal çubuğu, ödül ya da Al), altta üçü bitince sandık, yeni görevlere kalan süre.
 import React, { useEffect, useState } from 'react';
-import { Image, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Image, ScrollView, View, useWindowDimensions } from 'react-native';
+import { Text } from './Yazi';
 import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, Hap3, PanoArka, kartGenislik, MEYVELER, BombaHale, OZEL_RESIM } from './gorsel';
 import { GucSimge, Sandik } from './arayuz';
 import { odulMetni } from './Paneller';
