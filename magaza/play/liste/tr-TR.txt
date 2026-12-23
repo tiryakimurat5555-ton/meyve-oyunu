@@ -16,11 +16,16 @@ Her bahçe yepyeni bir oyun düzeni getirir: buzlu meyveler, kasalar, kar, aşa�
 YARDIMCILAR
 Takıldığında çekiç, karıştır ve +3 hamle güçlendiricilerini kullan, her gün günlük ödül sepetini aç.
 
+HER GÜN YENİ BİR ŞEY
+• Günde üç yeni görev, hepsini bitirince hazine sandığı.
+• Üst üste kazan, serini büyüt, sıradaki seviyeye özel meyvelerle başla.
+• Arkadaşını davet et: 10. seviyeyi geçince ikinize de 2 saat sınırsız can.
+
 BULUT KAYDI
 İstersen Ayarlar'dan Apple ya da Google hesabını bağla, telefonun değişse de kaldığın yerden devam et. Oynamak için üyelik gerekmez.
 
 HERKES İÇİN
-• Yavaş yavaş artan, rahat bir zorluk.
+• Başlaması kolay, bahçede ilerledikçe zorlaşır.
 • Türkçe, İngilizce, İspanyolca, Portekizce, Almanca ve Fransızca.
 • VoiceOver ve TalkBack ekran okuyucularıyla tam oynanabilir: her meyve ve hedef anlatılır.
 
