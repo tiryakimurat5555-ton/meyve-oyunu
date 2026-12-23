@@ -119,11 +119,10 @@ export function SandikPaneli({ durum, acik, ac, kapat }) {
         <Animated.View style={{ marginTop: 6, transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }) }] }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <Sandik boy={buyukSandikMi(sira) ? 150 : 124} acik={!!cikan} parlak={!!cikan || hazir} />
         </Animated.View>
-        {!cikan && (
-          <View style={{ marginTop: 8 }} accessible accessibilityLabel={hazir ? t('Yıldız sandığı hazır') : etiketi(durum)}>
-            <DoluCubuk n={durum.n} genislik={210} />
-          </View>
-        )}
+        {/* Çubuk açılınca da durur (sıradaki sandığın doluluğu): kartın boyu değişip zıplamasın */}
+        <View style={{ marginTop: 8 }} accessible accessibilityLabel={hazir ? t('Yıldız sandığı hazır') : etiketi(durum)}>
+          <DoluCubuk n={durum.n} genislik={210} />
+        </View>
         <View style={sst.odul} accessible accessibilityLabel={cikan ? t('Kazandın: {odul}', { odul: odulMetni(odul) }) : t('İçinde: {odul}', { odul: odulMetni(odul) })}>
           <PanoArka tur="altin" kose={18} />
           <Text style={sst.odulBaslik}>{cikan ? t('Kazandın!') : t('İçinde')}</Text>
@@ -131,7 +130,12 @@ export function SandikPaneli({ durum, acik, ac, kapat }) {
             <OdulSimge odul={odul} boy={34} sar />
           </Animated.View>
         </View>
-        {!cikan && !hazir && <Text style={[st.kartAlt, { textAlign: 'center', marginTop: 8 }]}>{t('Yeni kazandığın her yıldız sandığı doldurur.')}</Text>}
+        {/* Yeşil düğmenin yeri (76 + 16) sandık bitince de aynı kalır */}
+        {!hazir && (
+          <View style={{ height: 76, marginTop: 16, justifyContent: 'center' }}>
+            <Text style={[st.kartAlt, { textAlign: 'center' }]}>{t('Yeni kazandığın her yıldız sandığı doldurur.')}</Text>
+          </View>
+        )}
         {hazir && <SekerDugme etiket={cikan ? t('Sıradaki sandık') : t('Sandığı aç: {odul}', { odul: odulMetni(odul) })} yazi={cikan ? t('Sıradaki sandık') : t('Sandığı aç')} onPress={cikan ? () => { cal('dugme'); setCikan(null); } : acBas} />}
         <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
       </GirisKart>

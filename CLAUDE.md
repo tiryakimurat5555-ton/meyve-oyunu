@@ -372,7 +372,9 @@ alan yoksa floor(yıldız/20)-3). BULUT: yildizSandik birleştirmede en büyüğ
 SandikPaneli (kart; içindekiler, Sandığı aç, Sıradaki sandık), SandikDolus (kazanma kartında çubuk, yeni yıldızlar uçar). GorevPaneli Cubuk/OdulSimge artık dışa açık (basBomba simgesi eklendi).
 TAKILANA YARDIM: hiç geçilmemiş aynı seviyede 3 kayıptan sonra +2, 5'ten sonra +4 hamle (ilerleme.kayip {no, n}; kazanınca ya da başka seviyede kaybedince sıfırlanır; bot sayılmaz; ortada çıkmak sayılmaz). Oyuncuya söylenmez;
 App.js surenSv seviyenin hamlesi artmış kopyasını verir (kart ve VO doğru sayıyı söyler). ÖLÇÜM (araclar/yardim-olc.mjs, adil bot, 120 seviye × 20 oyun): normal %56 → +2 %64 → +4 %71; zor %39 → %46 → %56.
-Sandık ~10 seviyede bir güçlendirici demek: tek seviyede +3 hamle ≈ +11 puan, ortalamada ~+1 puan (hesap, ayrıca ölçülmedi). Web: araclar/web-deneme/sandik-dene.cjs (telefon, SE, tablet, 5 dil). OTA ile gelir. TELEFONDA DENENMEDİ.
+Sandık ~10 seviyede bir güçlendirici demek: tek seviyede +3 hamle ≈ +11 puan, ortalamada ~+1 puan (hesap, ayrıca ölçülmedi). Web: araclar/web-deneme/sandik-dene.cjs (telefon, SE, tablet, 5 dil). OTA ile gelir.
+23 Aralık 09:15 Murat'ın iPhone videosu (66 sn): iki sandık açıldı, ödüller sayaca geçti (çekiç 5→6, karıştır 0→1, 15 dk sınırsız), VO ödülü okuyor. Düzelen: sandık açılınca kart kısalıp zıplıyordu (çubuk ve düğme kayboluyordu)
+→ çubuk ve düğme yeri sabit. Kazanma kartındaki yıldız uçuşu ve takılana yardım TELEFONDA DENENMEDİ. VO SESİNİ YAZIYA DÖKME: kayıtta VO sesi varsa faster-whisper (pip; model huggingface'ten iner) kısa parçalarla.
 
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
