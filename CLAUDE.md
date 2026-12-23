@@ -420,6 +420,15 @@ DÜZELEN: (1) sonuç kartında VO yıldız ve puanı hiç okumadı: imleç "Tekr
 imleç başlığa 900 ve 1800 ms'de iki kez; gorsel.js siraliDuyur (queue: true) → "Günlük görev tamamlandı" ve "Albüme eklendi" okunanı kesmez. (2) haritadan girilen seviyede "Harita" düğmesinde ev simgesi vardı → geriSimge.
 (3) bot seviye bitmeden kapatılınca oyun bot oyunu sayılmıyordu (görev, başarım, sunucu verisi ilerliyordu) → bot bir kez açıldıysa s.bot; seri değişmez. Web: araclar/web-deneme/sonuc-dene.cjs (VO=1). TELEFONDA DENENMEDİ.
 
+## PİL (23 Aralık 2026, Murat: "Oyunumuz biraz fazla şarj yiyor sanki. Bunun için bir optimizasyon var mıdır")
+En büyük yük SÜREKLİ ÇİZİM (süs döngüleri), JS değil. YAPILANLAR: (1) SAKİN KİP oyun/sakin.js: 30 sn dokunulmazsa ve oyundan ses gelmezse uçuşanlar solar, süs döngüleri (Oyna nefesi, "!", logo, sandık, harita taşı, bomba/gökkuşağı/çizgili
+parıltısı, meyve zıplaması) durur; ilk dokunuş ya da ses.js cal() ile döner. HERKESTE AYNI, ekran okuyucuya bağlı değil; 5 sn ipucu nabzı ve oyun animasyonları DURMAZ. KURAL: yeni süs döngüsünü useSusDongu / useDonus ile kur.
+(2) arka plan resmi iki kez çiziliyordu → yalnız App SahneAlti çizer (Sahne resmi çizmez). (3) Parca React.memo + `imza` (parcaImza: p'nin bütün ilkel alanları; parçaya nesne/dizi alanı eklenirse imzaya da kat, yoksa ESKİ GÖRÜNÜR),
+Kareler/PanoArka/Raf memo, bot zamanlayıcısı yalnız bot açıkken. (4) ses.js: durum olayı 60 sn'de bir (500 ms'ydi), müzik çalarken sessiz döngü susar (iPhone), sessiz.wav 20 sn.
+ÖLÇÜM (.github/workflows/pil-olc.yml, `-f ref=main eski=<TAM commit> yeni=<dal ya da tam commit>`, sonuç `pil-olcum` dalı, ~35 dk; sıra eski-yeni-yeni-eski, İLK TUR hep düşük çıkıyor): Android emülatörü, bir çekirdeğin yüzdesi:
+ana ekran 40 sn dokunulmadan %35-50 → %4; seviye %49-63 → %14,5; bot oynarken JS ort. %11 → %6, TOPLAM aynı (~%75). Yani asıl kazanç beklerken; oynarken küçük. Emülatör çizimi yazılımla yapar: iPhone pilini KANITLAMAZ.
+Web: araclar/web-deneme/sakin-dene.cjs. TELEFONDA DENENMEDİ.
+
 ## 3B BAHÇE: ŞİMDİLİK VAZGEÇİLDİ (23 Aralık 2026 15:56, Murat: "Bu plandan şimdilik vazgeçelim. Eklediğin butonu da kaldır oyundan")
 Düğme, oyun/bahce.js ve çevirileri oyundan KALDIRILDI. Kaynak bahce/ ve sayfa docs/bahce duruyor (oyundan bağlantı yok). Murat istemeden geri açma. Dönülürse öneri: aynı three.js kodu + expo-gl (SDK 58: ~58.0.3), yeni mağaza
 derlemesiyle; Godot (@borndotcom/react-native-godot) son sürümü Kasım 2025, RN 0.88 riski. Aşağısı denemenin geçmişi.
