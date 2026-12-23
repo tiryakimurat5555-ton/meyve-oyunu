@@ -938,6 +938,7 @@ function KarZeminKod({ H, kat, r, c }) {
 // Karın meyvenin ÜSTÜNDE görünen kısmı: hücrenin alt kenarında kar yığını ve kenarda buzlu çerçeve.
 // Meyvenin yüzünü kapatmaz (yalnız alt %30); iki katlıda yığın daha yüksek ve mavimsi.
 export const KarUst = React.memo(function KarUst({ H, kat, r, c }) {
+  if (RESIMLI_TAS) return <OrtuResmi kaynak={TAS_RESIM.karUst} H={H} r={r} c={c} kenar={kat >= 2 ? 'rgba(92,168,230,0.95)' : 'rgba(170,215,245,0.95)'} kalin={kat >= 2 ? 3.5 : 2} />;
   const b = H - 3;
   const iki = kat >= 2;
   const y = b * (iki ? 0.34 : 0.26);
@@ -1113,6 +1114,7 @@ export function KumZemin({ H, r, c }) {
 }
 // Kumun meyvenin üstündeki kısmı: alt kenarda kum yığını
 export function KumUst({ H, r, c }) {
+  if (RESIMLI_TAS) return <OrtuResmi kaynak={TAS_RESIM.kumUst} H={H} r={r} c={c} kenar="rgba(205,160,80,0.95)" kalin={2} />;
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, overflow: 'hidden', borderWidth: 2, borderColor: 'rgba(205,160,80,0.95)' }}>
@@ -1353,13 +1355,14 @@ export function okuyucuOdak(oge, bekle, yeniden) {
   return () => { canli = false; clearTimeout(z); clearTimeout(z2); };
 }
 // okuma: ekran okuyucunun başlıkta okuyacağı uzun metin (sonuç kartı: yıldız ve puan da)
-export function KurdeleBaslik({ yazi, zor, sayfa, okuma }) {
+// acildi: GirisKart kart gerçekten görünür olunca true verir (resimler geç gelirse imleç henüz görünmeyen başlığa gidemiyor, Geri düğmesinde kalıyordu)
+export function KurdeleBaslik({ yazi, zor, sayfa, okuma, acildi }) {
   const baslikRef = useRef(null);
   // Ekran okuyucu: kart açılınca imleç başlığa gelir (önce arkadaki tahtada / düğmede kalıyordu)
   useEffect(() => {
-    if (sayfa) return;
-    return okuyucuOdak(() => baslikRef.current, 900, okuma ? 900 : 0);
-  }, []);
+    if (sayfa || acildi === false) return;
+    return okuyucuOdak(() => baslikRef.current, acildi ? 600 : 900, okuma ? 900 : 0);
+  }, [acildi]);
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
@@ -1375,9 +1378,11 @@ export function GirisKart({ children, stil, baslik, zor, okuma }) {
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
   const basladi = useRef(false);
+  const [acildi, setAcildi] = useState(false);
   const basla = () => {
     if (basladi.current) return;
     basladi.current = true;
+    setAcildi(true);
     Animated.spring(t, { toValue: 1, speed: 12, bounciness: 12, useNativeDriver: true }).start();
   };
   useEffect(() => {
@@ -1391,7 +1396,7 @@ export function GirisKart({ children, stil, baslik, zor, okuma }) {
       style={[st.kart, resimli && st.kartResim, resimli && { width: kartGenislik(EG) }, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
     >
       {resimli && <PanoArka tur="krem" kose={40} hazir={() => setTimeout(basla, 140)} />}
-      {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} okuma={okuma} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
+      {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} okuma={okuma} acildi={acildi} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
       {children}
     </Animated.View>
   );
@@ -1828,12 +1833,25 @@ export const TAS_RESIM = {
   kasa: require('../assets/tas/kasa.png'),
   kasa2: require('../assets/tas/kasa2.png'),
   kar: require('../assets/tas/kar.png'),
+  kar2: require('../assets/tas/kar2.png'),
+  karUst: require('../assets/tas/kar_ust.png'),
+  kumUst: require('../assets/tas/kum_ust.png'),
   fici: require('../assets/tas/fici.png'),
   sis: require('../assets/tas/sis.png'),
   tohum: require('../assets/tas/tohum.png'),
   haritaTas: require('../assets/tas/harita_tas.png'),
   haritaTasZor: require('../assets/tas/harita_tas_zor.png'), // zor seviye taşı (mor, 20 Aralık 2026)
 };
+// Meyvenin alt kenarını örten yığın (kar, kum): resim + kare kenarı (24 Aralık 2026; önce kodla düz beyaz + mavi noktaydı, yüzün ağzını kapatıyordu)
+function OrtuResmi({ kaynak, H, r, c, kenar, kalin }) {
+  const b = H - 2;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: r * H + 1, width: b, height: b }}>
+      <Image source={kaynak} style={{ position: 'absolute', left: 0, top: 0, width: b, height: b }} resizeMode="stretch" fadeDuration={0} />
+      <View style={{ ...TAM, borderRadius: H * 0.24, borderWidth: kalin, borderColor: kenar }} />
+    </View>
+  );
+}
 function TasResmi({ kaynak, boy, stil }) {
   return <Image source={kaynak} style={[{ width: boy, height: boy }, stil]} resizeMode="contain" fadeDuration={0} />;
 }

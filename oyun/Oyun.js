@@ -7,7 +7,7 @@ import { SANDIK_YILDIZ } from './yildizSandigi';
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
-import { sakinMi } from './sakin';
+import { sakinMi, useSusDongu } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
@@ -41,6 +41,8 @@ import {
   SarmasikIkon,
   SisIkon,
   KarUst,
+  okuyucuOdak,
+  siraliDuyur,
   CicekZemin,
   CicekUst,
   CicekIkon,
@@ -924,6 +926,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     return () => clearTimeout(z);
   }, [asama, bot, sonuc]);
 
+  const hedefRef = useRef(null);
+  const [baslangicOkuma, setBaslangicOkuma] = useState(null);
   const basla = () => {
     if (basladi) basladi();
     // Başlangıç özel meyveleri: kazanma serisi ödülü + seçilen seviye öncesi güçlendiriciler
@@ -943,7 +947,12 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       if (elGosterilecek.current && !botRef.current) elGoster();
       else ipucuKur();
     });
-    duyur(t('Seviye {n} başladı.', { n: seviye.no }) + ` ${hedefMetni(seviye)}. ` + t('{n} hamle', { n: seviye.hamle }) + '.');
+    // Başla düğmesi kaybolunca ekran okuyucu imleci sol üstteki Duraklat'a atlayıp duyuruyu kesiyordu: imleç hedef kutusuna gider, bilgi onun etiketinde
+    if (voRef.current) {
+      setBaslangicOkuma(t('Seviye {n} başladı.', { n: seviye.no }) + ` ${hedefMetni(seviye)}. ` + t('{n} hamle', { n: seviye.hamle }) + '.');
+      okuyucuOdak(() => hedefRef.current, 500);
+      setTimeout(() => setBaslangicOkuma(null), 6000);
+    }
   };
   // Başlangıç özel meyveleri tahtaya parlayarak konur (şenlikteki dönüşüm gibi)
   const baslangicUygula = async (liste) => {
@@ -964,7 +973,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       yenile();
       await bekle(260);
     }
-    if (ciz || bom) duyur(t('Başlangıç özel meyveleri: {liste}', { liste: liste2([ciz ? t('{n} çizgili meyve', { n: ciz }) : null, bom ? t('{n} bomba', { n: bom }) : null]) }));
+    if ((ciz || bom) && voRef.current) siraliDuyur(t('Başlangıç özel meyveleri: {liste}', { liste: liste2([ciz ? t('{n} çizgili meyve', { n: ciz }) : null, bom ? t('{n} bomba', { n: bom }) : null]) }));
   };
 
   // ---------- ipucu ----------
@@ -2638,7 +2647,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       </View>
 
       <View style={st.ust}>
-        <HedefKutusu seviye={seviye} toplanan={toplanan} puan={puan} />
+        <HedefKutusu seviye={seviye} toplanan={toplanan} puan={puan} okuma={baslangicOkuma} kutuRef={hedefRef} />
         <Kutu baslik={t('Hamle')} deger={hamle} etiket={t('{n} hamle kaldı', { n: hamle })} vurgu={hamle <= 5 && asama === 'oyun'} buyuk />
         {RESIMLI_ARAYUZ ? (
           <Kutu deger={puan} etiket={`${t('Puan {n}', { n: puan })}, ${yildizSoz(seviye, puan, hedefTamam(seviye, toplanan, puan))}`}>
@@ -3008,7 +3017,7 @@ function SeriCubugu({ seri, zor }) {
 // Seviye öncesi güçlendiriciler: dokununca seçilir (hak Başla'da harcanır); hakkı yoksa takıldığı seviyede reklamla
 function BasSecici({ guc, secim, dokun, takildi, yukleniyor }) {
   return (
-    <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }}>
+    <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8, marginBottom: 10 }}>
       {BAS_GUC.map(([ad, ozel]) => {
         const sayi = guc[ad] || 0;
         const secili = !!secim[ad];
@@ -3156,14 +3165,10 @@ function TanitimKutusu({ tanitim, resimler }) {
   const ciftBoy = kisaEkran ? 50 : 66;
   const resim = resimler.length > 0;
   const a = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const d = Animated.loop(Animated.sequence([
-      Animated.timing(a, { toValue: 1, duration: 700, useNativeDriver: true }),
-      Animated.timing(a, { toValue: 0, duration: 700, useNativeDriver: true }),
-    ]));
-    d.start();
-    return () => d.stop();
-  }, []);
+  useSusDongu(a, () => Animated.loop(Animated.sequence([
+    Animated.timing(a, { toValue: 1, duration: 700, useNativeDriver: true }),
+    Animated.timing(a, { toValue: 0, duration: 700, useNativeDriver: true }),
+  ])));
   const baslik = tanitim.kisa || tanitim.baslik;
   const yeni = !!tanitim.yeni;
   return (
@@ -3210,13 +3215,13 @@ function HedefSayi({ stil, deger }) {
   return <Text style={[stil, RESIMLI_ARAYUZ && { lineHeight: b }]}>{deger}</Text>;
 }
 
-function HedefKutusu({ seviye, toplanan, puan }) {
+function HedefKutusu({ seviye, toplanan, puan, okuma, kutuRef }) {
   const h = seviye.hedef;
-  const etiket = t('Hedef: {kalan}', { kalan: kalanMetni(seviye, toplanan, puan) });
+  const etiket = okuma || t('Hedef: {kalan}', { kalan: kalanMetni(seviye, toplanan, puan) });
   if (h.puan) {
     const oran = Math.min(1, puan / h.puan);
     return (
-      <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
+      <View ref={kutuRef} style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
         {RESIMLI_ARAYUZ ? (
           // Öteki hedeflerle aynı düzen: üstte simge, altta sayı (puan çubuğu zaten sağdaki puan kutusunda; 20 Aralık 2026 kutu boyu eşitlendi)
@@ -3242,7 +3247,7 @@ function HedefKutusu({ seviye, toplanan, puan }) {
   const ikiSira = RESIMLI_ARAYUZ && adet >= 4;
   const sayiStil = RESIMLI_ARAYUZ && adet <= 2 ? { fontSize: 20 } : ikiSira ? KUCUK_SAYI : null;
   return (
-    <View style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim, adet >= 3 && { paddingHorizontal: 11 }, ikiSira && { paddingVertical: 8 }]} accessible accessibilityLabel={etiket}>
+    <View ref={kutuRef} style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim, adet >= 3 && { paddingHorizontal: 11 }, ikiSira && { paddingVertical: 8 }]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
             <View style={[{ flexDirection: 'row', alignItems: 'flex-end' }, ikiSira && { flexWrap: 'wrap', justifyContent: 'center', marginTop: 0, width: Math.ceil(adet / 2) * 33 }]}>
         {h.buz ? (

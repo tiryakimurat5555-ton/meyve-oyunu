@@ -1317,7 +1317,7 @@ export const TANITIM = {
   fici_odul: { baslik: 'Yeni: Ödüllü fıçı', metin: 'Önünde altın yıldız olan fıçı kırılınca yerinde çizgili ya da bomba bir meyve çıkar!' },
   sarmasik: { baslik: 'Yeni: Sarmaşık', metin: 'Sarmaşıklı meyve yer değiştiremez. Yanında ya da üstünde eşleşme yap, sarmaşık kesilsin. Dikkat: bir hamlede hiç sarmaşık kesmezsen yanındaki bir meyveye yayılır!' },
   kar: { baslik: 'Yeni: Kar', metin: 'Bazı karelerin zemini karla kaplı. Karın üstündeki meyveyi patlat, kar erisin. Bütün karı erit!' },
-  kar2: { baslik: 'Yeni: Kalın kar', metin: 'Mavi kenarlı kar iki kat: erimesi için üstünde iki kez meyve patlatman gerekir.' },
+  kar2: { baslik: 'Yeni: Kalın kar', metin: 'Mavi kenarlı kar iki kat: üstünde iki kez meyve patlat.' },
   tohum: { baslik: 'Yeni: Tohum', metin: 'Tohumlar patlamaz. Altındaki meyveleri patlat, tohum aşağı insin. En alt sıraya ulaşınca çiçek açar!' },
   guc: { baslik: 'Yeni: Güçlendiriciler', metin: 'Yardımcıların tahtanın altında. Çekiç tek bir parçayı kırar, Karıştır meyveleri karıştırır, +3 Hamle seviyene 3 hamle ekler. Hiçbiri hamle harcamaz.' },
   cizgili: { baslik: 'Yeni: Çizgili meyve', metin: '4 meyveyi yan yana getir. Çizgili meyve patlayınca bütün satırı ya da sütunu temizler.' },

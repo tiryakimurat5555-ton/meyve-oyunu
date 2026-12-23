@@ -217,7 +217,7 @@ export default {
     "Certaines cases sont couvertes de neige. Fais éclater le fruit posé sur la neige pour la faire fondre. Fais fondre toute la neige !",
   ],
   "Kalın kar": ["Thick snow", "Nieve gruesa", "Neve grossa", "Dicker Schnee", "Neige épaisse"],
-  "Mavi kenarlı kar iki kat: erimesi için üstünde iki kez meyve patlatman gerekir.": [
+  "Mavi kenarlı kar iki kat: üstünde iki kez meyve patlat.": [
     "Snow with a blue edge is two layers thick: you need to pop fruits on it twice to melt it.",
     "La nieve con borde azul tiene dos capas: tienes que explotar frutas encima dos veces para derretirla.",
     "A neve com borda azul tem duas camadas: você precisa estourar frutas em cima dela duas vezes para derretê-la.",

@@ -420,6 +420,12 @@ DÜZELEN: (1) sonuç kartında VO yıldız ve puanı hiç okumadı: imleç "Tekr
 imleç başlığa 900 ve 1800 ms'de iki kez; gorsel.js siraliDuyur (queue: true) → "Günlük görev tamamlandı" ve "Albüme eklendi" okunanı kesmez. (2) haritadan girilen seviyede "Harita" düğmesinde ev simgesi vardı → geriSimge.
 (3) bot seviye bitmeden kapatılınca oyun bot oyunu sayılmıyordu (görev, başarım, sunucu verisi ilerliyordu) → bot bir kez açıldıysa s.bot; seri değişmez. Web: araclar/web-deneme/sonuc-dene.cjs (VO=1). TELEFONDA DENENMEDİ.
 
+## SEVİYE 35 EKRAN GÖRÜNTÜLERİ (24 Aralık 2026 00:28, Murat, yazısız: giriş kartı + tahta)
+DÜZELENLER: (1) "Mavi kenarlı kar" anlatan tanıtım kartında resim düz kardı → assets/tas/kar2.png, metin kısaldı; (2) YENİ! rozeti güçlendirici sayısına değiyordu → BasSecici alt boşluk; (3) tahtada meyvenin önündeki kar
+(KarUst) ve kum (KumUst) hâlâ kodla çizilmişti (düz beyaz, göz gibi mavi noktalar, kalın karda ağız kapalı + boş daire) → resimli OrtuResmi (kar_ust, kum_ust; araclar/ortu-resimleri.py, kredisiz). Kodla kalan benzerleri: BalUst, CicekUst.
+(4) VO imleci girişte Geri'de, Başla'dan sonra Duraklat'ta kalıyordu: kart başlığına odak artık kart GERÇEKTEN açılınca (GirisKart acildi), Başla'dan sonra hedef kutusuna (etiketi 6 sn "Seviye 35 başladı. … 26 hamle."; ayrı duyuru yok,
+başlangıç özel meyveleri sıraya girer). TanitimKutusu zıplaması da sakin kipe uyar. Web: araclar/web-deneme/kar-dene.cjs. İmleç TELEFONDA DENENMEDİ.
+
 ## PİL (23 Aralık 2026, Murat: "Oyunumuz biraz fazla şarj yiyor sanki. Bunun için bir optimizasyon var mıdır")
 En büyük yük SÜREKLİ ÇİZİM (süs döngüleri), JS değil. YAPILANLAR: (1) SAKİN KİP oyun/sakin.js: 30 sn dokunulmazsa ve oyundan ses gelmezse uçuşanlar solar, süs döngüleri (Oyna nefesi, "!", logo, sandık, harita taşı, bomba/gökkuşağı/çizgili
 parıltısı, meyve zıplaması) durur; ilk dokunuş ya da ses.js cal() ile döner. HERKESTE AYNI, ekran okuyucuya bağlı değil; 5 sn ipucu nabzı ve oyun animasyonları DURMAZ. KURAL: yeni süs döngüsünü useSusDongu / useDonus ile kur.
