@@ -389,7 +389,11 @@ sayfayı expo-web-browser ile oyunun içinde açar (17 Aralık derlemesinde mod�
 10x10 kare ada; ekle, dokunup sürükle, 45° (kare kapalıyken 15°) çevir + 5° sürgü, kopya, kaldır, geri al, gece (fenerler yanar), fotoğraf, boşalt. Çakışma denetimi dönmüş dikdörtgenle; gölet ve yol yassı (üstüne köprü konur).
 VO: 100 saydam kare düğmesi ("Çeşme, öne bakıyor, 5. sıra 5. sütun"), seçilen ürün etkinleştirilen boş kareye taşınır. Kayıt localStorage 'prism-bahce-v1' (oyun kaydından ve buluttan ayrı).
 HERKESE AÇILIRSA: yerli 3B modül (yeni derleme) ya da WebView, fiyat/yıldız düzeni, oyun kaydına bağlama, 6 dil. Herkese açık yayından önce düğmeyi kaldır ya da karar ver.
-Web: araclar/web-deneme/bahce-dene.cjs + bahce-dugme-dene.cjs. TELEFONDA DENENMEDİ.
+Web: araclar/web-deneme/bahce-dene.cjs + bahce-dugme-dene.cjs.
+TELEFON VİDEOSU (23 Aralık 12:29, Murat, 140 sn, VO açık): düğme, sayfa, ekleme, sürgüyle çevirme, ok düğmeleri, gece çalışıyor; çizim akıcı. DÜZELENLER: ilk açılış ~8-9 sn beyazdı (ağ) → "Bahçe hazırlanıyor…" + sw.js önbelleği
+(ikinci açılış); çit / taş yol küçük resmi krem üstünde görünmüyordu → gök + çimen zemin; çimen fazla parlaktı; ok düğmesi dolu yerin üstünden sessizce atlıyordu → "Çeşme atlandı, 4. sıra…"; yeni ürün önce tamamen boş
+kareye konur (yolun üstüne geliyordu); Yön sürgüsü 15° adım (kare kapalıyken 5°); gizli başlıkların VO çerçevesi dağınıktı (nowrap), "bölge" sözleri kalktı; yönü belli olmayan üründe "öne bakıyor" denmez;
+Kamera düğmesi üç bakış: tüm bahçe / yakın / üstten. Düzeltmeler TELEFONDA DENENMEDİ. Adres çubuğu (SFSafariViewController) kaldırılamaz; ancak yerli sürümde gider.
 
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:

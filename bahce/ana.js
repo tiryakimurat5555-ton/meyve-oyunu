@@ -43,7 +43,7 @@ sahne.add(kubbe);
 // Ada
 const ada = new T.Group();
 sahne.add(ada);
-ekle(ada, kutu(N + 1, 0.5, N + 1, 0.24), M('#66b43b', { roughness: 0.95 }), 0, -0.25, 0, { golge: false });
+ekle(ada, kutu(N + 1, 0.5, N + 1, 0.24), M('#6fae4b', { roughness: 0.95 }), 0, -0.25, 0, { golge: false });
 ekle(ada, kutu(N + 0.7, 1.1, N + 0.7, 0.3), M('#a9713f', { roughness: 1 }), 0, -0.95, 0, { golge: false });
 ekle(ada, kutu(N - 0.9, 0.9, N - 0.9, 0.35), M('#8a5a31', { roughness: 1 }), 0, -1.75, 0, { golge: false });
 {
@@ -51,8 +51,8 @@ ekle(ada, kutu(N - 0.9, 0.9, N - 0.9, 0.35), M('#8a5a31', { roughness: 1 }), 0, 
   const c = document.createElement('canvas');
   c.width = c.height = 640;
   const x = c.getContext('2d'), z = zar(3);
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { x.fillStyle = (i + j) % 2 ? '#72c243' : '#68b83c'; x.fillRect(i * 64, j * 64, 64, 64); }
-  for (let i = 0; i < 2600; i++) { x.strokeStyle = z() > 0.5 ? 'rgba(170,230,110,.5)' : 'rgba(70,150,45,.35)'; const a = z() * 640, b = z() * 640; x.beginPath(); x.moveTo(a, b); x.lineTo(a + (z() - 0.5) * 5, b - 6); x.stroke(); }
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { x.fillStyle = (i + j) % 2 ? '#7dbb58' : '#73b24f'; x.fillRect(i * 64, j * 64, 64, 64); }
+  for (let i = 0; i < 2600; i++) { x.strokeStyle = z() > 0.5 ? 'rgba(175,220,130,.5)' : 'rgba(75,140,55,.35)'; const a = z() * 640, b = z() * 640; x.beginPath(); x.moveTo(a, b); x.lineTo(a + (z() - 0.5) * 5, b - 6); x.stroke(); }
   const d = new T.CanvasTexture(c);
   d.colorSpace = T.SRGBColorSpace;
   d.anisotropy = 4;
@@ -68,7 +68,7 @@ ekle(ada, kutu(N - 0.9, 0.9, N - 0.9, 0.35), M('#8a5a31', { roughness: 1 }), 0, 
     else ekle(ada, top(0.09, 8), M('#c9c2b6'), p[0], 0.02, p[1], { s: [1.2, 0.7, 1] });
   }
 }
-const bulutlar = [[-10, 3, -13, 1.5], [9, 5, -16, 1.9], [15, -3, -6, 1.3], [-15, -4, -4, 1.4], [3, -7, 11, 1.2]].map(([x, y, z, s]) => {
+const bulutlar = [[-4.5, -7, -13, 1.25], [4.5, -9, -15, 1.5], [0, -14, -20, 1.2], [-15, -4, -4, 1.4], [15, -3, -6, 1.3], [-2.5, -6, 8.5, 0.85], [3, -7, 9.5, 1]].map(([x, y, z, s]) => {
   const g = new T.Group(), m = M('#ffffff', { roughness: 1, emissive: '#ffffff', emissiveIntensity: 0.25 });
   [[0, 0, 0, 1], [1, -0.15, 0.1, 0.75], [-1, -0.18, 0, 0.7], [0.45, 0.35, -0.1, 0.7]].forEach(([a, b, c, r]) => ekle(g, top(r, 18), m, a, b, c, { golge: false, s: [1, 0.72, 0.9] }));
   g.position.set(x, y, z);
@@ -78,7 +78,7 @@ const bulutlar = [[-10, 3, -13, 1.5], [9, 5, -16, 1.9], [15, -3, -6, 1.3], [-15,
 });
 const yildizlar = (() => {
   const z = zar(17), n = [];
-  for (let i = 0; i < 260; i++) { const a = z() * Math.PI * 2, h = -0.35 + z() * 1.2, c = Math.sqrt(Math.max(0, 1 - h * h)); n.push(Math.cos(a) * c * 80, h * 80, Math.sin(a) * c * 80); }
+  for (let i = 0; i < 260; i++) { const a = z() * Math.PI * 2, h = -0.98 + z() * 1.6, c = Math.sqrt(Math.max(0, 1 - h * h)); n.push(Math.cos(a) * c * 80, h * 80, Math.sin(a) * c * 80); }
   const p = new T.Points(new T.BufferGeometry().setAttribute('position', new T.Float32BufferAttribute(n, 3)), new T.PointsMaterial({ color: '#fff6cf', size: 2.6, sizeAttenuation: false }));
   sahne.add(p);
   return p;
@@ -139,6 +139,7 @@ function soyle(m) {
 }
 const sut = (x) => Math.max(1, Math.min(N, Math.floor(x + Y + 1e-6) + 1));
 const YON = ['öne', 'sağ öne', 'sağa', 'sağ arkaya', 'arkaya', 'sol arkaya', 'sola', 'sol öne'];
+const yonSoz = (p) => (URUNLER[p.k].yonlu || p.a ? `, ${yonAd(p.a)} bakıyor` : '');
 const yonAd = (a) => YON[Math.round(a / 45) % 8];
 // İki karelik ürünün yeri: kapladığı en arka, en sol kare
 const yer = (p) => { const [w, d] = boy(p), q = Math.round(p.a / 90) % 2, k = (b) => (Math.max(1, Math.round(b)) - 1) / 2; return `${sut(p.z - k(q ? w : d))}. sıra ${sut(p.x - k(q ? d : w))}. sütun`; };
@@ -238,12 +239,13 @@ function bosYer(p) {
   const x0 = p.x, z0 = p.z, yerler = [];
   for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) yerler.push([x0 + i * 0.5, z0 + j * 0.5, i * i + j * j]);
   yerler.sort((a, b) => a[2] - b[2]);
-  for (const [x, z] of yerler) {
+  // Önce tamamen boş yer; yoksa yol / gölet üstü de olur. Köprü baştan göletin üstüne konabilir.
+  for (const sade of p.k === 'kopru' ? [false] : [true, false]) for (const [x, z] of yerler) {
     if (Math.abs(x) > Y || Math.abs(z) > Y) continue;
     p.x = x;
     p.z = z;
     otur(p);
-    if (!engel(p) && !tasar(p)) return true;
+    if (!engel(p) && !tasar(p) && !(sade && parca.some((q) => q !== p && carpar(p, q)))) return true;
   }
   p.x = x0;
   p.z = z0;
@@ -262,7 +264,7 @@ function urunEkle(k, x = 0, z = 0, a = 0) {
   secili(p, true);
   bitir(p, `${URUNLER[k].ad} eklendi, ${yer(p)}`);
 }
-function tasi(p, x, z, m = true) {
+function tasi(p, x, z, m = true, on = '') {
   const e = { x: p.x, z: p.z };
   p.x = x;
   p.z = z;
@@ -274,7 +276,7 @@ function tasi(p, x, z, m = true) {
   animsa();
   Object.assign(p, s);
   ses(440);
-  bitir(p, m && yer(p));
+  bitir(p, m && on + yer(p));
   return true;
 }
 function cevir(p, a) {
@@ -310,7 +312,7 @@ function kapsayan(x, z) {
 function etiketle() {
   for (const b of kareEl) {
     const r = +b.dataset.r, c = +b.dataset.c, p = kapsayan(c - Y + 0.5, r - Y + 0.5);
-    b.setAttribute('aria-label', `${p ? `${URUNLER[p.k].ad}, ${yonAd(p.a)} bakıyor` : 'Boş'}, ${r + 1}. sıra ${c + 1}. sütun${p && p === sec ? ', seçili' : ''}`);
+    b.setAttribute('aria-label', `${p ? `${URUNLER[p.k].ad}${yonSoz(p)}` : 'Boş'}, ${r + 1}. sıra ${c + 1}. sütun${p && p === sec ? ', seçili' : ''}`);
   }
 }
 const v = new T.Vector3();
@@ -318,8 +320,10 @@ function kareYerlestir() {
   const g = sahneEl.clientWidth, h = sahneEl.clientHeight;
   for (const b of kareEl) {
     v.set(+b.dataset.c - Y + 0.5, 0, +b.dataset.r - Y + 0.5).project(kam);
-    b.style.left = ((v.x + 1) / 2) * g + 'px';
-    b.style.top = ((1 - v.y) / 2) * h + 'px';
+    // Yakın bakışta ekran dışında kalan kareler kenarda durur (okuyucu yine ulaşır, sahne kaymaz)
+    const on = v.z < 1 ? 1 : -1, kis = (s, m) => Math.max(14, Math.min(m - 14, s));
+    b.style.left = kis(((v.x * on + 1) / 2) * g, g) + 'px';
+    b.style.top = kis(((1 - v.y * on) / 2) * h, h) + 'px';
   }
 }
 
@@ -344,6 +348,7 @@ function olc() {
   temel = Math.max((N * 0.6) / (yar * kam.aspect) + 3.2, (N * 0.58) / yar);
   kamera();
 }
+sahneEl.addEventListener('scroll', () => sahneEl.scrollTo(0, 0));
 new ResizeObserver(olc).observe(sahneEl);
 
 // ---------- dokunma ----------
@@ -364,6 +369,7 @@ const par = new Map();
 let tut = null, oynadi = false, son2 = null, basX = 0, basY = 0, basZaman = 0;
 sahneEl.addEventListener('pointerdown', (e) => {
   par.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  gecis = null;
   if (par.size === 1) {
     oynadi = false;
     basX = e.clientX; basY = e.clientY; basZaman = e.timeStamp;
@@ -442,15 +448,18 @@ document.querySelectorAll('[data-y]').forEach((b) => (b.onclick = () => {
   const t = Math.round(bak.yon / (Math.PI / 2)) * (Math.PI / 2), c = Math.round(Math.cos(t)), s = Math.round(Math.sin(t));
   const dx = d[0] * c + d[1] * s, dz = -d[0] * s + d[1] * c, adim = kareli ? 1 : 0.25;
   const e = { x: sec.x, z: sec.z };
+  const atlanan = new Set();
   // Dolu yerin üstünden atlar
   for (let i = 1; i <= N * (kareli ? 1 : 4); i++) {
     const q = otur({ ...sec, x: e.x + dx * adim * i, z: e.z + dz * adim * i });
     if (Math.hypot(q.x - e.x, q.z - e.z) < 0.05) break;
     q.g = sec.g;
-    if (!parca.some((r) => r !== sec && !!URUNLER[r.k].duz === !!URUNLER[sec.k].duz && carpar(q, r))) return tasi(sec, q.x, q.z);
+    const b = parca.find((r) => r !== sec && !!URUNLER[r.k].duz === !!URUNLER[sec.k].duz && carpar(q, r));
+    if (!b) return tasi(sec, q.x, q.z, true, atlanan.size ? `${[...atlanan].join(' ve ')} atlandı, ` : '');
+    atlanan.add(URUNLER[b.k].ad);
   }
   ses(196);
-  soyle('Bahçenin kenarı');
+  soyle(atlanan.size ? `Bu yönde boş yer yok, ${[...atlanan].join(' ve ')} var` : 'Bahçenin kenarı');
 }));
 $('donSol').onclick = () => cevir(sec, sec.a - (kareli ? 45 : 15));
 $('donSag').onclick = () => cevir(sec, sec.a + (kareli ? 45 : 15));
@@ -465,7 +474,7 @@ function geceYap(g) {
   $('gece').setAttribute('aria-pressed', g);
   kubbe.material.uniforms.u.value.set(g ? '#16245c' : '#57b8f5');
   kubbe.material.uniforms.a.value.set(g ? '#54509a' : '#e4f6ff');
-  gunes.intensity = g ? 0.7 : 2.35;
+  gunes.intensity = g ? 0.9 : 2.2;
   gunes.color.set(g ? '#9db4ff' : '#fff1d0');
   gok.intensity = g ? 0.4 : 0.75;
   gok.color.set(g ? '#6f82d8' : '#dff3ff');
@@ -478,8 +487,17 @@ function geceYap(g) {
   golgeYeni = true;
 }
 $('gece').onclick = () => { geceYap(!gece); kaydet(); ses(440, 330); soyle(gece ? 'Gece oldu, fenerler yandı' : 'Gündüz oldu'); };
-$('kare').onclick = () => { kareli = !kareli; $('kare').setAttribute('aria-pressed', kareli); kaydet(); soyle(kareli ? 'Kareye oturtma açık' : 'Serbest yerleştirme, küçük adımlarla taşınır'); };
-$('bak').onclick = () => { bak = { ...BAS }; kamera(); soyle('Kamera başa döndü'); };
+$('kare').onclick = () => { kareli = !kareli; $('kare').setAttribute('aria-pressed', kareli); $('aci').step = kareli ? 15 : 5; kaydet(); soyle(kareli ? 'Kareye oturtma açık' : 'Serbest yerleştirme, küçük adımlarla taşınır'); };
+// Kamera düğmesi üç bakış arasında döner: tüm bahçe, yakın (seçili ürün ya da orta), üstten
+let bakis = 0, gecis = null;
+$('bak').onclick = () => {
+  bakis = (bakis + 1) % 3;
+  const h = [{ ...BAS }, { yon: 0.45, egim: 0.55, uzak: 0.5, tx: sec ? sec.x : 0, tz: sec ? sec.z : 0 }, { ...BAS, egim: 1.45, uzak: 1.02 }][bakis], ad = ['tüm bahçe', 'yakın', 'üstten'][bakis];
+  bak.yon = ((((bak.yon + Math.PI) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2)) - Math.PI;
+  if (yavas) { bak = h; kamera(); } else gecis = { a: { ...bak }, h, t: performance.now() };
+  $('bak').setAttribute('aria-label', `Kamera, ${ad}`);
+  soyle(`Kamera: ${ad}`);
+};
 $('temiz').onclick = () => { if (!parca.length) return soyle('Bahçe zaten boş'); $('onay').hidden = false; $('uy').inert = true; setTimeout(() => $('onayYazi').focus(), 100); };
 const onayKapat = () => { $('onay').hidden = true; $('uy').inert = false; $('temiz').focus(); };
 $('onayHayir').onclick = onayKapat;
@@ -509,7 +527,7 @@ $('foto').onclick = () => {
   s2.environment = sahne.environment;
   s2.environmentIntensity = 0.6;
   const l = new T.DirectionalLight('#fff4dd', 2.6);
-  l.position.set(-3, 5, 4);
+  l.position.set(-4, 5, 2.5);
   s2.add(l, new T.HemisphereLight('#ffffff', '#b9d59a', 0.8));
   const k2 = new T.PerspectiveCamera(26, 1, 0.1, 50), c2 = document.createElement('canvas');
   c2.width = c2.height = 168;
@@ -517,7 +535,7 @@ $('foto').onclick = () => {
   cizici.setPixelRatio(1);
   cizici.setSize(168, 168, false);
   cizici.setClearColor(0, 0);
-  cizici.toneMappingExposure = 1.1;
+  cizici.toneMappingExposure = 0.95;
   for (const [k, u] of Object.entries(URUNLER)) {
     const g = u.kur();
     g.rotation.y = k === 'cilek' ? -0.3 : -0.55;
@@ -553,6 +571,7 @@ let k0 = null;
 try { k0 = JSON.parse(localStorage.getItem(KAYIT)); } catch {}
 kareli = k0 ? k0.kareli !== false : true;
 $('kare').setAttribute('aria-pressed', kareli);
+$('aci').step = kareli ? 15 : 5;
 yukle(k0 && Array.isArray(k0.parca) ? k0.parca : ILK);
 geceYap(!!(k0 && k0.gece));
 olc();
@@ -561,6 +580,12 @@ const basla = performance.now();
 let kareNo = 0;
 cizici.setAnimationLoop(() => {
   const t = (performance.now() - basla) / 1000;
+  if (gecis) {
+    const f = Math.min(1, (performance.now() - gecis.t) / 650), e = 1 - (1 - f) ** 3;
+    for (const k in gecis.h) bak[k] = gecis.a[k] + (gecis.h[k] - gecis.a[k]) * e;
+    kamera();
+    if (f === 1) gecis = null;
+  }
   for (const p of parca) {
     if (!yavas) p.g.userData.canlandir?.(t);
     if (p.dogus) { const f = Math.min(1, (performance.now() - p.dogus) / 420); p.g.scale.setScalar(f < 1 ? 1 + 2.7 * (f - 1) ** 3 + 1.7 * (f - 1) ** 2 : 1); golgeYeni = true; if (f === 1) p.dogus = 0; }
@@ -569,4 +594,7 @@ cizici.setAnimationLoop(() => {
   if (golgeYeni || ++kareNo % 4 === 0) { cizici.shadowMap.needsUpdate = true; golgeYeni = false; }
   cizici.render(sahne, kam);
 });
+$('yukle').hidden = true;
+// İkinci açılış önbellekten gelsin
+if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
 window.__bahce = { yalin, urunEkle, yukle, bakAyarla: (o) => { Object.assign(bak, o); kamera(); }, sec: () => sec };

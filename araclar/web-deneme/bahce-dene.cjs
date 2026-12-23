@@ -17,6 +17,7 @@ const K = path.resolve(process.argv[2]), O = process.argv[3]; fs.mkdirSync(O, { 
     await bas('#kareler [aria-label$="8. sıra 8. sütun"]'); await bas('[data-y=sag]'); await bas('[data-y=sag]'); await bas('#donSag'); await bas('#kareler [aria-label^="Çeşme"]');
     await bas('[data-y=geri]'); await bas('#tamam'); await bas('#geri'); await bas('#kareler [aria-label^="Bank"]'); await bas('#sil'); await bas('#geri');
     console.log(ad, 'odak', await s.evaluate(() => document.activeElement.id || document.activeElement.tagName), 'kare', await s.locator('#kareler button').count());
+    await bas('[aria-label^="Çit ekle"]'); for (let i = 0; i < 6; i++) await bas('[data-y=ileri]'); await bas('#sil');
     // gören yolu: parmakla dokun, sürükle
     if (ad === 'tel') {
       const kon = async (x, z) => s.locator(`#kareler button[data-r="${z}"][data-c="${x}"]`).evaluate((e) => { const k = e.getBoundingClientRect(); return [k.left + k.width / 2 + 3, k.top + k.height / 2 - 4]; });
@@ -33,7 +34,7 @@ const K = path.resolve(process.argv[2]), O = process.argv[3]; fs.mkdirSync(O, { 
     await s.waitForTimeout(1200); await s.screenshot({ path: `${O}/${ad}_3dolu.png` });
     await s.evaluate(() => window.__bahce.bakAyarla({ yon: 0.7, egim: 0.55, uzak: 0.55 })); await s.waitForTimeout(800); await s.screenshot({ path: `${O}/${ad}_4yakin.png` });
     await bas('#gece'); await s.waitForTimeout(800); await s.screenshot({ path: `${O}/${ad}_5gece.png` });
-    await s.evaluate(() => { document.getElementById('raf').scrollLeft = 9999; }); await bas('#bak'); await s.screenshot({ path: `${O}/${ad}_6son.png` });
+    await s.evaluate(() => { document.getElementById('raf').scrollLeft = 9999; }); for (const v of ['yakin','ust','tum']) { await bas('#bak'); await s.waitForTimeout(900); await s.screenshot({ path: `${O}/${ad}_6${v}.png` }); }
     await s.context().close();
   }
   await b.close(); sv.close();

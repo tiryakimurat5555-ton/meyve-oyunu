@@ -6,5 +6,6 @@ Y=${TMPDIR:-/tmp}/bahce-yapi; mkdir -p $Y; [ -d $Y/node_modules/three ] || (cd $
 rm -rf $Y/src; cp -r bahce $Y/src
 (cd $Y && npx esbuild src/ana.js --bundle --minify --charset=utf8 --target=safari15 --outfile=bahce.js --legal-comments=eof)
 S=$(md5sum $Y/bahce.js | cut -c1-8); cp $Y/bahce.js docs/bahce/bahce.js
-sed "s/src=\"bahce.js\"/src=\"bahce.js?$S\"/" bahce/index.html > docs/bahce/index.html
+sed "s/\"bahce.js\"/\"bahce.js?$S\"/" bahce/index.html > docs/bahce/index.html
+cp bahce/sw.js docs/bahce/
 cp assets/font/PrismBahce.ttf docs/bahce/
