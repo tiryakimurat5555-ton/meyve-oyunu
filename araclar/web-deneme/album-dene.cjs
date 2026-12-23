@@ -31,6 +31,13 @@ const C = { tel: [390, 844], se: [375, 667], tablet: [820, 1180] };
     { const l = await et(s, '.'); await bas(s, l[l.length - 3]); } await s.screenshot({ path: `${O}/dolu_${c}_kart.png` });
     await s.context().close();
   }
+  // Ekran okuyucu imleci: kart kapanınca karta, ödül alınınca şeride
+  {
+    const s = await ac('tel', { acik: 30, album: 30 }); await s.evaluate(() => { window.__voiceover = true; });
+    await bas(s, 'Meyve albümü'); await bas(s, 'Limon'); await bas(s, 'Kapat'); await bas(s, 'Ödülü al'); await s.waitForTimeout(800);
+    console.log('imleç', await s.evaluate(() => JSON.stringify([window.__odaklar, window.__duyurular]))); await s.context().close();
+    if (process.env.IMLEC) return b.close();
+  }
   // Sayfa ödülü: Al bir kez verir, yeniden açılışta alınmış kalır; 21'den önce karıştır
   for (const [c, acik, album] of [['tel', 30, 30], ['se', 30, 30], ['tel', 12, 12], ['se', 1200, 1200]]) {
     const s = await ac(c, { acik, album }, acik > 1000 ? 'de-DE' : 'tr-TR'); const de = acik > 1000;

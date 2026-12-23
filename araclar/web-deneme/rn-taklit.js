@@ -437,6 +437,8 @@ const AccessibilityInfo = {
     return { remove() {} };
   },
   setAccessibilityFocus() {},
+  // window.__odaklar: ekran okuyucu imlecinin götürüldüğü öğelerin etiketleri
+  sendAccessibilityEvent: (o) => (window.__odaklar = window.__odaklar || []).push(o.getAttribute('aria-label') || o.textContent),
   isReduceMotionEnabled: async () => false,
   isScreenReaderEnabled: async () => !!window.__voiceover,
 };

@@ -707,7 +707,7 @@ export default function App() {
     kaydet((o) => (o.albumOdul && o.albumOdul[k] ? o : { ...odulVer(o, odul), albumOdul: { ...o.albumOdul, [k]: true } }));
     cal('kazandin', 0.8);
     titret('basari');
-    setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Kazandın: {odul}', { odul: odulMetni(odul) })), 600);
+    setTimeout(() => AccessibilityInfo.announceForAccessibility(t('Kazandın: {odul}', { odul: odulMetni(odul) })), 1600); // önce imleç şeride geçer
   };
   const albumAc = () => {
     setEkran({ ad: 'album', son: ilerleme.album });

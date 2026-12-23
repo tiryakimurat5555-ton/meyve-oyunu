@@ -1324,22 +1324,27 @@ export function Beliren({ children, bekle = 130 }) {
 // baslik: kartın başlığı. Resimli arayüzde BÜTÜN kartlar aynı pembe saten kurdeleyle başlar (KurdeleBaslik, kartın üstüne taşar);
 // yeni kart eklerken başlığı GirisKart'a baslik olarak ver, kart içine düz Text başlık yazma (20 Aralık 2026, Murat).
 // sayfa: tam ekran sayfanın başlığı (Günlük ödül); kartın üstüne taşma payı olmadan, biraz küçük
+// Ekran okuyucu açıksa imleci `bekle` ms sonra verilen öğeye götürür (kart açılınca başlığa, kapanınca açan öğeye). Dönen işlev iptal eder.
+export function okuyucuOdak(oge, bekle) {
+  let canli = true;
+  let z = null;
+  AccessibilityInfo.isScreenReaderEnabled().then((a) => {
+    if (!a || !canli) return;
+    z = setTimeout(() => {
+      try {
+        const o = oge();
+        if (o && AccessibilityInfo.sendAccessibilityEvent) AccessibilityInfo.sendAccessibilityEvent(o, 'focus');
+      } catch (e) {}
+    }, bekle);
+  }).catch(() => {});
+  return () => { canli = false; clearTimeout(z); };
+}
 export function KurdeleBaslik({ yazi, zor, sayfa }) {
   const baslikRef = useRef(null);
   // Ekran okuyucu: kart açılınca imleç başlığa gelir (önce arkadaki tahtada / düğmede kalıyordu)
   useEffect(() => {
     if (sayfa) return;
-    let canli = true;
-    let z = null;
-    AccessibilityInfo.isScreenReaderEnabled().then((a) => {
-      if (!a || !canli) return;
-      z = setTimeout(() => {
-        try {
-          if (baslikRef.current && AccessibilityInfo.sendAccessibilityEvent) AccessibilityInfo.sendAccessibilityEvent(baslikRef.current, 'focus');
-        } catch (e) {}
-      }, 900);
-    }).catch(() => {});
-    return () => { canli = false; clearTimeout(z); };
+    return okuyucuOdak(() => baslikRef.current, 900);
   }, []);
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>

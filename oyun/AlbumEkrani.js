@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { st, oy, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire } from './gorsel';
+import { st, oy, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak } from './gorsel';
 import Sahne, { bolumNo } from './sahne';
 import { Cubuk, OdulSimge } from './GorevPaneli';
 import { odulMetni } from './Paneller';
@@ -25,7 +25,7 @@ const Nokta = ({ stil }) => (
   </View>
 );
 
-function Kart({ x, acik, son, boy, en, ac }) {
+function Kart({ x, acik, son, boy, en, ac, odakRef }) {
   const var_ = bulundu(x, acik);
   const yeni = yeniMi(x, acik, son);
   const { ad } = kartYazisi(x);
@@ -43,6 +43,7 @@ function Kart({ x, acik, son, boy, en, ac }) {
   }, [yeni]);
   return (
     <Pressable
+      ref={odakRef}
       accessibilityRole="button"
       accessibilityLabel={var_ ? ad + (yeni ? ', ' + t('yeni kart') : '') : t('Kilitli kart, seviye {n} geçilince açılır', { n: x.seviye })}
       onPress={() => ac(x)}
@@ -101,11 +102,20 @@ function SayfaOdulu({ sayfa, acik, alinan, al }) {
   const alindi = !!(alinan && alinan[sayfa.k]);
   const hazir = odulHazir(sayfa, acik, alinan);
   const odul = sayfaOdulu(acik);
+  // "Al" düğmesi kaybolunca imleç şeride geçer
+  const serit = useRef(null);
+  const onceki = useRef({ k: sayfa.k, alindi });
+  useEffect(() => {
+    const o = onceki.current;
+    onceki.current = { k: sayfa.k, alindi };
+    if (o.k === sayfa.k && !o.alindi && alindi) return okuyucuOdak(() => serit.current, 400);
+    return undefined;
+  }, [sayfa.k, alindi]);
   const etiket = alindi ? t('Sayfa ödülü alındı') : hazir ? t('Sayfa tamamlandı, ödül: {odul}', { odul: odulMetni(odul) }) : t('Sayfayı tamamlayınca ödül: {odul}', { odul: odulMetni(odul) });
   return (
     <View style={ast.odul}>
       <PanoArka tur={hazir ? 'altin' : 'krem'} kose={14} />
-      <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: hazir ? 'center' : 'flex-start' }} accessible accessibilityLabel={etiket}>
+      <View ref={serit} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: hazir ? 'center' : 'flex-start' }} accessible accessibilityLabel={etiket}>
         {!hazir && <Text style={ast.odulYazi} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{t('Sayfa ödülü')}</Text>}
         {!alindi && <OdulSimge odul={odul} boy={28} />}
         {alindi && <Simge ad="onay" boy={32} />}
@@ -125,6 +135,16 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
   const [bakilan, setBakilan] = useState(null);
   const [sayilar, setSayilar] = useState([]);
   const kaydirma = useRef(null);
+  // Ekran okuyucu: kart kapanınca imleç, açılan karta döner (23 Aralık videosu: boşta kalıyordu)
+  const kartRef = useRef({});
+  const acilan = useRef(null);
+  useEffect(() => {
+    if (bakilan) { acilan.current = bakilan.k; return undefined; }
+    if (!acilan.current) return undefined;
+    const k = acilan.current;
+    acilan.current = null;
+    return okuyucuOdak(() => kartRef.current[k], 450);
+  }, [bakilan]);
   useEffect(() => { let c = true; meyveSayilari().then((s) => c && setSayilar(s)); return () => { c = false; }; }, []);
   if (geriTusu) geriTusu.current = () => { if (!bakilan) return false; setBakilan(null); return true; };
   useEffect(() => () => { if (geriTusu) geriTusu.current = null; }, []);
@@ -207,7 +227,7 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
           <ScrollView ref={kaydirma} style={{ flex: 1, minHeight: 0 }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 6 }}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: en * sutun, alignSelf: 'center' }}>
               {sayfa.kartlar.map((x) => (
-                <Kart key={x.k} x={x} acik={acik} son={son} boy={boy} en={en} ac={kartAc} />
+                <Kart key={x.k} x={x} acik={acik} son={son} boy={boy} en={en} ac={kartAc} odakRef={(o) => { kartRef.current[x.k] = o; }} />
               ))}
             </View>
           </ScrollView>

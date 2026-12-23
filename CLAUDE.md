@@ -391,7 +391,10 @@ SAYFA ÖDÜLÜ (23 Aralık, Murat "Ekle"): tamamlanan her sayfa BİR KEZ 1 çeki
 Alınanlar ilerleme.albumOdul {sayfa: true}; kayitBirlestir'de birleşim (istemci + sunucu aynı dosya). Meyveler sayfası 9. seviye geçilince dolar; hayvanlar 961, sürprizler 1061, engeller 1071, yardımcılar 1081.
 BEKLEYEN: sunucudaki kayitBirlestir (prism-sunucu 51de45f) dala gönderildi ama CANLIYA ÇIKMADI: 23 Aralık'ta Deneme (özel depo) GitHub Actions ödeme/harcama sınırı yüzünden iş başlatmıyor. Açılınca prism-sunucu iş akışını yeniden çalıştır.
 O zamana dek tek etkisi: başka telefona geçen oyuncu sayfa ödülünü yeniden alabilir. DENEME NOTU: file:// sayfasında reload bazen
-localStorage'ı siler (oyun hatası değil), kaydı yeni sayfaya elle taşı. oyun/tanitimResmi.js: mekanik büyük resimleri (Oyun.js'ten taşındı, albümle ortak). araclar/album-resimleri.py: album.png simgesi + 11 al_*.png (ok, yasak, kelime, dev, ikiz, kristal, köpük,
+localStorage'ı siler (oyun hatası değil), kaydı yeni sayfaya elle taşı. 
+TELEFON VİDEOSU (23 Aralık 17:08, Murat, 236 sn, ödül şeridinden ÖNCEKİ sürüm): albüm, kartlar, sekmeler, kilitli kart notu, kaydırma ve VO etiketleri düzgün. DÜZELEN: kart kapanınca VO imleci boşta kalıyordu →
+gorsel.js okuyucuOdak(oge, bekle) (KurdeleBaslik da kullanır): imleç açılan karta, ödül alınınca şeride gider. Sayfa ödülü ve imleç düzeltmesi TELEFONDA DENENMEDİ.
+oyun/tanitimResmi.js: mekanik büyük resimleri (Oyun.js'ten taşındı, albümle ortak). araclar/album-resimleri.py: album.png simgesi + 11 al_*.png (ok, yasak, kelime, dev, ikiz, kristal, köpük,
 bomba, zincir, şelale, yankı) var olan resimlerden, kredisiz; giriş kartı tanıtımlarında da bunlar görünür. Web: araclar/web-deneme/album-dene.cjs (telefon, SE, tablet, Almanca). OTA ile gelir. TELEFONDA DENENMEDİ.
 
 ## 3B BAHÇE: ŞİMDİLİK VAZGEÇİLDİ (23 Aralık 2026 15:56, Murat: "Bu plandan şimdilik vazgeçelim. Eklediğin butonu da kaldır oyundan")
