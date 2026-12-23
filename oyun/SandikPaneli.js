@@ -1,6 +1,7 @@
 // Yıldız sandığının görünen parçaları (23 Aralık 2026): ana ekrandaki satır, sonuç kartındaki dolan çubuk ve açılış kartı.
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Image, Pressable, View } from 'react-native';
+import { useSusDongu } from './sakin';
 import { Text } from './Yazi';
 import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM, PanoArka } from './gorsel';
 import { Sandik } from './arayuz';
@@ -27,17 +28,11 @@ function DoluCubuk({ n, genislik }) {
 export function SandikSatiri({ durum, onPress }) {
   const a = useRef(new Animated.Value(0)).current;
   const hazir = durum.hazir > 0;
-  useEffect(() => {
-    a.setValue(0);
-    if (!hazir) return undefined;
-    const d = Animated.loop(Animated.sequence([
+  useSusDongu(a, () => Animated.loop(Animated.sequence([
       Animated.timing(a, { toValue: 1, duration: 220, easing: Easing.out(Easing.quad), useNativeDriver: true }),
       Animated.timing(a, { toValue: 0, duration: 260, easing: Easing.in(Easing.quad), useNativeDriver: true }),
       Animated.delay(700),
-    ]));
-    d.start();
-    return () => d.stop();
-  }, [hazir]);
+    ])), hazir);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={etiketi(durum)} onPress={onPress}
       style={({ pressed }) => [sst.satir, pressed && { transform: [{ scale: 0.96 }] }]}>

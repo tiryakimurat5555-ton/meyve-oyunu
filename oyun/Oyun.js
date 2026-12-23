@@ -7,6 +7,7 @@ import { SANDIK_YILDIZ } from './yildizSandigi';
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
+import { sakinMi } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
@@ -829,7 +830,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       setVo(a);
     });
     const canli = setInterval(() => {
-      if (mesgul.current || !izgara.current || voRef.current) return;
+      if (mesgul.current || !izgara.current || voRef.current || sakinMi()) return;
       const p = parcaAt(Math.floor(Math.random() * M.SATIR), Math.floor(Math.random() * M.SUTUN));
       if (p && !ipucuParcalar.current.includes(p)) zipla(p, 0.12).start();
     }, 1600);

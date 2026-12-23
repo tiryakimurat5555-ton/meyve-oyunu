@@ -1,6 +1,7 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useDonus, useSusDongu } from './sakin';
 import { Text } from './Yazi';
 
 // Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
@@ -2266,11 +2267,7 @@ export function Cizgiler({ H, yon, renk }) {
 // Çizgili meyvenin üstünde hafif, yanıp sönen parıltı (meyveyi örtmez)
 export function CizgiParilti({ H }) {
   const a = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const d = DONGU(a, 700);
-    d.start();
-    return () => d.stop();
-  }, []);
+  useSusDongu(a, () => DONGU(a, 700));
   return (
     <Animated.View
       pointerEvents="none"
@@ -2283,16 +2280,8 @@ export function CizgiParilti({ H }) {
 export function BombaHale({ H, renk }) {
   const a = useRef(new Animated.Value(0)).current;
   const d = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const n = DONGU(a, 380);
-    const r = Animated.loop(Animated.timing(d, { toValue: 1, duration: 3200, easing: Easing.linear, useNativeDriver: true }));
-    n.start();
-    r.start();
-    return () => {
-      n.stop();
-      r.stop();
-    };
-  }, []);
+  useSusDongu(a, () => DONGU(a, 380));
+  useDonus(d, 3200, Easing.linear);
   if (!RESIMLI_NESNE) return <BombaHaleKod H={H} renk={renk} />;
   const b = H * 1.02;
   return (
@@ -2333,16 +2322,8 @@ export function BombaHale({ H, renk }) {
 export function GokkusagiKure({ H }) {
   const d = useRef(new Animated.Value(0)).current;
   const n = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const r = Animated.loop(Animated.timing(d, { toValue: 1, duration: 5200, easing: Easing.linear, useNativeDriver: true }));
-    const p = DONGU(n, 450);
-    r.start();
-    p.start();
-    return () => {
-      r.stop();
-      p.stop();
-    };
-  }, []);
+  useSusDongu(n, () => DONGU(n, 450));
+  useDonus(d, 5200, Easing.linear);
   if (!RESIMLI_NESNE) return <GokkusagiKureKod H={H} />;
   const b = H * 0.92;
   return (

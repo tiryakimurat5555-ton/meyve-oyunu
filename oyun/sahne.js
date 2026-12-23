@@ -4,6 +4,7 @@
 // Hepsi süs: dokunmayı geçirir ve VoiceOver'dan gizlidir. "Hareketi azalt" açıksa sahne durgun kalır.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, View } from 'react-native';
+import { useSakin } from './sakin';
 
 // Resimli bölüm arka planları (16 Aralık 2026: 32 temel sahnenin hepsi; türetilen sahneler (tret) tabanının resmini kullanır). Resim varsa gök, güneş, bulut ve tepeler çizilmez;
 // uçuşan taç yaprakları / kelebekler resmin üstünde kalır.
@@ -1132,9 +1133,22 @@ function Kelebek({ y, sure, bas, renk, EG, yon, hareket }) {
   );
 }
 
+// Arka plan resmi App'teki SahneAlti'nda zaten çizili (aynı resim): burada ikinci kez çizilmez, her karede iki tam ekran resim boyanıyordu (pil, 23 Aralık 2026)
 function Sahne({ bolum = 0, EG, EY, gunesX, gunesY, gunesBoy = 58 }) {
   const renk = RENKLER[bolum] || RENKLER[0];
-  const [hareket, setHareket] = useState(true);
+  const [hareketIzni, setHareket] = useState(true);
+  // Sakin kip: uçuşanlar 1,5 sn'de solar, sonra döngüleri durur; dokununca geri gelir
+  const sakin = useSakin();
+  const [uyku, setUyku] = useState(false);
+  const soluk = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    if (!hareketIzni) return undefined;
+    Animated.timing(soluk, { toValue: sakin ? 0 : 1, duration: sakin ? 1500 : 500, useNativeDriver: true }).start();
+    if (!sakin) { setUyku(false); return undefined; }
+    const z = setTimeout(() => setUyku(true), 1700);
+    return () => clearTimeout(z);
+  }, [sakin, hareketIzni]);
+  const hareket = hareketIzni && !uyku;
   useEffect(() => {
     let canli = true;
     AccessibilityInfo.isReduceMotionEnabled?.().then((a) => canli && setHareket(!a)).catch(() => {});
@@ -1177,9 +1191,7 @@ function Sahne({ bolum = 0, EG, EY, gunesX, gunesY, gunesBoy = 58 }) {
   const resim = ARKA_RESIM[bolum] || (renk.taban != null ? ARKA_RESIM[renk.taban] : null);
   return (
     <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, overflow: 'hidden' }} {...GIZLI}>
-      {resim ? (
-        <Image source={resim} style={{ position: 'absolute', left: 0, top: 0, width: EG, height: EY }} resizeMode="cover" fadeDuration={0} />
-      ) : (
+      {resim ? null : (
       <>
       <Gok renk={renk.gok} EY={EY} />
       {renk.gece && <Yildizlar EG={EG} EY={EY} hareket={hareket} />}
@@ -1195,6 +1207,7 @@ function Sahne({ bolum = 0, EG, EY, gunesX, gunesY, gunesBoy = 58 }) {
       {durgun}
       </>
       )}
+      <Animated.View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, opacity: soluk }}>
       {renk.parca.map((p, i) =>
         p.tip === 'ari' ? (
           <UcanAri key={i} y={EY * (0.6 + (i % 3) * 0.09)} sure={13000 + i * 2700} bas={(i * 0.41) % 1} EG={EG} yon={i % 2 ? -1 : 1} hareket={hareket} />
@@ -1210,6 +1223,7 @@ function Sahne({ bolum = 0, EG, EY, gunesX, gunesY, gunesBoy = 58 }) {
           <Yaprak key={i} x={EG * ((i * 0.23 + 0.08) % 1)} sure={11000 + i * 1700} bas={(i * 0.29) % 1} renk={p.renk} buyuk={p.buyuk} EY={EY} hareket={hareket} />
         )
       )}
+      </Animated.View>
     </View>
   );
 }

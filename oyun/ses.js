@@ -7,6 +7,7 @@ import { AppState, Platform } from 'react-native';
 import { createAudioPlayer, setAudioModeAsync, setIsAudioActiveAsync } from 'expo-audio';
 import * as Haptics from 'expo-haptics';
 import { SES_DOSYALARI } from './sesListesi';
+import { hareketVar } from './sakin';
 
 const IOS = Platform.OS === 'ios';
 const HAVUZ = IOS ? 3 : 2;
@@ -205,6 +206,7 @@ AppState.addEventListener('change', (d) => {
 });
 
 export function cal(ad, ses = 1) {
+  hareketVar();
   if (ad === 'kazandin' || ad === 'kaybettin' || ad === 'acilis') muzikKis(ad === 'kazandin' ? 3200 : 2600);
   if (!sesAcik || efektSurgu <= 0.001) return;
   if (hazir && !havuzlar[ad]) havuzKur(ad);

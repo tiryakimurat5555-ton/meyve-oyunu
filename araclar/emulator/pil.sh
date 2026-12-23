@@ -28,20 +28,22 @@ for i, (n, v) in b.items(): g[re.sub(r'[-_ ]?\d+$', '', n)] += v - a.get(i, (n, 
 print(f"{ad}: toplam %{sum(g.values()) / s:.1f}, {k / s:.0f} kare/sn | " + ', '.join(f'{n} %{v / s:.1f}' for n, v in g.most_common(9) if v))
 P
 }
+TUR=0
 for S in "$@"; do
-  AD=$(basename "$S" .apk)
+  TUR=$((TUR + 1)); AD=${TUR}_$(basename "$S" .apk)
   adb uninstall $PKG > /dev/null 2>&1; adb install -r "$S"
   adb shell settings put global animator_duration_scale 1; adb shell settings put global transition_animation_scale 1; adb shell settings put global window_animation_scale 1
   adb logcat -c
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep 40
-  olc "$AD ana ekran" 60; adb exec-out screencap -p > pil/${AD}_ana.png
-  bag prismorchard://seviye/57; sleep 9; bag prismorchard://ekran/basla; sleep 14
-  olc "$AD seviye boş" 60; adb exec-out screencap -p > pil/${AD}_seviye.png
+  adb shell input tap 60 1000; sleep 1; olc "$AD ana canlı" 24; sleep 15
+  olc "$AD ana 40 sn sonra" 45; adb exec-out screencap -p > pil/${AD}_ana.png
+  bag prismorchard://seviye/57; sleep 9; bag prismorchard://ekran/basla; sleep 3
+  olc "$AD seviye canlı" 22; sleep 15; olc "$AD seviye 40 sn sonra" 45; adb exec-out screencap -p > pil/${AD}_seviye.png
   bag prismorchard://ekran/bot; sleep 3
   olc "$AD bot 1" 45; adb exec-out screencap -p > pil/${AD}_bot1.png
   olc "$AD bot 2" 45; adb exec-out screencap -p > pil/${AD}_bot2.png
   bag prismorchard://ekran/botsuz; sleep 2
-  for n in 41 201 611 8001; do
+  [ $TUR -le 2 ] && for n in 41 201 611 8001; do
     bag prismorchard://seviye/$n; sleep 8; bag prismorchard://ekran/basla; sleep 5; bag prismorchard://ekran/bot; sleep 30
     adb exec-out screencap -p > pil/${AD}_$n.png; bag prismorchard://ekran/botsuz; sleep 2
   done

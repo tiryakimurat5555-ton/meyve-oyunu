@@ -21,6 +21,12 @@ const tikla = (f, ses = 'dugme') => (...a) => {
   return f && f(...a);
 };
 import { st, Beliren, siraliDuyur } from './oyun/gorsel';
+import { hareketVar } from './oyun/sakin';
+// Her dokunuş sakin kipi bitirir; dokunuşu almaz (false), yalnız haber verir
+const dokunusHaber = () => {
+  hareketVar();
+  return false;
+};
 import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme, odulMetni } from './oyun/Paneller';
@@ -826,6 +832,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
+      <View style={{ flex: 1 }} onStartShouldSetResponderCapture={dokunusHaber}>
       <React.Fragment key={dilK}>
         {/* Bütün ekranların altında hep duran sahne: ekran değişirken açık mavi parlama olmasın (22 Aralık 2026, Murat'ın videosu) */}
         {ilerleme && yaziHazir && <SahneAlti kaynak={sahneResmi(sahneSirasi(seviyeAl(ekran.ad === 'oyun' ? ekran.no : Math.min(ilerleme.acik, seviyeSayisi())), bolumNo))} />}
@@ -849,6 +856,7 @@ export default function App() {
         )}
       </React.Fragment>
       {acilis && <Acilis hazir={yaziHazir} bitti={() => setAcilis(false)} />}
+      </View>
     </SafeAreaProvider>
   );
 }

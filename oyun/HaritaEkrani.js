@@ -7,6 +7,7 @@
 // VoiceOver: diyar adı ve bölüm adları başlık, seviyeler sırayla ("Seviye 47, sıradaki").
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { useSusDongu } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeSayisi, bolumListesi, seviyeNolari, bolumAdi } from './seviyeKaynagi';
@@ -407,17 +408,12 @@ function CayirZemin({ EG, yukseklik, tema = 'cayir', renk, ustten, faz = 0 }) {
 
 function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
   const n = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (!siradaki) return;
-    const d = Animated.loop(
+  useSusDongu(n, () => Animated.loop(
       Animated.sequence([
         Animated.timing(n, { toValue: 1, duration: 600, useNativeDriver: true }),
         Animated.timing(n, { toValue: 0, duration: 600, useNativeDriver: true }),
       ])
-    );
-    d.start();
-    return () => d.stop();
-  }, [siradaki]);
+    ), !!siradaki);
   const zor = zorMu(p.no);
   const etiket = (acik ? `${t('Seviye {n}', { n: p.no })}${yildiz ? ', ' + t('{n} yıldız', { n: yildiz }) : siradaki ? ', ' + t('sıradaki') : ''}` : `${t('Seviye {n}', { n: p.no })}, ${t('kilitli')}`) + (zor ? ', ' + t('zor seviye') : '');
   return (

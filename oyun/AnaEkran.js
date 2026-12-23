@@ -1,6 +1,7 @@
 // Ana ekran: logo, büyük Oyna düğmesi ve altta yuvarlak düğmeler (Harita, Günlük ödül, Arkadaş daveti, Ayarlar).
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, View, useWindowDimensions } from 'react-native';
+import { useSusDongu } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviyeKaynagi';
@@ -43,14 +44,10 @@ function ZiplayanMeyve({ m, i, boy }) {
 // Resimli logo: kristal meyve ağacı (hafifçe nefes alır) + krem-altın afişin üstünde oyunun adı
 function ResimliLogo({ EG, EY }) {
   const a = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const d = Animated.loop(Animated.sequence([
+  useSusDongu(a, () => Animated.loop(Animated.sequence([
       Animated.timing(a, { toValue: 1, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
       Animated.timing(a, { toValue: 0, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-    ]));
-    d.start();
-    return () => d.stop();
-  }, []);
+    ])));
   const agac = Math.max(110, Math.min(230, EY * 0.24));
   const afisG = Math.min(EG * 0.9, 380);
   const afisY = afisG * 325 / 720;
@@ -101,30 +98,21 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
 
   // Oyna düğmesi nefes alır gibi büyüyüp küçülür
   const nefes = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    const d = Animated.loop(
+  useSusDongu(nefes, () => Animated.loop(
       Animated.sequence([
         Animated.timing(nefes, { toValue: 1, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
         Animated.timing(nefes, { toValue: 0, duration: 900, easing: Easing.inOut(Easing.quad), useNativeDriver: true }),
       ])
-    );
-    d.start();
-    return () => d.stop();
-  }, []);
+    ));
 
   // Günlük ödül düğmesindeki parlayan nokta
   const nokta = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (!gunlukVar && !gorevVar && !albumVar && !albumOdul) return;
-    const d = Animated.loop(
+  useSusDongu(nokta, () => Animated.loop(
       Animated.sequence([
         Animated.timing(nokta, { toValue: 1, duration: 500, useNativeDriver: true }),
         Animated.timing(nokta, { toValue: 0, duration: 500, useNativeDriver: true }),
       ])
-    );
-    d.start();
-    return () => d.stop();
-  }, [gunlukVar, gorevVar, albumVar, albumOdul]);
+    ), !!(gunlukVar || gorevVar || albumVar || albumOdul));
 
   const yaziRengi = gece ? { color: '#ffffff' } : null;
 
