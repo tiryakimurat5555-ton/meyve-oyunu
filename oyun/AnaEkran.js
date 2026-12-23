@@ -6,7 +6,7 @@ import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviy
 import { GOREV_SEVIYE } from './gorev';
 import { t } from './dil';
 import { cal } from './ses';
-import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge } from './gorsel';
+import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, SekerDugme, YesilArka, Simge } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin, BolumAdi } from './arayuz';
 import { CanGostergesi, gucSoz } from './Paneller';
@@ -70,7 +70,7 @@ function ResimliLogo({ EG, EY }) {
   );
 }
 
-export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc }) {
+export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc, bahceAc }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
@@ -156,6 +156,13 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           </View>
         )}
       </View>
+
+      {/* 3B bahçe denemesi (23 Aralık 2026): yalnız Murat'ın telefonunda */}
+      {bahceAc && (
+        <View style={{ alignItems: 'center' }}>
+          <SekerDugme tur="tahta" kucuk etiket={t('3D bahçe, deneme')} yazi={t('3D bahçe')} onPress={bahceAc} stil={{ marginTop: 8 }} />
+        </View>
+      )}
 
       {/* Logo (oyunun adı seçilince PNG logo gelecek) */}
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }}>

@@ -27,7 +27,8 @@ import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPanel
 import { HesapPaneli } from './oyun/HesapPaneli';
 import { DavetPaneli, DavetBilgiKarti } from './oyun/DavetPaneli';
 import { reklamGoster, reklamIzinleri, reklamOnYukle, reklamSeviyesi } from './oyun/reklam';
-import { DAVET_SEVIYE, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
+import { DAVET_SEVIYE, davetDinle, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
+import { bahceAc, bahceVarMi } from './oyun/bahce';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
 import { kayitBirlestir, kayitTemizle, sandikSayisi } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
@@ -672,6 +673,8 @@ export default function App() {
     titret('basari');
   };
   const [sandikAcik, setSandikAcik] = useState(false);
+  const [bahceDeneme, setBahceDeneme] = useState(false);
+  useEffect(() => davetDinle((d) => setBahceDeneme(bahceVarMi(d))), []);
   const sandikD = ilerleme ? sandikDurumu(toplamYildiz(ilerleme), ilerleme.yildizSandik) : null;
   const yildizSandikAl = () => {
     if (!sandikD || !sandikD.hazir) return null;
@@ -736,6 +739,7 @@ export default function App() {
           gunlukVar={gunlukDurum().alinabilir}
           gorevAc={tikla(() => setGorevAcik(true))}
           sandikAc={tikla(() => setSandikAcik(true))}
+          bahceAc={bahceDeneme ? tikla(bahceAc) : null}
           gorevVar={ilerleme.acik >= GOREV_SEVIYE && alinacakVar(gorevGuncel())}
         />
         {ayarlar}

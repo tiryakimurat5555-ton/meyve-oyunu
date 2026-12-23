@@ -1,5 +1,7 @@
 // Menüler, paneller, harita, günlük ödül, hesap. [en, es, pt, de, fr]
 export default {
+  "3D bahçe": ["3D garden", "Jardín 3D", "Jardim 3D", "3D-Garten", "Jardin 3D"],
+  "3D bahçe, deneme": ["3D garden, trial", "Jardín 3D, prueba", "Jardim 3D, teste", "3D-Garten, Test", "Jardin 3D, essai"],
   // Yıldız sandığı (23 Aralık 2026)
   "Yıldız sandığı": ["Star chest", "Cofre de estrellas", "Baú de estrelas", "Sternentruhe", "Coffre aux étoiles"],
   "Büyük yıldız sandığı": ["Big star chest", "Gran cofre de estrellas", "Grande baú de estrelas", "Große Sternentruhe", "Grand coffre aux étoiles"],

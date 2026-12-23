@@ -382,6 +382,15 @@ DÜZELTME: Oyun.js SENLIK_PUAN 100: çizgiliye dönüşen her hamle de +100 (mey
 1-50 %67/26/7 → %44/33/23 (tasarım 37/37/26); 51+ %48/32/21 → %33/37/31 (tasarım 44/31/25). Eşikler değişmedi. Yıldızla dolan sandık ve yıldız başarımları da hızlanır. Web: senlik-dene.cjs (7 hamle → +700).
 VİDEODA DOĞRULANAN: kazanma kartında yıldız sandığa uçuyor, çubuk 1/20 → 2/20, ana ekran 42 yıldız, VO "Yıldız sandığı, 20 yıldızdan 2 tanesi toplandı". "+100" TELEFONDA DENENMEDİ.
 
+## 3B BAHÇE DENEMESİ (23 Aralık 2026, Murat: "tam 3D… ürünleri istediği yöne çevirip istediği yere yerleştirsin", "benim hesabım için aç, ürünler şu an bedava")
+Yıldızla bahçe kurma fikrinin denemesi. three.js (0.180) tarayıcı sayfası: kaynak bahce/ (urunler.js = kodla kurulan 16 ürün, ana.js, index.html), `bash bahce/derle.sh` → docs/bahce (GitHub Pages;
+https://tiryakimurat5555-ton.github.io/meyve-oyunu/bahce/). Oyunun paketine three GİRMEZ. oyun/bahce.js: ana ekranda "3D bahçe" tahta düğmesi YALNIZ davet kodu DENEYEN listesindeki telefonda (7G23BH) görünür,
+sayfayı expo-web-browser ile oyunun içinde açar (17 Aralık derlemesinde modül var; yeni derleme gerekmez). DOĞRUDAN ADRESİ BİLEN HERKES AÇABİLİR (gizli veri yok, noindex).
+10x10 kare ada; ekle, dokunup sürükle, 45° (kare kapalıyken 15°) çevir + 5° sürgü, kopya, kaldır, geri al, gece (fenerler yanar), fotoğraf, boşalt. Çakışma denetimi dönmüş dikdörtgenle; gölet ve yol yassı (üstüne köprü konur).
+VO: 100 saydam kare düğmesi ("Çeşme, öne bakıyor, 5. sıra 5. sütun"), seçilen ürün etkinleştirilen boş kareye taşınır. Kayıt localStorage 'prism-bahce-v1' (oyun kaydından ve buluttan ayrı).
+HERKESE AÇILIRSA: yerli 3B modül (yeni derleme) ya da WebView, fiyat/yıldız düzeni, oyun kaydına bağlama, 6 dil. Herkese açık yayından önce düğmeyi kaldır ya da karar ver.
+Web: araclar/web-deneme/bahce-dene.cjs + bahce-dugme-dene.cjs. TELEFONDA DENENMEDİ.
+
 ## YEREL BİLDİRİMLER (20 Aralık 2026, Murat "Başla"; anahtar/sunucu YOK, hatırlatmaları telefon kendisi kurar)
 oyun/bildirim.js (expo-notifications ~58.1.6 + app.json eklentisi, renk #e0457b): uygulama ARKA PLANA GEÇİNCE (App.js bildirimRef) hepsi silinip yeniden kurulur:
 "Canların doldu!" (acik>20 ve can<5 iken dolacağı an), "Günlük ödülün hazır" (seviye 5'ten; alınmadıysa bugün, alındıysa yarın 19:00), "Meyveler seni özledi" (3 gün, 18:00),
