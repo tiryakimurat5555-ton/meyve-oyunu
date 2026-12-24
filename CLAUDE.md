@@ -432,6 +432,21 @@ Güncelleme telefona inmemişti: sürüm yalnız ana ekrandayken arka plana geç
 TELEFONDA DOĞRULANAN: sonuç kartında VO imleci başlığa gidiyor ve "Seviye 37 tamam! 1 yıldız. Puanın 4320." okuyor; yıldız sandığı 11→12; seri başlangıç meyveleri. DÜZELEN: sağ kenar sütununda "+100" yazısının ucu
 tahta kenarında kesiliyordu (PuanYazisi içeri çekilir); inmiş güncelleme varken daha yenisine bakılmıyordu (guncelleme.js).
 
+## YENİ PAKET İÇERİĞİ (24 Aralık 2026, Murat: "sürekli paketleme yapmak zorunda kalmayalım" → liste sunuldu, "Evet"; paket HENÜZ BAŞLATILMADI)
+Mağaza paketini başlatmadan önce bu listeye bak; yerel modül / app.json değişikliği yalnız paketle gelir. Kod main'de (JS kısmı eski derlemede sessiz kalır).
+BULUNAN VE DÜZELEN: (1) iPhone imza profilinde bildirim yetkisi YOKTU (expo-notifications aps-environment yazar: paket düşerdi) → Deneme prism-ios `islem=kimlik` PUSH_NOTIFICATIONS ekledi, yeni profil 622S2BRK8N;
+`islem=profil` profilin izinlerini yazar, `islem=push` hesaptaki APNs anahtarını (ZM5VP972AW, takım düzeyi, Galaktik'inki) Prism'e bağladı. (2) Android bildirim simgesi tanımsızdı → assets/bildirim-simge.png
+(araclar/bildirim-simgesi.py). (3) iPad yan dönüyordu → requireFullScreen + yalnız dikey. (4) SYSTEM_ALERT_WINDOW ve depolama izinleri blockedPermissions. (5) Takip izni yazısı 6 dilde (yerel/*.json, app.json locales).
+(6) SKAdNetwork listesi Google'ın 50 kimliği.
+EKLENEN: PUAN İSTEME oyun/puanlama.js (expo-store-review; 3 yıldızlı galibiyetin kartından çıkarken, seviye 15+, kurulumdan 2 gün sonra, 60 günde bir, en çok 4; TestFlight'ta hiç çıkmaz).
+RESİMLİ PAYLAŞMA oyun/SonucResmi.js (react-native-view-shot 6.1.1, 1080x1350; iPhone RN Share url+yazı, Android OyunBasarim.resimPaylas + kendi FileProvider'ı; yoksa eskisi gibi yazı). Önizleme araclar/gercek/paylas-dene.cjs;
+emülatörde prismorchard://ekran/paylas. DUYURU ALTYAPISI: bildirim.js bildirimKaydi (Expo push token, izin varsa; Ayarlar anahtarı kapanınca silinir) → sunucu POST /bildirim (SURUM 5), gönderim Deneme prism-sunucu
+oku/duyuru.json (hedef say = göndermez / kod:ABC123 = tek kişi / herkes = YALNIZ MURAT ONAYLARSA; metin 6 dil; aynı `no` iki kez gitmez). Gizlilik sayfası güncellendi.
+KALAN: (a) sunucu SURUM 5 canlıya yüklenmedi (Murat'ın onayı bekleniyor; kod prism-sunucu-wt'de); (b) Android'de duyuru için Firebase: Murat projeyi açıp google-services.json verecek (bu açık depoya KOYMA, derlemede gizli dosya olarak
+verilsin) + FCM V1 anahtarı Expo'ya; (c) alan adı alınınca paketten ÖNCE iOS associatedDomains + Android intentFilters (davet bağlantısı oyunu doğrudan açsın); (d) Murat'ın kararı: widget, satın alma, mevsimlik simge (önerilmedi).
+DENENDİ (24 Aralık): Android emülatöründe resim + yazı paylaşma penceresine geldi; iPhone SE ve iPad simülatöründe derlendi, çökme yok, resim paylaşma penceresine gitti (kayıttan; görüntüyü takip izni penceresi örttü).
+Puan penceresi, duyuru ve bildirim simgesi gerçek telefonda DENENMEDİ. Paketin yazılı hali: `npx expo prebuild` geçici klasörde denetlenir.
+
 ## GERÇEKÇİ ÖNİZLEME + KUSUR TARAMASI (24 Aralık 2026 öğlen, Murat: "galaktikte yaptığın gibi tarayıcıda gerçekçi görünüm testine alıp kusurları tespit et") — GÖRSEL DENETİM ARTIK BUNUNLA
 araclar/gercek/: telefonun yerleşim motoru (yoga-layout, 3x ızgara), ölçülen yazılar (küçülme, kesilme), gerçek süreli Animated. Murat'ın videosuyla yan yana birebir. araclar/web-deneme (CSS taklidi) yalnız davranış denemesi için kaldı:
 yerleşim hatalarını GÖSTERMEZ. Kullanım: `node araclar/gercek/yap.cjs /tmp/gercek && bun araclar/gercek/sozluk.mjs /tmp/gercek/sozluk.json`, sonra `node araclar/gercek/tur.cjs <çıktı> <iphone|se|androidk|android|mini|max|ipad|tablet> <tr-TR|de-DE|…> [süzgeç|sev]`
