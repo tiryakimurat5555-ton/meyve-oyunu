@@ -432,6 +432,12 @@ Güncelleme telefona inmemişti: sürüm yalnız ana ekrandayken arka plana geç
 TELEFONDA DOĞRULANAN: sonuç kartında VO imleci başlığa gidiyor ve "Seviye 37 tamam! 1 yıldız. Puanın 4320." okuyor; yıldız sandığı 11→12; seri başlangıç meyveleri. DÜZELEN: sağ kenar sütununda "+100" yazısının ucu
 tahta kenarında kesiliyordu (PuanYazisi içeri çekilir); inmiş güncelleme varken daha yenisine bakılmıyordu (guncelleme.js).
 
+## SEVİYE 38 VİDEOSU (24 Aralık 2026 09:21, Murat, 125 sn, yazısız) — YENİ SÜRÜM (36ed86a ailesi)
+TELEFONDA DOĞRULANAN: resimli kar yığını, yarım kalan seviye kartı (devam edince tahta ve 31 hamle geri geldi; kart açılınca imleç başlıkta), şenlik başlayınca imleç geçme alanında, şenlik geçildi (sonuç kartı ~1 sn sonra), paylaş düğmesi
+görünüyor ve okunuyor, sandık 12→13. PAYLAŞMA PENCERESİ AÇILMADI (denenmedi). Sonuç kartında imleç "Ana ekran"a düştü, başlık okunmadı: büyük olasılıkla parmak ekrandaydı (imleç parmağın yerini izliyor); kesin değil, sonraki videoda bak.
+DÜZELEN: şenlikteki "Geçmek için dokun" ve çekiçteki "Kırmak istediğin parçaya dokun" altın kutusu telefonda ezikti, yazısı görünmüyordu (kapsayıcı 22 boyunda; Yoga çocuğu ona sığdırır, web sığdırmaz) → sabit 40 boy + mutlak yer.
+KURAL: sabit boylu kutudan bilerek taşan içerik mutlak yerleşsin ve boyu yazılsın; webde görünmez, `yoga-layout` npm paketiyle ölçülebilir. Düzeltme TELEFONDA DENENMEDİ.
+
 ## SEVİYE 35 EKRAN GÖRÜNTÜLERİ (24 Aralık 2026 00:28, Murat, yazısız: giriş kartı + tahta)
 DÜZELENLER: (1) "Mavi kenarlı kar" anlatan tanıtım kartında resim düz kardı → assets/tas/kar2.png, metin kısaldı; (2) YENİ! rozeti güçlendirici sayısına değiyordu → BasSecici alt boşluk; (3) tahtada meyvenin önündeki kar
 (KarUst) ve kum (KumUst) hâlâ kodla çizilmişti (düz beyaz, göz gibi mavi noktalar, kalın karda ağız kapalı + boş daire) → resimli OrtuResmi (kar_ust, kum_ust; araclar/ortu-resimleri.py, kredisiz). Kodla kalan benzerleri: BalUst, CicekUst.

@@ -2816,9 +2816,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {/* Görenlerin oyunlarındaki gibi: güçlendiriciler ekranın en altında, tahta rafın üstünde (İpucu düğmesi yok; ipucu kendiliğinden, 5 sn hamlesizlikte) */}
       <View style={{ flex: 1 }} />
-      <View style={{ height: 22, alignItems: 'center', justifyContent: 'flex-end' }} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      <View style={{ height: 22, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' }} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         {gucModu || gucNotu || (asama === 'senlik' && !senlikGecildi) ? (
-          <View style={{ paddingHorizontal: 20, paddingVertical: 9 }}>
+          // Sabit boy + mutlak yer: telefonda (Yoga) 22'lik kutunun içinde ezilip yazısı kayboluyordu; webde ezilmez, orada görünmez
+          <View style={{ position: 'absolute', bottom: 8, height: 40, paddingHorizontal: 20, justifyContent: 'center' }}>
             <PanoArka tur="altin" kose={14} />
             <Text numberOfLines={1} style={oy({ fontSize: 16, color: '#5a2c0c' })}>{asama === 'senlik' ? t('Geçmek için dokun') : (!gucModu && gucNotu) || t('Kırmak istediğin parçaya dokun')}</Text>
           </View>
