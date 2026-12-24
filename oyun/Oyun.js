@@ -3276,7 +3276,7 @@ function TanitimKutusu({ tanitim, resimler }) {
         </Animated.View>
       )}
       <Text style={oy({ fontSize: 19, color: '#7a3a0c', textAlign: 'center', marginTop: resim ? 2 : 0 })}>{baslik}</Text>
-      {tanitim.ozet && kisaEkran ? null : <Text style={yst.tanitimMetin}>{tanitim.ozet || ilkCumle(tanitim.metin)}</Text>}
+      {tanitim.yeniler && kisaEkran ? null : <Text style={yst.tanitimMetin}>{tanitim.ozet || ilkCumle(tanitim.metin)}</Text>}
     </View>
   );
 }

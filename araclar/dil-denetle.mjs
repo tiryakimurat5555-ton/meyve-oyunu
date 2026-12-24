@@ -10,7 +10,7 @@ const DOSYALAR = ['App.js', ...fs.readdirSync(path.join(KOK, 'oyun')).filter((f)
 const anahtarlar = new Map(); // anahtar → ilk görüldüğü yer
 const ekle = (k, yer) => { if (k && !anahtarlar.has(k)) anahtarlar.set(k, yer); };
 const sarilmamis = [];
-const VERI = ['oyun/bolumler.js', 'oyun/seviyeler.js', 'oyun/ciftBolumleri.js', 'oyun/cift.js', 'oyun/mantik.js', 'oyun/sesListesi.js'];
+const VERI = ['oyun/bolumler.js', 'oyun/seviyeler.js', 'oyun/ciftBolumleri.js', 'oyun/cift.js', 'oyun/mantik.js', 'oyun/sesListesi.js', 'oyun/tanitimKisa.js'];
 
 // Bir JS kaynağında t( / K( / ce( çağrılarının ilk argümanındaki dize sabitlerini bulur
 function tara(kaynak, dosya) {
@@ -80,6 +80,8 @@ for (const x of gorsel.matchAll(/isim: '([^']+)'/g)) { ekle(x[1], 'MEYVELER'); }
 const { TANITIM } = await import(path.join(KOK, 'oyun/seviyeler.js'));
 for (const v of Object.values(TANITIM)) { ekle(v.baslik.replace(/^Yeni:\s*/, ''), 'TANITIM'); ekle(v.metin, 'TANITIM'); }
 ekle('Yeni: {ad}', 'TANITIM');
+const { KISA } = await import(path.join(KOK, 'oyun/tanitimKisa.js'));
+for (const k of Object.keys(KISA)) { if (!TANITIM[k]) console.log('KISA fazla:', k); ekle(KISA[k], 'KISA'); }
 const { BOLUMLER } = await import(path.join(KOK, 'oyun/bolumler.js'));
 for (const b of BOLUMLER) if (b.ad !== 'Bin Meyve Şenliği') ekle(b.ad, 'bolumler.js');
 const { CIFT_BOLUMLERI } = await import(path.join(KOK, 'oyun/ciftBolumleri.js'));

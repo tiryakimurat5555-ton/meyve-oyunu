@@ -3,6 +3,7 @@
 // küçük tariflerden (iki bağışçı seviye + hamle + yıldız) oyuncu açtığı anda cift.js ile kurulur ve bellekte saklanır.
 // Böylece 20.000 seviye birkaç yüz KB tutar. Ekranlar SEVIYELER/BOLUMLER yerine buradan okur.
 import { SEVIYELER, TANITIM } from './seviyeler';
+import { KISA } from './tanitimKisa';
 import { BOLUMLER as ELLE_BOLUMLER } from './bolumler';
 import { CIFT_BOLUMLERI } from './ciftBolumleri';
 import * as C from './cift';
@@ -188,5 +189,5 @@ export function tanitimAl(seviye) {
   if (!y) return null;
   // TANITIM başlıkları "Yeni: Ad" biçiminde; sözlük anahtarı yalnız ad
   const kisa = ce(y.baslik.replace(/^Yeni:\s*/, ''));
-  return { baslik: ce('Yeni: {ad}', { ad: kisa }), kisa, yeni: true, metin: ce(y.metin) };
+  return { baslik: ce('Yeni: {ad}', { ad: kisa }), kisa, yeni: true, metin: ce(y.metin), ozet: KISA[seviye.yeni] ? ce(KISA[seviye.yeni]) : null };
 }

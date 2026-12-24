@@ -441,7 +441,8 @@ DÜZELENLER: iPhone SE ve küçük Android: güçlendirici rafı ve sayıları e
 Kapat kesikti, uzun tanıtım kartları üstten alttan taşıyordu (GirisKart sığmazsa küçülür), Ayarlar adları bölünüyordu. Her telefonda: giriş kartında meyve sayısı buzunkinden 4 px aşağıdaydı, sipariş sayacı hizayı bozuyordu; ağ, prizma, köpük, ay hedef simgeleri
 krem kutuda görünmüyordu (koyuZemin); rüzgâr okları buzun altındaydı (BantOk); akıntı kapısı ince mavi çizgiydi (kuyu resmi), ışınlanma düz halkaydı (isin_kapi0-2), tek yön / robot / fırıldak okları minikti (OkRozet), ışık kulesi minikti, bal ve çiçekler,
 çark göbeği kodla çizilmişti; tahtadaki emojiler (☄ ⌛ ☀ ☾ 🧩) resim oldu. Yeni resimler araclar/kusur-resimleri.py ile kredisiz. TELEFONDA DENENMEDİ.
-ÖNERİLDİ (karar bekliyor): tanıtım kartları gören oyuncuya metnin yalnız İLK cümlesini gösterir ve ~20 mekanikte bu cümle ne yapılacağını söylemez ("Bahçeyi su basıyor!", "Göldeki kurbağa senin dostun!"); görünen kısa metin yeniden yazılmalı (6 dil).
+TANITIM KARTI KISA METNİ (24 Aralık, Murat "İsterim"): giriş kartında gören oyuncuya görünen tek cümle artık ne yapılacağını söyler: oyun/tanitimKisa.js KISA {anahtar: cümle} (95 mekanik), çevirisi oyun/diller/kisa.js. Ekran okuyucu ve albüm
+TANITIM'daki tam metni kullanır (değişmedi). KISA'da olmayan 11 mekanikte tam metnin ilk cümlesi görünür (zaten yönerge). YENİ MEKANİK EKLENİNCE KISA'ya da yaz (en çok ~65 harf). Denendi: 107 kart iPhone tr + 640'lık Android de, 18 kart SE fr. TELEFONDA DENENMEDİ.
 
 ## SEVİYE 38 VİDEOSU (24 Aralık 2026 09:21, Murat, 125 sn, yazısız) — YENİ SÜRÜM (36ed86a ailesi)
 TELEFONDA DOĞRULANAN: resimli kar yığını, yarım kalan seviye kartı (devam edince tahta ve 31 hamle geri geldi; kart açılınca imleç başlıkta), şenlik başlayınca imleç geçme alanında, şenlik geçildi (sonuç kartı ~1 sn sonra), paylaş düğmesi
