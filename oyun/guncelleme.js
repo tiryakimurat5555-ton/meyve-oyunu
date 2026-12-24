@@ -9,7 +9,7 @@ let hazir = false;
 let bakiliyor = false;
 
 async function bak() {
-  if (bakiliyor || hazir) return;
+  if (bakiliyor) return; // hazir iken de bakar: arada daha yenisi çıktıysa o da iner
   bakiliyor = true;
   try {
     const d = await Updates.checkForUpdateAsync();

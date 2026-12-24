@@ -427,6 +427,11 @@ efekt ve ses susar: ses.js efektSus) → puan ve yıldız izlenen şenlikle ayn�
 BAĞLANTI ÖNİZLEMESİ: davet sayfasında (prism-sunucu) og:image docs/onizleme.jpg (GitHub Pages) + başlık/açıklama; adrese ?l=<dil> eklenir, önizleme paylaşanın dilinde. Alan adı alınınca ONIZLEME adresi de taşınabilir.
 Web: araclar/web-deneme/gec-dene.cjs (SE=1, GEC=0, VO=1, DIL=de). Mağaza sayfaları açılana dek bağlantıdaki indirme düğmeleri test dışındakilere çalışmaz. TELEFONDA DENENMEDİ.
 
+## SEVİYE 37 VİDEOSU (24 Aralık 2026 08:58, Murat, 125 sn, yazısız) — ESKİ SÜRÜM (ee67434'ten önce: eski kar çizimi, şenliği geçme / paylaşma yok)
+Güncelleme telefona inmemişti: sürüm yalnız ana ekrandayken arka plana geçince ya da soğuk açılışta gelir; hep seviyede kalınca gelmez. VİDEODA SÜRÜMÜ ANLA: kar yığınında mavi nokta varsa eski.
+TELEFONDA DOĞRULANAN: sonuç kartında VO imleci başlığa gidiyor ve "Seviye 37 tamam! 1 yıldız. Puanın 4320." okuyor; yıldız sandığı 11→12; seri başlangıç meyveleri. DÜZELEN: sağ kenar sütununda "+100" yazısının ucu
+tahta kenarında kesiliyordu (PuanYazisi içeri çekilir); inmiş güncelleme varken daha yenisine bakılmıyordu (guncelleme.js).
+
 ## SEVİYE 35 EKRAN GÖRÜNTÜLERİ (24 Aralık 2026 00:28, Murat, yazısız: giriş kartı + tahta)
 DÜZELENLER: (1) "Mavi kenarlı kar" anlatan tanıtım kartında resim düz kardı → assets/tas/kar2.png, metin kısaldı; (2) YENİ! rozeti güçlendirici sayısına değiyordu → BasSecici alt boşluk; (3) tahtada meyvenin önündeki kar
 (KarUst) ve kum (KumUst) hâlâ kodla çizilmişti (düz beyaz, göz gibi mavi noktalar, kalın karda ağız kapalı + boş daire) → resimli OrtuResmi (kar_ust, kum_ust; araclar/ortu-resimleri.py, kredisiz). Kodla kalan benzerleri: BalUst, CicekUst.

@@ -1634,12 +1634,15 @@ export function PuanYazisi({ e, H, bitti }) {
   useEffect(() => {
     Animated.timing(t, { toValue: 1, duration: 800, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(() => bitti(e.id));
   }, []);
+  // Kenar sütunda yazının ucu tahtanın dışında kesiliyordu (24 Aralık 2026, telefon videosu): içeri çekilir
+  const tasma = Math.max(0, e.metin.length * 0.17 - 0.45);
+  const x = Math.min(7 - tasma, Math.max(tasma, e.x));
   return (
     <Animated.Text allowFontScaling={false}
       style={[
         st.puanYazi,
         {
-          left: e.x * H - H * 0.5,
+          left: x * H - H * 0.5,
           top: e.y * H + H * 0.1,
           width: H * 2,
           fontSize: Math.max(16, H * 0.42),
