@@ -28,7 +28,8 @@ function yildizSoz(seviye, puan, tamam) {
   const n = !tamam ? 0 : puan >= seviye.yildiz[1] ? 3 : puan >= seviye.yildiz[0] ? 2 : 1;
   return n ? t('{n} yıldız', { n }) : t('henüz yıldız yok');
 }
-import { cal, meyveSesi, titret } from './ses';
+import { cal, efektSus, meyveSesi, titret } from './ses';
+import { sonucPaylas } from './davet';
 import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
 import { BAS_SEVIYE, BAS_GUC, SERI_EN_COK, seriOdulu } from './seri';
 import { zorMu } from './zorluk';
@@ -135,8 +136,28 @@ const BOT_ARA = 150; // bot denetim aralığı (ms)
 const BOT_DUSUN_EN_AZ = 1600, BOT_DUSUN_EN_COK = 3200;
 
 let sonKimlik = 0;
-const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
-const oynat = (anim) => new Promise((r) => anim.start(() => r()));
+// Şenliği geçme (24 Aralık 2026, Murat): dokununca bekleyen bütün süreler ve animasyonlar bitmiş sayılır, sonrakiler beklemeden akar.
+// Kurallar aynen işler: puan ve yıldız, izlenen şenlikteki gibi hesaplanır. Yalnız şenlikte açılır, sonuç kartında kapanır.
+let hizli = false;
+const bekleyenler = new Set();
+const sureli = (kur, ms) =>
+  new Promise((r) => {
+    const bitti = () => {
+      if (bekleyenler.delete(bitti)) r();
+    };
+    bekleyenler.add(bitti);
+    kur(bitti);
+    if (hizli) setTimeout(bitti, ms || 0);
+  });
+const hizlan = (v) => {
+  hizli = v;
+  efektSus(v);
+  if (v) [...bekleyenler].forEach((f) => f());
+};
+const bekle = (ms) => sureli((bitti) => setTimeout(bitti, hizli ? 0 : ms));
+const oynat = (anim) => sureli((bitti) => anim.start(() => bitti()), 16);
+// Parçanın süren düşüşü: yenisi başlarken eskisi durur (geçerken geciken eski düşüş parçayı yanlış yere götürmesin)
+const dususler = new WeakMap();
 const anahtar = (r, c) => r * M.SUTUN + c;
 
 // ---------- Ekran okuyucu adları ve duyurular (seçili dilde; anahtar Türkçe metin, oyun/dil.js) ----------
@@ -714,18 +735,28 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       Animated.spring(p.ez, { toValue: 0, speed: 22, bounciness: 14, useNativeDriver: true }),
     ]);
   const dusur = (p, r, c, mesafe, gecikme = 0) =>
-    new Promise((coz) => {
+    sureli((coz) => {
+      const eski = dususler.get(p);
+      if (eski) eski.stop();
       p.zip.stopAnimation();
       p.zip.setValue(0);
+      if (hizli) {
+        p.poz.setValue({ x: c, y: r });
+        p.ez.setValue(0);
+        return coz();
+      }
       const sure = 160 + 55 * mesafe;
-      Animated.sequence([
+      const dus = Animated.sequence([
         Animated.delay(gecikme),
         Animated.parallel([
           tasi(p, r, c, sure, Easing.in(Easing.quad)),
           Animated.timing(p.ez, { toValue: -Math.min(0.6, 0.15 * mesafe), duration: sure * 0.6, useNativeDriver: true }),
         ]),
-      ]).start(() => {
-        inis(p, Math.min(1, 0.45 + 0.12 * mesafe)).start();
+      ]);
+      dususler.set(p, dus);
+      dus.start(({ finished } = {}) => {
+        if (dususler.get(p) === dus) dususler.delete(p);
+        if (finished !== false) inis(p, Math.min(1, 0.45 + 0.12 * mesafe)).start();
         coz();
       });
     });
@@ -788,7 +819,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     seciliRef.current = h;
     setSecili(h);
   };
-  const efektEkle = (e) => setEfektler((l) => [...l, { ...e, id: ++sonKimlik }]);
+  const efektEkle = (e) => !hizli && setEfektler((l) => [...l, { ...e, id: ++sonKimlik }]);
   const efektKaldir = useCallback((id) => setEfektler((l) => l.filter((e) => e.id !== id)), []);
 
   // ---------- kurulum ----------
@@ -927,6 +958,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   }, [asama, bot, sonuc]);
 
   const hedefRef = useRef(null);
+  const senlikRef = useRef(null);
   const [baslangicOkuma, setBaslangicOkuma] = useState(null);
   const basla = () => {
     if (basladi) basladi();
@@ -1735,6 +1767,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const bedavaCikis = () => asamaRef.current === 'oyun' && !devam && !gucKullanildi.current && hamleRef.current === seviye.hamle;
   // ---------- seviye sonu ----------
   const sonucuGoster = async (basarili) => {
+    hizlan(false);
     bittiRef.current = true;
     ipucuDurdur();
     const p = puanRef.current;
@@ -1765,13 +1798,25 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   };
 
   // Hedef tamamlanınca kalan hamleler çizgili meyveye dönüşüp patlar
+  const senlikBasi = useRef(0);
+  const [senlikGecildi, setSenlikGecildi] = useState(false);
+  useEffect(() => () => hizlan(false), []);
+  const senlikGec = () => {
+    // Son hamlenin dokunuşu şenliği yanlışlıkla geçmesin
+    if (hizli || asamaRef.current !== 'senlik' || Date.now() - senlikBasi.current < 500) return;
+    cal('dugme');
+    setSenlikGecildi(true);
+    setEfektler([]);
+    hizlan(true);
+  };
   const senlik = async () => {
     setAsama('senlik');
+    senlikBasi.current = Date.now();
     kazanKalan.current = Math.max(0, hamleRef.current || 0); // şenlik hamleleri sıfırlar; istatistik ve "son hamle" başarımı gerçek kalanı ister
     setOvgu({ id: ++sonKimlik, metin: 'Garden Party!' });
     istRef.current.senlik = true;
     cal('ovgu_garden');
-    duyur(t('Hedef tamam! Kalan hamleler şenliğe dönüşüyor.'));
+    okuyucuOdak(() => senlikRef.current, 150); // bilgi, imlecin gittiği 'Şenliği geç' alanının etiketinde
     await bekle(700);
     const donusecek = Math.min(SENLIK_EN_FAZLA, hamleRef.current);
     const fazla = Math.max(0, hamleRef.current - SENLIK_EN_FAZLA);
@@ -2772,10 +2817,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       {/* Görenlerin oyunlarındaki gibi: güçlendiriciler ekranın en altında, tahta rafın üstünde (İpucu düğmesi yok; ipucu kendiliğinden, 5 sn hamlesizlikte) */}
       <View style={{ flex: 1 }} />
       <View style={{ height: 22, alignItems: 'center', justifyContent: 'flex-end' }} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-        {gucModu || gucNotu ? (
+        {gucModu || gucNotu || (asama === 'senlik' && !senlikGecildi) ? (
           <View style={{ paddingHorizontal: 20, paddingVertical: 9 }}>
             <PanoArka tur="altin" kose={14} />
-            <Text numberOfLines={1} style={oy({ fontSize: 16, color: '#5a2c0c' })}>{(!gucModu && gucNotu) || t('Kırmak istediğin parçaya dokun')}</Text>
+            <Text numberOfLines={1} style={oy({ fontSize: 16, color: '#5a2c0c' })}>{asama === 'senlik' ? t('Geçmek için dokun') : (!gucModu && gucNotu) || t('Kırmak istediğin parçaya dokun')}</Text>
           </View>
         ) : null}
       </View>
@@ -2870,6 +2915,18 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         </View>
       )}
 
+      {/* Şenlik: ekranın her yerine dokununca geçilir */}
+      {asama === 'senlik' && (
+        <View style={[TAM, { zIndex: 50 }]} accessibilityViewIsModal>
+          <Pressable
+            ref={senlikRef}
+            style={{ flex: 1 }}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('Hedef tamam! Kalan hamleler şenliğe dönüşüyor.')} ${t('Şenliği geç')}`}
+            onPress={senlikGec}
+          />
+        </View>
+      )}
       {asama === 'sonuc' && sonuc && sonuc.basarili && sonuc.albumKarti && <AlbumHaberi x={sonuc.albumKarti} />}
       {asama === 'sonuc' && sonuc && (
         <View style={st.perde} accessibilityViewIsModal>
@@ -2885,7 +2942,21 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                 <KartHedefi seviye={seviye} toplanan={toplanan} puan={puan} />
               </>
             )}
-            {sonuc.basarili && <Text style={st.kartPuan}>{sonuc.puan}</Text>}
+            {sonuc.basarili && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+                <View style={{ width: 62 }} />
+                <Text style={st.kartPuan}>{sonuc.puan}</Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t('Sonucu paylaş')}
+                  hitSlop={6}
+                  onPress={() => { cal('dugme'); sonucPaylas({ no: seviye.no, yildiz: sonuc.yildiz, puan: sonuc.puan, rekor: sonuc.rekor }); }}
+                  style={({ pressed }) => [{ width: 50, marginLeft: 12, marginTop: 8 }, pressed && { transform: [{ scale: 0.92 }] }]}
+                >
+                  <TahtaDaire boy={50}><Image source={ARAYUZ_RESIM.davetZarf} style={{ width: 38, height: 38 }} resizeMode="contain" fadeDuration={0} /></TahtaDaire>
+                </Pressable>
+              </View>
+            )}
             {sonuc.rekor && <Text style={st.kartAlt}>{t('Yeni rekor!')}</Text>}
             {sonuc.sandik && <SandikDolus {...sonuc.sandik} />}
             {sonuc.bolumOdulu && (

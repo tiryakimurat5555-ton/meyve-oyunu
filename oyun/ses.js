@@ -205,8 +205,12 @@ AppState.addEventListener('change', (d) => {
   } catch (e) {}
 });
 
+// Şenlik geçilirken ses ve titreşim yağmuru olmasın (24 Aralık 2026)
+let sus = false;
+export const efektSus = (v) => { sus = !!v; };
 export function cal(ad, ses = 1) {
   hareketVar();
+  if (sus) return;
   if (ad === 'kazandin' || ad === 'kaybettin' || ad === 'acilis') muzikKis(ad === 'kazandin' ? 3200 : 2600);
   if (!sesAcik || efektSurgu <= 0.001) return;
   if (hazir && !havuzlar[ad]) havuzKur(ad);
@@ -241,7 +245,7 @@ export function meyveSesi(turAdi, sutun, sutunSayisi) {
 }
 
 export function titret(guc) {
-  if (!titresimAcik) return;
+  if (sus || !titresimAcik) return;
   try {
     if (guc === 'hafif') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     else if (guc === 'orta') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);

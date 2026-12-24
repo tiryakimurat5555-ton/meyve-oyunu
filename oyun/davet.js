@@ -7,7 +7,7 @@ import { Platform, Share } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import { kurulumKimligi, SUNUCU_ADRES } from './sunucu';
-import { t } from './dil';
+import { dilKodu, t } from './dil';
 
 const KAYIT = 'meyve-davet-v1';
 const ILK_KAYIT = 'meyve-davet-ilk-v1';
@@ -138,11 +138,28 @@ export async function ilkAcilisKodu(yeni) {
 export async function davetPaylas() {
   const d = durum;
   if (!d || !d.kod) return false;
-  const mesaj = t("Prism Orchard'a davetlisin! 🍓\n\nKristal meyvelerle dolu bu eşleştirme oyununda 12.800 seviye seni bekliyor.\n\n🎁 Davet ödülü: 10. seviyeyi geçtiğinde ikimiz de 2 saat sınırsız can kazanıyoruz.\n\nİndir: {adres}\nDavet kodu: {kod}", { adres: d.adres, kod: d.kod });
+  const mesaj = t("Prism Orchard'a davetlisin! 🍓\n\nKristal meyvelerle dolu bu eşleştirme oyununda 12.800 seviye seni bekliyor.\n\n🎁 Davet ödülü: 10. seviyeyi geçtiğinde ikimiz de 2 saat sınırsız can kazanıyoruz.\n\nİndir: {adres}\nDavet kodu: {kod}", { adres: baglanti(d), kod: d.kod });
+  return paylas(mesaj);
+}
+// Bağlantının önizlemesi (WhatsApp vb.) paylaşanın dilinde çıksın
+const baglanti = (d) => `${d.adres}?l=${dilKodu()}`;
+async function paylas(mesaj) {
   try {
     const r = await Share.share(Platform.OS === 'ios' ? { message: mesaj } : { message: mesaj, title: 'Prism Orchard' });
-    return r && r.action === Share.sharedAction;
+    return !!r && r.action === Share.sharedAction;
   } catch {
     return false;
   }
+}
+const sayiYaz = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, { en: ',', fr: '\u202f' }[dilKodu()] || '.');
+// Seviye sonucu (24 Aralık 2026, Murat): puan ve yıldızlar + davet bağlantısı; kod henüz alınamadıysa bağlantısız gider
+export async function sonucPaylas({ no, yildiz, puan, rekor }) {
+  const d = durum && durum.kod ? durum : null;
+  const satirlar = [
+    t("Prism Orchard'da {seviye}. seviyeyi tamamladım! 🍓", { seviye: sayiYaz(no) }),
+    `${'⭐'.repeat(yildiz)}\n` + (rekor ? t('🏆 Yeni rekorum: {puan} puan', { puan: sayiYaz(puan) }) : t('🏆 Puanım: {puan}', { puan: sayiYaz(puan) })),
+    t('Skorumu geçebilir misin? Kristal meyvelerle dolu 12.800 seviye seni bekliyor.'),
+  ];
+  if (d) satirlar.push(t('🎁 Davetimle katıl: 10. seviyeyi geçtiğinde ikimiz de 2 saat sınırsız can kazanıyoruz.'), t('İndir: {adres}\nDavet kodu: {kod}', { adres: baglanti(d), kod: d.kod }));
+  return paylas(satirlar.join('\n\n'));
 }

@@ -420,6 +420,13 @@ DÜZELEN: (1) sonuç kartında VO yıldız ve puanı hiç okumadı: imleç "Tekr
 imleç başlığa 900 ve 1800 ms'de iki kez; gorsel.js siraliDuyur (queue: true) → "Günlük görev tamamlandı" ve "Albüme eklendi" okunanı kesmez. (2) haritadan girilen seviyede "Harita" düğmesinde ev simgesi vardı → geriSimge.
 (3) bot seviye bitmeden kapatılınca oyun bot oyunu sayılmıyordu (görev, başarım, sunucu verisi ilerliyordu) → bot bir kez açıldıysa s.bot; seri değişmez. Web: araclar/web-deneme/sonuc-dene.cjs (VO=1). TELEFONDA DENENMEDİ.
 
+## ŞENLİĞİ GEÇME + SONUCU PAYLAŞMA (24 Aralık 2026, Murat "3 ve 4. Paylaşım linkinin metni profesyonel olsun yine")
+ŞENLİK: ekranın herhangi bir yerine dokununca geçilir (Oyun.js senlikGec; ilk 500 ms dokunuş sayılmaz); altta altın pano "Geçmek için dokun". Kurallar aynen işler, yalnız beklemeler biter (modül düzeyi hizli / sureli / bekle / oynat;
+efekt ve ses susar: ses.js efektSus) → puan ve yıldız izlenen şenlikle aynı hesaplanır. YENİ KOD: animasyon beklerken bekle()/oynat() kullan, çıplak Promise yazma (geçilemez). VO: tam ekran düğme, imleç ona gider
+("Hedef tamam! Kalan hamleler şenliğe dönüşüyor. Şenliği geç"). PAYLAŞ: kazanma kartında puanın sağında tahta daire + zarf → davet.js sonucPaylas: seviye, yıldızlar, puan / rekor, davet ödülü, bağlantı + kod (6 dil; kod yoksa bağlantısız).
+BAĞLANTI ÖNİZLEMESİ: davet sayfasında (prism-sunucu) og:image docs/onizleme.jpg (GitHub Pages) + başlık/açıklama; adrese ?l=<dil> eklenir, önizleme paylaşanın dilinde. Alan adı alınınca ONIZLEME adresi de taşınabilir.
+Web: araclar/web-deneme/gec-dene.cjs (SE=1, GEC=0, VO=1, DIL=de). Mağaza sayfaları açılana dek bağlantıdaki indirme düğmeleri test dışındakilere çalışmaz. TELEFONDA DENENMEDİ.
+
 ## SEVİYE 35 EKRAN GÖRÜNTÜLERİ (24 Aralık 2026 00:28, Murat, yazısız: giriş kartı + tahta)
 DÜZELENLER: (1) "Mavi kenarlı kar" anlatan tanıtım kartında resim düz kardı → assets/tas/kar2.png, metin kısaldı; (2) YENİ! rozeti güçlendirici sayısına değiyordu → BasSecici alt boşluk; (3) tahtada meyvenin önündeki kar
 (KarUst) ve kum (KumUst) hâlâ kodla çizilmişti (düz beyaz, göz gibi mavi noktalar, kalın karda ağız kapalı + boş daire) → resimli OrtuResmi (kar_ust, kum_ust; araclar/ortu-resimleri.py, kredisiz). Kodla kalan benzerleri: BalUst, CicekUst.
