@@ -1,0 +1,4 @@
+--------- beginning of main
+12-24 19:36:37.196 I/ReactNativeJS( 4499): Running "main"
+12-24 19:37:50.257 I/ReactNativeJS( 6561): Running "main"
+12-24 19:42:36.759 I/ReactNativeJS( 6561): PAYLASIM RESMI true file:///data/user/0/com.murat5561.prismorchard/cache/ReactNative-snapshot-image4278305158607330795.jpg

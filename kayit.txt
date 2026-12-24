@@ -1,0 +1,8 @@
+Performing Streamed Install
+Success
+19:37:31 ana ekran
+19:38:09 BULUNAMADI: Diyar seç
+19:38:29 seviyeler bitti
+12-24 19:42:36.759 I/ReactNativeJS( 6561): PAYLASIM RESMI true file:///data/user/0/com.murat5561.prismorchard/cache/ReactNative-snapshot-image4278305158607330795.jpg
+19:42:52 bitti; hata satırı: 0
+commit 9d71ac398319f424e4a3cad311121a7e26507302
