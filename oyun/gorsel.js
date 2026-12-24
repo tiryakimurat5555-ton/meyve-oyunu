@@ -1,5 +1,6 @@
 // Görsel parçalar: meyveler, özel parça görünümleri, efektler, kutular, kartlar.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useDonus, useSusDongu } from './sakin';
 import { Text } from './Yazi';
@@ -991,96 +992,65 @@ export function BalZemin({ H, r, c }) {
   );
 }
 export function BalUst({ H, r, c }) {
-  const b = H - 3;
-  return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, overflow: 'hidden', borderWidth: 2.5, borderColor: 'rgba(217,138,0,0.9)' }}>
-      <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: b * 0.12, backgroundColor: '#ffb726' }} />
-      {[[0.12, 0.2], [0.42, 0.28], [0.74, 0.18]].map(([x, h], i) => (
-        <View key={i} style={{ position: 'absolute', left: b * x, top: 0, width: b * 0.13, height: b * h, borderBottomLeftRadius: b, borderBottomRightRadius: b, backgroundColor: '#ffb726', borderWidth: 1, borderTopWidth: 0, borderColor: '#d98a00' }} />
-      ))}
-    </View>
-  );
+  return <OrtuResmi kaynak={TAS_RESIM.balUst} H={H} r={r} c={c} kenar="rgba(217,138,0,0.9)" kalin={2} />;
 }
 export function BalIkon({ boy = 26 }) {
-  return (
-    <View style={{ width: boy, height: boy, borderRadius: boy * 0.25, backgroundColor: '#ffb726', borderWidth: 2, borderColor: '#d98a00', overflow: 'hidden' }}>
-      {[[0.15, 0.4], [0.5, 0.55], [0.78, 0.35]].map(([x, h], i) => (
-        <View key={i} style={{ position: 'absolute', left: boy * x - boy * 0.08, top: 0, width: boy * 0.16, height: boy * h, borderBottomLeftRadius: boy, borderBottomRightRadius: boy, backgroundColor: '#e89a00' }} />
-      ))}
-      <View style={{ position: 'absolute', left: boy * 0.2, bottom: boy * 0.15, width: boy * 0.25, height: boy * 0.12, borderRadius: boy, backgroundColor: 'rgba(255,240,180,0.8)' }} />
-    </View>
-  );
+  return <Image source={BAL_RESIM} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />;
 }
 
+const BAL_RESIM = require('../assets/zemin/bal.png');
+const CICEK_PEMBE = require('../assets/arayuz/kose_cicek.png');
+const CICEK_RESIM = [require('../assets/nesne/cicek0.png'), require('../assets/nesne/cicek1.png'), require('../assets/nesne/cicek2.png'), require('../assets/nesne/cicek3.png'), require('../assets/nesne/cicek4.png'), require('../assets/nesne/cicek5.png')];
+const OK_RESMI = require('../assets/arayuz/geri.png');
+const KUYU_RESIM = require('../assets/nesne/tn_akinti.png');
 // ---------- Çiçek (Arı Bahçesi) ----------
 // Zemindeki çiçek: meyvenin arkasında, taç yaprakları meyvenin kenarlarından taşar (renk = tozlanması için gereken meyve)
 export function CicekZemin({ H, tur, r, c }) {
-  const m = MEYVELER[tur] || MEYVELER[0];
-  const b = H - 3;
-  const y = b * 0.4;
+  const b = H - 1;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.22, overflow: 'hidden', backgroundColor: '#fff6d6' }}>
-      {[0, 60, 120, 180, 240, 300].map((a) => {
-        const rad = ((a + 30) * Math.PI) / 180;
-        return <View key={a} style={{ position: 'absolute', left: b / 2 + Math.cos(rad) * b * 0.36 - y / 2, top: b / 2 + Math.sin(rad) * b * 0.36 - y / 2, width: y, height: y, borderRadius: y, backgroundColor: m.renk, opacity: 0.85, borderWidth: 1.5, borderColor: '#ffffff' }} />;
-      })}
+    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 0.5, top: r * H + 0.5, width: b, height: b, borderRadius: H * 0.22, overflow: 'hidden', backgroundColor: '#fff6d6', alignItems: 'center', justifyContent: 'center' }}>
+      <Image source={CICEK_RESIM[tur] || CICEK_RESIM[0]} style={{ width: b * 1.16, height: b * 1.16 }} resizeMode="contain" fadeDuration={0} />
     </View>
   );
 }
 // Meyvenin üstünde sağ alt köşede küçük çiçek rozeti: hangi rengin gerektiği meyve üstündeyken de görünsün
 export function CicekUst({ H, tur, r, c }) {
-  const m = MEYVELER[tur] || MEYVELER[0];
-  const b = H * 0.34;
-  const y = b * 0.46;
-  return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + H - b - 1, top: r * H + H - b - 1, width: b, height: b }}>
-      {[0, 72, 144, 216, 288].map((a) => {
-        const rad = ((a - 90) * Math.PI) / 180;
-        return <View key={a} style={{ position: 'absolute', left: b / 2 + Math.cos(rad) * b * 0.27 - y / 2, top: b / 2 + Math.sin(rad) * b * 0.27 - y / 2, width: y, height: y, borderRadius: y, backgroundColor: m.renk, borderWidth: 1, borderColor: '#ffffff' }} />;
-      })}
-      <View style={{ position: 'absolute', left: b * 0.36, top: b * 0.36, width: b * 0.28, height: b * 0.28, borderRadius: b, backgroundColor: '#ffd23f', borderWidth: 1, borderColor: '#c98a00' }} />
-    </View>
-  );
+  const b = H * 0.42;
+  return <Image source={CICEK_RESIM[tur] || CICEK_RESIM[0]} style={{ position: 'absolute', left: c * H + H - b, top: r * H + H - b, width: b, height: b }} resizeMode="contain" fadeDuration={0} />;
 }
 export function CicekIkon({ boy = 26, tur = null }) {
-  const renk = tur == null ? '#ff8fc7' : (MEYVELER[tur] || MEYVELER[0]).renk;
-  const y = boy * 0.46;
-  return (
-    <View style={{ width: boy, height: boy }}>
-      {[0, 72, 144, 216, 288].map((a) => {
-        const rad = ((a - 90) * Math.PI) / 180;
-        return <View key={a} style={{ position: 'absolute', left: boy / 2 + Math.cos(rad) * boy * 0.27 - y / 2, top: boy / 2 + Math.sin(rad) * boy * 0.27 - y / 2, width: y, height: y, borderRadius: y, backgroundColor: renk, borderWidth: 1, borderColor: '#ffffff' }} />;
-      })}
-      <View style={{ position: 'absolute', left: boy * 0.36, top: boy * 0.36, width: boy * 0.28, height: boy * 0.28, borderRadius: boy, backgroundColor: '#ffd23f', borderWidth: 1, borderColor: '#c98a00' }} />
-    </View>
-  );
+  return <Image source={tur == null ? CICEK_PEMBE : CICEK_RESIM[tur] || CICEK_RESIM[0]} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />;
 }
 // ---------- Taşıyıcı bant / rüzgâr (Rüzgârlı Tepe) ----------
 // Satırın arkasında açık mavi şerit ve her karede yön okları (meyvelerin altında kalır, kenarlarda görünür)
 export function BantSerit({ r, yon, H }) {
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: r * H + 1, width: H * 8, height: H - 2, borderRadius: H * 0.2, backgroundColor: 'rgba(120,180,230,0.35)', borderTopWidth: 2, borderBottomWidth: 2, borderColor: 'rgba(90,150,210,0.55)' }}>
-      {Array.from({ length: 8 }, (_, c) => (
-        <Text key={c} style={{ position: 'absolute', left: c * H + H * (yon > 0 ? 0.62 : 0.06), top: H * 0.3, fontSize: H * 0.34, lineHeight: H * 0.4, fontWeight: '900', color: 'rgba(40,110,180,0.85)' }}>
-          {yon > 0 ? '»' : '«'}
-        </Text>
-      ))}
     </View>
+  );
+}
+
+// Yön okları meyvelerin ve buzun ÜSTÜNDE, karelerin arasında (24 Aralık 2026: altta kaldıkları için buzlu satırda hiç görünmüyordu)
+export function BantOk({ r, yon, H }) {
+  const b = H * 0.4;
+  return (
+    <>
+      {[1, 3, 5, 7].map((c) => (
+        <Image key={c} source={OK_RESMI} style={{ position: 'absolute', left: c * H - b / 2, top: r * H + H / 2 - b / 2, width: b, height: b, transform: [{ rotate: yon > 0 ? '180deg' : '0deg' }] }} resizeMode="contain" fadeDuration={0} />
+      ))}
+    </>
   );
 }
 
 // ---------- Değirmen çarkı (Değirmen Tepesi) ----------
 // 2x2 karenin altında ahşap çerçeve + ortada dört kanatlı küçük çark göbeği (meyvelerin arasında görünür)
 export function CarkCerceve({ r, c, H }) {
-  const g = H * 0.34;
+  const g = H * 0.5;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H, top: r * H, width: H * 2, height: H * 2 }}>
       <View style={{ position: 'absolute', left: 1, top: 1, right: 1, bottom: 1, borderRadius: H * 0.3, backgroundColor: 'rgba(240,200,120,0.45)', borderWidth: 3, borderColor: '#b07a3a' }} />
       <View style={{ position: 'absolute', left: H - g / 2, top: H - g / 2, width: g, height: g, alignItems: 'center', justifyContent: 'center' }}>
-        {[0, 90].map((a) => (
-          <View key={a} style={{ position: 'absolute', width: g, height: g * 0.24, borderRadius: g * 0.1, backgroundColor: '#f6e7c8', borderWidth: 1.5, borderColor: '#8a5a24', transform: [{ rotate: `${a + 45}deg` }] }} />
-        ))}
-        <View style={{ width: g * 0.34, height: g * 0.34, borderRadius: g, backgroundColor: '#8a5a24' }} />
+<Image source={ARAYUZ_RESIM.karistir} style={{ width: g, height: g }} resizeMode="contain" fadeDuration={0} />
       </View>
     </View>
   );
@@ -1134,7 +1104,7 @@ export function GomuluSandik({ s, H, bulundu }) {
       {[0.25, 0.75].map((k) => (
         <View key={k} style={{ position: 'absolute', left: y === 'd' ? '8%' : `${k * 100 - 2}%`, top: y === 'd' ? `${k * 100 - 2}%` : '8%', width: y === 'd' ? '84%' : '4%', height: y === 'd' ? '4%' : '84%', backgroundColor: '#7a4a1e' }} />
       ))}
-      {bulundu && <Text style={{ fontSize: H * 0.4 }}>✨</Text>}
+      {bulundu && <Image source={ARAYUZ_RESIM.parilti} style={{ width: H * 0.8, height: H * 0.8 }} resizeMode="contain" fadeDuration={0} />}
     </View>
   );
 }
@@ -1151,12 +1121,16 @@ function SandikIkonKod({ boy = 26 }) {
 
 // ---------- Akıntı kapıları (Göl Kıyısı) ----------
 // Giriş: hücrenin alt kenarında su girdabı; çıkış: hücrenin üst kenarında aynı renkte dalga. Her kapı çiftinin kendi rengi ve numarası var.
+const KB = (H) => H * 0.62; // kuyu resminin boyu
 const KAPI_RENK = ['#2f9fe0', '#22b39a', '#8a6be0', '#e07a2f'];
 export function KapiIsareti({ k, i, H }) {
   const renk = KAPI_RENK[i % KAPI_RENK.length];
   const isaret = (r, c, giris) => (
-    <View key={giris ? 'g' : 'c'} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.06, top: giris ? r * H + H * 0.74 : r * H + 1, width: H * 0.88, height: H * 0.25, borderRadius: H * 0.13, backgroundColor: renk, opacity: 0.92, borderWidth: 2, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontSize: H * 0.18, lineHeight: H * 0.22, fontWeight: '900', color: '#ffffff' }}>{giris ? `▼ ${i + 1}` : `${i + 1} ▼`}</Text>
+    <View key={giris ? 'g' : 'c'} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.5 - KB(H) / 2, top: giris ? (r + 1) * H - KB(H) * 0.8 : r * H - KB(H) * 0.06, width: KB(H), height: KB(H) * 0.82, alignItems: 'center' }}>
+      <Image source={KUYU_RESIM} style={{ width: KB(H), height: KB(H) * 0.82 }} resizeMode="contain" fadeDuration={0} />
+      <View style={{ position: 'absolute', right: -H * 0.1, top: giris ? -H * 0.06 : H * 0.12, minWidth: H * 0.32, height: H * 0.32, borderRadius: H, backgroundColor: renk, borderWidth: 1.5, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={oy({ fontSize: H * 0.22, color: '#ffffff' })}>{i + 1}</Text>
+      </View>
     </View>
   );
   return (
@@ -1374,7 +1348,11 @@ export function KurdeleBaslik({ yazi, zor, sayfa, okuma, acildi }) {
 export const KART_BOSLUK = 25;
 export const kartGenislik = (EG) => Math.min(EG - 18, 376);
 export function GirisKart({ children, stil, baslik, zor, okuma }) {
-  const { width: EG } = useWindowDimensions();
+  const { width: EG, height: EY } = useWindowDimensions();
+  // Uzun kart kısa ekrana sığmazsa bütünüyle küçülür (24 Aralık 2026: küçük Android ve iPhone SE'de başlık üstten, kart alttan taşıyordu)
+  const kenar = useSafeAreaInsets();
+  const [boy, setBoy] = useState(0);
+  const sig = boy ? Math.max(0.6, Math.min(1, (EY - kenar.top - kenar.bottom - 12) / (boy + (baslik != null ? 56 : 0)))) : 1;
   const resimli = typeof RESIMLI_ARAYUZ !== 'undefined' && RESIMLI_ARAYUZ;
   const t = useRef(new Animated.Value(0)).current;
   const basladi = useRef(false);
@@ -1393,7 +1371,8 @@ export function GirisKart({ children, stil, baslik, zor, okuma }) {
   }, []);
   return (
     <Animated.View
-      style={[st.kart, resimli && st.kartResim, resimli && { width: kartGenislik(EG) }, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}
+      style={[st.kart, resimli && st.kartResim, resimli && { width: kartGenislik(EG) }, baslik != null && resimli && { marginTop: 40 }, stil, { opacity: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0, 1, 1] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.6 * sig, sig] }) }] }]}
+      onLayout={(e) => setBoy(Math.round(e.nativeEvent.layout.height))}
     >
       {resimli && <PanoArka tur="krem" kose={40} hazir={() => setTimeout(basla, 140)} />}
       {baslik != null && (resimli ? <KurdeleBaslik yazi={baslik} zor={zor} okuma={okuma} acildi={acildi} /> : <Text style={st.kartBaslik} accessibilityRole="header">{baslik}</Text>)}
@@ -1842,6 +1821,7 @@ export const TAS_RESIM = {
   fici: require('../assets/tas/fici.png'),
   sis: require('../assets/tas/sis.png'),
   tohum: require('../assets/tas/tohum.png'),
+  balUst: require('../assets/tas/bal_ust.png'),
   haritaTas: require('../assets/tas/harita_tas.png'),
   haritaTasZor: require('../assets/tas/harita_tas_zor.png'), // zor seviye taşı (mor, 20 Aralık 2026)
 };

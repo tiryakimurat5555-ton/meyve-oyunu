@@ -490,7 +490,8 @@ function resimliParca(p, H, e) {
     const b = Number(e.slice(2)) || 0;
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
-        <Image source={NESNE_RESIM.prizma} style={{ position: 'absolute', top: -H * 0.04, width: H * 0.96, height: H * 0.72 }} resizeMode="contain" fadeDuration={0} />
+        <View style={{ position: 'absolute', left: H * 0.05, top: H * 0.05, width: H * 0.9, height: H * 0.9, borderRadius: H * 0.22, backgroundColor: '#7d6aa6' }} />
+        <Image source={NESNE_RESIM.prizma} style={{ position: 'absolute', top: -H * 0.04, width: H * 0.92, height: H * 0.72 }} resizeMode="contain" fadeDuration={0} />
         <View style={{ position: 'absolute', bottom: H * 0.06, flexDirection: 'row', flexWrap: 'wrap', width: H * 0.66, justifyContent: 'center' }}>
           {RENK.map((r, i) => (
             <View key={i} style={{ width: H * 0.13, height: H * 0.13, margin: 1, borderRadius: H, backgroundColor: b & (1 << i) ? r : 'rgba(255,255,255,0.75)', borderWidth: 1.5, borderColor: r }} />
@@ -575,7 +576,7 @@ function resimliParca(p, H, e) {
     return (
       <View style={{ width: H, height: H }}>
         <Nesne H={H} ad="robot" />
-        <Rozet H={H} yazi={['↑', '→', '↓', '←'][y]} renk="#2a6ad8" />
+        <OkRozet H={H} y={y} stil={{ position: 'absolute', right: -H * 0.03, bottom: -H * 0.02 }} />
       </View>
     );
   }
@@ -669,7 +670,7 @@ function resimliParca(p, H, e) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Nesne H={H} ad="firildak" />
-        <Text style={{ position: 'absolute', fontSize: H * 0.3, fontWeight: '900', color: '#c8401a', textShadowColor: '#fff', textShadowRadius: 3, transform: [{ rotate: `${y * 90}deg` }, { translateY: -H * 0.32 }] }}>▲</Text>
+        <OkRozet H={H} y={y} stil={{ position: 'absolute', left: H * (0.29 + [0, 0.29, 0, -0.29][y]), top: H * (0.29 + [-0.29, 0, 0.29, 0][y]) }} />
       </View>
     );
   }
@@ -865,7 +866,7 @@ export function IsikHatti({ yol, H }) {
       {yol.map(([r, c], i) => (
         <View key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.18, top: r * H + H * 0.18, width: H * 0.64, height: H * 0.64, borderRadius: H, backgroundColor: 'rgba(255,236,90,0.33)', borderWidth: 2, borderColor: 'rgba(255,214,0,0.55)' }} />
       ))}
-      {yol.length ? <Image source={NESNE_RESIM.isikKulesi} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: -H * 0.05, top: yol[0][0] * H - H * 0.05, width: H * 0.36 * 1.25, height: H * 0.36 * 1.25 }} /> : null}
+      {yol.length ? <Image source={NESNE_RESIM.isikKulesi} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: -H * 0.13, top: yol[0][0] * H + H * 0.36, width: H * 0.62, height: H * 0.62 }} /> : null}
     </>
   );
 }
@@ -958,12 +959,18 @@ export function GunAyZemin({ H, r, c, gunes, acik }) {
 }
 
 // Meyvenin üstünde köşe rozetleri: nota numarası, güneş / ay
-export function ZeminRozet({ H, r, c, yazi, renk, soluk }) {
+// resim: yazı yerine küçük resim (kuyruklu yıldız, kum saati, güneş, ay); ok: yön (0 yukarı, saat yönünde)
+export function ZeminRozet({ H, r, c, yazi, renk, soluk, resim, ok }) {
+  if (ok != null) return <OkRozet H={H} y={ok} stil={{ position: 'absolute', left: c * H - H * 0.02, top: r * H - H * 0.02 }} />;
+  if (resim) return <Image source={NESNE_RESIM[resim] || resim} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: c * H, top: r * H, width: H * 0.42, height: H * 0.42, opacity: soluk ? 0.45 : 1 }} />;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: r * H + 1, minWidth: H * 0.34, height: H * 0.34, paddingHorizontal: 2, borderRadius: H, backgroundColor: renk, opacity: soluk ? 0.45 : 1, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#fff' }}>
       <Text style={{ color: '#fff', fontWeight: '900', fontSize: H * 0.2 }}>{yazi}</Text>
     </View>
   );
+}
+function OkRozet({ H, y, stil }) {
+  return <Image source={OK_RESIM} resizeMode="contain" fadeDuration={0} style={[{ width: H * 0.42, height: H * 0.42 }, stil, { transform: [{ rotate: `${90 + y * 90}deg` }] }]} />;
 }
 
 // Reçel ve yankı (zemin), buz pisti, olta sütunu, karanlık örtü
@@ -1016,14 +1023,16 @@ export function CitCizgi({ zemin, H }) {
   );
   return <>{l}</>;
 }
-const PORTAL_RENK = ['#2ab0ff', '#ff6ad0', '#ffb020'];
+const PORTAL_RENK = ['#7a4ad8', '#e0409a', '#e08a10'];
+const ISIN_KAPI = [require('../assets/nesne/isin_kapi0.png'), require('../assets/nesne/isin_kapi1.png'), require('../assets/nesne/isin_kapi2.png')];
 export function PortalIsareti({ portallar, H }) {
   return (
     <>
       {portallar.map((pp, i) =>
         pp.map(([r, c], j) => (
-          <View key={`${i}-${j}`} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.04, top: r * H + H * 0.04, width: H * 0.92, height: H * 0.92, borderRadius: H, borderWidth: 4, borderColor: PORTAL_RENK[i % PORTAL_RENK.length], backgroundColor: 'rgba(255,255,255,0.18)' }}>
-            <Text style={{ position: 'absolute', left: -2, top: -4, fontSize: H * 0.22, fontWeight: '900', color: PORTAL_RENK[i % PORTAL_RENK.length] }}>{i + 1}</Text>
+          <View key={`${i}-${j}`} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.04, top: r * H + H * 0.04, width: H * 0.92, height: H * 0.92 }}>
+            <Image source={ISIN_KAPI[i % 3]} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: -H * 0.04, top: -H * 0.04, width: H, height: H }} />
+            {portallar.length > 1 ? <View style={{ position: 'absolute', left: -2, top: -2, minWidth: H * 0.32, height: H * 0.32, borderRadius: H, backgroundColor: PORTAL_RENK[i % 3], borderWidth: 1.5, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: H * 0.2, fontWeight: '900', color: '#ffffff' }}>{i + 1}</Text></View> : null}
           </View>
         ))
       )}
@@ -1053,7 +1062,7 @@ export function YapbozHedef({ sutunlar, H }) {
   return (
     <>
       {sutunlar.map((c, i) => (
-        <Text key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.62, top: 7 * H + H * 0.6, fontSize: H * 0.3 }}>🧩</Text>
+        <Image key={i} source={NESNE_RESIM.yapboz} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: c * H + H * 0.6, top: 7 * H + H * 0.6, width: H * 0.38, height: H * 0.38 }} />
       ))}
     </>
   );
@@ -1077,6 +1086,16 @@ const ik = (e, ad) =>
     }
     return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>{e}</Text>;
   };
+// Beyaz / saydam resimler krem kutuda görünmüyordu (24 Aralık 2026): koyu yuvarlak köşeli kare üstünde
+function koyuZemin(I, renk = '#7d6aa6') {
+  return function KoyuIkon({ boy = 26 }) {
+    return (
+      <View style={{ width: boy, height: boy, borderRadius: boy * 0.24, backgroundColor: renk, alignItems: 'center', justifyContent: 'center' }}>
+        <I boy={boy * 0.9} />
+      </View>
+    );
+  };
+}
 export function DevIkon({ boy = 26, meyve }) {
   if (!RESIMLI_NESNE) return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>🍉</Text>;
   return (
@@ -1109,7 +1128,7 @@ export const KayaIkon = ik('🪨', 'tasBlok');
 export const KarincaIkon = ik('🐜', 'karinca');
 export const KomurIkon = ik('⚫', 'komur');
 export const KavanozIkon = ik('🍯', 'kavanoz');
-export const AgIkon = ik('🕸️', 'ag');
+export const AgIkon = koyuZemin(ik('🕸️', 'ag'));
 export const OrumcekIkon = ik('🕷️', 'orumcek');
 export const NotaIkon = ik('🎵', 'z:nota');
 export const HazineIkon = ik('💰', 'sandikAltin');
@@ -1118,7 +1137,7 @@ export const BoruIkon = ik('🚿', 'boru');
 export const AgacIkon = ik('🌳', 'fidan3');
 export const FirildakIkon = ik('🌀', 'firildak');
 export const GunesIkon = ik('☀️', 'gunes');
-export const AyIkon = ik('🌙', 'ay');
+export const AyIkon = koyuZemin(ik('🌙', 'ay'), '#4b4f9c');
 export const KartIkon = ik('🃏', 'kart');
 // Hedef simgesi tahtadaki ilk hayvanın resmi olsun (hep tavşan görünüyordu)
 const HAYVAN_IK = [0, 1, 2, 3, 4, 5].map((i) => ik(HAYVAN_E[i], 'hy' + i));
@@ -1137,9 +1156,9 @@ export const MatruskaIkon = ik('🪆', 'matruska');
 export const DevreIkon = ik('💡', 'ampul1');
 export const SihirIkon = ik('🎩', 'sapka');
 export const CitIkon = ik('🚧', 'cit');
-export const PrizmaIkon = ik('🔷', 'prizma');
+export const PrizmaIkon = koyuZemin(ik('🔷', 'prizma'));
 export const BilardoIkon = ik('🎱', 'bilardo');
-export const KopukIkon = ik('🫧', 'kopuk');
+export const KopukIkon = koyuZemin(ik('🫧', 'kopuk'), '#7fb2dc');
 export const RenkKapiIkon = ik('🚪', 'kapi');
 export const BataklikIkon = ik('🐸', 'camur');
 export const TavukIkon = ik('🐔', 'tavuk');

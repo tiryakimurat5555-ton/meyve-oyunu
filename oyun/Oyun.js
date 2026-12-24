@@ -65,6 +65,7 @@ import {
   CivcivIkon,
   MantarIkon,
   BantSerit,
+  BantOk,
   CarkCerceve,
   KumZemin,
   KumUst,
@@ -581,7 +582,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   };
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
-  const TAHTA = Math.floor(Math.min(EG - 20, EY * 0.58, 560));
+  // Üst kutular + bot düğmesi + güçlendirici rafı sığsın: kısa ekranda (iPhone SE, 640'lık Android) raf ve sayıları ekranın altında kalıyordu (24 Aralık 2026)
+  const kalanBoy = EY - ek.top - ek.bottom - (EY < 720 ? 198 : 220) - (BOT_GORUNUR ? 32 : 0) - (seviye.no >= GUC_SEVIYE ? 78 : 0);
+  const TAHTA = Math.floor(Math.max(240, Math.min(EG - 20, EY * 0.58, 560, kalanBoy)));
   const H = TAHTA / M.SUTUN;
 
   const [, setSurum] = useState(0);
@@ -2745,13 +2748,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               const b = M.dvBilgi(p.ek);
               return <DevMeyve key={`dv${r}-${c}`} r={r} c={c} H={H} resim={MEYVELER[b.tur].resim} kat={b.kat} enCok={M.DEV_KAT} />;
             })}
+            {(seviye.bant || []).map(({ satir: r, yon }) => <BantOk key={`bo${r}`} r={r} yon={yon} H={H} />)}
             {(seviye.kapilar || []).map((k, i) => (
               <KapiIsareti key={`kp${i}`} k={k} i={i} H={H} />
             ))}
             {seviye.karanlik ? (() => { const en = engelIzgarasi(); return en.map((s2, r) => s2.map((_, c) => (M.karanlikMi(en, r, c) ? <KaranlikKatman key={`kr${r}-${c}`} H={H} r={r} c={c} /> : null))); })() : null}
             {seviye.citler ? <CitCizgi zemin={zemin.current} H={H} /> : null}
             {seviye.portallar ? <PortalIsareti portallar={seviye.portallar} H={H} /> : null}
-            {zemin.current.map((satir, r) => satir.map((k, c) => (M.okMu(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={['↑', '→', '↓', '←'][k - M.OKZ]} renk="#2a6ad8" /> : k === M.GOKTAS ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi="☄" renk="#e0402a" /> : k === M.KUMSAAT ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi="⌛" renk="#c8962a" /> : M.harfMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={kelime()[k - M.HARF] || ''} renk={k === M.enKucukHarf(zemin.current) ? '#e0402a' : '#3a6ac8'} /> : M.notaMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={`♪${k - M.NOTA + 1}`} renk="#7a5ad8" /> : k === M.GUNES || k === M.AY ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={k === M.GUNES ? '☀' : '☾'} renk={k === M.GUNES ? '#f0a000' : '#4a4ab0'} soluk={(k === M.GUNES) !== M.gunduzMu()} /> : null)))}
+            {zemin.current.map((satir, r) => satir.map((k, c) => (M.okMu(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} ok={k - M.OKZ} /> : k === M.GOKTAS ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim="tnKuyruklu" /> : k === M.KUMSAAT ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={ARAYUZ_RESIM.hamle3} /> : M.harfMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={kelime()[k - M.HARF] || ''} renk={k === M.enKucukHarf(zemin.current) ? '#e0402a' : '#3a6ac8'} /> : M.notaMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={`♪${k - M.NOTA + 1}`} renk="#7a5ad8" /> : k === M.GUNES || k === M.AY ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={k === M.GUNES ? 'gunes' : 'ay'} soluk={(k === M.GUNES) !== M.gunduzMu()} /> : null)))}
             {zemin.current.map((satir, r) => satir.map((k, c) => (k > 0 && k !== M.KURU && k !== M.TOZ && k < M.KAYA1 ? (k === M.KUM ? <KumUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : k === M.BAL ? <BalUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : M.cicekMi(k) ? <CicekUst key={`u${r}-${c}`} H={H} tur={k - M.CICEK} r={r} c={c} /> : <KarUst key={`u${r}-${c}`} H={H} kat={k} r={r} c={c} />) : null)))}
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -2816,7 +2820,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       {/* Görenlerin oyunlarındaki gibi: güçlendiriciler ekranın en altında, tahta rafın üstünde (İpucu düğmesi yok; ipucu kendiliğinden, 5 sn hamlesizlikte) */}
       <View style={{ flex: 1 }} />
-      <View style={{ height: 22, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' }} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+      <View style={{ height: EY < 720 ? 0 : 22, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'flex-end' }} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
         {gucModu || gucNotu || (asama === 'senlik' && !senlikGecildi) ? (
           // Sabit boy + mutlak yer: telefonda (Yoga) 22'lik kutunun içinde ezilip yazısı kayboluyordu; webde ezilmez, orada görünmez
           <View style={{ position: 'absolute', bottom: 8, height: 40, paddingHorizontal: 20, justifyContent: 'center' }}>
@@ -3363,7 +3367,7 @@ function HedefKutusu({ seviye, toplanan, puan, okuma, kutuRef }) {
               <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
                 {s ? <SiparisSimge s={s} boy={IK} /> : RESIMLI_ARAYUZ ? <Image source={ARAYUZ_RESIM.sepet} style={{ width: IK, height: IK }} resizeMode="contain" fadeDuration={0} /> : <Text style={{ fontSize: 20 }}>🧺</Text>}
                 <HedefSayi stil={[yst.hedefSayi, sayiStil, !s && { color: '#2f9e2a' }]} deger={s ? Math.max(0, s.n - (toplanan.siparisAdim || 0)) : '✓'} />
-                <Text style={{ fontSize: 10, fontWeight: '800', color: '#6b7a88' }}>{Math.min(yapilan + 1, h.siparis)}/{h.siparis}</Text>
+                <Text style={oy({ position: 'absolute', left: -10, right: -10, bottom: -10, textAlign: 'center', fontSize: 11, color: '#8f6b48' })}>{Math.min(yapilan + 1, h.siparis)}/{h.siparis}</Text>
               </View>
             );
           })()
@@ -3414,7 +3418,7 @@ function HedefGorseli({ seviye }) {
       </View>
     ) : null;
   return (
-    <View style={{ flexDirection: 'row', marginTop: 12 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+    <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 12 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {h.buz ? (
         <View style={{ alignItems: 'center', marginHorizontal: 8 }}>
           <BuzIkon boy={52} />
@@ -3473,7 +3477,7 @@ function HedefGorseli({ seviye }) {
       ) : null}
       {Object.entries(h.topla || {}).map(([tur, n]) => (
         <View key={tur} style={{ alignItems: 'center', marginHorizontal: 8 }}>
-          <Image source={MEYVELER[tur].resim} style={{ width: 56, height: 56 }} resizeMode="contain" />
+          <Image source={MEYVELER[tur].resim} style={{ width: 52, height: 52 }} resizeMode="contain" />
           <Text style={[yst.hedefSayi, { fontSize: 20 }]}>{n}</Text>
         </View>
       ))}

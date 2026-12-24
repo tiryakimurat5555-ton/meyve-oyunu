@@ -220,7 +220,9 @@ function surumYazisi() {
 // ---------- Ayarlar (17 Aralık 2026, Murat: "gerçek bir oyun tasarımı, müzik için sürgü") ----------
 // Sürgü: bal oluğu (puan çubuğunun parçaları) + kristal topuz. Sürüklenir ya da oluğa dokunulur; değer sürerken canlı uygulanır
 // (canli), bırakınca kaydedilir (degistir). VO: ayarlanabilir öğe, yukarı/aşağı kaydırma %10 artırır/azaltır.
-function Surgu({ ad, deger, canli, degistir, genislik = 138 }) {
+function Surgu({ ad, deger, canli, degistir, genislik: G0 = 138 }) {
+  const { width: EG } = useWindowDimensions();
+  const genislik = EG < 372 ? G0 - 26 : G0; // dar telefonda adlar (Musique, Vibración) sığsın
   const H = 26, IH = 16, ic = 5, T = 38;
   const [v, setV] = useState(deger);
   const vRef = useRef(deger);
@@ -311,7 +313,7 @@ function AyarSatiri({ simge, ad, kapali, children, sik }) {
           <Image source={ARAYUZ_RESIM[simge]} style={{ width: 30, height: 30, opacity: kapali ? 0.45 : 1 }} resizeMode="contain" fadeDuration={0} />
         </TahtaDaire>
       </View>
-      <Text style={pst.ayarAd} importantForAccessibility="no" accessibilityElementsHidden numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{ad}</Text>
+      <Text style={pst.ayarAd} importantForAccessibility="no" accessibilityElementsHidden numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{ad}</Text>
       {children}
     </View>
   );

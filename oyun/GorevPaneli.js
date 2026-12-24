@@ -145,7 +145,7 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart baslik={t('Günlük görevler')} >
-        {kisa ? <ScrollView style={{ maxHeight: EY - 170 }} contentContainerStyle={{ paddingBottom: 6 }}>{icerik}</ScrollView> : icerik}
+        {kisa ? <ScrollView style={{ alignSelf: 'stretch', maxHeight: EY - 170 }} contentContainerStyle={{ paddingBottom: 6 }}>{icerik}</ScrollView> : icerik}
       </GirisKart>
     </View>
   );

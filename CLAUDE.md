@@ -432,6 +432,17 @@ Güncelleme telefona inmemişti: sürüm yalnız ana ekrandayken arka plana geç
 TELEFONDA DOĞRULANAN: sonuç kartında VO imleci başlığa gidiyor ve "Seviye 37 tamam! 1 yıldız. Puanın 4320." okuyor; yıldız sandığı 11→12; seri başlangıç meyveleri. DÜZELEN: sağ kenar sütununda "+100" yazısının ucu
 tahta kenarında kesiliyordu (PuanYazisi içeri çekilir); inmiş güncelleme varken daha yenisine bakılmıyordu (guncelleme.js).
 
+## GERÇEKÇİ ÖNİZLEME + KUSUR TARAMASI (24 Aralık 2026 öğlen, Murat: "galaktikte yaptığın gibi tarayıcıda gerçekçi görünüm testine alıp kusurları tespit et") — GÖRSEL DENETİM ARTIK BUNUNLA
+araclar/gercek/: telefonun yerleşim motoru (yoga-layout, 3x ızgara), ölçülen yazılar (küçülme, kesilme), gerçek süreli Animated. Murat'ın videosuyla yan yana birebir. araclar/web-deneme (CSS taklidi) yalnız davranış denemesi için kaldı:
+yerleşim hatalarını GÖSTERMEZ. Kullanım: `node araclar/gercek/yap.cjs /tmp/gercek && bun araclar/gercek/sozluk.mjs /tmp/gercek/sozluk.json`, sonra `node araclar/gercek/tur.cjs <çıktı> <iphone|se|androidk|android|mini|max|ipad|tablet> <tr-TR|de-DE|…> [süzgeç|sev]`
+(SEV="101 151" seviye listesi, GIRIS=1 yalnız giriş kartı); olc.js KESİK / ÇERÇEVE / ÇAKIŞMA / DÜĞME DIŞARIDA / KÜÇÜK yazar ("Duraklatıldı"/"Seviye 57 … pano" uyarısı karartılmış arka planla karışan yanlış alarm). Resimlere yine GÖZLE bak.
+TARANAN: menü ve kartların hepsi × iPhone, iPhone SE, 640'lık Android, iPad (tr) + küçük ekranda de, fr, es, pt, en; 85 seviyenin giriş kartı ve tahtası.
+DÜZELENLER: iPhone SE ve küçük Android: güçlendirici rafı ve sayıları ekranın altında kalıyordu (tahta artık kalan boya göre), ana ekranda ağaç rozetlerin / Oyna alt düğmelerin üstüne biniyordu (orta blok birlikte küçülür), Günlük görevler satırları dar +
+Kapat kesikti, uzun tanıtım kartları üstten alttan taşıyordu (GirisKart sığmazsa küçülür), Ayarlar adları bölünüyordu. Her telefonda: giriş kartında meyve sayısı buzunkinden 4 px aşağıdaydı, sipariş sayacı hizayı bozuyordu; ağ, prizma, köpük, ay hedef simgeleri
+krem kutuda görünmüyordu (koyuZemin); rüzgâr okları buzun altındaydı (BantOk); akıntı kapısı ince mavi çizgiydi (kuyu resmi), ışınlanma düz halkaydı (isin_kapi0-2), tek yön / robot / fırıldak okları minikti (OkRozet), ışık kulesi minikti, bal ve çiçekler,
+çark göbeği kodla çizilmişti; tahtadaki emojiler (☄ ⌛ ☀ ☾ 🧩) resim oldu. Yeni resimler araclar/kusur-resimleri.py ile kredisiz. TELEFONDA DENENMEDİ.
+ÖNERİLDİ (karar bekliyor): tanıtım kartları gören oyuncuya metnin yalnız İLK cümlesini gösterir ve ~20 mekanikte bu cümle ne yapılacağını söylemez ("Bahçeyi su basıyor!", "Göldeki kurbağa senin dostun!"); görünen kısa metin yeniden yazılmalı (6 dil).
+
 ## SEVİYE 38 VİDEOSU (24 Aralık 2026 09:21, Murat, 125 sn, yazısız) — YENİ SÜRÜM (36ed86a ailesi)
 TELEFONDA DOĞRULANAN: resimli kar yığını, yarım kalan seviye kartı (devam edince tahta ve 31 hamle geri geldi; kart açılınca imleç başlıkta), şenlik başlayınca imleç geçme alanında, şenlik geçildi (sonuç kartı ~1 sn sonra), paylaş düğmesi
 görünüyor ve okunuyor, sandık 12→13. PAYLAŞMA PENCERESİ AÇILMADI (denenmedi). Sonuç kartında imleç "Ana ekran"a düştü, başlık okunmadı: büyük olasılıkla parmak ekrandaydı (imleç parmağın yerini izliyor); kesin değil, sonraki videoda bak.

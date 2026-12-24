@@ -114,6 +114,11 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
       ])
     ), !!(gunlukVar || gorevVar || albumVar || albumOdul));
 
+  // Logo + Oyna bloğu kısa ekrana sığmazsa birlikte küçülür (24 Aralık 2026: ağaç rozetlerin, Oyna alt düğmelerin üstüne biniyordu)
+  const [yer, setYer] = useState(0);
+  const [orta, setOrta] = useState(0);
+  const olcek = yer && orta ? Math.max(0.6, Math.min(1, (yer - 12) / orta)) : 1;
+
   const yaziRengi = gece ? { color: '#ffffff' } : null;
 
   return (
@@ -165,7 +170,8 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
       )}
 
       {/* Logo (oyunun adı seçilince PNG logo gelecek) */}
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }} onLayout={(e) => setYer(e.nativeEvent.layout.height)}>
+       <View style={{ alignItems: 'center', transform: [{ scale: olcek }] }} onLayout={(e) => setOrta(e.nativeEvent.layout.height)}>
         {RESIMLI_ARAYUZ ? (
           <ResimliLogo EG={EG} EY={EY} />
         ) : (
@@ -207,6 +213,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             <Text style={ast.oynaAlt} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{t('Seviye {n}', { n: siradaki })}</Text>
           </Pressable>
         </Animated.View>
+       </View>
       </View>
 
       {not && (
