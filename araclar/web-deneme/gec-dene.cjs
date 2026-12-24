@@ -7,7 +7,7 @@ const { chromium } = require('playwright'); const W = process.argv[2], O = proce
   await s.addInitScript((vo) => { if (vo) window.__voiceover = true; globalThis.__denemeTahta = { yalnizKanca: true }; globalThis.__denemeDavet = async () => ({ tamam: true, kod: '7G23BH', adres: 'https://prism-orchard.tiryakimurat5555.workers.dev/d/7G23BH', oduller: [] }); const y = {}; for (let i = 1; i < 30; i++) y[i] = 1; localStorage.setItem('meyve-ilerleme-v1', JSON.stringify({ acik: 30, album: 30, yildizSandik: 1, basHediye: true, yildiz: y, enIyi: {}, guc: { cekic: 9 }, can: { n: 5, zaman: null }, gunluk: {}, bolumOdul: { 10: true, 20: true } })); }, !!process.env.VO);
   await s.goto('file://' + W + '/index.html'); await s.waitForTimeout(8000);
   await s.locator('[aria-label*="Oyna"], [aria-label*="Play"], [aria-label*="Spielen"]').last().click({ force: true }); await s.waitForTimeout(1800);
-  await s.locator('[aria-label="Başla"], [aria-label="Start"], [aria-label="Los"], [aria-label="Starten"]').last().click({ force: true }); await s.waitForTimeout(2500);
+  await s.locator('[aria-label="Başla"], [aria-label="Start"], [aria-label="Los"], [aria-label="Los geht's"]').last().click({ force: true }); await s.waitForTimeout(2500);
   await s.locator('text=/Bot:/').first().click({ force: true });
   const gec = s.locator('[aria-label*="Şenliği geç"], [aria-label*="Fest überspringen"]');
   for (let k = 0; k < 2500 && !(await gec.count()); k++) await s.waitForTimeout(60);
