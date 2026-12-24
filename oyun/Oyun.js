@@ -2787,7 +2787,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                     key={`h${r}-${c}`}
                     accessible
                     accessibilityRole="button"
-                    accessibilityLabel={`${seviye.karanlik && p && M.karanlikMi(karanlikEngel, r, c) ? t('Karanlık') : karliAd(zemin.current[r][c], parcaAdi(p))}${sec ? ' ' + t('seçili') : ''}, ${hucreSoz(r, c)}${bantYazi(r, c)}${seviye.citler ? citYazi(zemin.current, r, c) : ''}${zemin.current[r][c] !== M.KUM && M.sandikHucreMi(r, c) ? ', ' + t('gömülü sandık') : ''}`}
+                    accessibilityLabel={`${seviye.karanlik && p && M.karanlikMi(karanlikEngel, r, c) ? t('Karanlık') : karliAd(zemin.current[r][c], parcaAdi(p))}${sec ? ', ' + t('seçili') : ''}, ${hucreSoz(r, c)}${bantYazi(r, c)}${seviye.citler ? citYazi(zemin.current, r, c) : ''}${zemin.current[r][c] !== M.KUM && M.sandikHucreMi(r, c) ? ', ' + t('gömülü sandık') : ''}`}
                     onPress={() => hucreDokun([r, c])}
                     style={{ position: 'absolute', left: c * H, top: r * H, width: H, height: H }}
                   />

@@ -1,6 +1,8 @@
 // Türkçe: anahtarların çoğu zaten Türkçe metnin kendisi. Burada yalnız dilden bağımsız yazılmış kalıplar
 // Türkçe söz dizimine çevrilir (eski Türkçe cümleler aynen kalsın diye).
 export default {
+  // Onay kartındaki "Vazgeç" İptal demek; seviyeden vazgeçmek (Give up) ayrı anahtar
+  'Vazgeç (silme)': 'Vazgeç',
   '{ad}: {n} kaldı': '{n} {ad} kaldı',
   'Günlük ödül, seviye {n} ile açılır': "Günlük ödül, seviye {n}'te açılır",
   'Şimşek çaktı, {h} kömür oldu': 'Şimşek çaktı, {h}daki meyve kömür oldu',

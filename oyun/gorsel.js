@@ -2160,8 +2160,8 @@ function NRikon(ad) {
 }
 function SayiRozeti({ H, yazi, renk }) {
   return (
-    <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.36, height: H * 0.3, paddingHorizontal: 3, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontWeight: '900', fontSize: H * 0.19, lineHeight: H * 0.25, color: renk }}>{yazi}</Text>
+    <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.36, height: Math.max(H * 0.3, H * 0.25 + 5), paddingHorizontal: 3, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
+      <Text style={{ flexShrink: 0, fontWeight: '900', fontSize: H * 0.19, lineHeight: H * 0.25, color: renk }}>{yazi}</Text>
     </View>
   );
 }

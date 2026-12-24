@@ -97,7 +97,7 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
     const tamam = bitti(durum, i);
     const odul = gorevOdulu(i, acik);
     const metin = t(gorevMetni(g), { n: g.n });
-    const etiket = `${metin}, ${n} / ${g.n}, ${durum.alindi[i] ? t('ödül alındı') : tamam ? t('tamamlandı') : t('ödül: {odul}', { odul: odulMetni(odul) })}`;
+    const etiket = `${metin}, ${n} / ${g.n}, ${durum.alindi[i] ? t('ödül alındı') : tamam ? t('görev tamamlandı') : t('ödül: {odul}', { odul: odulMetni(odul) })}`;
     return (
       <View key={i} style={[gst.satir, kisa && { paddingVertical: 7 }]}>
         {RESIMLI_ARAYUZ && <PanoArka kose={14} tur={tamam && !durum.alindi[i] ? 'altin' : 'krem'} />}

@@ -167,7 +167,7 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
         ) : silOnay ? (
           <>
             <Text style={hst.metin}>{t('Hesabın ve buluttaki kaydın silinsin mi? Bu telefondaki ilerlemen silinmez.')}</Text>
-            <SekerDugme etiket={t('Vazgeç')} yazi={t('Vazgeç')} onPress={() => setSilOnay(false)} />
+            <SekerDugme etiket={t('Vazgeç (silme)')} yazi={t('Vazgeç (silme)')} onPress={() => setSilOnay(false)} />
             <SekerDugme tur="tahta" etiket={t('Evet, sil')} yazi={t('Evet, sil')} onPress={sil} />
           </>
         ) : (

@@ -333,7 +333,7 @@ export default {
     "Pop fruits on the stones in the bottom row to break them.",
     "Explota frutas sobre las piedras de la fila de abajo para romperlas.",
     "Estoure frutas sobre as pedras da última linha para quebrá-las.",
-    "Lass auf den Steinen in der untersten Reihe Früchte platzen.",
+    "Lass auf den Steinen in der untersten Zeile Früchte platzen.",
     "Fais éclater des fruits sur les pierres de la dernière ligne.",
   ],
   "Karıncaların önündeki buzları kır, yuvaya varsınlar.": [
@@ -382,7 +382,7 @@ export default {
     "Match next to the bell to clear its row and column.",
     "Combina junto a la campana y limpiará su fila y su columna.",
     "Combine ao lado do sino e ele limpa a linha e a coluna.",
-    "Bilde neben der Glocke eine Reihe, dann räumt sie Reihe und Spalte.",
+    "Bilde neben der Glocke eine Reihe, dann räumt sie Zeile und Spalte.",
     "Fais une combinaison à côté de la cloche : elle vide sa ligne et sa colonne.",
   ],
   "Bulutun altındaki sütunda meyve patlat, yağmur yağsın.": [
@@ -431,7 +431,7 @@ export default {
     "Bring the squirrel's hazelnuts down to the bottom row.",
     "Baja las avellanas de la ardilla hasta la fila de abajo.",
     "Leve as avelãs do esquilo até a última linha.",
-    "Bring die Haselnüsse des Eichhörnchens in die unterste Reihe.",
+    "Bring die Haselnüsse des Eichhörnchens in die unterste Zeile.",
     "Descends les noisettes de l'écureuil jusqu'à la dernière ligne.",
   ],
   "Sol ve sağ yarıda istenen kadar meyve patlat.": [
@@ -638,11 +638,11 @@ export default {
     "Fais éclater les fruits dessous pour descendre la graine tout en bas.",
   ],
   "Zorlanınca tahtanın altındaki yardımcılara dokun.": [
-    "Stuck? Tap a helper below the board.",
-    "¿Atascado? Toca una ayuda debajo del tablero.",
-    "Travou? Toque numa ajuda embaixo do tabuleiro.",
-    "Kommst du nicht weiter? Tippe unter dem Brett auf einen Helfer.",
-    "Bloqué ? Touche une aide sous le plateau.",
+    "Stuck? Tap a booster below the board.",
+    "¿Atascado? Toca un potenciador debajo del tablero.",
+    "Travou? Toque num reforço embaixo do tabuleiro.",
+    "Kommst du nicht weiter? Tippe unter dem Brett auf einen Booster.",
+    "Bloqué ? Touche un bonus sous le plateau.",
   ],
   "Buzun yanında eşleşme yap, buz kırılsın.": [
     "Match next to the ice to break it.",

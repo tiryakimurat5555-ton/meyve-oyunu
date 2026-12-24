@@ -48,7 +48,7 @@ export default {
   "Işık Kulesi": ["Lighthouse", "Faro", "Farol", "Leuchtturm", "Phare"],
   "Sincap Ormanı": ["Squirrel Forest", "Bosque de Ardillas", "Floresta dos Esquilos", "Eichhörnchenwald", "Forêt des Écureuils"],
   "Terazi Pazarı": ["Scales Market", "Mercado de la Balanza", "Feira da Balança", "Waagenmarkt", "Marché de la Balance"],
-  "Kuyruklu Yıldız Gecesi": ["Comet Night", "Noche de Cometas", "Noite dos Cometas", "Kometennacht", "Nuit des Comètes"],
+  "Kuyruklu Yıldız Gecesi": ["Comet Night", "Noche del Cometa", "Noite do Cometa", "Kometennacht", "Nuit des Comètes"],
   "Yarı Yol Şenliği": ["Halfway Festival", "Festival de Mitad de Camino", "Festa do Meio do Caminho", "Halbzeitfest", "Fête de Mi-Parcours"],
   "Su Basan Bahçe": ["Flooded Garden", "Jardín Inundado", "Jardim Alagado", "Überfluteter Garten", "Jardin Inondé"],
   "Tırtıl Yolu": ["Caterpillar Path", "Sendero de Orugas", "Trilha das Lagartas", "Raupenpfad", "Chemin des Chenilles"],
