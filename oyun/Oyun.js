@@ -17,7 +17,7 @@ import { BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIk
 // Bot düğmesi deneme süresince her yerde (TestFlight / Play kapalı test dahil) görünür (17 Aralık, Murat: sesleri dinlemek için).
 // MAĞAZADA HERKESE AÇILMADAN ÖNCE false yapılmalı.
 const BOT_GORUNUR = process.env.EXPO_PUBLIC_MAGAZA !== '1';
-import Sahne, { bolumNo, geceMi } from './sahne';
+import Sahne, { bolumNo, geceMi, sahneResmi } from './sahne';
 import { Raf } from './arayuz';
 import { sahneSirasi, tanitimAl } from './seviyeKaynagi';
 import { KALAN_HEDEF, TANITIM, acikHedef, hedefTamam, yildizHesapla } from './seviyeler';
@@ -29,7 +29,8 @@ function yildizSoz(seviye, puan, tamam) {
   return n ? t('{n} yıldız', { n }) : t('henüz yıldız yok');
 }
 import { cal, efektSus, meyveSesi, titret } from './ses';
-import { sonucPaylas } from './davet';
+import { davetDurumu, sayiYaz, sonucPaylas } from './davet';
+import SonucResmi, { RESIM_VAR } from './SonucResmi';
 import { odulluGoster, odulluHataMetni, odulluOnYukle, odulluVarMi } from './reklam';
 import { BAS_SEVIYE, BAS_GUC, SERI_EN_COK, seriOdulu } from './seri';
 import { zorMu } from './zorluk';
@@ -605,6 +606,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const [ovgu, setOvgu] = useState(null);
   const [vo, setVo] = useState(false);
   const [sonuc, setSonuc] = useState(null);
+  const [resimli, setResimli] = useState(false); // sonucu resimli paylaşma kartı açık
   const [gucModu, setGucModu] = useState(null); // 'cekic' seçiliyken dokunulan parça kırılır
   const gucModuRef = useRef(null);
   const ekHamleRef = useRef(false);
@@ -2932,6 +2934,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
           />
         </View>
       )}
+      {resimli && sonuc && (
+        <SonucResmi
+          x={{ no: seviye.no, yildiz: sonuc.yildiz, puan: sayiYaz(sonuc.puan), rekor: sonuc.rekor, kod: (davetDurumu() || {}).kod, sahne: sahneResmi(sahneSirasi(seviye, bolumNo)) }}
+          bitti={(uri) => {
+            sonucPaylas({ no: seviye.no, yildiz: sonuc.yildiz, puan: sonuc.puan, rekor: sonuc.rekor }, uri).finally(() => setResimli(false));
+          }}
+        />
+      )}
       {asama === 'sonuc' && sonuc && sonuc.basarili && sonuc.albumKarti && <AlbumHaberi x={sonuc.albumKarti} />}
       {asama === 'sonuc' && sonuc && (
         <View style={st.perde} accessibilityViewIsModal>
@@ -2955,7 +2965,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                   accessibilityRole="button"
                   accessibilityLabel={t('Sonucu paylaş')}
                   hitSlop={6}
-                  onPress={() => { cal('dugme'); sonucPaylas({ no: seviye.no, yildiz: sonuc.yildiz, puan: sonuc.puan, rekor: sonuc.rekor }); }}
+                  onPress={() => { cal('dugme'); if (RESIM_VAR) setResimli(true); else sonucPaylas({ no: seviye.no, yildiz: sonuc.yildiz, puan: sonuc.puan, rekor: sonuc.rekor }); }}
                   style={({ pressed }) => [{ width: 50, marginLeft: 12, marginTop: 8 }, pressed && { transform: [{ scale: 0.92 }] }]}
                 >
                   <TahtaDaire boy={50}><Image source={ARAYUZ_RESIM.davetZarf} style={{ width: 38, height: 38 }} resizeMode="contain" fadeDuration={0} /></TahtaDaire>

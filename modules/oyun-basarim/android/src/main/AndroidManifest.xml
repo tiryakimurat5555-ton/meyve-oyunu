@@ -2,5 +2,8 @@
   <application>
     <!-- Play Games Services proje kimliği (res/values/oyun_basarim.xml) -->
     <meta-data android:name="com.google.android.gms.games.APP_ID" android:value="@string/game_services_project_id" />
+    <provider android:name="expo.modules.oyunbasarim.OyunPaylasimSaglayici" android:authorities="${applicationId}.OyunPaylasim" android:exported="false" android:grantUriPermissions="true">
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/oyun_paylasim" />
+    </provider>
   </application>
 </manifest>

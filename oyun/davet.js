@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import { kurulumKimligi, SUNUCU_ADRES } from './sunucu';
 import { dilKodu, t } from './dil';
+import { resimPaylas } from './SonucResmi';
 
 const KAYIT = 'meyve-davet-v1';
 const ILK_KAYIT = 'meyve-davet-ilk-v1';
@@ -151,9 +152,9 @@ async function paylas(mesaj) {
     return false;
   }
 }
-const sayiYaz = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, { en: ',', fr: '\u202f' }[dilKodu()] || '.');
+export const sayiYaz = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, { en: ',', fr: '\u202f' }[dilKodu()] || '.');
 // Seviye sonucu (24 Aralık 2026, Murat): puan ve yıldızlar + davet bağlantısı; kod henüz alınamadıysa bağlantısız gider
-export async function sonucPaylas({ no, yildiz, puan, rekor }) {
+export async function sonucPaylas({ no, yildiz, puan, rekor }, uri = null) {
   const d = durum && durum.kod ? durum : null;
   const satirlar = [
     t("Prism Orchard'da {seviye}. seviyeyi tamamladım! 🍓", { seviye: sayiYaz(no) }),
@@ -161,5 +162,12 @@ export async function sonucPaylas({ no, yildiz, puan, rekor }) {
     t('Skorumu geçebilir misin? Kristal meyvelerle dolu 12.800 seviye seni bekliyor.'),
   ];
   if (d) satirlar.push(t('🎁 Davetimle katıl: 10. seviyeyi geçtiğinde ikimiz de 2 saat sınırsız can kazanıyoruz.'), t('İndir: {adres}\nDavet kodu: {kod}', { adres: baglanti(d), kod: d.kod }));
-  return paylas(satirlar.join('\n\n'));
+  const mesaj = satirlar.join('\n\n');
+  if (uri) {
+    try {
+      await resimPaylas(uri, mesaj);
+      return true;
+    } catch {} // resim gönderilemezse yazı gitsin
+  }
+  return paylas(mesaj);
 }

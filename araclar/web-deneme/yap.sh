@@ -24,6 +24,8 @@ NODE_PATH=/opt/npm-tools/node_modules /opt/npm-tools/node_modules/.bin/esbuild "
   --alias:expo-auth-session/providers/google="$T/expo-taklit.js" \
   --alias:react-native-google-mobile-ads="$T/expo-taklit.js" \
   --alias:expo-tracking-transparency="$T/expo-taklit.js" \
+  --alias:expo-store-review="$T/expo-taklit.js" \
+  --alias:react-native-view-shot="$T/expo-taklit.js" \
   --loader:.js=jsx --loader:.wav=file --loader:.m4a=file --loader:.png=file --loader:.jpg=file --loader:.ttf=file --asset-names=[name] --log-level=warning
 cat > "$CIKIS/index.html" <<'H'
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=390">

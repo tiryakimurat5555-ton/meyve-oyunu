@@ -8,13 +8,16 @@
 import { Platform } from 'react-native';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { t } from './dil';
+import { dilKodu, t } from './dil';
+import { kurulumKimligi, SUNUCU_ADRES } from './sunucu';
+import UYGULAMA from '../app.json';
 import { canDurumu, CAN_EN_COK, CAN_SURE, CANSIZ_SEVIYE } from './can';
 
 const DENEME = process.env.EXPO_PUBLIC_DENEME === '1';
 export const BILDIRIM_VAR = (Platform.OS !== 'web' && !DENEME && !!requireOptionalNativeModule('ExpoNotificationScheduler')) || !!globalThis.__denemeBildirim; // web denemesi: yalnız Ayarlar satırı görünür
 const KAYIT = 'meyve-bildirim-v1';
 const KANAL = 'hatirlatma';
+const DUYURU_KANAL = 'duyuru'; // sunucudan gelen duyurular (etkinlik vb.)
 const AKSAM = 19; // günlük ödül hatırlatma saati
 
 let N = null;
@@ -29,6 +32,7 @@ function modul() {
       });
       if (Platform.OS === 'android') {
         N.setNotificationChannelAsync(KANAL, { name: t('Hatırlatmalar'), importance: N.AndroidImportance.DEFAULT }).catch(() => {});
+        N.setNotificationChannelAsync(DUYURU_KANAL, { name: t('Duyurular'), importance: N.AndroidImportance.DEFAULT }).catch(() => {});
       }
     } catch (e) {
       N = null;
@@ -124,4 +128,41 @@ export async function bildirimleriSil() {
   try {
     await m.cancelAllScheduledNotificationsAsync();
   } catch {}
+}
+
+// ---------- Sunucudan duyuru (24 Aralık 2026, Murat): telefonun bildirim adresi (Expo push token) sunucuya kaydedilir ----------
+// Yalnız bildirim izni VERİLMİŞ ve Ayarlar'daki anahtar açıkken; kapatılınca sunucudan silinir. İzin burada istenmez.
+// Android'de google-services.json pakete girene dek adres alınamaz: sessizce geçilir.
+const ADRES_KAYIT = 'meyve-bildirim-adres-v1'; // { a adres, d dil, z }
+let surenKayit = null;
+export function bildirimKaydi(acik = true) {
+  if (!surenKayit) surenKayit = kaydiYap(acik).catch(() => {}).finally(() => (surenKayit = null));
+  return surenKayit;
+}
+async function kaydiYap(acik) {
+  const m = modul();
+  const i = kurulumKimligi();
+  if (!m || !m.getExpoPushTokenAsync || !i) return;
+  let k = null;
+  try {
+    k = JSON.parse((await AsyncStorage.getItem(ADRES_KAYIT)) || 'null');
+  } catch {}
+  const izin = acik && (await izinDurumu()) === 'verildi';
+  if (!izin) {
+    if (k && (await yolla({ i, p: Platform.OS, a: null }))) await AsyncStorage.removeItem(ADRES_KAYIT);
+    return;
+  }
+  const a = (await m.getExpoPushTokenAsync({ projectId: UYGULAMA.expo.extra.eas.projectId })).data;
+  const d = dilKodu();
+  // Değişmediyse haftada bir yenilenir
+  if (k && k.a === a && k.d === d && Date.now() - k.z < 7 * 24 * 3600e3) return;
+  if (await yolla({ i, p: Platform.OS, a, d })) await AsyncStorage.setItem(ADRES_KAYIT, JSON.stringify({ a, d, z: Date.now() }));
+}
+async function yolla(govde) {
+  try {
+    const r = await fetch(SUNUCU_ADRES + '/bildirim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) });
+    return r.ok;
+  } catch {
+    return false;
+  }
 }

@@ -82,6 +82,12 @@ for i in $(seq 1 14); do sleep 6; cek "$(printf '901_bot_%02d' "$i")"; done
 bag prismorchard://seviye/245; sleep 3.5; bag prismorchard://ekran/basla; sleep 3
 for i in $(seq 1 10); do sleep 6; cek "$(printf '902_bot245_%02d' "$i")"; done
 
+# Sonucu resimli paylaşma: kart + telefonun paylaşma penceresi
+bag prismorchard://ekran/botsuz; sleep 1; bag prismorchard://ekran/ana; sleep 4; bag prismorchard://ekran/paylas
+for i in 1 2 3 4 5 6; do sleep 2; adb exec-out screencap -p > "$OUT/903_paylas_$i.png"; done
+grep -a PAYLASIM "$OUT/logcat.txt" | tee -a "$KAYIT"
+adb shell input keyevent 4
+
 kill $LOGPID 2>/dev/null
 grep -E "Error|Exception|FATAL|Warning" "$OUT/logcat.txt" | head -200 > "$OUT/hatalar.txt"
 not "bitti; hata satırı: $(wc -l < "$OUT/hatalar.txt")"

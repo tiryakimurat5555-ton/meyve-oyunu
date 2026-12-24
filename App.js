@@ -43,7 +43,9 @@ import { basarimlariGuncelle, sayacEkle as basarimSay, seviyeIstatistigi } from 
 import { BOS_CAN, canDurumu, canEkle, canIade, canGerekli, canHarca, oynanabilir, sinirsizEkle } from './oyun/can';
 
 import { t, dilAyarla, dilDinle, dilKodu } from './oyun/dil';
-import { bildirimleriKur, izinIste } from './oyun/bildirim';
+import { bildirimKaydi, bildirimleriKur, izinIste } from './oyun/bildirim';
+import SonucResmi, { RESIM_VAR, resimPaylas } from './oyun/SonucResmi';
+import { puanBasla, puanIste } from './oyun/puanlama';
 import { BAS_SEVIYE, SERI_ILK } from './oyun/seri';
 const KAYIT = 'meyve-ilerleme-v1';
 const YARIM_KAYIT = 'meyve-yarim-v1';
@@ -167,6 +169,7 @@ export default function App() {
   useEffect(() => {
     hataYakalayiciKur();
     sunucuKur();
+    puanBasla();
   }, []);
   const botRef = useRef(false);
   botRef.current = bot;
@@ -387,6 +390,19 @@ export default function App() {
     const d = AppState.addEventListener('change', (h) => h === 'background' && bildirimRef.current && bildirimRef.current());
     return () => d.remove();
   }, []);
+  // Sunucudan duyuru: izin varsa telefonun bildirim adresi kaydedilir, anahtar kapanınca silinir (açılış, öne geliş, ayar değişimi)
+  const bildirimAcik = useRef(true);
+  bildirimAcik.current = ayar.bildirim !== false;
+  useEffect(() => {
+    if (!ilerleme || DENEME) return undefined;
+    const z = setTimeout(() => bildirimKaydi(bildirimAcik.current), 6000);
+    return () => clearTimeout(z);
+  }, [!!ilerleme, ayar.bildirim, ayar.dil]);
+  useEffect(() => {
+    if (DENEME) return undefined;
+    const d = AppState.addEventListener('change', (h) => h === 'active' && setTimeout(() => bildirimKaydi(bildirimAcik.current), 4000));
+    return () => d.remove();
+  }, []);
 
   // Günlük ödül durumu: bugünün günü (1-7) ve bugün alınabilir mi (güçlendiriciler seviye 5'te açılır)
   const gunlukDurum = () => {
@@ -415,6 +431,14 @@ export default function App() {
     if (d.titresim) titret('orta');
   };
 
+  // Mağaza puanı: 3 yıldızlı galibiyetin sonuç kartından çıkarken (reklam gösterilecekse sorulmaz)
+  const puanAdayi = useRef(null);
+  const puanSor = () => {
+    const p = puanAdayi.current;
+    puanAdayi.current = null;
+    const il = ilerlemeRef.current;
+    if (p && !(il && il.reklam)) puanIste(p);
+  };
   const seviyeBitti = ({ no, basarili, yildiz, puan, kalan, ek, neden, ist }) => {
     yarimSil();
     const s = surenSeviye.current;
@@ -445,6 +469,7 @@ export default function App() {
     }
     // Davet: davet edilen 10. seviyeyi geçtiyse ödül sunucuda oluşur; olay gönderildikten biraz sonra sorulur
     if (no >= DAVET_SEVIYE && !(s && s.bot) && !botRef.current) setTimeout(() => davetKontrol(true), 5000);
+    puanAdayi.current = !(s && s.bot) && !botRef.current ? { no, yildiz } : null;
     // Kazanınca seviye başında düşülen can geri verilir
     const iade = harcanan.current === no;
     harcanan.current = null;
@@ -514,6 +539,7 @@ export default function App() {
   // Emülatör denemesi: prismorchard://seviye/245, prismorchard://ekran/harita|gunluk|ana|ayarlar|hesap
   const denemeRef = useRef(null);
   const [denemeIstek, setDenemeIstek] = useState(null);
+  const [denemePaylas, setDenemePaylas] = useState(false); // prismorchard://ekran/paylas: sonuç kartı resmi + paylaşma penceresi
   denemeRef.current = (url) => {
     const d = /prismorchard:\/\/dil\/([a-z]+)/i.exec(url || '');
     if (d) { ayarDegistir({ dil: d[1] }); return; }
@@ -532,6 +558,7 @@ export default function App() {
     if (['basla', 'durakla', 'devam', 'kazan'].includes(m[2])) { setDenemeIstek((d) => ({ ad: m[2], n: ((d && d.n) || 0) + 1 })); return; }
     if (m[2] === 'bot') { setBot(true); return; }
     if (m[2] === 'botsuz') { setBot(false); return; }
+    if (m[2] === 'paylas' && DENEME) { setDenemePaylas(true); return; }
     if (m[2] === 'gorev' && DENEME) { setEkran({ ad: 'ana' }); setGorevAcik(true); return; }
     if (m[1] === 'seviye') { globalThis.__denemeTahta = null; oyna(Number(m[2]), 'ana'); return; }
     if (m[2] === 'ayarlar') { setEkran({ ad: 'ana' }); setAyarAcik(true); return; }
@@ -552,6 +579,7 @@ export default function App() {
     });
     adimlar.push(['x1', 'seviye/1'], ['x2', 'ekran/basla'], ['900_duraklat', 'ekran/durakla'], ['x3', 'ekran/devam'], ['x4', 'ekran/bot']);
     for (let i = 1; i <= 6; i++) adimlar.push(['901_bot_' + i, '']);
+    adimlar.push(['x5', 'ekran/botsuz'], ['x6', 'ekran/ana'], ['902_paylas', 'ekran/paylas']);
     const iptal = false;
     const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {
@@ -794,14 +822,17 @@ export default function App() {
         sonrakiVar={seviye.no < seviyeSayisi()}
         bitince={seviyeBitti}
         geri={tikla((bedava) => {
+          puanSor();
           seviyedenCik(bedava === true);
           reklamliGec(() => setEkran({ ad: ekran.nereden || 'ana' }));
         }, 'dugme_geri')}
         sonraki={tikla(() => {
+          puanSor();
           seviyedenCik();
           oyna(Math.min(seviyeSayisi(), seviye.no + 1));
         })}
         tekrar={tikla(() => {
+          puanAdayi.current = null;
           seviyedenCik();
           oyna(seviye.no);
         })}
@@ -855,6 +886,15 @@ export default function App() {
           <DavetBilgiKarti key={davetBilgileri.length} bilgi={davetBilgileri[0]} kapat={tikla(() => setDavetBilgileri((l) => l.slice(1)))} />
         )}
       </React.Fragment>
+      {denemePaylas && ilerleme && (
+        <SonucResmi
+          x={{ no: 57, yildiz: 3, puan: '12.840', rekor: true, kod: 'ABC234', sahne: sahneResmi(sahneSirasi(seviyeAl(57), bolumNo)) }}
+          bitti={(uri) => {
+            console.log('PAYLASIM RESMI ' + RESIM_VAR + ' ' + uri);
+            if (uri) resimPaylas(uri, 'Prism Orchard deneme').then(() => setDenemePaylas(false), (e) => console.error('PAYLASIM HATASI ' + e));
+          }}
+        />
+      )}
       {acilis && <Acilis hazir={yaziHazir} bitti={() => setAcilis(false)} />}
       </View>
     </SafeAreaProvider>

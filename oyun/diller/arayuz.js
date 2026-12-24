@@ -194,6 +194,8 @@ export default {
   "Davet kodun": ["Your invite code", "Tu código", "Seu código", "Dein Code", "Ton code"],
   "Geçmek için dokun": ["Tap to skip", "Toca para saltar", "Toque para pular", "Tippen zum Überspringen", "Touche pour passer"],
   "Şenliği geç": ["Skip the party", "Saltar la fiesta", "Pular a festa", "Fest überspringen", "Passer la fête"],
+  "Duyurular": ["Announcements", "Novedades", "Novidades", "Ankündigungen", "Annonces"],
+  "Davet kodu": ["Invite code", "Código de invitación", "Código de convite", "Einladungscode", "Code d'invitation"],
   "Sonucu paylaş": ["Share result", "Compartir resultado", "Compartilhar resultado", "Ergebnis teilen", "Partager le résultat"],
   "Prism Orchard'da {seviye}. seviyeyi tamamladım! 🍓": ["I completed level {seviye} in Prism Orchard! 🍓", "¡Completé el nivel {seviye} de Prism Orchard! 🍓", "Completei a fase {seviye} do Prism Orchard! 🍓", "Ich habe Level {seviye} in Prism Orchard geschafft! 🍓", "J'ai terminé le niveau {seviye} de Prism Orchard ! 🍓"],
   "🏆 Puanım: {puan}": ["🏆 My score: {puan}", "🏆 Mi puntuación: {puan}", "🏆 Minha pontuação: {puan}", "🏆 Meine Punktzahl: {puan}", "🏆 Mon score : {puan}"],

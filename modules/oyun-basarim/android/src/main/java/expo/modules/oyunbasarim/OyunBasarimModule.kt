@@ -2,11 +2,19 @@
 // JS: oyun/basarim.js. SDK yalnız ilk giriş isteğinde başlatılır (proje kimliği yokken açılışta hiçbir şey yapılmaz).
 package expo.modules.oyunbasarim
 
+import android.content.ClipData
+import android.content.Intent
+import android.net.Uri
+import androidx.core.content.FileProvider
 import com.google.android.gms.games.PlayGames
 import com.google.android.gms.games.PlayGamesSdk
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
+import java.io.File
+
+// Paylaşılan resme yalnız seçilen uygulamanın geçici okuma izni
+class OyunPaylasimSaglayici : FileProvider()
 
 class OyunBasarimModule : Module() {
   private var baslatildi = false
@@ -102,5 +110,29 @@ class OyunBasarimModule : Module() {
         }
         .addOnFailureListener { e -> promise.reject("EKRAN", e.message ?: "hata", e) }
     }
-}
+
+    // Sonuç kartını yazısıyla birlikte paylaş (24 Aralık 2026): RN Share Android'de resim gönderemiyor
+    AsyncFunction("resimPaylas") { adres: String, yazi: String, baslik: String, promise: Promise ->
+      val etkinlik = appContext.currentActivity
+      val yol = Uri.parse(adres).path
+      if (etkinlik == null || yol == null) {
+        promise.reject("ETKINLIK_YOK", "Etkinlik ya da dosya yok", null)
+        return@AsyncFunction
+      }
+      try {
+        val uri = FileProvider.getUriForFile(etkinlik, etkinlik.packageName + ".OyunPaylasim", File(yol))
+        val niyet = Intent(Intent.ACTION_SEND).apply {
+          type = "image/jpeg"
+          putExtra(Intent.EXTRA_STREAM, uri)
+          putExtra(Intent.EXTRA_TEXT, yazi)
+          clipData = ClipData.newRawUri(baslik, uri)
+          addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        etkinlik.startActivity(Intent.createChooser(niyet, baslik))
+        promise.resolve(true)
+      } catch (e: Exception) {
+        promise.reject("PAYLASIM", e.message ?: "hata", e)
+      }
+    }
+  }
 }

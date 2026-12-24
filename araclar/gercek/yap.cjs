@@ -13,7 +13,7 @@ const resim = { name: 'resim', setup(d) { d.onLoad({ filter: /\.(png|jpg)$/ }, (
   const b = fs.readFileSync(a.path), [w, h] = boyut(b); const ad = path.relative(KOK + '/assets', a.path).replace(/\//g, '-');
   fs.writeFileSync(C + '/' + ad, b); return { contents: `module.exports={uri:${JSON.stringify(ad)},width:${w},height:${h}}`, loader: 'js' }; }); } };
 const E = (x) => path.join(B, x), al = { 'react-native': E('rn.js') };
-for (const k of ['expo-audio', 'expo-haptics', 'expo-font', 'expo-updates', 'expo-status-bar', 'react-native-safe-area-context', '@react-native-async-storage/async-storage', 'expo-modules-core', 'expo-apple-authentication', 'expo-web-browser', 'expo-auth-session/providers/google', 'react-native-google-mobile-ads', 'expo-tracking-transparency']) al[k] = E('expo.js');
+for (const k of ['expo-audio', 'expo-haptics', 'expo-font', 'expo-updates', 'expo-status-bar', 'react-native-safe-area-context', '@react-native-async-storage/async-storage', 'expo-modules-core', 'expo-apple-authentication', 'expo-web-browser', 'expo-auth-session/providers/google', 'react-native-google-mobile-ads', 'expo-tracking-transparency', 'expo-store-review', 'react-native-view-shot']) al[k] = E('expo.js');
 const tanim = { 'process.env.NODE_ENV': '"production"' };
 for (const k of ['DENEME', 'DENEME_TUR', 'DENEME_SEVIYELER', 'MAGAZA', 'YAVAS', 'MAGAZA_TUR', 'TUR_KAT', 'TUR_SAHNE']) tanim['process.env.EXPO_PUBLIC_' + k] = '""';
 esbuild.build({ entryPoints: [E('giris.js')], bundle: true, outfile: C + '/paket.js', format: 'iife', jsx: 'transform', define: tanim, alias: al, plugins: [resim], nodePaths: [NM, B + '/node_modules'], loader: { '.js': 'jsx', '.wav': 'empty', '.m4a': 'empty', '.mp3': 'empty', '.ttf': 'empty' }, logLevel: 'error' }).then(() => {
