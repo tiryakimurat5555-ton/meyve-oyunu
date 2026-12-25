@@ -95,6 +95,7 @@
         }
       ],
       "./plugins/oyun-kategorisi.js",
+      "./plugins/gl-koru.js",
       [
         "react-native-google-mobile-ads",
         {

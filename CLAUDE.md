@@ -450,6 +450,13 @@ Deneme prism dalı gizli/prism-google-services.json → prism-ios `islem=firebas
 firebase-denetle.yml derlemeden denetler; android-derle.yml dosya pakete girmezse düşer. FCM V1 gizli anahtarını Murat Expo'ya kendisi yükledi (25 Aralık 10:03; sohbete/depoya gelmedi); prism-ios `islem=fcm` denetler: firebase-adminsdk-fbsvc@prism-orchard bağlı.
 FIREBASE İŞİ TAMAM; Android'de gerçek duyuru yeni paketle denenecek (TELEFONDA DENENMEDİ).
 
+## 3B MOTORU PAKETE GİRDİ (25 Aralık 2026, Murat: "Ekle ama henüz paketlemeleri yapma"; bahçe ekranı AYRI KARAR, onaylanmadı)
+expo-gl ~58.0.4 (yalnız yerel motor; oyunda kullanan kod yok, görünür değişiklik yok, yeni izin yok). three.js package.json'da YOK: bahçeye başlanınca eklenir (JS, OTA ile gelir; eski paketlerde
+requireOptionalNativeModule ile gizle). HATA BULUNDU: Android R8 küçültmesi GLView kurucusunu siliyordu, 3B ekran açılınca oyun açılış resminde donuyordu → plugins/gl-koru.js (-keep class expo.modules.gl.**). KURAL: yeni yerel
+görünüm paketi eklenince Android RELEASE derlemesinde emülatörde aç (R8 yalnız orada görünür).
+DENEME `gl-dene` dalında (gl-dene.js + gl-dene.yml): 16 bahçe ürünü, gölge; Android'de gece ışığı ve arka plandan dönüş de çalıştı; iPhone 17 Pro simülatöründe gündüz sahnesi çizildi (ilk karede bir kez GL hatası 1282, sonra 0).
+Yazılımsal çizim yüzünden hız ölçülemedi (Android 4 kare/sn, iPhone simülatöründe ilk kare 183 sn): GERÇEK TELEFONDA HIZ BİLİNMİYOR. Android arm64 kitaplığı 0,83 MB.
+
 ## YENİ PAKET İÇERİĞİ (24 Aralık 2026, Murat: "sürekli paketleme yapmak zorunda kalmayalım" → liste sunuldu, "Evet"; paket HENÜZ BAŞLATILMADI)
 Mağaza paketini başlatmadan önce bu listeye bak; yerel modül / app.json değişikliği yalnız paketle gelir. Kod main'de (JS kısmı eski derlemede sessiz kalır).
 BULUNAN VE DÜZELEN: (1) iPhone imza profilinde bildirim yetkisi YOKTU (expo-notifications aps-environment yazar: paket düşerdi) → Deneme prism-ios `islem=kimlik` PUSH_NOTIFICATIONS ekledi, yeni profil 622S2BRK8N;
