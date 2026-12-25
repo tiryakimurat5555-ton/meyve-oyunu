@@ -183,7 +183,7 @@ function Anahtar({ ad, acik, degistir, simge }) {
   );
 }
 
-const GIZLILIK_ADRES = 'https://tiryakimurat5555-ton.github.io/meyve-oyunu/gizlilik.html';
+const GIZLILIK_ADRES = 'https://prismorchard.com/gizlilik';
 const DESTEK_ADRES = 'mailto:tiryakimurat5555@gmail.com?subject=' + encodeURIComponent('Prism Orchard');
 
 // Görenlerin oyunlarındaki gibi yuvarlak simge düğmesi: kapalıyken simge soluk ve üstünde kırmızı çizgi.

@@ -8,7 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
 
-const ADRES = 'https://prism-orchard.tiryakimurat5555.workers.dev';
+// Kendi alan adı (25 Aralık 2026); eski workers.dev adresi eski sürümler için açık kalır
+const ADRES = 'https://prismorchard.com';
 const KIMLIK_KAYIT = 'meyve-kimlik-v1';
 const KUYRUK_KAYIT = 'meyve-kuyruk-v1';
 const KUYRUK_SINIRI = 300;

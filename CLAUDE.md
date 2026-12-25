@@ -222,7 +222,7 @@ MAĞAZA DERLEMESİNDEN ÖNCE YAPILACAK: (1) Murat AdMob'da (aynı hesap pub-3991
 birimi açar → app.json eklentisindeki DENEME uygulama kimlikleri (ca-app-pub-3940256099942544~…) ve oyun/reklamAyarlari.js REKLAM_BIRIM değişir (boşsa Google deneme birimi);
 (2) Play Console reklam beyanı "Evet" + reklam kimliği beyanı, Veri güvenliği CSV'ye cihaz kimliği/reklam (Galaktik'teki gibi); (3) App Store gizlilik etiketine Device ID + Advertising Data;
 (4) gizlilik sayfasına reklam bölümü; (5) app-ads.txt: mağaza sayfasındaki web sitesinin kökünde (Galaktik'in sitesinde aynı yayıncı satırı var; Prism'in Play/App Store web sitesi oraya çevrilebilir).
-(0) ALAN ADI (20 Aralık 2026, Murat: "Gerçek mağazalarda yayınlamadan önce bir alan adı alacağız unutma"): HERKESE AÇIK YAYINDAN ÖNCE kendi alan adı alınacak (Murat alır; ad henüz seçilmedi).
+(0) TAMAM (25 Aralık: prismorchard.com, yukarıda ALAN ADI). Eski not: ALAN ADI (20 Aralık 2026, Murat: "Gerçek mağazalarda yayınlamadan önce bir alan adı alacağız unutma"): HERKESE AÇIK YAYINDAN ÖNCE kendi alan adı alınacak (Murat alır; ad henüz seçilmedi).
 Değişecekler: sunucu adresi (oyun/sunucu.js, davet.js, hesap.js: prism-orchard.tiryakimurat5555.workers.dev → alan adı; Cloudflare'de Worker'a özel alan bağlanır), davet bağlantıları /d/KOD,
 app-ads.txt (alan adının kökü), Play/App Store "web sitesi" alanı, gizlilik/destek/hesap silme sayfaları (şimdi GitHub Pages; istenirse alan adına taşınır, Google OAuth yetkili alanı da güncellenir),
 ileride iPhone universal link (apple-app-site-association). Eski workers.dev adresi bir süre açık kalsın (eski sürümler ona bağlanır). Murat'a yayından önce hatırlat.
@@ -437,6 +437,13 @@ Kapalı test şartı doldu (12 kişi / 14 gün). Yanıtlar yalnız gerçek bilgi
 Sunucu verisi 16 Aralık akşamı başladı: daha önce oynayıp bırakan test kullanıcıları orada GÖRÜNMEZ. Sonuç gelene dek testçiler testten çıkmasın. Red gelirse: daha çok kişiye oynat, yeniden başvur.
 Onay ≠ yayın: üretime sürüm Murat onaylayınca gönderilir.
 
+## ALAN ADI prismorchard.com (25 Aralık 2026, Murat Cloudflare'den aldı: 11,17 $/yıl; CANLI)
+prism-sunucu Worker'ına özel alan bağlı (www de; eski workers.dev adresi eski sürümler için AÇIK KALIR). Durağan sayfalar prism-sunucu/site/: /, /gizlilik, /hesap-silme, app-ads.txt, simge, onizleme.
+gizlilik ve hesap-silme docs/ ile AYNI tutulur (GitHub Pages kopyası da açık: Google OAuth markası ve Play formu hâlâ orayı gösteriyor); birini değiştirince ötekini de değiştir.
+OYUN: sunucu.js ADRES, gizlilik düğmesi, davet bağlantıları https://prismorchard.com/d/KOD (sunucu verir). BAĞLANTI OYUNU AÇAR (yalnız yeni paketle): app.json ios.associatedDomains + android.intentFilters (/d/), sunucuda
+/.well-known/apple-app-site-association (takım FK88387JD7) + assetlinks.json (Play + Expo sertifikaları); Apple'da ASSOCIATED_DOMAINS yetkisi, yeni profil BK8F686YFT. TELEFONDA DENENMEDİ.
+KALAN (paketle birlikte): Play web sitesi + Veri güvenliği silme adresi + App Store adreslerini prismorchard.com'a yaz (Deneme araçlarında adres hazır, çalıştırılmadı); mağaza sayfası açılınca AdMob app-ads denetimi.
+
 ## FIREBASE (25 Aralık 2026, Murat kurdu; Android duyuruları için)
 Firebase, var olan Google Cloud projesi prism-orchard'a eklendi (Analytics istenmedi; projeyi SİLME: Google girişi de gider), Android uygulaması com.murat5561.prismorchard. google-services.json bu depoda YOK:
 Deneme prism dalı gizli/prism-google-services.json → prism-ios `islem=firebase` Expo değişkeni GOOGLE_SERVICES_B64'e (production, sensitive) yazar → araclar/firebase-al.sh okur → app.config.js derlemeye ekler.
@@ -453,7 +460,7 @@ EKLENEN: PUAN İSTEME oyun/puanlama.js (expo-store-review; 3 yıldızlı galibiy
 RESİMLİ PAYLAŞMA oyun/SonucResmi.js (react-native-view-shot 6.1.1, 1080x1350; iPhone RN Share url+yazı, Android OyunBasarim.resimPaylas + kendi FileProvider'ı; yoksa eskisi gibi yazı). Önizleme araclar/gercek/paylas-dene.cjs;
 emülatörde prismorchard://ekran/paylas. DUYURU ALTYAPISI: bildirim.js bildirimKaydi (Expo push token, izin varsa; Ayarlar anahtarı kapanınca silinir) → sunucu POST /bildirim (SURUM 5), gönderim Deneme prism-sunucu
 oku/duyuru.json (hedef say = göndermez / kod:ABC123 = tek kişi / herkes = YALNIZ MURAT ONAYLARSA; metin 6 dil; aynı `no` iki kez gitmez). Gizlilik sayfası güncellendi.
-KALAN: (a) sunucu SURUM 5 CANLI (24 Aralık 23:35, Murat onayladı; prism-sunucu ec887c1); gerçek telefona duyuru henüz denenmedi (yeni paket gerekir, önce hedef kod:7G23BH); (b) Firebase TAMAM (25 Aralık, yukarıda FIREBASE); (c) alan adı alınınca paketten ÖNCE iOS associatedDomains + Android intentFilters (davet bağlantısı oyunu doğrudan açsın); (d) Murat'ın kararı: widget, satın alma, mevsimlik simge (önerilmedi).
+KALAN: (a) sunucu SURUM 5 CANLI (24 Aralık 23:35, Murat onayladı; prism-sunucu ec887c1); gerçek telefona duyuru henüz denenmedi (yeni paket gerekir, önce hedef kod:7G23BH); (b) Firebase TAMAM (25 Aralık, yukarıda FIREBASE); (c) alan adı + bağlantı ayarları TAMAM (25 Aralık); (d) Murat'ın kararı: widget, satın alma, mevsimlik simge (önerilmedi).
 DENENDİ (24 Aralık): Android emülatöründe resim + yazı paylaşma penceresine geldi; iPhone SE ve iPad simülatöründe derlendi, çökme yok, resim paylaşma penceresine gitti (kayıttan; görüntüyü takip izni penceresi örttü).
 Puan penceresi, duyuru ve bildirim simgesi gerçek telefonda DENENMEDİ. Paketin yazılı hali: `npx expo prebuild` geçici klasörde denetlenir.
 

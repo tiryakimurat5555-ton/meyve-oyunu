@@ -339,7 +339,7 @@ export default function App() {
     davetZaman.current = simdi;
     davetYenile().then(davetOdulUygula);
   };
-  // Davet kodunu bağla (ilk açılışta mağaza/pano ya da prismorchard://davet/KOD bağlantısı)
+  // Davet kodunu bağla (ilk açılışta mağaza/pano ya da prismorchard://davet/KOD, https://prismorchard.com/d/KOD bağlantısı)
   const davetKoduGeldi = async (kod, sessiz) => {
     const il = ilerlemeRef.current;
     if (!kod || !il) return;
@@ -368,7 +368,7 @@ export default function App() {
     if (DENEME) return undefined;
     const d = AppState.addEventListener('change', (h) => h === 'active' && davetKontrol(false));
     const bag = (url) => {
-      if (!url || !/davet\//i.test(url)) return;
+      if (!url || !/davet\/|prismorchard\.com\/d\//i.test(url)) return;
       const kod = kodAyikla(url);
       if (kod) setTimeout(() => davetKoduGeldi(kod, false), ilerlemeRef.current ? 0 : 4000);
     };

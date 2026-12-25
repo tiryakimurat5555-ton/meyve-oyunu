@@ -31,7 +31,10 @@
       "entitlements": {
         "com.apple.developer.game-center": true
       },
-      "requireFullScreen": true
+      "requireFullScreen": true,
+      "associatedDomains": [
+        "applinks:prismorchard.com"
+      ]
     },
     "android": {
       "package": "com.murat5561.prismorchard",
@@ -44,6 +47,23 @@
         "android.permission.SYSTEM_ALERT_WINDOW",
         "android.permission.READ_EXTERNAL_STORAGE",
         "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "prismorchard.com",
+              "pathPrefix": "/d/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
       ]
     },
     "runtimeVersion": {

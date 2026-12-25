@@ -22,7 +22,7 @@ fs.mkdirSync(O, { recursive: true });
         if (yol === '/davet/bagla') return g.kod === 'ABC234' ? { tamam: true } : { hata: 'kod' };
         const oduller = odul && !verildi ? [{ no: 1, dk: 120, neden: 'davet' }] : [];
         verildi = true;
-        return { tamam: true, kod: 'K7PQ2M', adres: 'https://prism-orchard.tiryakimurat5555.workers.dev/d/K7PQ2M', davetEdilen: odul ? 2 : 0, kazanilan: odul ? 1 : 0, bagli: null, oduller };
+        return { tamam: true, kod: 'K7PQ2M', adres: 'https://prismorchard.com/d/K7PQ2M', davetEdilen: odul ? 2 : 0, kazanilan: odul ? 1 : 0, bagli: null, oduller };
       };
       localStorage.setItem('meyve-ayar-v1', JSON.stringify({ dil: 'tr' }));
       localStorage.setItem('meyve-ilerleme-v1', JSON.stringify({ acik, yildiz: { 1: 3 }, enIyi: {}, guc: { cekic: 2, karistir: 2, hamle3: 2 } }));

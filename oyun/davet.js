@@ -28,10 +28,10 @@ export function davetDinle(f) {
 }
 export const davetDurumu = () => durum;
 
-// Metinden davet kodu: "PRISM-ABC234", "davet=ABC234", "prismorchard://davet/ABC234" ya da yalnız "ABC234"
+// Metinden davet kodu: "PRISM-ABC234", "davet=ABC234", "prismorchard://davet/ABC234", "https://prismorchard.com/d/ABC234" ya da yalnız "ABC234"
 export function kodAyikla(s, yalinKabul = false) {
   if (typeof s !== 'string') return null;
-  const m = /(?:PRISM-|davet=|davet\/)([A-HJ-NP-Z2-9]{6})\b/i.exec(s) || (yalinKabul ? /^\s*([A-HJ-NP-Z2-9]{6})\s*$/i.exec(s) : null);
+  const m = /(?:PRISM-|davet=|davet\/|prismorchard\.com\/d\/)([A-HJ-NP-Z2-9]{6})\b/i.exec(s) || (yalinKabul ? /^\s*([A-HJ-NP-Z2-9]{6})\s*$/i.exec(s) : null);
   return m ? m[1].toUpperCase() : null;
 }
 
