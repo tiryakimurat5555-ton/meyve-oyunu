@@ -1030,6 +1030,7 @@ Fener seviyeleri gürültülü (aynı hamlede ±10) ve uzun (34-45 hamle): fener
 - Murat ekran videosu gönderirse ffmpeg ile kare kare incele (Expo Go eski güncellemeyi açabilir: yeşil tepe var mı bak).
 
 ## Murat ile çalışma
+- RESİM / VİDEO GÖNDERİRSE (25 Aralık 2026, Murat): amacı GÖRSEL HATA ARATMAK. Yakınlaştırıp kusurlara bak (taşma, kesilme, hiza, bulanıklık, uyumsuz parça). VoiceOver imlecinin yeri hata sayılmaz: onu kendisi gezdiriyor; söylemedikçe imleçle uğraşma.
 - Yalnızca iPhone'u var, kodu elle düzenleyemez; bütün dosyaları ben yazar, depoya gönderirim. "Şu satırı değiştir" deme.
 - Görme engelli, VoiceOver kullanıyor; görselleri kendisi değerlendiremez. Görseli ben ekran görüntüsüyle kontrol ederim,
   gören test kişisi de bakar.
