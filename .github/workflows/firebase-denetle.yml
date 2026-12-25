@@ -1,0 +1,27 @@
+# Mağaza derlemesi YAPMAZ: Firebase dosyası Expo'dan okunuyor ve Android projesine giriyor mu, onu denetler.
+name: Firebase denetimi
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  denetle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g eas-cli@28.3.1 --no-audit --no-fund
+      - name: Firebase dosyasi
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: bash araclar/firebase-al.sh
+      - name: Android projesi
+        run: |
+          npm install --no-audit --no-fund
+          npx expo prebuild --platform android --no-install --clean
+          test "$(jq -r '.client[0].client_info.android_client_info.package_name' android/app/google-services.json)" = com.murat5561.prismorchard
+          grep -n "google-services" android/build.gradle android/app/build.gradle
+          echo TAMAM

@@ -437,6 +437,11 @@ Kapalı test şartı doldu (12 kişi / 14 gün). Yanıtlar yalnız gerçek bilgi
 Sunucu verisi 16 Aralık akşamı başladı: daha önce oynayıp bırakan test kullanıcıları orada GÖRÜNMEZ. Sonuç gelene dek testçiler testten çıkmasın. Red gelirse: daha çok kişiye oynat, yeniden başvur.
 Onay ≠ yayın: üretime sürüm Murat onaylayınca gönderilir.
 
+## FIREBASE (25 Aralık 2026, Murat kurdu; Android duyuruları için)
+Firebase, var olan Google Cloud projesi prism-orchard'a eklendi (Analytics istenmedi; projeyi SİLME: Google girişi de gider), Android uygulaması com.murat5561.prismorchard. google-services.json bu depoda YOK:
+Deneme prism dalı gizli/prism-google-services.json → prism-ios `islem=firebase` Expo değişkeni GOOGLE_SERVICES_B64'e (production, sensitive) yazar → araclar/firebase-al.sh okur → app.config.js derlemeye ekler.
+firebase-denetle.yml derlemeden denetler; android-derle.yml dosya pakete girmezse düşer. FCM V1 gizli anahtarını Murat Expo kimlik bilgileri sayfasına kendisi yükler (sohbete/depoya gelmez).
+
 ## YENİ PAKET İÇERİĞİ (24 Aralık 2026, Murat: "sürekli paketleme yapmak zorunda kalmayalım" → liste sunuldu, "Evet"; paket HENÜZ BAŞLATILMADI)
 Mağaza paketini başlatmadan önce bu listeye bak; yerel modül / app.json değişikliği yalnız paketle gelir. Kod main'de (JS kısmı eski derlemede sessiz kalır).
 BULUNAN VE DÜZELEN: (1) iPhone imza profilinde bildirim yetkisi YOKTU (expo-notifications aps-environment yazar: paket düşerdi) → Deneme prism-ios `islem=kimlik` PUSH_NOTIFICATIONS ekledi, yeni profil 622S2BRK8N;

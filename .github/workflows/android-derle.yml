@@ -31,6 +31,11 @@ jobs:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
 
+      - name: Firebase dosyasi (bildirimler)
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: bash araclar/firebase-al.sh
+
       - name: Derle
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
@@ -41,6 +46,9 @@ jobs:
           npm install --no-audit --no-fund
           eas build --local --platform android --profile production --non-interactive --output prism-orchard.aab 2>&1 | tee derleme-kaydi.txt
           ls -la prism-orchard.aab
+          # Firebase pakete girdi mi (girmediyse Android'de duyuru gelmez): uygulama kimliği kaynaklarda olmalı
+          UK=$(printf '%s' "$GOOGLE_SERVICES_B64" | base64 -d | jq -r '.client[0].client_info.mobilesdk_app_id')
+          unzip -p prism-orchard.aab base/resources.pb | grep -aqF "$UK" || { echo "::error::Firebase pakete girmedi"; exit 1; }
 
       - name: Surume ekle
         env:
