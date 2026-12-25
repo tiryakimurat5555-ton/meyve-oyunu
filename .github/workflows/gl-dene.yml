@@ -1,0 +1,80 @@
+# YALNIZ gl-dene dalı: 3B motoru Android emülatöründe ve iPhone simülatöründe dener. Mağaza paketi değildir.
+name: 3B motor denemesi
+on:
+  push:
+    branches: [gl-dene]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    env: { CI: '1', GRADLE_OPTS: '-Dorg.gradle.jvmargs=-Xmx5g -Dorg.gradle.workers.max=2' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-gl-${{ hashFiles('package.json') }}
+          restore-keys: gradle-dene-
+      - run: |
+          npm install --no-audit --no-fund
+          jq '.expo.updates.enabled = false' app.json > /tmp/app.json && mv /tmp/app.json app.json
+          npx expo prebuild --platform android --no-install --clean
+          cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=x86_64,arm64-v8a --no-daemon
+      - name: Boyut
+        run: |
+          A=android/app/build/outputs/apk/release/app-release.apk; ls -la $A
+          unzip -lv $A | grep -iE "expo-gl|libexpo" 
+          unzip -p $A AndroidManifest.xml > /tmp/m.bin; $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | tail -1)/aapt2 dump permissions $A
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash araclar/emulator/gl.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gl-android, path: ekran }
+  iphone:
+    runs-on: macos-15-intel
+    timeout-minutes: 110
+    env: { CI: '1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app
+          npm install --no-audit --no-fund
+          jq '.expo.updates.enabled = false' app.json > /tmp/app.json && mv /tmp/app.json app.json
+          npx expo prebuild --platform ios --no-install --clean
+          cd ios && pod install
+      - run: |
+          set -o pipefail
+          WS=$(ls -d ios/*.xcworkspace | head -1); SCHEME=$(basename "$WS" .xcworkspace)
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO COMPILER_INDEX_STORE_ENABLE=NO build | tail -40
+      - run: |
+          mkdir -p ekran; APP=$(ls -d build/Build/Products/Release-iphonesimulator/*.app | head -1); P=com.murat5561.prismorchard
+          RT=$(xcrun simctl list runtimes | grep -o 'com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*' | sort -V | tail -1)
+          U=$(xcrun simctl create gl "iPhone 17 Pro" "$RT"); xcrun simctl boot $U; xcrun simctl bootstatus $U -b > /dev/null
+          xcrun simctl install $U "$APP"; xcrun simctl launch $U $P
+          for i in 1 2 3 4 5; do sleep 25; xcrun simctl io $U screenshot ekran/ios_$i.png; done
+          xcrun simctl spawn $U log show --last 6m --info --debug --predicate 'eventMessage CONTAINS "GLDENE"' | tee ekran/ios.txt | tail -20
+          xcrun simctl spawn $U launchctl list | grep -i prism || echo KAPALI
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gl-ios, path: ekran }
