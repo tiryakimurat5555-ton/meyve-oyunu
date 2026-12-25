@@ -440,7 +440,8 @@ Onay ≠ yayın: üretime sürüm Murat onaylayınca gönderilir.
 ## FIREBASE (25 Aralık 2026, Murat kurdu; Android duyuruları için)
 Firebase, var olan Google Cloud projesi prism-orchard'a eklendi (Analytics istenmedi; projeyi SİLME: Google girişi de gider), Android uygulaması com.murat5561.prismorchard. google-services.json bu depoda YOK:
 Deneme prism dalı gizli/prism-google-services.json → prism-ios `islem=firebase` Expo değişkeni GOOGLE_SERVICES_B64'e (production, sensitive) yazar → araclar/firebase-al.sh okur → app.config.js derlemeye ekler.
-firebase-denetle.yml derlemeden denetler; android-derle.yml dosya pakete girmezse düşer. FCM V1 gizli anahtarını Murat Expo kimlik bilgileri sayfasına kendisi yükler (sohbete/depoya gelmez).
+firebase-denetle.yml derlemeden denetler; android-derle.yml dosya pakete girmezse düşer. FCM V1 gizli anahtarını Murat Expo'ya kendisi yükledi (25 Aralık 10:03; sohbete/depoya gelmedi); prism-ios `islem=fcm` denetler: firebase-adminsdk-fbsvc@prism-orchard bağlı.
+FIREBASE İŞİ TAMAM; Android'de gerçek duyuru yeni paketle denenecek (TELEFONDA DENENMEDİ).
 
 ## YENİ PAKET İÇERİĞİ (24 Aralık 2026, Murat: "sürekli paketleme yapmak zorunda kalmayalım" → liste sunuldu, "Evet"; paket HENÜZ BAŞLATILMADI)
 Mağaza paketini başlatmadan önce bu listeye bak; yerel modül / app.json değişikliği yalnız paketle gelir. Kod main'de (JS kısmı eski derlemede sessiz kalır).
@@ -452,8 +453,7 @@ EKLENEN: PUAN İSTEME oyun/puanlama.js (expo-store-review; 3 yıldızlı galibiy
 RESİMLİ PAYLAŞMA oyun/SonucResmi.js (react-native-view-shot 6.1.1, 1080x1350; iPhone RN Share url+yazı, Android OyunBasarim.resimPaylas + kendi FileProvider'ı; yoksa eskisi gibi yazı). Önizleme araclar/gercek/paylas-dene.cjs;
 emülatörde prismorchard://ekran/paylas. DUYURU ALTYAPISI: bildirim.js bildirimKaydi (Expo push token, izin varsa; Ayarlar anahtarı kapanınca silinir) → sunucu POST /bildirim (SURUM 5), gönderim Deneme prism-sunucu
 oku/duyuru.json (hedef say = göndermez / kod:ABC123 = tek kişi / herkes = YALNIZ MURAT ONAYLARSA; metin 6 dil; aynı `no` iki kez gitmez). Gizlilik sayfası güncellendi.
-KALAN: (a) sunucu SURUM 5 CANLI (24 Aralık 23:35, Murat onayladı; prism-sunucu ec887c1); gerçek telefona duyuru henüz denenmedi (yeni paket gerekir, önce hedef kod:7G23BH); (b) Android'de duyuru için Firebase: Murat projeyi açıp google-services.json verecek (bu açık depoya KOYMA, derlemede gizli dosya olarak
-verilsin) + FCM V1 anahtarı Expo'ya; (c) alan adı alınınca paketten ÖNCE iOS associatedDomains + Android intentFilters (davet bağlantısı oyunu doğrudan açsın); (d) Murat'ın kararı: widget, satın alma, mevsimlik simge (önerilmedi).
+KALAN: (a) sunucu SURUM 5 CANLI (24 Aralık 23:35, Murat onayladı; prism-sunucu ec887c1); gerçek telefona duyuru henüz denenmedi (yeni paket gerekir, önce hedef kod:7G23BH); (b) Firebase TAMAM (25 Aralık, yukarıda FIREBASE); (c) alan adı alınınca paketten ÖNCE iOS associatedDomains + Android intentFilters (davet bağlantısı oyunu doğrudan açsın); (d) Murat'ın kararı: widget, satın alma, mevsimlik simge (önerilmedi).
 DENENDİ (24 Aralık): Android emülatöründe resim + yazı paylaşma penceresine geldi; iPhone SE ve iPad simülatöründe derlendi, çökme yok, resim paylaşma penceresine gitti (kayıttan; görüntüyü takip izni penceresi örttü).
 Puan penceresi, duyuru ve bildirim simgesi gerçek telefonda DENENMEDİ. Paketin yazılı hali: `npx expo prebuild` geçici klasörde denetlenir.
 
