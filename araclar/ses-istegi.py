@@ -1,55 +1,208 @@
-# Bahtiyar'a verilecek ses isteği metni (25 Aralık 2026, Murat: "ses efektleri, müzikler çok çocuksu duruyor"). python3 araclar/ses-istegi.py <çıktı.txt>
-import json, re, sys
-L = json.load(open('araclar/ses-listesi.json')); L = L if isinstance(L, list) else [dict(ad=k, **v) for k, v in L.items()]
-P = {x['ad']: x['prompt'] for x in L}
-SON = 'Modern premium mobile puzzle game, elegant and mature, rich detail, clean studio quality, no music, no voice, not childish'
-ONCE = [
- ('meyve_cilek','çilek patlaması',.5,'Satisfying juicy crystal pop with a clear glass tone, note C5, tight soft bass thump underneath'),
- ('meyve_limon','limon patlaması',.5,'Satisfying juicy crystal pop with a clear glass tone, note E5, tight soft bass thump underneath'),
- ('meyve_uzum','üzüm patlaması',.5,'Satisfying cluster of three tiny crystal pops, note D5, tight soft bass thump underneath'),
- ('meyve_portakal','portakal patlaması',.5,'Satisfying juicy crystal pop, fuller body, note G4, tight soft bass thump underneath'),
- ('meyve_elma','elma patlaması',.5,'Satisfying crisp juicy crystal pop, note A4, tight soft bass thump underneath'),
- ('meyve_erik','erik patlaması',.5,'Satisfying deep crystal pop, note D4, tight soft bass thump underneath'),
- ('takas','iki meyvenin yer değiştirmesi',.25,'Quick smooth silky swipe, subtle and precise'),
- ('secim','meyveye dokunma',.15,'Very short refined glass tap, subtle'),
- ('gecersiz','olmayan hamle',.3,'Short low muted thud, polite and discreet'),
- ('dugme','düğmeye basma',.2,'Short premium interface click, soft glass and velvet, confident'),
- ('dugme_geri','geri ve kapat düğmesi',.2,'Short premium interface click, slightly lower and softer'),
- ('pling','zincir ve yıldız notası; ötekileri bundan türetiyoruz',1.5,'Single pure crystal glass note C5 with warm felt piano layered, long clean tail, exactly in tune'),
- ('ozel_olustu','özel meyve oluşması',1.0,'Energy gathering and locking into a crystal, rising shimmer ending in a solid soft impact'),
- ('cizgi','çizgili meyvenin satırı temizlemesi',.9,'Powerful clean light beam sweeping across, airy with deep bass body, crystal tail'),
- ('bomba','bomba meyve',1.2,'Deep cinematic soft explosion, punchy sub bass, crystal fragments falling, controlled not harsh'),
- ('gokkusagi','gökkuşağı meyvesi',1.6,'Majestic wave of light, layered crystal chords swelling with deep bass and sparkling tail'),
- ('karistir','tahtayı karıştırma',1.0,'Smooth whirl of crystals moving in a circle, elegant whoosh'),
- ('cekic','çekiç güçlendiricisi',.6,'Solid weighty hammer impact on crystal, tight and satisfying'),
- ('buz','buzun kırılması',.6,'Realistic ice cracking and breaking, detailed, short'),
- ('kasa_vur','kasaya vurma',.4,'Realistic solid knock on a wooden crate, weighty'),
- ('kasa_kir','kasanın kırılması',.8,'Realistic wooden crate breaking, weighty and detailed'),
- ('kazandin','seviyeyi kazanma ezgisi',3.5,'MUSIC: Short triumphant elegant victory, warm felt piano, soft strings and crystal chords in C major, emotional and uplifting, clear ending'),
- ('kaybettin','seviyeyi kaybetme ezgisi',3.0,'MUSIC: Short reflective ending, felt piano and soft pad, falling notes A G E, calm and hopeful, clear ending'),
- ('acilis','oyun açılış ezgisi',3.0,'MUSIC: Short elegant logo reveal, deep soft swell opening into a bright crystal and piano chord in C major'),
- ('prism_bildirim','telefona gelen bildirim sesi',1.5,'Two or three refined crystal and felt piano notes rising, C major, recognisable, gentle, short'),
-]
-SOZ = [('ovgu_nice','Nice!'),('ovgu_great','Great!'),('ovgu_amazing','Amazing!'),('ovgu_fantastic','Fantastic!'),('ovgu_garden','Garden Party!'),('ovgu_level','Level complete!')]
-def yeni(p):
-    p = re.sub(r',?\s*(soft felt mallet|warm and (soft|mellow)|gentle( attack)?|no harsh high frequencies|no harsh noise|close-mic|short|not annoying|not scary|friendly|calm)(?=,|$)', '', p)
-    p = re.sub(r'\b(cute|cheerful|playful|friendly|toy|tiny|gentle|gently|softly|soft|little|sweet)\b\s*', '', p, flags=re.I)
-    p = re.sub(r'\bmarimba\b|\bharp\b|\bcelesta\b', 'crystal', p); p = re.sub(r'\b(and|a|with|with a) *(?=,|$)', '', p)
-    p = re.sub(r'\ba (?=[aeio])', 'an ', re.sub(r'\s+', ' ', p)).strip(' ,'); p = p.replace(' ,', ',').replace(', and low', ', low'); return p[0].upper() + p[1:]
-o = []; y = o.append
-y('PRISM ORCHARD SES İSTEĞİ'); y(''); y('Bu metin oyunun yeni sesleri içindir. Şimdiki sesler fazla çocuksu bulundu.'); y('Yeni hava: yetişkinlere de hitap eden, şık, modern ve kaliteli bir bulmaca oyunu.'); y('')
-y('GENEL KURALLAR'); y('')
-for s in ['Oyuncak sesi olmasın. Marimba, kalimba, ukulele, ksilofon, glockenspiel, müzik kutusu ve çizgi film sesi kullanılmasın.','Kullanılacak malzeme: kristal ve cam, yumuşak piyano, sıcak synth, derin ve yumuşak bas, yaylılar, gerçek doğa sesleri.','Kulağı tırmalayan tiz çınlama ve sert gürültü olmasın.','Notalı sesler Do majör olsun: Do, Re, Mi, Sol, La.','Her ses ayrı bir dosya olsun. Dosya adı aşağıdaki adın aynısı olsun, örneğin bomba.wav.','WAV en iyisi. Olmuyorsa MP3 de olur.','Sesin başında boşluk olmasın. Kısa seslerde arkada müzik ve insan sesi olmasın.','Süreler yaklaşıktır, biraz uzun gelirse ben keserim.','Sesler yapay zekaya özgün olarak ürettirilsin. Başka oyunlardan ya da şarkılardan alınmış ses olmasın.']: y('- ' + s)
-y(''); y('Her sesin altındaki İngilizce satır yapay zekaya olduğu gibi verilebilir.'); y(''); y('')
-y('BİRİNCİ KISIM: MÜZİKLER, 2 PARÇA'); y('')
-y('1. muzik_menu: ana ekran ve harita müziği, 1,5 ile 2 dakika'); y('Instrumental background music for a premium mobile puzzle game menu. Warm felt piano melody, soft analog synth pads, light strings, crystal textures, deep gentle bass, slow modern beat. 85 BPM, C major. Elegant, relaxing, a little magical, for adults. No vocals, no marimba, no ukulele, no xylophone, no toy sounds. Steady energy from start to end, no intro, no fade out, so it can loop.'); y('')
-y('2. muzik_oyun: seviye oynanırken çalan müzik, 1,5 ile 2 dakika'); y('Instrumental background music for playing a premium mobile match puzzle game. Smooth downtempo electronic groove, muted electric piano, soft plucked synth, crystal accents, round bass, light modern drums. 95 BPM, C major. Focused, flowing, stylish, not distracting, for adults. No vocals, no marimba, no ukulele, no xylophone, no toy sounds. Steady energy from start to end, no intro, no fade out, so it can loop.'); y(''); y('')
-y(f'İKİNCİ KISIM: EN ÇOK DUYULAN SESLER, {len(ONCE)} SES'); y(''); y('Önce bunlar yapılsın. Oyunun havasını bunlar belirliyor.'); y('')
-for i, (a, t, s, p) in enumerate(ONCE, 1):
-    m = p.startswith('MUSIC: '); y(f"{i}. {a}: {t}, {str(s).replace('.', ',')} saniye"); y(p[7:] + '. No vocals, not childish.' if m else f'{p}. {SON}.'); y('')
-y(''); y('ÜÇÜNCÜ KISIM: ÖVGÜ SESLERİ, 6 SES'); y(''); y('Aynı kişi söylesin. Sakin, sıcak ve kendinden emin bir yetişkin kadın sesi olsun; çocuk ya da çizgi film sesi olmasın.'); y('')
-for i, (a, s) in enumerate(SOZ, 1): y(f'{i}. {a}: "{s}"')
-K = [x['ad'] for x in L if x['ad'] not in {z[0] for z in ONCE}]
-y(''); y(''); y(f'DÖRDÜNCÜ KISIM: ÖTEKİ SESLER, {len(K)} SES'); y(''); y('Bunlar ileriki seviyelerde çıkan nesnelerin sesleri. İlk üç kısım beğenilirse yapılır. Her biri yaklaşık 1 saniye.'); y(f'Her birinin sonuna şunu ekleyin: {SON}, 1 second.'); y('')
-for i, a in enumerate(K, 1): y(f'{i}. {a}: {yeni(P[a])}.')
-open(sys.argv[1], 'w').write('\n'.join(o) + '\n'); print(len(ONCE), len(K))
+# Başka yapay zekaya verilecek oyun tanıtımı + ses listesi (25 Aralık 2026, Murat: "oyunun tarzını anlatan ve tüm ses efektlerinin gerektiği liste; prompt yazma ki o kendi oluştursun"). python3 araclar/ses-istegi.py <çıktı.txt>
+import json, sys
+G = [('Müzikler', '1,5 ile 2 dakika. Başa sarınca kesinti duyulmasın, sözsüz olsun.', '''muzik_menu: ana ekranda ve haritada çalan müzik. Sakin ve davetkâr.
+muzik_oyun: seviye oynanırken çalan müzik. Akıcı, dikkat dağıtmayan, uzun süre dinlenince yormayan.'''),
+('Meyve patlamaları', 'Yarım saniye. Oyunda en çok duyulan sesler. Birbirinden ayırt edilsin ama aynı ailedenmiş gibi dursun.', '''meyve_cilek: çilekler eşleşip patlıyor
+meyve_limon: limonlar patlıyor
+meyve_uzum: üzümler patlıyor
+meyve_portakal: portakallar patlıyor
+meyve_elma: elmalar patlıyor
+meyve_erik: erikler patlıyor'''),
+('Dokunma ve düğmeler', 'Çok kısa, 0,1 ile 0,3 saniye. Çok sık duyulur, yormasın.', '''secim: oyuncu bir meyveye dokunup seçiyor
+takas: iki meyve yer değiştiriyor
+gecersiz: yapılan hamle işe yaramadı, meyveler geri dönüyor
+dugme: menüde bir düğmeye basılıyor
+dugme_geri: geri, kapat ya da vazgeç düğmesine basılıyor'''),
+('Özel meyveler ve güçlendiriciler', '1 ile 1,5 saniye. Etkileyici ve güçlü olsun.', '''pling: tek ve temiz bir nota. Zincirleme patlamalarda ve yıldızlarda yükselen notaları bundan türetiyoruz
+ozel_olustu: dört ya da daha çok meyve eşleşti, özel bir meyve oluştu
+cizgi: çizgili meyve patlıyor, bütün bir sırayı temizliyor
+bomba: bomba meyve patlıyor, çevresini temizliyor
+gokkusagi: gökkuşağı meyvesi bir renkteki bütün meyveleri temizliyor
+karistir: tahtadaki bütün meyveler karışıyor
+cekic: çekiç bir parçayı kırıyor
+prizma: prizma ışığı dört bir yana dağıtıyor, satırları ve çaprazları temizliyor'''),
+('Oyunun önemli anları', '3 ile 4 saniyelik kısa ezgiler. Bildirim sesi 1,5 saniye.', '''acilis: oyun açılıyor, logo beliriyor
+kazandin: seviye kazanıldı
+kaybettin: hamleler bitti, seviye geçilemedi. Üzücü değil, yeniden denemeye çağıran
+prism_bildirim: oyun kapalıyken telefona gelen bildirim'''),
+('Övgü seslendirmeleri', 'İngilizce, hepsi aynı kişiden. Yetişkin, sıcak ve kendinden emin bir ses.', '''ovgu_nice: "Nice!"
+ovgu_great: "Great!"
+ovgu_amazing: "Amazing!"
+ovgu_fantastic: "Fantastic!", en coşkulusu
+ovgu_garden: "Garden Party!", seviye sonu şenliği başlıyor
+ovgu_level: "Level complete!"'''),
+('Engeller ve kırılanlar', 'Yarım ile bir saniye.', '''buz: meyvenin üstündeki buz kırılıyor
+kasa_vur: tahta kasaya vuruluyor, kasa daha kırılmadı
+kasa_kir: tahta kasa kırılıyor
+kar_eri: yerdeki kar eriyor
+sarmasik_kes: sarmaşık kesiliyor
+sarmasik_yay: sarmaşık yandaki meyveye yayılıyor
+sis: sis dağılıyor
+mantar: mantarlar çoğalıyor
+kafes: kafes açılıyor, içindeki meyve kurtuluyor
+anahtar: anahtar kilidi açıyor
+bal_temizle: yapışkan bal temizleniyor
+bal_yay: bal yandaki kareye yayılıyor
+tas_kir: taş kırılıyor
+kristal_kir: renkli kristal kapak kırılıyor
+zincir_kir: zincir kopuyor
+cit_kir: tahta çit kırılıyor
+ok_kir: tahta yön oku kırılıyor
+ip_kes: meyveye dolanan yün ip kesiliyor
+ag_kes: örümcek ağı yırtılıyor
+kopuk: sabun köpükleri patlıyor
+bataklik: bataklık meyveyi çamura çekiyor
+yasak_renk: oyuncu yasak renkli meyveyi patlattı, hamle kaybetti
+su_basti: su bütün tahtayı bastı, seviye kaybedildi'''),
+('Doğa, su ve hava', 'Yaklaşık bir saniye.', '''ruzgar: rüzgâr bir sıradaki meyveleri kaydırıyor
+yagmur: bulut kuru toprağa yağmur yağdırıyor
+simsek: şimşek çakıyor, gök gürlüyor
+yercekimi: yerçekimi yön değiştiriyor, meyveler başka yöne düşüyor
+kapi: su kapısından meyveler akıyor
+su_yuksel: su bir sıra yükseliyor
+su_bosalt: su boşalıyor
+pompa: pompa suyu çekiyor
+boru_akis: borulardan su akıyor
+lav_yay: lav yayılıyor
+lav_sogu: lav soğuyup taşlaşıyor
+kum: yerdeki kum temizleniyor
+gunes_dogus: gece bitiyor, güneş doğuyor
+ay_dogus: gündüz bitiyor, ay çıkıyor
+goktasi: gökten göktaşı düşüyor
+yildiz_dus: kuyruklu yıldız düşüp bir sütunu temizliyor
+toz: yıldız tozu toplanıyor
+karadelik: kara delik çevresindeki meyveyi yutuyor
+karadelik_kucul: kara delik küçülüyor
+yanki: mağarada yankı patlıyor'''),
+('Bitkiler ve yiyecekler', 'Yaklaşık bir saniye.', '''tohum_cicek: tohum en alta indi, çiçek açtı
+cicek: çiçek tozlanıyor
+fidan_buyu: fidan bir boy büyüyor
+agac_meyve: büyüyen ağaç yanına özel meyve bırakıyor
+dev_catla: dört kare büyüklüğündeki dev meyve çatlıyor
+dev_kir: dev meyve parçalanıyor
+findik: fındık düşüyor
+misir: mısırlar patlıyor
+recel: reçel tahtaya sürülüyor
+dondurma: dondurmanın üst topu alınıyor
+un: değirmenden un çuvalı doluyor'''),
+('Hayvanlar', 'Yaklaşık bir saniye. Sevimli olabilir ama çizgi film gibi olmasın.', '''ari_kovan: kovandan arılar çıkıp engellere uçuyor
+kurbaga_ye: kurbağa yanındaki meyveyi yiyor
+kurbaga_patla: kurbağa doydu, çevresini temizledi
+yumurta: yumurta çatlıyor
+civciv: civciv yumurtadan çıkıyor
+bukalemun: bukalemun renk değiştiriyor
+salyangoz_adim: salyangoz bir adım ilerliyor
+salyangoz_bitis: salyangoz yarışı bitirdi
+sincap: sincap meyveyi fındığa çeviriyor
+tirtil_ye: tırtıl yaprak yiyor
+koza_ac: koza açılıyor
+kelebek: kelebek uçuyor
+karinca: karıncalar yürüyor
+orumcek: örümcek yeni ağ örüyor
+kostebek: köstebek yuvadan çıkıyor
+ayi_uyan: uyuyan ayı uyanıyor
+balik: oltayla balık yakalanıyor
+hayvan_ye: çiftlik hayvanı meyve yiyor
+hayvan_doy: çiftlik hayvanı doydu, mutlu
+yilan_uza: yılan ilerleyip uzuyor
+yilan_kisa: yılana vuruldu, kısaldı
+yilan_kac: yılan kaçıyor
+tavsan: şapkadan tavşan çıkıyor
+guvercin: şapkadan güvercin çıkıyor
+saksagan: hırsız saksağan özel meyveyi çalıyor
+tavuk: tavuk yandaki kareye kaçıyor'''),
+('Nesneler ve makineler', 'Yaklaşık bir saniye.', '''fici_odul: fıçı kırıldı, içinden özel meyve çıktı
+siparis: müşterinin siparişi tamamlandı
+sandik: hazine sandığı açılıyor
+saat_tik: geri sayan saat bir azalıyor
+saat_alarm: saat dolmak üzere, uyarı
+kum_saati: kum saati çevrildi, ek hamle kazanıldı
+saatli_bomba: saatli bomba geri sayıyor
+balon_yuksel: balon bir kare yükseliyor
+balon_uc: balon en üste varıp uçuyor
+kartopu_buyu: kartopu büyüyor
+kartopu_patla: kartopu dağılıyor
+fener_yan: sönük fener yanıyor
+mum_yak: mum yakılıyor
+mum_son: mum sönüyor
+ampul: ampul yanıyor
+isik: ışık kulesinin ışığı bir sırayı tarıyor
+paratoner: paratoner elektrikle doluyor
+istiridye_don: istiridyeler açılıp kapanıyor
+inci: istiridyeden inci çıkıyor
+domino: domino taşları sırayla devriliyor
+labut: bowling labutları devriliyor
+top_yuvarlan: bowling topu yuvarlanıyor
+bilardo: bilardo topu kenarlardan sekiyor
+terazi: terazinin kefeleri oynuyor
+cark: değirmen çarkı dönüyor
+panayir: panayırdaki ödül çarkı dönüp duruyor
+firildak: rüzgâr fırıldağı dönüyor
+can_cal: çan çalıyor, satırı ve sütunu temizliyor
+tren_ilerle: tren bir kare ilerliyor
+tren_vardi: tren istasyona vardı
+robot: bahçıvan robot yürüyor
+yumak: yün yumağı yuvarlanıyor
+miknatis: mıknatıs meyveleri çekiyor
+miknatis_patla: dolan mıknatıs patlıyor
+boya: boya kovası dökülüyor, çevresini boyuyor
+mozaik: mozaik karesi boyanıyor
+kurdele: kurdeleyle bağlı iki meyve çözülüyor
+kart_cevir: hafıza kartı çevriliyor
+kart_cift: iki aynı kart bulundu
+matruska_ac: matruşka bebeği açılıyor, içinden küçüğü çıkıyor
+fisek: havai fişek patlıyor
+konfeti: konfeti saçılıyor'''),
+('Sihir ve gizem', 'Yaklaşık bir saniye.', '''ayna_hamle: ayna, oyuncunun hamlesini karşı tarafta tekrarlıyor
+ayna_don: ayna yön değiştiriyor
+kazan_dol: sihirli kazana meyve düşüyor
+kazan_tasma: kazan doldu, özel meyveler saçıyor
+hayalet: hayalet meyve görünüp kayboluyor
+isinlanma: meyve bir kapıdan öbürüne ışınlanıyor
+gizli_kapi: gizli kapı açılıyor
+renk_kapi: renkli kapının kilidi açılıyor''')]
+L = json.load(open('araclar/ses-listesi.json')); B = {x['ad'] for x in L} if isinstance(L, list) else set(L)
+B |= {'muzik_menu', 'muzik_oyun', 'prism_bildirim'} | {'ovgu_' + x for x in 'nice great amazing fantastic garden level'.split()}
+A = [s.split(':')[0] for _, _, t in G for s in t.split('\n')]
+assert len(A) == len(set(A)), [a for a in A if A.count(a) > 1]
+assert set(A) == B, (B - set(A), set(A) - B)
+o = f'''PRISM ORCHARD: OYUN TANITIMI VE SES LİSTESİ
+
+Senden bu mobil oyun için müzikleri ve bütün ses efektlerini üretmeni istiyoruz. Aşağıda oyunun tarzı ve gereken seslerin listesi var. Seslerin nasıl olacağına sen karar ver.
+
+
+OYUN NASIL BİR OYUN
+
+Prism Orchard, telefonda oynanan bir üçlü eşleştirme oyunu. Türü Candy Crush gibi: oyuncu yan yana duran iki meyvenin yerini değiştirir, aynı meyveden üçü yan yana gelince patlar, üstten yenileri düşer. Her seviyede sınırlı hamleyle bir hedef tamamlanır.
+
+Oyun kristal bir meyve bahçesinde geçer. Meyveler renkli camdan yapılmış gibi parlak ve yarı saydamdır, ışık vurunca gökkuşağı gibi parlar. Bahçeler mevsimden mevsime değişir: ilkbahar, kış, gece, deniz kıyısı, uzay gibi. Oyunda binlerce seviye ve yüze yakın farklı nesne var.
+
+
+SESLERİN HAVASI
+
+Oyundaki şimdiki sesler ve müzikler fazla çocuksu bulundu. Yenileri her yaştan yetişkine hitap etsin.
+
+- Şık, modern ve kaliteli, büyük bir oyun şirketinin oyunundan çıkmış gibi.
+- Parlak ve tatmin edici, ama kulağı tırmalamayan. Oyuncu saatlerce oynayabilir.
+- Kristal ve ışık duygusu bütün seslerde hissedilsin.
+- Bütün sesler ve müzikler aynı oyuna aitmiş gibi birbirine uysun.
+- Oyuncak, çocuk şarkısı ya da çizgi film havası olmasın.
+
+
+TESLİM KURALLARI
+
+- Her ses ayrı bir dosya olsun. Dosya adı listedeki adla aynı olsun, örneğin bomba.wav.
+- WAV tercih edilir, olmazsa MP3.
+- Kısa seslerin başında boşluk, arkasında müzik ve konuşma olmasın.
+- Notalı sesler ve müzikler aynı tonda, Do majörde olsun. Oyunda üst üste çalıyorlar.
+- Sesler özgün olsun. Başka oyunlardan, şarkılardan ya da kayıtlardan alınmasın.
+- Hepsi bir defada olmazsa listedeki sırayla, bölüm bölüm üret.
+
+
+SES LİSTESİ, TOPLAM {len(A)} SES
+'''
+i = 0
+for n, (b, s, t) in enumerate(G, 1):
+    q = t.split('\n'); o += f'\n\n{n}. BÖLÜM: {b}, {len(q)} ses\n{s}\n\n'
+    for x in q: i += 1; o += f'{i}. {x}\n'
+open(sys.argv[1], 'w').write(o); print(len(A), len(o))
