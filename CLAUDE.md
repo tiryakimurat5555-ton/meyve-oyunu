@@ -460,6 +460,9 @@ Yazılımsal çizim yüzünden hız ölçülemedi (Android 4 kare/sn, iPhone sim
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.
+YENİ SES YÖNÜ (25 Aralık 12:45, Murat: "Ses efektleri müzikler falan çok çocuksu duruyor. Bahtiyar'ın Gemini yapay zekasına ürettireceğim muhtemelen"): SES_KITABI'ndaki marimba/kalimba/ukulele/oyuncak dili ESKİDİ; hedef şık, modern,
+yetişkinlere de hitap eden hava (kristal, yumuşak piyano, sıcak synth, derin bas). İstek metni araclar/ses-istegi.py (2 müzik, 25 öncelikli ses, 6 övgü, 128 öteki; dosya adları oyundakiyle aynı) → Murat'a "Prism Orchard ses istegi.txt" verildi.
+Sesler gelince: süre/düzey/tepe ölç, sesleri işle, muzik-dongu.py ile döngüle, OTA ile koy; prism_bildirim → assets/ses-bildirim (paketle). Kullanım hakkını sor (ticari kullanım).
 
 ## PAKETE DÖRT EKLEME DAHA (25 Aralık 2026, Murat "Evet"; paket HENÜZ BAŞLATILMADI) — hepsi YALNIZ YENİ PAKETLE gelir
 (1) iPhone OYUN MODU: infoPlist LSSupportsGameMode + GCSupportsGameMode + LSApplicationCategoryType puzzle-games (açılıp açılmayacağına iOS karar verir). (2) BİLDİRİM SESİ: assets/ses-bildirim/prism_bildirim.wav
