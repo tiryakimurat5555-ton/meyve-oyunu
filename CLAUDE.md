@@ -468,6 +468,13 @@ Sesler gelince: süre/düzey/tepe ölç, sesleri işle, muzik-dongu.py ile döng
 prism_orchard_sesler.zip (161 WAV) EKLENMEDİ: sesler kodla hesaplanmış sentezdi. Yanlışlıkla gönderilen commit 4e05edf aynı dakikalarda geri alındı; oyunda ESKİ SES SETİ (SES v2) duruyor. KODLA ÜRETİLMİŞ SES İSTENMİYOR.
 Yeni paket gelirse ÖNCE ölç (saf ton + gürültü, müzikte 4 kHz üstü boş, birebir tekrar eden bölümler = kodla üretilmiş) ve Murat'a söyle; onayı gelmeden oyuna KOYMA. İşleme betiği gerekirse: git show 4e05edf:araclar/sesleri-disaridan.py
 
+## ANA EKRAN + TAHTA + SONUÇ KARTI GÖRÜNTÜLERİ (25 Aralık 2026 17:57-18:01, Murat, yazısız)
+Giriş kartındaki 4 düzeltme (b07821b) TELEFONDA DOĞRULANDI. YENİ DÜZELENLER (araclar/anaekran-resimleri.py <kalp_1.png>, kredisiz): ana ekran afişi ve ağacı 256 renge indirilmişti, afiş leke lekeydi → asıldan tam renkli
+(KURAL: büyük, yumuşak geçişli resmi 256 renge indirme); "Prism Orchard" yazısı afişin altındaydı → ortada, açılış ve paylaşma resminde de; uçuşan yapraklar düz renkli kutuydu → YAPRAK_RESIM (oyun/yaprakResim.js, renk başına resim:
+sahneye yeni yaprak rengi eklenince betiği çalıştır); alt sırada sepet ötekilerden büyüktü → hepsi eşit; sandık kutudan taşıyordu; "Dolu" rozetinin sağı boştu; Oyna yazısının gölgesi kahveydi → yeşil.
+TAHTA: çerçeve düz renkli kutuydu, üstte/altta kesik çizgiler vardı → PanoArka (yst.cerceveResim); üç üst kutu eşit genişlik (en az 106); bolum05.jpg'deki iki arı silindi (birinin ayakları puan kutusunun altından çıkıyordu).
+SONUÇ KARTI: "Tekrar" düğmesine simge (assets/arayuz/tekrar.png), iki alt düğme eşit genişlik; 12 harften uzun başlık 23 px (taşlara değiyordu). Puan çubuğu 3. yıldız alınmadan en çok %90 dolar (seviye 42'de 2 yıldızken dolu görünüyordu). Gerçekçi önizleme: iPhone, SE, küçük Android, iPad. TELEFONDA DENENMEDİ.
+
 ## SEVİYE 41 EKRAN GÖRÜNTÜSÜ (25 Aralık 2026 17:46, Murat, yazısız: giriş kartı)
 DÜZELENLER: (1) kurdele yazısı aşağıdaydı, "y" kuyruğu altın şeride değiyordu (KurdeleBaslik marginTop -28, bütün kartlar); (2) hedef / kutu sayılarında krem üstünde beyaz sert gölge saçak gibi duruyordu → gölge yok
 (KURAL: krem zeminde sayıya beyaz gölge verme); (3) başlangıç güçlendiricisi simgesi dairede 3 nokta aşağıdaydı; (4) YENİ! rozeti tohumun yapraklarına değiyordu (paddingTop 24). Gerçekçi önizleme: iPhone tr + SE de. TELEFONDA DENENMEDİ.

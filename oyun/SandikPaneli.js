@@ -37,8 +37,8 @@ export function SandikSatiri({ durum, onPress }) {
     <Pressable accessibilityRole="button" accessibilityLabel={etiketi(durum)} onPress={onPress}
       style={({ pressed }) => [sst.satir, pressed && { transform: [{ scale: 0.96 }] }]}>
       <PanoArka tur={hazir ? 'altin' : 'krem'} kose={14} />
-      <Animated.View style={{ marginVertical: -8, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -9] }) }] }}>
-        <Sandik boy={56} parlak={hazir} />
+      <Animated.View style={{ marginVertical: -3, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -9] }) }] }}>
+        <Sandik boy={46} parlak={hazir} />
       </Animated.View>
       <View style={{ width: 142, marginLeft: 8, alignItems: 'center', justifyContent: 'center' }}>
         {hazir ? (

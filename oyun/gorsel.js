@@ -1340,7 +1340,7 @@ export function KurdeleBaslik({ yazi, zor, sayfa, okuma, acildi }) {
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -28, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 23 : 30, maxWidth: 200, textAlign: 'center', color: '#ffffff', marginTop: -28, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
@@ -1743,8 +1743,8 @@ export const st = StyleSheet.create({
     elevation: 3,
   },
   kutuBuyuk: { paddingVertical: 10, minWidth: 104, borderWidth: 3, borderColor: '#ffcf3a' },
-  kutuResim: { minHeight: 92, justifyContent: 'center', backgroundColor: 'transparent', borderRadius: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 10, paddingHorizontal: 16 },
-  kutuBuyukResim: { borderWidth: 0, paddingVertical: 13 },
+  kutuResim: { minHeight: 92, minWidth: 106, justifyContent: 'center', backgroundColor: 'transparent', borderRadius: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 10, paddingHorizontal: 11 },
+  kutuBuyukResim: { minWidth: 106, borderWidth: 0, paddingVertical: 13 },
   kutuBaslik: oy({ fontSize: 14, fontWeight: '800', color: '#9a5820', letterSpacing: 0.5 }),
   kutuDeger: oy({ fontSize: 26, fontWeight: '900', color: '#5a2c0c' }),
   cerceve: {
@@ -1931,6 +1931,7 @@ export const ARAYUZ_RESIM = {
   duraklat: require('../assets/arayuz/duraklat.png'),
   oynat: require('../assets/arayuz/oynat.png'),
   ev: require('../assets/arayuz/ev.png'),
+  tekrar: require('../assets/arayuz/tekrar.png'),
   cubukBos: [require('../assets/arayuz/cubuk_bos_sol.png'), require('../assets/arayuz/cubuk_bos_orta.png'), require('../assets/arayuz/cubuk_bos_sag.png')],
   cubukDolu: [require('../assets/arayuz/cubuk_dolu_sol.png'), require('../assets/arayuz/cubuk_dolu_orta.png'), require('../assets/arayuz/cubuk_dolu_sag.png')],
   // 16 Aralık 2026 (ana_4 sayfası): ana ekran ve harita
@@ -2116,7 +2117,7 @@ export function PuanCubugu({ puan, esikler, hedefTamam, genislik = 84 }) {
   // 2. yıldız eşiğine gelince dolgu 2. yıldıza, 3. eşiğe gelince sona ulaşır.
   const [e2, e3] = [Math.max(1, esikler[0]), Math.max(esikler[0] + 1, esikler[1])];
   const Y2 = 0.62;
-  const oran = puan <= e2 ? (puan / e2) * Y2 : Math.min(1, Y2 + ((puan - e2) / (e3 - e2)) * (1 - Y2));
+  const oran = puan <= e2 ? (puan / e2) * Y2 : Math.min(puan >= e3 ? 1 : 0.9, Y2 + ((puan - e2) / (e3 - e2)) * (1 - Y2));
   const H = 20, IH = 12, ic = 4, Y = 18;
   const icW = genislik - 2 * ic;
   const dolW = oran > 0 ? Math.max(IH * 1.2, icW * oran) : 0;

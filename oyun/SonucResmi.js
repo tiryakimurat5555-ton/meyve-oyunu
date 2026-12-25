@@ -67,7 +67,7 @@ export default function SonucResmi({ x, bitti }) {
           <Image source={x.sahne} onLoad={yuklendi} style={{ position: 'absolute', left: 0, bottom: 0, width: g, height: (g * 1912) / 1080 }} resizeMode="cover" fadeDuration={0} />
           <View style={{ width: g * 0.62, height: g * 0.28, marginTop: 3 * o, alignItems: 'center', justifyContent: 'center' }}>
             <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: g * 0.62, height: g * 0.28 }} resizeMode="stretch" fadeDuration={0} />
-            <Text style={oy({ fontSize: 21 * o, marginTop: -g * 0.056, color: '#7a3a0c', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1.5 } })}>Prism Orchard</Text>
+            <Text style={oy({ fontSize: 21 * o, marginTop: -g * 0.1, color: '#7a3a0c' })}>Prism Orchard</Text>
           </View>
           <View style={{ width: g * 0.86, marginTop: 32 * o, paddingBottom: 13 * o, alignItems: 'center' }}>
             <PanoArka kose={26 * o} hazir={yuklendi} />

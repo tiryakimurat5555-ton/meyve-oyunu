@@ -59,8 +59,8 @@ function ResimliLogo({ EG, EY }) {
       </Animated.View>
       <View style={{ width: afisG, height: afisY, marginTop: -agac * 0.14, alignItems: 'center', justifyContent: 'center' }}>
         <Image source={ARAYUZ_RESIM.logo_afis} style={{ position: 'absolute', left: 0, top: 0, width: afisG, height: afisY }} resizeMode="stretch" fadeDuration={0} />
-        <View style={{ width: afisG * 0.6, marginTop: -afisY * 0.2, alignItems: 'center' }}>
-          <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={oy({ fontSize: Math.round(afisG * 0.092), color: '#7a3a0c', textAlign: 'center', textShadowColor: '#fff4d6', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>
+        <View style={{ width: afisG * 0.6, marginTop: -afisY * 0.36, alignItems: 'center' }}>
+          <Text accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={oy({ fontSize: Math.round(afisG * 0.092), color: '#7a3a0c', textAlign: 'center' })}>
             Prism Orchard
           </Text>
         </View>
@@ -80,7 +80,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
   const meyveBoy = Math.min(64, (Math.min(EG, 520) - 60) / 6);
   // 5 alt düğme (21 Aralık 2026: Görevler eklendi) dar telefona sığsın
   const dugmeSay = 3 + (davetAc ? 1 : 0) + (gorevAc ? 1 : 0);
-  const dugmeBoy = Math.min(84, (Math.min(EG, 520) - 10 * (dugmeSay + 1)) / (dugmeSay + 0.4));
+  const dugmeBoy = Math.min(84, (Math.min(EG, 520) - 10 * (dugmeSay + 1)) / (dugmeSay + 0.2));
   const gorevAcikMi = ilerleme.acik >= GOREV_SEVIYE;
 
   // Kilitli düğmeye basınca ne zaman açılacağı yazılır
@@ -223,13 +223,13 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
         </View>
       )}
 
-      {/* Alttaki yuvarlak düğmeler: Harita, Günlük ödül (büyük), Arkadaş daveti, Ayarlar */}
+      {/* Alttaki yuvarlak düğmeler: Harita, Günlük ödül, Görevler, Arkadaş daveti, Ayarlar */}
       <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', marginBottom: ek.bottom + 28 }}>
         <AltDugme boy={dugmeBoy} yazi={t('Harita')} etiket={t('Harita, bütün seviyeler')} onPress={haritaAc} gece={gece}>
           <HaritaSimge boy={dugmeBoy * 0.62} />
         </AltDugme>
         <AltDugme
-          boy={dugmeBoy * 1.15}
+          boy={dugmeBoy}
           yazi={t('Günlük ödül')}
           etiket={!gucAcik ? t('Günlük ödül, seviye {n} ile açılır', { n: GUC_SEVIYE }) : gunlukVar ? t('Günlük ödül, bugünün ödülü hazır') : t('Günlük ödül, bugünkü alındı')}
           onPress={gucAcik ? gunlukAc : () => kilitNotu(GUC_SEVIYE)}
@@ -237,7 +237,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           renk="#fff4cc"
           gece={gece}
         >
-          {RESIMLI_ARAYUZ ? <Simge ad="sepet" boy={dugmeBoy * 0.82} /> : <Sepet boy={dugmeBoy * 0.8} />}
+          {RESIMLI_ARAYUZ ? <Simge ad="sepet" boy={dugmeBoy * 0.72} /> : <Sepet boy={dugmeBoy * 0.8} />}
           {gunlukVar && (
             <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
               <Text style={ast.noktaYazi}>!</Text>
@@ -303,7 +303,7 @@ const ast = {
   oyna: { paddingVertical: 14, paddingHorizontal: 64, borderRadius: 34, alignItems: 'center', borderBottomWidth: 6 },
   rozetResim: { backgroundColor: 'transparent', marginHorizontal: 3, paddingHorizontal: 12, paddingVertical: 9 },
   oynaResim: { width: 236, height: 110, paddingBottom: 10, alignItems: 'center', justifyContent: 'center' },
-  oynaYazi: oy({ color: '#ffffff', fontSize: 36, fontWeight: '900', textShadowColor: 'rgba(130,50,0,0.55)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
+  oynaYazi: oy({ color: '#ffffff', fontSize: 36, fontWeight: '900', textShadowColor: 'rgba(20,90,10,0.7)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   oynaAlt: oy({ color: '#fff4e0', fontSize: 16, fontWeight: '800', marginTop: -2 }),
   altYazi: oy({ marginTop: 6, fontSize: 15, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } }),
   nokta: { position: 'absolute', right: -4, top: -4, width: 26, height: 26, borderRadius: 13, backgroundColor: '#ff3b4e', borderWidth: 3, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },

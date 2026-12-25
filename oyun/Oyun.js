@@ -100,6 +100,7 @@ import {
   oy,
   PuanCubugu,
   PanoArka,
+  kartGenislik,
   DugmeArka,
   SekerDugme,
   Hap3,
@@ -2708,8 +2709,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         )}
       </View>
 
-      <Animated.View style={[yst.cerceve, { width: TAHTA + 18, height: TAHTA + 18, transform: [{ translateX: sarsinti }] }]}>
-        <View style={yst.cerceveIc}>
+      <Animated.View style={[yst.cerceve, RESIMLI_ARAYUZ && yst.cerceveResim, { width: TAHTA + 18, height: TAHTA + 18, transform: [{ translateX: sarsinti }] }]}>
+        {RESIMLI_ARAYUZ && <PanoArka kose={25} />}
+        <View style={[yst.cerceveIc, RESIMLI_ARAYUZ && { backgroundColor: '#f3dfb6', borderRadius: 9 }]}>
         <View style={{ width: TAHTA, height: TAHTA, overflow: 'hidden', borderRadius: 12, backgroundColor: 'rgba(255,236,200,0.28)' }} {...(vo ? {} : pan.panHandlers)}>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
             <Kareler H={H} delik={izgara.current.map((satir) => satir.map((id) => ((parcalar.current.get(id) || {}).tur === M.DELIK ? 'x' : '.')).join('')).join('|')} />
@@ -3004,8 +3006,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {!sonuc.basarili && RESIMLI_ARAYUZ ? <SekerDugme etiket={t('Tekrar dene')} yazi={t('Tekrar dene')} onPress={tekrar} /> : null}
             {RESIMLI_ARAYUZ ? (
               <View style={{ flexDirection: 'row' }}>
-                {sonuc.basarili && <SekerDugme tur="tahta" kucuk etiket={t('Tekrar oyna')} yazi={t('Tekrar')} onPress={tekrar} stil={{ marginHorizontal: 5 }} />}
-                <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge={geriSimge} onPress={geri} stil={{ marginHorizontal: 5 }} />
+                {sonuc.basarili && <SekerDugme tur="tahta" kucuk etiket={t('Tekrar oyna')} yazi={t('Tekrar')} simge="tekrar" onPress={tekrar} stil={{ marginHorizontal: 4, minWidth: 0, paddingHorizontal: 14, width: Math.min(156, (kartGenislik(EG) - 52) / 2 - 8) }} />}
+                <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge={geriSimge} onPress={geri} stil={sonuc.basarili ? { marginHorizontal: 4, minWidth: 0, paddingHorizontal: 14, width: Math.min(156, (kartGenislik(EG) - 52) / 2 - 8) } : { marginHorizontal: 5 }} />
               </View>
             ) : (
               <View style={{ flexDirection: 'row', marginTop: 12 }}>
@@ -3547,6 +3549,8 @@ const yst = {
     shadowOffset: { width: 0, height: 6 },
     elevation: 7,
   },
+  // Tahta çerçevesi öteki kutularla aynı ahşap resim (25 Aralık 2026; düz renkli kutuydu, alt ve üstte kesik çizgiler vardı)
+  cerceveResim: { backgroundColor: 'transparent', borderWidth: 0, padding: 6.5, borderRadius: 0, shadowOpacity: 0, elevation: 0 },
   cerceveIc: { flex: 1, padding: 2.5, borderRadius: 17, backgroundColor: '#f6d7a0', alignItems: 'center', justifyContent: 'center' },
   gucSatir: { flexDirection: 'row', justifyContent: 'center' }, // zIndex VERME: kart açıkken düğmeler karartmanın üstüne çıkıyordu
   gucRaf: { alignSelf: 'center', alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 14, marginBottom: 2 },
@@ -3587,7 +3591,7 @@ const yst = {
   botAcik: { backgroundColor: '#2fae4f' },
   seviyeBaslik: oy({ fontSize: 24, fontWeight: '900', color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2.5 } }),
   geceYazi: { color: '#ffffff', textShadowColor: '#1c2559', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 } },
-  hedefKutu: { minWidth: 110, paddingHorizontal: 10 }, // boy: st.kutuResim minHeight (puan kutusuyla aynı)
+  hedefKutu: { minWidth: 106, paddingHorizontal: 10 }, // boy: st.kutuResim minHeight (puan kutusuyla aynı)
   hedefSayi: oy({ fontSize: 16, fontWeight: '900', color: '#5a2c0c' }),
   cubuk: { width: 86, height: 8, borderRadius: 4, backgroundColor: '#e6edf3', marginTop: 4, overflow: 'hidden' },
   cubukDolu: { height: 8, borderRadius: 4 },

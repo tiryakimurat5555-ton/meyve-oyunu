@@ -2,6 +2,7 @@
 // tepeler, ağaçlar, çiçekler ve bölüme göre uçuşan taç yaprakları / kelebekler / sonbahar yaprakları.
 // Resimli arka planlar gelince gökyüzü ve tepeler resimle değişir; hareketli katmanlar üstte kalır.
 // Hepsi süs: dokunmayı geçirir ve VoiceOver'dan gizlidir. "Hareketi azalt" açıksa sahne durgun kalır.
+import { YAPRAK_RESIM } from './yaprakResim';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, View } from 'react-native';
 import { useSakin } from './sakin';
@@ -1080,25 +1081,11 @@ function Yaprak({ x, sure, bas, renk, buyuk, EY, hareket }) {
   const tx = t.interpolate({ inputRange: [0, 0.25, 0.5, 0.75, 1], outputRange: [0, 22, 0, -22, 0] });
   const donus = t.interpolate({ inputRange: [0, 1], outputRange: ['0deg', buyuk ? '540deg' : '400deg'] });
   const op = t.interpolate({ inputRange: [0, 0.06, 0.85, 1], outputRange: [0, 0.95, 0.95, 0] });
-  const g = buyuk ? 16 : 11;
-  const y = buyuk ? 10 : 7;
+  const g = buyuk ? 24 : 18;
   return (
-    <Animated.View
-      style={{
-        position: 'absolute',
-        left: x,
-        top: 0,
-        width: g,
-        height: y,
-        opacity: op,
-        backgroundColor: renk,
-        borderTopLeftRadius: y,
-        borderBottomRightRadius: y,
-        borderTopRightRadius: 1.5,
-        borderBottomLeftRadius: 1.5,
-        transform: [{ translateY: ty }, { translateX: tx }, { rotate: donus }],
-      }}
-    />
+    <Animated.View style={{ position: 'absolute', left: x, top: 0, width: g, height: g, opacity: op, transform: [{ translateY: ty }, { translateX: tx }, { rotate: donus }] }}>
+      <Image source={YAPRAK_RESIM[(buyuk ? 'b' : 'k') + renk.slice(1)]} style={{ width: g, height: g }} resizeMode="contain" fadeDuration={0} />
+    </Animated.View>
   );
 }
 

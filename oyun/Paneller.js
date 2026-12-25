@@ -65,7 +65,7 @@ export function CanGostergesi({ can, stil }) {
         <GucSimge ad="can" boy={30} />
         <Text style={pst.canSayi}>{d.sinirsiz ? '∞' : d.n}</Text>
       </View>
-      <Text style={pst.canAlt}>{alt}</Text>
+      <Text style={[pst.canAlt, !d.sinirsiz && d.n >= CAN_EN_COK && { minWidth: 0 }]}>{alt}</Text>
     </View>
   );
 }
