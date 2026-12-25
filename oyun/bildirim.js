@@ -18,6 +18,7 @@ export const BILDIRIM_VAR = (Platform.OS !== 'web' && !DENEME && !!requireOption
 const KAYIT = 'meyve-bildirim-v1';
 const KANAL = 'hatirlatma';
 const DUYURU_KANAL = 'duyuru'; // sunucudan gelen duyurular (etkinlik vb.)
+const SES = 'prism_bildirim.wav'; // oyunun kendi bildirim sesi (araclar/bildirim-sesi.py; app.json expo-notifications sounds)
 const AKSAM = 19; // günlük ödül hatırlatma saati
 
 let N = null;
@@ -31,8 +32,8 @@ function modul() {
         handleNotification: async () => ({ shouldShowBanner: false, shouldShowList: false, shouldPlaySound: false, shouldSetBadge: false }),
       });
       if (Platform.OS === 'android') {
-        N.setNotificationChannelAsync(KANAL, { name: t('Hatırlatmalar'), importance: N.AndroidImportance.DEFAULT }).catch(() => {});
-        N.setNotificationChannelAsync(DUYURU_KANAL, { name: t('Duyurular'), importance: N.AndroidImportance.DEFAULT }).catch(() => {});
+        N.setNotificationChannelAsync(KANAL, { name: t('Hatırlatmalar'), importance: N.AndroidImportance.DEFAULT, sound: SES }).catch(() => {});
+        N.setNotificationChannelAsync(DUYURU_KANAL, { name: t('Duyurular'), importance: N.AndroidImportance.DEFAULT, sound: SES }).catch(() => {});
       }
     } catch (e) {
       N = null;
@@ -115,7 +116,7 @@ export async function bildirimleriKur(ilerleme, gunlukAlinabilir, acik = true, g
     for (const h of hatirlatmalar(ilerleme, gunlukAlinabilir, Date.now(), gunlukAcik)) {
       await m.scheduleNotificationAsync({
         identifier: h.kimlik,
-        content: { title: h.baslik, body: h.govde, sound: true },
+        content: { title: h.baslik, body: h.govde, sound: SES },
         trigger: { type: m.SchedulableTriggerInputTypes.DATE, date: new Date(h.zaman), ...(Platform.OS === 'android' ? { channelId: KANAL } : {}) },
       });
     }
