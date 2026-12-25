@@ -457,6 +457,10 @@ görünüm paketi eklenince Android RELEASE derlemesinde emülatörde aç (R8 ya
 DENEME `gl-dene` dalında (gl-dene.js + gl-dene.yml): 16 bahçe ürünü, gölge; Android'de gece ışığı ve arka plandan dönüş de çalıştı; iPhone 17 Pro simülatöründe gündüz sahnesi çizildi (ilk karede bir kez GL hatası 1282, sonra 0).
 Yazılımsal çizim yüzünden hız ölçülemedi (Android 4 kare/sn, iPhone simülatöründe ilk kare 183 sn): GERÇEK TELEFONDA HIZ BİLİNMİYOR. Android arm64 kitaplığı 0,83 MB.
 
+## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
+Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
+araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.
+
 ## PAKETE DÖRT EKLEME DAHA (25 Aralık 2026, Murat "Evet"; paket HENÜZ BAŞLATILMADI) — hepsi YALNIZ YENİ PAKETLE gelir
 (1) iPhone OYUN MODU: infoPlist LSSupportsGameMode + GCSupportsGameMode + LSApplicationCategoryType puzzle-games (açılıp açılmayacağına iOS karar verir). (2) BİLDİRİM SESİ: assets/ses-bildirim/prism_bildirim.wav
 (yildiz_1-3 arpeji, 1,8 sn; araclar/bildirim-sesi.py), expo-notifications `sounds`; bildirim.js SES iki kanalda ve hatırlatmalarda. DİKKAT: Android'de kanal sesi kanal ilk kurulduktan sonra DEĞİŞMEZ (değişecekse yeni kanal adı).
