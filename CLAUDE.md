@@ -464,12 +464,6 @@ YENİ SES YÖNÜ (25 Aralık 12:45, Murat: "Ses efektleri müzikler falan çok �
 yetişkinlere de hitap eden hava (kristal, yumuşak piyano, sıcak synth, derin bas). İstek metni araclar/ses-istegi.py (PROMPTSUZ, Murat 12:49: yalnız oyunun tarzı + 161 seslik liste, tarifi öteki yapay zeka kendi kurar; dosya adları oyundakiyle aynı) → Murat'a "Prism Orchard ses istegi.txt" verildi.
 Sesler gelince: süre/düzey/tepe ölç, sesleri işle, muzik-dongu.py ile döngüle, OTA ile koy; prism_bildirim → assets/ses-bildirim (paketle). Kullanım hakkını sor (ticari kullanım).
 
-## YENİ SES SETİ (25 Aralık 2026 14:17, Murat'ın gönderdiği prism_orchard_sesler.zip; GÜNCEL SET BU, SES KİTABI v2 ve kristal set ESKİ)
-161 WAV, listeyle birebir. İşleme araclar/sesleri-disaridan.py <klasör> (düzey sınıf hedefine, 16 gürültülü ses alçak geçiren, meyveler sol/orta/sağ, zincir/yıldız pling'den, müzik dikişsiz, bildirim sesi). sesleri-kayipsiz.py ÇALIŞTIRMA
-(yeni seti ezer). Özgün WAV'lar depoda YOK (Murat'ın zip'i). Boyut 33 → 17 MB.
-ÖLÇÜM NOTU: sesler gerçek kayıt / yapay zeka sesi değil, büyük olasılıkla kodla hesaplanmış sentez (saf tonlar + gürültü; müzikte 4 kHz üstü yok, menü müziği 25,6 sn'lik bölümün 4 tekrarı); övgüler ~0,5-0,9 sn, hızlı okuma. Murat kulağıyla karar verecek.
-GERİ ALMA: eski set 'git log' ile bu değişiklikten önceki commit'te (assets/ses, assets/muzik, oyun/sesListesi.js, assets/ses-bildirim); istenirse karışık da yapılabilir (ör. övgüler eski). TELEFONDA DENENMEDİ.
-
 ## PAKETE DÖRT EKLEME DAHA (25 Aralık 2026, Murat "Evet"; paket HENÜZ BAŞLATILMADI) — hepsi YALNIZ YENİ PAKETLE gelir
 (1) iPhone OYUN MODU: infoPlist LSSupportsGameMode + GCSupportsGameMode + LSApplicationCategoryType puzzle-games (açılıp açılmayacağına iOS karar verir). (2) BİLDİRİM SESİ: assets/ses-bildirim/prism_bildirim.wav
 (yildiz_1-3 arpeji, 1,8 sn; araclar/bildirim-sesi.py), expo-notifications `sounds`; bildirim.js SES iki kanalda ve hatırlatmalarda. DİKKAT: Android'de kanal sesi kanal ilk kurulduktan sonra DEĞİŞMEZ (değişecekse yeni kanal adı).
