@@ -468,6 +468,11 @@ Sesler gelince: süre/düzey/tepe ölç, sesleri işle, muzik-dongu.py ile döng
 prism_orchard_sesler.zip (161 WAV) EKLENMEDİ: sesler kodla hesaplanmış sentezdi. Yanlışlıkla gönderilen commit 4e05edf aynı dakikalarda geri alındı; oyunda ESKİ SES SETİ (SES v2) duruyor. KODLA ÜRETİLMİŞ SES İSTENMİYOR.
 Yeni paket gelirse ÖNCE ölç (saf ton + gürültü, müzikte 4 kHz üstü boş, birebir tekrar eden bölümler = kodla üretilmiş) ve Murat'a söyle; onayı gelmeden oyuna KOYMA. İşleme betiği gerekirse: git show 4e05edf:araclar/sesleri-disaridan.py
 
+## STABLE AUDIO 3 DENEMESİ (25 Aralık 2026 15:19, Murat "Evet": yalnız dinlemesi için; oyuna KONMADI, karar bekleniyor)
+Kredisiz, bu ortamda ÇALIŞIYOR: github Stability-AI/stable-audio-3 optimized/tflite (uv venv python 3.13 + requirements), model medium + --decoder same-l (kapısız resmî depo stabilityai/stable-audio-3-optimized kendisi iner, ~3 GB).
+Ses başına ~8-10 sn. sm-sfx kısa seslerde KÖTÜ (uğultu), medium iyi. Örnek: araclar/stable-audio/ornek-uret.sh (seçilenler buzA_12, buzB_15, bombaA_15/11, takasA_15/13). Cam sesleri tiz çıkıyor: 6 kHz üstü kısılmalı.
+LİSANS: yıllık gelir < 1 milyon $ ise ticari ücretsiz, çıktılar bizim; ticari kullanımda https://stability.ai/community-license kaydı istenir. "Powered by Stability AI" yazısı modeli ya da onu kullanan ürünü dağıtırken istenir (yalnız ses dosyası için gerekip gerekmediği belirsiz).
+
 ## PAKETE DÖRT EKLEME DAHA (25 Aralık 2026, Murat "Evet"; paket HENÜZ BAŞLATILMADI) — hepsi YALNIZ YENİ PAKETLE gelir
 (1) iPhone OYUN MODU: infoPlist LSSupportsGameMode + GCSupportsGameMode + LSApplicationCategoryType puzzle-games (açılıp açılmayacağına iOS karar verir). (2) BİLDİRİM SESİ: assets/ses-bildirim/prism_bildirim.wav
 (yildiz_1-3 arpeji, 1,8 sn; araclar/bildirim-sesi.py), expo-notifications `sounds`; bildirim.js SES iki kanalda ve hatırlatmalarda. DİKKAT: Android'de kanal sesi kanal ilk kurulduktan sonra DEĞİŞMEZ (değişecekse yeni kanal adı).
