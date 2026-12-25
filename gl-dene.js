@@ -5,12 +5,17 @@ import { GLView } from 'expo-gl';
 import * as T from 'three';
 import { URUNLER, birlestir, M, ekle, kutu } from './bahce/urunler';
 
+console.log('GLDENE modul yuklendi');
+
 export default function GlDene() {
+  const [goster, setGoster] = useState(false);
+  React.useEffect(() => { console.log('GLDENE ilk ekran'); const z = setTimeout(() => setGoster(true), 3000); return () => clearTimeout(z); }, []);
   const [yazi, setYazi] = useState('GL bekleniyor');
   const [gece, setGece] = useState(false);
   const geceRef = React.useRef(false);
   geceRef.current = gece;
   const kur = (gl) => {
+    console.log('GLDENE baglam geldi');
     try {
       const w = gl.drawingBufferWidth, h = gl.drawingBufferHeight;
       const tuval = { width: w, height: h, style: {}, clientWidth: w, clientHeight: h, addEventListener() {}, removeEventListener() {}, getContext: () => gl };
@@ -34,6 +39,7 @@ export default function GlDene() {
       const ada = new T.Group(); s.add(ada);
       ekle(ada, kutu(11, 0.5, 11, 0.24), M('#6fae4b', { roughness: 0.95 }), 0, -0.25, 0, { golge: false });
       ekle(ada, kutu(10.7, 1.1, 10.7, 0.3), M('#a9713f', { roughness: 1 }), 0, -0.95, 0, { golge: false });
+      console.log('GLDENE cizici hazir');
       const t0 = Date.now();
       Object.values(URUNLER).forEach((u, i) => {
         const o = birlestir(u.kur());
@@ -60,7 +66,7 @@ export default function GlDene() {
   };
   return (
     <View style={{ flex: 1, backgroundColor: '#d6e8ff' }}>
-      <GLView style={StyleSheet.absoluteFill} msaaSamples={4} onContextCreate={kur} />
+      {goster && <GLView style={StyleSheet.absoluteFill} msaaSamples={4} onContextCreate={kur} />}
       <View style={{ position: 'absolute', top: 70, left: 20, right: 20, alignItems: 'center' }} pointerEvents="box-none">
         <Text style={{ fontSize: 22, color: '#5a2c0c', backgroundColor: '#fff8e6', padding: 10 }}>{yazi}</Text>
         <Pressable accessibilityRole="button" accessibilityLabel="Gece" onPress={() => setGece((x) => !x)} style={{ marginTop: 10, backgroundColor: '#4caf50', padding: 16, borderRadius: 30 }}>
