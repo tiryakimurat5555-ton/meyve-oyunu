@@ -483,6 +483,15 @@ küçülürken iPhone'da tırtıklıydı → gorsel.js UnlemRozet (iç içe iki 
 DÜZELENLER: (1) kurdele yazısı aşağıdaydı, "y" kuyruğu altın şeride değiyordu (KurdeleBaslik marginTop -28, bütün kartlar); (2) hedef / kutu sayılarında krem üstünde beyaz sert gölge saçak gibi duruyordu → gölge yok
 (KURAL: krem zeminde sayıya beyaz gölge verme); (3) başlangıç güçlendiricisi simgesi dairede 3 nokta aşağıdaydı; (4) YENİ! rozeti tohumun yapraklarına değiyordu (paddingTop 24). Gerçekçi önizleme: iPhone tr + SE de. TELEFONDA DENENMEDİ.
 
+## TOPLU GÖRSEL TARAMA (25 Aralık 2026 gece, Murat: "Biz sürekli görsel hatalarıyla mı uğraşacağız" → "Başla")
+Bütün menü ve kartlar + 85 seviyenin tahtası telefon çözünürlüğünde (OLCEK=3) büyütülerek tarandı. BUNDAN SONRA: yeni ekran/mekanik eklenince tur.cjs'yi OLCEK=3 ile çalıştır, görüntüyü ikiye bölüp GÖZLE bak; Murat'tan ekran ekran görüntü bekleme.
+DÜZELENLER: (1) 146 taş/nesne resmi 256 renge kaba indirilmiş, leke lekeydi → araclar/renk-tazele.py asıl sayfalardan yeniden (6 meyve tam renk, ötekiler titremeli; ~27 resim eşleşmedi, eskisi kaldı: tn_*, limon_satir/sutun, bulut, ayi…).
+(2) harita: temalar arası düz renk şerit → üst temanın zemini aşağı doğru solar (kenar_<tema>.webp, araclar/harita-kenar.py; gecis_*.png silindi), çayır perdesi kalktı, taşın içindeki sayı/kilit ortalandı, 4-5 haneli sayı taşa sığar, rozet boyları eşit.
+(3) tahta üst katmanı (Oyun.js, kırpılmaz): gösteren el dipte kesiliyordu; bulut / damla / olta (SutunBasi) ve ışık kulesi / istasyon / karınca yuvası (KenarNesne) meyvelerin arkasında kalıyordu. YENİ kenar nesnesi buraya konur.
+(4) rozet sayıları ve "+100" oyun yazısıyla; ray, ayna / terazi çizgisi, ışık yolu, çit, boya kovası yeniden; domino ve boru resmi eğikti; bulunmamış gömülü sandık kumun arasından görünüyordu; bomba halkası meyvenin yüzünün önünden dönüyordu → hafif sallanır.
+(5) kartlar: "Zor seviye!" kurdeleye değiyordu, tanıtım kutusu hep aynı genişlik, resmin arkasında düz daire yerine parıltı; Kupalar ve Dil boşlukları; Günlük ödülde simgeler rafa değiyordu; kilitli düğmeler saydam yerine soluk simge; sınırsız canda kristal kalp.
+iPhone, SE, küçük Android (de), iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
+
 ## STABLE AUDIO SES SETİ (25 Aralık 2026 akşam, Murat: "Full paket üretip oyuna yerleştirir misin. Oynayarak deneyeyim") — OYUNDA, MURAT DENİYOR
 152 efektin hepsi Stable Audio 3 medium ile (kredisiz). ÖVGÜ SESLERİ, MÜZİK, BİLDİRİM SESİ ESKİ (prism_bildirim adayı hazır: secilen.txt; onaylarsa pakete). BEĞENMEZSE: assets/ses + oyun/sesListesi.js bu commit'in bir öncesinden geri alınır.
 araclar/stable-audio/: liste.txt + liste-ek.txt (tarifler; ek liste aday no 11-13, 21-24), toplu.py (üretim), puan.py (CLAP uyumu + ölçü), sec.py (sıralama), secilen.txt (ad sınıf aday nota dB),

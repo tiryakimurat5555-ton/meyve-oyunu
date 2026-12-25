@@ -24,7 +24,7 @@ const gez = {
 // Seviye girişleri + tahtaları: tanıtım kartları, puan hedefi, çok hedefli, çift, şenlik
 const SEV = (process.env.SEV || '5 9 11 24 31 35 41 51 71 81 101 111 121 131 141 151 161 171 191 201 221 231 241 251 261 271 281 301 311 321 331 341 351 361 371 381 411 421 431 441 451 461 471 481 491 501 541 561 601 621 641 681 701 721 731 751 781 801 821 841 851 861 871 881 901 931 951 961 981 991 1001 1011 1021 1031 1051 1061 1071 1081 1111 1200 2345 5555 7831 9990 12345').split(' ').map(Number);
 (async () => {
-  if (SUZ !== 'sev') for (const ad in gez) { if (SUZ && !SUZ.split(',').includes(ad)) continue; const [k, once, f, kur] = gez[ad]; const s = await o.ac(C, k, { dil: DIL, once, kurulum: kur, olcek: 2 }); try { await f(s, (x) => cek(s, x)); } catch (e) { console.log(ad, 'BETİK', e.message.slice(0, 200)); } await s.context().close(); }
-  if (!SUZ || SUZ === 'sev') for (const no of SEV) { const s = await o.ac(C, il(no), { dil: DIL, olcek: 2 }); await s.bas('Oyna', 2300); await cek(s, 'g' + no); if (!process.env.GIRIS) { await s.bas('Başla', 3300); await cek(s, 't' + no); } await s.context().close(); }
+  if (SUZ !== 'sev') for (const ad in gez) { if (SUZ && !SUZ.split(',').includes(ad)) continue; const [k, once, f, kur] = gez[ad]; const s = await o.ac(C, k, { dil: DIL, once, kurulum: kur, olcek: +process.env.OLCEK || 2 }); try { await f(s, (x) => cek(s, x)); } catch (e) { console.log(ad, 'BETİK', e.message.slice(0, 200)); } await s.context().close(); }
+  if (!SUZ || SUZ === 'sev') for (const no of SEV) { const s = await o.ac(C, il(no), { dil: DIL, olcek: +process.env.OLCEK || 2 }); await s.bas('Oyna', 2300); await cek(s, 'g' + no); if (!process.env.GIRIS) { await s.bas('Başla', 3300); await cek(s, 't' + no); } await s.context().close(); }
   console.log('toplam', n, 'görüntü,', rapor.length, 'kusurlu'); fs.writeFileSync(O + '/rapor.json', JSON.stringify(rapor, null, 1)); await o.kapat();
 })();

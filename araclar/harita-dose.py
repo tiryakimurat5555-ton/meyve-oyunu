@@ -1,6 +1,6 @@
 # 22 Aralık 2026: harita zeminleri dikişsiz alt alta döşensin (eskiden her ikinci resim TERS çiziliyordu: ağaçlar baş aşağı).
 # Resmin alt ve üst BIN pikseli üst üste bindirilir, en az farklı yoldan (dinamik programlama) kesilir, kenarı yumuşatılır.
-# Ayrıca bantlar arası geçiş için tema renginde saydamlaşan gecis_<tema>.png. Kullanım: python3 araclar/harita-dose.py <özgün klasör> <çıkış>
+# (gecis_<tema>.png artık kullanılmıyor: geçişler araclar/harita-kenar.py ile kenar_<tema>.webp.) Kullanım: python3 araclar/harita-dose.py <özgün klasör> <çıkış>
 import sys, glob, os, re
 import numpy as np, cv2
 G, C = sys.argv[1], sys.argv[2]

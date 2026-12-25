@@ -603,7 +603,7 @@ function KartopuKod({ H, boy = 1 }) {
       </View>
       {boy >= 2 && (
         <View style={{ position: 'absolute', right: H * 0.02, top: H * 0.02, minWidth: H * 0.28, height: H * 0.26, borderRadius: H, backgroundColor: '#3a7bd5', alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontSize: H * 0.17, lineHeight: H * 0.22, fontWeight: '900', color: '#ffffff' }}>{boy}</Text>
+          <Text style={{ fontSize: H * 0.17, lineHeight: H * 0.22, fontFamily: OYUN_YAZI, color: '#ffffff' }}>{boy}</Text>
         </View>
       )}
     </View>
@@ -715,7 +715,7 @@ function KurbagaKod({ H, n = 0 }) {
         <View style={{ position: 'absolute', right: b * 0.12, top: b * 0.34, width: b * 0.12, height: b * 0.07, borderRadius: b, backgroundColor: 'rgba(255,130,150,0.6)' }} />
       </View>
       <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.36, height: H * 0.26, borderRadius: H, backgroundColor: '#ffffff', borderWidth: 1.5, borderColor: '#2f8a28', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 2 }}>
-        <Text style={{ fontSize: H * 0.17, lineHeight: H * 0.22, fontWeight: '900', color: '#2f8a28' }}>{n}/{KURBAGA_DOY}</Text>
+        <Text style={{ fontSize: H * 0.17, lineHeight: H * 0.22, fontFamily: OYUN_YAZI, color: '#2f8a28' }}>{n}/{KURBAGA_DOY}</Text>
       </View>
     </View>
   );
@@ -1147,9 +1147,9 @@ export function SaatRozet({ H, n }) {
   const b = H * 0.42;
   const acil = n <= 3;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', right: H * 0.01, top: H * 0.01, width: b, height: b, borderRadius: b, backgroundColor: acil ? '#ff4d4d' : '#ffffff', borderWidth: 2, borderColor: acil ? '#a10f0f' : '#5b6b7a', alignItems: 'center', justifyContent: 'center' }}>
+    <View pointerEvents="none" style={{ position: 'absolute', right: H * 0.01, top: H * 0.01, width: b, height: b, borderRadius: b, backgroundColor: acil ? '#ff4d4d' : '#fff6dc', borderWidth: 2, borderColor: acil ? '#a10f0f' : '#a8652c', alignItems: 'center', justifyContent: 'center' }}>
       <View style={{ position: 'absolute', top: -b * 0.16, width: b * 0.3, height: b * 0.2, borderRadius: 2, backgroundColor: acil ? '#a10f0f' : '#5b6b7a' }} />
-      <Text style={{ fontSize: b * 0.56, lineHeight: b * 0.7, fontWeight: '900', color: acil ? '#ffffff' : '#24384a' }}>{n}</Text>
+      <Text style={{ fontSize: b * 0.56, lineHeight: b * 0.7, fontFamily: OYUN_YAZI, color: acil ? '#ffffff' : '#5a2c0c' }}>{n}</Text>
     </View>
   );
 }
@@ -1773,7 +1773,8 @@ export const st = StyleSheet.create({
   puanYazi: {
     position: 'absolute',
     textAlign: 'center',
-    fontWeight: '900',
+    fontFamily: OYUN_YAZI,
+    fontWeight: 'normal',
     textShadowColor: '#ffffff',
     textShadowRadius: 4,
     textShadowOffset: { width: 0, height: 0 },
@@ -1985,20 +1986,20 @@ export const ARAYUZ_RESIM = {
 // Harita bandı zeminleri (16 Aralık 2026): tema adı → resim + ortalama renk (resim yüklenene kadar ve şeritlerde)
 export const HARITA_ORAN = 1292 / 1080; // zemin resimleri dikişsiz döşenir (araclar/harita-dose.py)
 export const HARITA_ZEMIN = {
-  cayir: [require('../assets/sahne/harita_cayir.jpg'), '#9ab24b', require('../assets/sahne/gecis_cayir.png')],
-  sonbahar: [require('../assets/sahne/harita_sonbahar.jpg'), '#b2963c', require('../assets/sahne/gecis_sonbahar.png')],
-  hasat: [require('../assets/sahne/harita_hasat.jpg'), '#deae55', require('../assets/sahne/gecis_hasat.png')],
-  kis: [require('../assets/sahne/harita_kis.jpg'), '#cdd2dc', require('../assets/sahne/gecis_kis.png')],
-  tropik: [require('../assets/sahne/harita_tropik.jpg'), '#809b3b', require('../assets/sahne/gecis_tropik.png')],
-  kiraz: [require('../assets/sahne/harita_kiraz.jpg'), '#a1a761', require('../assets/sahne/gecis_kiraz.png')],
-  aksam: [require('../assets/sahne/harita_aksam.jpg'), '#a28d3e', require('../assets/sahne/gecis_aksam.png')],
-  gece: [require('../assets/sahne/harita_gece.jpg'), '#234957', require('../assets/sahne/gecis_gece.png')],
-  kristal: [require('../assets/sahne/harita_kristal.jpg'), '#afccb3', require('../assets/sahne/gecis_kristal.png')],
-  orman: [require('../assets/sahne/harita_orman.jpg'), '#73863e', require('../assets/sahne/gecis_orman.png')],
-  gol: [require('../assets/sahne/harita_gol.jpg'), '#99af63', require('../assets/sahne/gecis_gol.png')],
-  kumsal: [require('../assets/sahne/harita_kumsal.jpg'), '#ceba85', require('../assets/sahne/gecis_kumsal.png')],
-  uzay: [require('../assets/sahne/harita_uzay.jpg'), '#4d487b', require('../assets/sahne/gecis_uzay.png')],
-  senlik: [require('../assets/sahne/harita_senlik.jpg'), '#a8ad5c', require('../assets/sahne/gecis_senlik.png')],
+  cayir: [require('../assets/sahne/harita_cayir.jpg'), '#9ab24b', require('../assets/sahne/kenar_cayir.webp')],
+  sonbahar: [require('../assets/sahne/harita_sonbahar.jpg'), '#b2963c', require('../assets/sahne/kenar_sonbahar.webp')],
+  hasat: [require('../assets/sahne/harita_hasat.jpg'), '#deae55', require('../assets/sahne/kenar_hasat.webp')],
+  kis: [require('../assets/sahne/harita_kis.jpg'), '#cdd2dc', require('../assets/sahne/kenar_kis.webp')],
+  tropik: [require('../assets/sahne/harita_tropik.jpg'), '#809b3b', require('../assets/sahne/kenar_tropik.webp')],
+  kiraz: [require('../assets/sahne/harita_kiraz.jpg'), '#a1a761', require('../assets/sahne/kenar_kiraz.webp')],
+  aksam: [require('../assets/sahne/harita_aksam.jpg'), '#a28d3e', require('../assets/sahne/kenar_aksam.webp')],
+  gece: [require('../assets/sahne/harita_gece.jpg'), '#234957', require('../assets/sahne/kenar_gece.webp')],
+  kristal: [require('../assets/sahne/harita_kristal.jpg'), '#afccb3', require('../assets/sahne/kenar_kristal.webp')],
+  orman: [require('../assets/sahne/harita_orman.jpg'), '#73863e', require('../assets/sahne/kenar_orman.webp')],
+  gol: [require('../assets/sahne/harita_gol.jpg'), '#99af63', require('../assets/sahne/kenar_gol.webp')],
+  kumsal: [require('../assets/sahne/harita_kumsal.jpg'), '#ceba85', require('../assets/sahne/kenar_kumsal.webp')],
+  uzay: [require('../assets/sahne/harita_uzay.jpg'), '#4d487b', require('../assets/sahne/kenar_uzay.webp')],
+  senlik: [require('../assets/sahne/harita_senlik.jpg'), '#a8ad5c', require('../assets/sahne/kenar_senlik.webp')],
 };
 // Tek simge resmi (kare)
 export function Simge({ ad, boy = 24, stil }) {
@@ -2173,7 +2174,7 @@ function NRikon(ad) {
 function SayiRozeti({ H, yazi, renk }) {
   return (
     <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.36, height: Math.max(H * 0.3, H * 0.25 + 5), paddingHorizontal: 3, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ flexShrink: 0, fontWeight: '900', fontSize: H * 0.19, lineHeight: H * 0.25, color: renk }}>{yazi}</Text>
+      <Text style={{ flexShrink: 0, fontFamily: OYUN_YAZI, fontSize: H * 0.19, lineHeight: H * 0.25, color: renk }}>{yazi}</Text>
     </View>
   );
 }
@@ -2312,7 +2313,7 @@ export function BombaHale({ H, renk }) {
           transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.92, 1.06] }) }],
         }}
       />
-      <Animated.View style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b, zIndex: 2, transform: [{ rotate: d.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) }] }}>
+      <Animated.View style={{ position: 'absolute', left: (H - b) / 2, top: (H - b) / 2, width: b, height: b, zIndex: 2, transform: [{ rotate: d.interpolate({ inputRange: [0, 0.25, 0.5, 0.75, 1], outputRange: ['0deg', '9deg', '0deg', '-9deg', '0deg'] }) }] }}>
         <Image source={OZEL_RESIM.halka} fadeDuration={0} resizeMode="contain" style={{ width: b, height: b }} />
       </Animated.View>
       <Animated.View

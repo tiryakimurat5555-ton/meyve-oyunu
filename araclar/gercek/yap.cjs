@@ -5,11 +5,12 @@ if (!fs.existsSync(B + '/node_modules/yoga-layout')) execSync('npm i', { cwd: B,
 const esbuild = require(NM + '/esbuild');
 fs.mkdirSync(C, { recursive: true });
 const boyut = (b) => {
+  if (b.toString('latin1', 8, 12) === 'WEBP') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
   if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)];
   let i = 2; while (i < b.length) { const m = b[i + 1], n = b.readUInt16BE(i + 2); if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; i += 2 + n; }
   return [0, 0];
 };
-const resim = { name: 'resim', setup(d) { d.onLoad({ filter: /\.(png|jpg)$/ }, (a) => {
+const resim = { name: 'resim', setup(d) { d.onLoad({ filter: /\.(png|jpg|webp)$/ }, (a) => {
   const b = fs.readFileSync(a.path), [w, h] = boyut(b); const ad = path.relative(KOK + '/assets', a.path).replace(/\//g, '-');
   fs.writeFileSync(C + '/' + ad, b); return { contents: `module.exports={uri:${JSON.stringify(ad)},width:${w},height:${h}}`, loader: 'js' }; }); } };
 const E = (x) => path.join(B, x), al = { 'react-native': E('rn.js') };

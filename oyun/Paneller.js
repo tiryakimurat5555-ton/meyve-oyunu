@@ -62,8 +62,8 @@ export function CanGostergesi({ can, stil }) {
     <View style={[pst.can, RESIMLI_ARAYUZ && pst.canResim, stil]} accessible accessibilityLabel={canSoz(d)}>
       {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
       <View style={{ width: 30, height: 30, alignItems: 'center', justifyContent: 'center' }}>
-        <GucSimge ad="can" boy={30} />
-        <Text style={pst.canSayi}>{d.sinirsiz ? '∞' : d.n}</Text>
+        <GucSimge ad={d.sinirsiz ? 'sinirsiz' : 'can'} boy={30} />
+        {(!d.sinirsiz || !RESIMLI_ARAYUZ) && <Text style={pst.canSayi}>{d.sinirsiz ? '∞' : d.n}</Text>}
       </View>
       <Text style={[pst.canAlt, !d.sinirsiz && d.n >= CAN_EN_COK && { minWidth: 0 }]}>{alt}</Text>
     </View>
@@ -329,7 +329,7 @@ function DilPaneli({ secili, sec, kapat }) {
       <View style={{ marginTop: 40 }}>
         <GirisKart>
           {RESIMLI_ARAYUZ ? <KurdeleBaslik yazi={t('Dil')} /> : <Text style={st.kartBaslik} accessibilityRole="header">{t('Dil')}</Text>}
-          <View style={[pst.ayarKutu, { paddingVertical: 2 }]}>
+          <View style={[pst.ayarKutu, { paddingTop: 10, paddingBottom: 2 }]}>
             {satirlar.map((d, i) => {
               const on = d.kod === secili;
               return (
@@ -366,7 +366,7 @@ export function KupaPaneli({ kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart baslik={t('Kupalar')}>
-        <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 8 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+        <View style={{ flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 16 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
           <Image source={ARAYUZ_RESIM.kupa} style={{ width: 92, height: 92, marginHorizontal: 8 }} resizeMode="contain" fadeDuration={0} />
           <Image source={ARAYUZ_RESIM.siralama} style={{ width: 104, height: 104, marginHorizontal: 8 }} resizeMode="contain" fadeDuration={0} />
         </View>

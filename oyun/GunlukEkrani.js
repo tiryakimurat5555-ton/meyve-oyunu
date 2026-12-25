@@ -211,7 +211,7 @@ const gst = {
   dolap: { backgroundColor: 'rgba(255,248,232,0.82)', borderRadius: 24, borderWidth: 3, borderColor: '#e0b070', paddingTop: 12, paddingBottom: 8, alignItems: 'center' },
   gunNo: oy({ fontSize: 14, lineHeight: 20, paddingBottom: 2, fontWeight: '900', color: '#8f6b48' }),
   gunBugun: oy({ color: '#e67e00', fontSize: 16, lineHeight: 22 }),
-  odul: { flexDirection: 'row', alignItems: 'center', marginTop: 2, minHeight: 22 },
+  odul: { flexDirection: 'row', alignItems: 'center', marginTop: 0, marginBottom: 6, minHeight: 22 },
   carpi: oy({ fontSize: 13, fontWeight: '900', color: '#5a2c0c', marginLeft: 2 }),
   tik: oy({ marginLeft: 3, fontSize: 15, fontWeight: '900', color: '#2fae4f' }),
   geriResim: { alignSelf: 'flex-start' },

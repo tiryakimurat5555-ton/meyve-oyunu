@@ -274,10 +274,10 @@ function AltDugme({ boy, yazi, etiket, onPress, kilitli, renk, gece, children })
       accessibilityRole="button"
       accessibilityLabel={etiket}
       onPress={onPress || undefined}
-      style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 5 }, pressed && !kilitli && { transform: [{ scale: 0.93 }] }, kilitli && { opacity: 0.55 }]}
+      style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 5 }, pressed && !kilitli && { transform: [{ scale: 0.93 }] }]}
     >
       <YuvarlakZemin boy={boy} renk={renk}>
-        {children}
+        <View style={kilitli && { opacity: 0.4 }}>{children}</View>
         {kilitli && (RESIMLI_ARAYUZ ? <Simge ad="kilit" boy={boy * 0.4} stil={{ position: 'absolute', right: -4, bottom: -4 }} /> : <Text style={{ position: 'absolute', right: -2, bottom: -2, fontSize: boy * 0.28 }}>🔒</Text>)}
       </YuvarlakZemin>
       {!RESIMLI_ARAYUZ && (

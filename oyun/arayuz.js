@@ -11,7 +11,7 @@ export function GucSimge({ ad, boy = 24 }) {
     const k = ad === 'sinirsiz' ? 'kalpSonsuz' : ad === 'can' ? 'kalp' : ad;
     if (ARAYUZ_RESIM[k])
       return (
-        <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center', marginHorizontal: ad === 'hamle3' ? -boy * 0.12 : 0 }}>
           <Image source={ARAYUZ_RESIM[k]} style={{ width: boy * 1.1, height: boy * 1.1 }} resizeMode="contain" fadeDuration={0} />
         </View>
       );

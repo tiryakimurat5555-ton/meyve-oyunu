@@ -106,8 +106,8 @@ export default function HaritaEkrani({ ilerleme, sec, geri }) {
               {t('Harita')}
             </Text>
           )}
-          {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} stil={{ paddingHorizontal: 6, marginRight: 4 }} />}
-          <View style={[hst.yildiz, RESIMLI_ARAYUZ && { backgroundColor: 'transparent', borderWidth: 0, paddingHorizontal: 12, paddingVertical: 7 }]} accessible accessibilityLabel={t('Toplam {n} yıldız', { n: toplamYildiz })}>
+          {ilerleme.acik > 20 && <CanGostergesi can={ilerleme.can} stil={{ paddingHorizontal: 12, marginRight: 4 }} />}
+          <View style={[hst.yildiz, RESIMLI_ARAYUZ && { backgroundColor: 'transparent', borderWidth: 0, paddingHorizontal: 12, paddingVertical: 7, minHeight: 46 }]} accessible accessibilityLabel={t('Toplam {n} yıldız', { n: toplamYildiz })}>
             {RESIMLI_ARAYUZ && <PanoArka kose={14} />}
             <Yildiz dolu boy={18} />
             <Text style={hst.yildizYazi}>{toplamYildiz}</Text>
@@ -224,7 +224,6 @@ function DiyarGorunumu({ d, onceki, sonraki, git, ilerleme, siradaki, sec, EG, u
           siradaki={siradaki}
           sec={sec}
           ustRenk={RESIMLI_ARAYUZ && i > 0 ? haritaTemasi(bantlar[i - 1].bi) : null}
-          altRenk={RESIMLI_ARAYUZ && i < bantlar.length - 1 ? haritaTemasi(bantlar[i + 1].bi) : null}
         />
       ))}
       {onceki && <DiyarDugmesi d={onceki} yon="onceki" acik onPress={() => git(-1)} EG={EG} renk={altRenk} tema={altTema} bantRenk={gokRenk(bantlar[bantlar.length - 1].bi)[0]} />}
@@ -264,8 +263,9 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   // Liste ekranın boyuna göre uzar: başlık, Kapat düğmesi ve kart kenarları dışında kalan yer
   const { height: EY } = useWindowDimensions();
   const ek = useSafeAreaInsets();
-  const listeY = Math.max(280, EY - ek.top - ek.bottom - 318); // kurdele başlık kartı 40 px aşağı iter
   const SATIR_Y = 74;
+  const enCokY = Math.max(280, EY - ek.top - ek.bottom - 318); // kurdele başlık kartı 40 px aşağı iter
+  const listeY = Math.floor((enCokY - 42) / SATIR_Y) * SATIR_Y + 42; // son satır yarım görünür: liste sürüyor, incecik çizgi kalmaz
   useEffect(() => {
     const t = setTimeout(() => kayma.current && kayma.current.scrollTo({ y: Math.max(0, (di - 2) * SATIR_Y), animated: false }), 50);
     return () => clearTimeout(t);
@@ -330,7 +330,7 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   );
 }
 
-function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk }) {
+function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk }) {
   const [g1, g2] = gokRenk(bt.bi);
   const gece = geceMi(bt.bi);
   // Patika: ardışık taşlar arasında noktalar
@@ -363,9 +363,8 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk
           <View key={i} style={{ position: 'absolute', left: 0, right: 0, top: (bt.yukseklik * i) / 24, height: bt.yukseklik / 24 + 1, backgroundColor: renkKaristir(g1, g2, i / 23) }} />
         ))
       )}
-      {/* Bantlar arası yumuşak geçiş: komşu bandın rengi kenara doğru koyulaşır (resimlerin birleştiği yerde keskin çizgi görünmesin) */}
-      {ustRenk ? <Gecis tema={ustRenk} ust EG={EG} /> : null}
-      {altRenk ? <Gecis tema={altRenk} EG={EG} /> : null}
+      {/* Bantlar arası yumuşak geçiş: üstteki bandın zemini bu bandın içine doğru sürer ve solar (birleşme çizgisi görünmez) */}
+      {ustRenk && ustRenk !== haritaTemasi(bt.bi) ? <Gecis tema={ustRenk} EG={EG} /> : null}
       <View style={{ width: genislik, height: bt.yukseklik }} {...gizle}>
         {/* Tabela yolun başında (bandın altında). VoiceOver ekranı yukarıdan okur: bölüm başlığı bandın tepesinde görünmez bir öğe */}
         <View style={{ position: 'absolute', bottom: 14, left: 0, right: 0, alignItems: 'center' }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -373,7 +372,7 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk
         </View>
         {!bt.kilitli && <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 18 }} accessible accessibilityRole="header" accessibilityLabel={`${bolumAdi(bt.b)}, ${t('seviye {a} ile {b} arası', { a: bt.b.ilk, b: bt.b.son })}`} />}
         {noktalar.map((n, i) => (
-          <View key={i} style={{ position: 'absolute', left: n.x - 6, top: n.y - 6, width: 12, height: 12, borderRadius: 6, backgroundColor: n.acik ? '#fff4d0' : 'rgba(255,255,255,0.45)', borderWidth: 2, borderColor: n.acik ? '#e0a040' : 'rgba(120,140,160,0.4)' }} />
+          <View key={i} style={{ position: 'absolute', left: n.x - 6, top: n.y - 6, width: 12, height: 12, borderRadius: 6, backgroundColor: n.acik ? '#fff4d0' : 'rgba(255,255,255,0.7)', borderWidth: 2, borderColor: n.acik ? '#e0a040' : 'rgba(120,140,160,0.4)' }} />
         ))}
         {bt.yerler.map((p) => (
           <Tas key={p.no} p={p} tas={tas} acik={p.no <= ilerleme.acik} yildiz={(ilerleme.yildiz || {})[p.no] || 0} siradaki={p.no === siradaki} sec={sec} gece={gece} />
@@ -383,13 +382,13 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk, altRenk
   );
 }
 
-function Gecis({ tema, ust, EG }) {
+function Gecis({ tema, EG }) {
   return (
-    <Image source={HARITA_ZEMIN[tema][2]} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, width: EG, height: 80, [ust ? 'top' : 'bottom']: 0, transform: ust ? [] : [{ scaleY: -1 }] }} importantForAccessibility="no" accessibilityElementsHidden />
+    <Image source={HARITA_ZEMIN[tema][2]} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: 0, width: EG, height: (EG * 240) / 1080 }} importantForAccessibility="no" accessibilityElementsHidden />
   );
 }
 
-// Bandın zemin resmi, alttan yukarı dikişsiz döşenir. Yalnız çayırda bölüm rengiyle hafif boyanır (öteki temalar zaten kendi renginde).
+// Bandın zemin resmi, alttan yukarı dikişsiz döşenir. Bölüm rengiyle boyanmaz (bantların birleştiği yerde çizgi yapıyordu).
 // faz: üstündeki / altındaki parçanın boyu; komşu şeritler resmin kaldığı yerden sürer (birleşme çizgisi olmasın)
 function CayirZemin({ EG, yukseklik, tema = 'cayir', renk, ustten, faz = 0 }) {
   const [resim] = HARITA_ZEMIN[tema] || HARITA_ZEMIN.cayir;
@@ -401,7 +400,6 @@ function CayirZemin({ EG, yukseklik, tema = 'cayir', renk, ustten, faz = 0 }) {
       {Array.from({ length: n }, (_, i) => (
         <Image key={i} source={resim} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute', left: 0, top: ustten ? i * H - f : yukseklik + f - (i + 1) * H, width: EG, height: H }} />
       ))}
-      {tema === 'cayir' && renk && <View style={{ position: 'absolute', left: 0, top: 0, width: EG, height: yukseklik, backgroundColor: renk, opacity: 0.16 }} />}
     </View>
   );
 }
@@ -427,12 +425,12 @@ function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
     >
       {RESIMLI_TAS ? (
         <Animated.View style={{ width: tas, height: tas, alignItems: 'center', justifyContent: 'center', transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] }}>
-          {siradaki && <View style={{ position: 'absolute', left: -tas * 0.09, top: -tas * 0.09, width: tas * 1.18, height: tas * 1.18, borderRadius: tas, backgroundColor: 'rgba(255,200,30,0.75)', borderWidth: 3, borderColor: '#fff3b0' }} />}
-          <Image source={zor && TAS_RESIM.haritaTasZor ? TAS_RESIM.haritaTasZor : TAS_RESIM.haritaTas} style={{ position: 'absolute', left: -tas * 0.01, top: -tas * 0.02, width: tas * 1.12, height: tas * 1.12, opacity: acik ? 1 : 0.55 }} resizeMode="contain" fadeDuration={0} />
+          {siradaki && <View style={{ position: 'absolute', left: tas * 0.01, top: tas * 0.01, width: tas * 0.98, height: tas * 0.98, borderRadius: tas, backgroundColor: 'rgba(255,200,30,0.75)', borderWidth: 3, borderColor: '#fff3b0' }} />}
+          <Image source={zor && TAS_RESIM.haritaTasZor ? TAS_RESIM.haritaTasZor : TAS_RESIM.haritaTas} style={{ position: 'absolute', left: tas * 0.08, top: tas * 0.08, width: tas * 0.84, height: tas * 0.84, opacity: acik ? 1 : 0.55 }} resizeMode="contain" fadeDuration={0} />
           {!acik && <View style={{ position: 'absolute', left: tas * 0.11, top: tas * 0.11, width: tas * 0.78, height: tas * 0.78, borderRadius: tas, backgroundColor: 'rgba(150,170,188,0.45)' }} />}
           <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' }}>
             {acik || !RESIMLI_ARAYUZ ? (
-              <Text style={[hst.noResim, { fontSize: tas * (p.no >= 10000 ? 0.27 : p.no >= 1000 ? 0.32 : 0.38) }, zor && hst.noZor, !acik && { color: '#7d8c99' }]}>{acik ? p.no : '🔒'}</Text>
+              <Text style={[hst.noResim, { fontSize: tas * (p.no >= 10000 ? 0.23 : p.no >= 1000 ? 0.28 : 0.38) }, zor && hst.noZor, !acik && { color: '#7d8c99' }]}>{acik ? p.no : '🔒'}</Text>
             ) : (
               <Simge ad="kilit" boy={tas * 0.5} />
             )}
@@ -448,7 +446,7 @@ function Tas({ p, tas, acik, yildiz, siradaki, sec, gece }) {
           { transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] },
         ]}
       >
-        <Text style={[hst.no, { fontSize: tas * (p.no >= 10000 ? 0.27 : p.no >= 1000 ? 0.32 : 0.38) }, !acik && { color: '#9aa9b6' }]}>{acik ? p.no : '🔒'}</Text>
+        <Text style={[hst.no, { fontSize: tas * (p.no >= 10000 ? 0.23 : p.no >= 1000 ? 0.28 : 0.38) }, !acik && { color: '#9aa9b6' }]}>{acik ? p.no : '🔒'}</Text>
       </Animated.View>
       )}
       {acik && (

@@ -4,6 +4,7 @@ import React from 'react';
 import { Image, View } from 'react-native';
 import { Text } from './Yazi';
 
+const OYUN_YAZI = 'PrismBahce'; // gorsel.js ile aynı
 const TAM2 = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
 // Nesne taşları resimli (16 Aralık 2026; ElevenLabs Seedream, 7 sayfa × 8, assets/nesne 256 px şeffaf). false → eski emoji/kod çizimleri.
 export const RESIMLI_NESNE = true;
@@ -191,10 +192,14 @@ function Nesne({ H, ad, boy = 0.92, stil }) {
   );
 }
 // Sağ altta sayı rozeti (resmin üstünde)
+// Kapalı parçada (bulut, damla, olta) sütun başı resmi: tahtanın üst kenarında, meyvelerin önünde (önce meyvenin arkasında kalıyordu)
+export function SutunBasi({ sutunlar, H, ad }) {
+  return sutunlar.map((c) => <Image key={c} source={NESNE_RESIM[ad]} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: c * H + H * 0.17, top: -H * 0.46, width: H * 0.66, height: H * 0.66 }} />);
+}
 function Rozet({ H, yazi, renk = '#5a2c0c', zemin = '#fff6dc' }) {
   return (
     <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.34, height: H * 0.34, paddingHorizontal: 3, borderRadius: H, backgroundColor: zemin, borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontWeight: '900', fontSize: H * 0.22, lineHeight: H * 0.28, color: renk }}>{yazi}</Text>
+      <Text style={{ fontFamily: OYUN_YAZI, fontSize: H * 0.22, lineHeight: H * 0.28, color: renk }}>{yazi}</Text>
     </View>
   );
 }
@@ -253,7 +258,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <View style={{ width: b, height: b, borderRadius: b, backgroundColor: '#0c0618', borderWidth: 3, borderColor: '#9a5af0', shadowColor: '#b07aff', shadowOpacity: 0.9, shadowRadius: 6 }} />
-        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontWeight: '900', fontSize: H * 0.24, color: '#fff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
+        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontFamily: OYUN_YAZI, fontSize: H * 0.24, color: '#fff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -262,7 +267,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: H * (0.34 + n * 0.12), lineHeight: H * (0.44 + n * 0.12) }}>🪆</Text>
-        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontWeight: '900', fontSize: H * 0.22, color: '#c8282a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
+        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontFamily: OYUN_YAZI, fontSize: H * 0.22, color: '#c8282a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -310,7 +315,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Emoji H={H} e="💣" zemin={n <= 2 ? '#ffd0c8' : '#e8e8ee'} kenar={n <= 2 ? '#e0402a' : '#3a3a4a'} />
-        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.28, color: n <= 2 ? '#e0402a' : '#222', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
+        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontFamily: OYUN_YAZI, fontSize: H * 0.28, color: n <= 2 ? '#e0402a' : '#222', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -319,7 +324,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Emoji H={H} e="🧩" boy={0.56} />
-        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.26, color: '#2a8a4a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{h + 1}</Text>
+        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontFamily: OYUN_YAZI, fontSize: H * 0.26, color: '#2a8a4a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{h + 1}</Text>
       </View>
     );
   }
@@ -328,7 +333,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H * 0.8, height: H * 0.8, borderRadius: H, backgroundColor: '#1a1a1a', borderWidth: 2, borderColor: '#000', alignItems: 'center', justifyContent: 'center' }}>
         <View style={{ width: H * 0.38, height: H * 0.38, borderRadius: H, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontWeight: '900', fontSize: H * 0.24, color: '#111' }}>8</Text>
+          <Text style={{ fontFamily: OYUN_YAZI, fontSize: H * 0.24, color: '#111' }}>8</Text>
         </View>
       </View>
     );
@@ -338,7 +343,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H * 0.9, height: H * 0.9, borderRadius: H * 0.12, backgroundColor: RENK[tur], borderWidth: 3, borderColor: '#5a3a1a', alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: H * 0.3 }}>🚪</Text>
-        <Text style={{ fontWeight: '900', fontSize: H * 0.26, color: '#fff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
+        <Text style={{ fontFamily: OYUN_YAZI, fontSize: H * 0.26, color: '#fff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -356,7 +361,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Emoji H={H} e="🐦‍⬛" zemin="#e8eef6" kenar="#2a3a5a" />
-        {n ? <Text style={{ position: 'absolute', right: 1, bottom: 0, fontWeight: '900', fontSize: H * 0.24, color: '#e0402a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text> : null}
+        {n ? <Text style={{ position: 'absolute', right: 1, bottom: 0, fontFamily: OYUN_YAZI, fontSize: H * 0.24, color: '#e0402a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text> : null}
       </View>
     );
   }
@@ -373,7 +378,7 @@ export function YeniParca({ p, H }) {
       <View style={{ width: H * 0.86, height: H * 0.86, borderRadius: H * 0.2, backgroundColor: '#2e2e34', borderWidth: 2.5, borderColor: '#111', alignItems: 'center', justifyContent: 'center' }}>
         <View style={{ position: 'absolute', left: H * 0.15, top: H * 0.2, width: H * 0.2, height: H * 0.12, borderRadius: H, backgroundColor: '#55555f' }} />
         {p.kat < 2 ? <View style={{ position: 'absolute', left: H * 0.2, top: H * 0.45, width: H * 0.45, height: 3, backgroundColor: '#ff8a3d', transform: [{ rotate: '-25deg' }] }} /> : null}
-        <Text style={{ position: 'absolute', right: 3, bottom: 1, color: '#fff', fontWeight: '900', fontSize: H * 0.24 }}>{p.kat}</Text>
+        <Text style={{ position: 'absolute', right: 3, bottom: 1, color: '#fff', fontFamily: OYUN_YAZI, fontSize: H * 0.24 }}>{p.kat}</Text>
       </View>
     );
   if (p.tur === T.PARATONER) {
@@ -381,7 +386,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H * 0.86, height: H * 0.86, borderRadius: H * 0.2, backgroundColor: n ? '#fff3a8' : '#e2e6ee', borderWidth: 2.5, borderColor: '#7a8aa8', alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: H * 0.48 }}>⚡</Text>
-        <Text style={{ position: 'absolute', right: 3, bottom: 1, fontWeight: '900', fontSize: H * 0.22, color: '#3a4a6a' }}>{n}/3</Text>
+        <Text style={{ position: 'absolute', right: 3, bottom: 1, fontFamily: OYUN_YAZI, fontSize: H * 0.22, color: '#3a4a6a' }}>{n}/3</Text>
       </View>
     );
   }
@@ -402,7 +407,7 @@ export function YeniParca({ p, H }) {
       <View style={{ width: H * 0.88, height: H * 0.88, borderRadius: H * 0.22, backgroundColor: '#fff6e0', borderWidth: 3, borderColor: RENK[tur], alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: H * 0.5 }}>{HAYVAN_E[tur]}</Text>
         <View style={{ position: 'absolute', bottom: 1, right: 1, width: H * 0.26, height: H * 0.26, borderRadius: H, backgroundColor: RENK[tur] }} />
-        <Text style={{ position: 'absolute', top: 0, left: 3, fontSize: H * 0.2, fontWeight: '900', color: '#5a3a1a' }}>{n}/2</Text>
+        <Text style={{ position: 'absolute', top: 0, left: 3, fontSize: H * 0.2, fontFamily: OYUN_YAZI, color: '#5a3a1a' }}>{n}/2</Text>
       </View>
     );
   }
@@ -440,7 +445,7 @@ export function YeniParca({ p, H }) {
       <View style={{ width: H * 0.88, height: H * 0.88, borderRadius: H * 0.22, backgroundColor: '#f4f4f6', borderWidth: 3, borderColor: RENK[tur], alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: H * 0.48 }}>🧲</Text>
         <View style={{ position: 'absolute', bottom: 2, minWidth: H * 0.4, paddingHorizontal: 3, borderRadius: H, backgroundColor: RENK[tur] }}>
-          <Text style={{ color: '#fff', fontWeight: '900', fontSize: H * 0.2, textAlign: 'center' }}>{n}/5</Text>
+          <Text style={{ color: '#fff', fontFamily: OYUN_YAZI, fontSize: H * 0.2, textAlign: 'center' }}>{n}/5</Text>
         </View>
       </View>
     );
@@ -452,7 +457,7 @@ export function YeniParca({ p, H }) {
         <View style={{ width: H * 0.82, height: H * 0.6, borderBottomLeftRadius: H * 0.4, borderBottomRightRadius: H * 0.4, borderTopLeftRadius: H * 0.08, borderTopRightRadius: H * 0.08, backgroundColor: '#6b4fa8', borderWidth: 2.5, borderColor: '#3a2a66', overflow: 'hidden', justifyContent: 'flex-end' }}>
           <View style={{ height: `${(n / 4) * 100}%`, backgroundColor: '#7cf08a' }} />
         </View>
-        <Text style={{ position: 'absolute', bottom: H * 0.12, fontSize: H * 0.24, fontWeight: '900', color: '#ffffff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}/4</Text>
+        <Text style={{ position: 'absolute', bottom: H * 0.12, fontSize: H * 0.24, fontFamily: OYUN_YAZI, color: '#ffffff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}/4</Text>
         <Text style={{ position: 'absolute', top: -H * 0.04, fontSize: H * 0.26 }}>✨</Text>
       </View>
     );
@@ -545,7 +550,9 @@ function resimliParca(p, H, e) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Nesne H={H} ad="kova" />
-        <View style={{ position: 'absolute', top: H * 0.17, width: H * 0.6, height: H * 0.17, borderRadius: H, backgroundColor: r, borderWidth: 1.5, borderColor: 'rgba(0,0,0,0.25)' }} />
+        <View style={{ position: 'absolute', top: H * 0.25 - H * 0.31, width: H * 0.62, height: H * 0.62, borderRadius: H * 0.31, backgroundColor: r, borderWidth: 2, borderColor: 'rgba(0,0,0,0.22)', transform: [{ scaleY: 0.3 }] }}>
+          <View style={{ position: 'absolute', left: '16%', top: '22%', width: '34%', height: '30%', borderRadius: H, backgroundColor: 'rgba(255,255,255,0.55)' }} />
+        </View>
       </View>
     );
   }
@@ -757,7 +764,6 @@ export function EkKatman({ p, H }) {
   if (e === 'su')
     return (
       <View pointerEvents="none" style={{ ...TAM2, borderRadius: H * 0.12, backgroundColor: 'rgba(60,140,230,0.48)', borderTopWidth: 3, borderColor: 'rgba(200,235,255,0.95)' }}>
-        <Text style={{ position: 'absolute', right: 2, top: 0, fontSize: H * 0.22 }}>💧</Text>
       </View>
     );
   if (e === 'ag')
@@ -806,7 +812,7 @@ export function DevMeyve({ r, c, H, resim, kat, enCok = 4 }) {
         <Image source={resim} style={{ width: b * 0.8, height: b * 0.8 }} resizeMode="contain" />
         {catlak > 0 && <Image source={NESNE_RESIM['catlak' + Math.min(3, catlak)]} style={{ position: 'absolute', width: b * 0.62, height: b * 0.62, opacity: 0.9 }} resizeMode="contain" fadeDuration={0} />}
         <View style={{ position: 'absolute', right: b * 0.04, bottom: b * 0.04, minWidth: H * 0.42, height: H * 0.42, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: '#d4a017', alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ color: '#5a2c0c', fontWeight: '900', fontSize: H * 0.26 }}>{kat}</Text>
+          <Text style={{ color: '#5a2c0c', fontFamily: OYUN_YAZI, fontSize: H * 0.26 }}>{kat}</Text>
         </View>
       </View>
     );
@@ -818,7 +824,7 @@ export function DevMeyve({ r, c, H, resim, kat, enCok = 4 }) {
         <View key={i} style={{ position: 'absolute', left: b * x, top: b * y, width: b * 0.28, height: 3, backgroundColor: '#3a2a1a', transform: [{ rotate: `${a}deg` }] }} />
       ))}
       <View style={{ position: 'absolute', right: 4, bottom: 4, minWidth: H * 0.42, height: H * 0.42, borderRadius: H, backgroundColor: '#d4a017', borderWidth: 2, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
-        <Text style={{ color: '#fff', fontWeight: '900', fontSize: H * 0.26 }}>{kat}</Text>
+        <Text style={{ color: '#fff', fontFamily: OYUN_YAZI, fontSize: H * 0.26 }}>{kat}</Text>
       </View>
     </View>
   );
@@ -852,7 +858,6 @@ export function BulutSerit({ sutunlar, H }) {
     <>
       {sutunlar.map((c) => (
         <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + 2, top: 0, width: H - 4, height: H * 8, borderRadius: H * 0.2, backgroundColor: 'rgba(90,150,230,0.26)' }}>
-          <Image source={NESNE_RESIM.bulut} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', top: -H * 0.08, left: H * 0.18, width: H * 0.42 * 1.25, height: H * 0.42 * 1.25 }} />
         </View>
       ))}
     </>
@@ -861,29 +866,28 @@ export function BulutSerit({ sutunlar, H }) {
 
 // Işık kulesinin ışın yolu (hücre listesi)
 export function IsikHatti({ yol, H }) {
-  return (
-    <>
-      {yol.map(([r, c], i) => (
-        <View key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.18, top: r * H + H * 0.18, width: H * 0.64, height: H * 0.64, borderRadius: H, backgroundColor: 'rgba(255,236,90,0.33)', borderWidth: 2, borderColor: 'rgba(255,214,0,0.55)' }} />
-      ))}
-      {yol.length ? <Image source={NESNE_RESIM.isikKulesi} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: -H * 0.13, top: yol[0][0] * H + H * 0.36, width: H * 0.62, height: H * 0.62 }} /> : null}
-    </>
-  );
+  return yol.map(([r, c], i) => (
+    <View key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: H - 3, height: H - 3, borderRadius: H * 0.22, backgroundColor: 'rgba(255,226,70,0.16)', borderWidth: 3, borderColor: 'rgba(255,196,0,0.85)' }} />
+  ));
+}
+// Tahtanın kenarında duran büyük parça (ışık kulesi, istasyon, karınca yuvası): meyvelerin önünde, çerçeveye taşar
+export function KenarNesne({ ad, r, sag, H }) {
+  return <Image source={NESNE_RESIM[ad]} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: sag ? H * 7.58 : -H * 0.2, top: r * H - H * 0.12, width: H * 0.62, height: H * 0.62 }} />;
 }
 
 // Tren rayı (vagonların gittiği satır) ve istasyon
 export function Ray({ satir, H }) {
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: satir * H + H * 0.78, width: H * 8, height: H * 0.16 }}>
-      <View style={{ ...TAM2, borderTopWidth: 3, borderBottomWidth: 3, borderColor: 'rgba(110,80,50,0.7)' }} />
-      <Image source={NESNE_RESIM.istasyon} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', right: 0, top: -H * 0.62, width: H * 0.34 * 1.25, height: H * 0.34 * 1.25 }} />
+      {Array.from({ length: 24 }, (_, i) => <View key={i} style={{ position: 'absolute', left: (i + 0.5) * (H / 3) - 2.5, top: -2, width: 5, height: H * 0.16 + 4, borderRadius: 2, backgroundColor: '#9a6a3a' }} />)}
+      <View style={{ ...TAM2, borderTopWidth: 3, borderBottomWidth: 3, borderColor: '#7f8893' }} />
     </View>
   );
 }
 
 // Terazi: tahtanın ortasında çizgi
 export function TeraziCizgi({ H }) {
-  return <View pointerEvents="none" style={{ position: 'absolute', left: H * 4 - 2, top: 0, width: 4, height: H * 8, backgroundColor: 'rgba(200,150,40,0.6)', borderRadius: 2 }} />;
+  return <View pointerEvents="none" style={{ position: 'absolute', left: H * 4 - 3, top: 2, width: 6, height: H * 8 - 4, backgroundColor: '#ffe08a', borderRadius: 3, borderWidth: 1.5, borderColor: '#c08a1e' }} />;
 }
 
 // Şelale taşı (zemin, 1-2 kat) ve mozaik karo (zemin, renkli)
@@ -913,7 +917,6 @@ export function KarincaYolu({ yol, H }) {
       {yol.map(([r, c], i) => (
         <View key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: H - 3, height: H - 3, borderRadius: H * 0.2, backgroundColor: 'rgba(170,120,60,0.42)', borderWidth: 2, borderColor: 'rgba(120,80,30,0.6)' }} />
       ))}
-      {yol.length ? <Image source={NESNE_RESIM.karincaYuvasi} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: yol[yol.length - 1][1] * H + H * 0.5, top: yol[yol.length - 1][0] * H - H * 0.15, width: H * 0.36 * 1.25, height: H * 0.36 * 1.25 }} /> : null}
     </>
   );
 }
@@ -922,7 +925,6 @@ export function SelaleSerit({ selale, H }) {
     <>
       {selale.map(([c, tur]) => (
         <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + 3, top: 0, width: H - 6, height: H * 8, borderRadius: H * 0.2, backgroundColor: 'rgba(120,200,255,0.32)', borderLeftWidth: 3, borderRightWidth: 3, borderColor: RENK[tur] }}>
-          <Image source={NESNE_RESIM.damla} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', top: -H * 0.1, left: H * 0.22, width: H * 0.36 * 1.25, height: H * 0.36 * 1.25 }} />
         </View>
       ))}
     </>
@@ -934,13 +936,13 @@ export function NotaZemin({ H, r, c, k }) {
   if (RESIMLI_NESNE)
     return (
       <ZeminResim H={H} r={r} c={c} ad="nota">
-        <Text style={{ position: 'absolute', left: H * 0.08, top: H * 0.02, fontSize: H * 0.28, fontWeight: '900', color: '#5a3ab8' }}>{k}</Text>
+        <Text style={{ position: 'absolute', left: H * 0.08, top: H * 0.02, fontSize: H * 0.28, fontFamily: OYUN_YAZI, color: '#5a3ab8' }}>{k}</Text>
       </ZeminResim>
     );
   const b = H - 3;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.18, backgroundColor: '#e6dcff', borderWidth: 3, borderColor: '#7a5ad8' }}>
-      <Text style={{ position: 'absolute', left: 3, top: 0, fontSize: H * 0.26, fontWeight: '900', color: '#5a3ab8' }}>{k}</Text>
+      <Text style={{ position: 'absolute', left: 3, top: 0, fontSize: H * 0.26, fontFamily: OYUN_YAZI, color: '#5a3ab8' }}>{k}</Text>
       <Text style={{ position: 'absolute', right: 3, bottom: 0, fontSize: H * 0.26, color: '#5a3ab8' }}>♪</Text>
     </View>
   );
@@ -965,7 +967,7 @@ export function ZeminRozet({ H, r, c, yazi, renk, soluk, resim, ok }) {
   if (resim) return <Image source={NESNE_RESIM[resim] || resim} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: c * H, top: r * H, width: H * 0.42, height: H * 0.42, opacity: soluk ? 0.45 : 1 }} />;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: r * H + 1, minWidth: H * 0.34, height: H * 0.34, paddingHorizontal: 2, borderRadius: H, backgroundColor: renk, opacity: soluk ? 0.45 : 1, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: '#fff' }}>
-      <Text style={{ color: '#fff', fontWeight: '900', fontSize: H * 0.2 }}>{yazi}</Text>
+      <Text style={{ color: '#fff', fontFamily: OYUN_YAZI, fontSize: H * 0.2 }}>{yazi}</Text>
     </View>
   );
 }
@@ -982,7 +984,7 @@ export function RecelZemin({ H, r, c }) {
 export function YankiZemin({ H, r, c, n }) {
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.06, top: r * H + H * 0.06, width: H * 0.88, height: H * 0.88, borderRadius: H, borderWidth: n >= 2 ? 2 : 4, borderColor: 'rgba(120,80,220,0.85)', alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ position: 'absolute', right: 0, top: -2, fontSize: H * 0.2, fontWeight: '900', color: '#5a3ab8' }}>{n}</Text>
+      <Text style={{ position: 'absolute', right: 0, top: -2, fontSize: H * 0.2, fontFamily: OYUN_YAZI, color: '#5a3ab8' }}>{n}</Text>
     </View>
   );
 }
@@ -996,7 +998,6 @@ export function OltaSerit({ sutunlar, H }) {
     <>
       {sutunlar.map((c) => (
         <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.45, top: 0, width: 2, height: H * 8, backgroundColor: 'rgba(60,60,60,0.35)' }}>
-          <Image source={NESNE_RESIM.olta} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', top: -H * 0.1, left: -H * 0.18, width: H * 0.34 * 1.25, height: H * 0.34 * 1.25 }} />
         </View>
       ))}
     </>
@@ -1017,8 +1018,8 @@ export function CitCizgi({ zemin, H }) {
     s.forEach((z, c) => {
       if (!(z > 90 && z <= 93)) return;
       const bit = z - 90;
-      if (bit & 1) l.push(<View key={`s${r}-${c}`} pointerEvents="none" style={{ position: 'absolute', left: (c + 1) * H - 3, top: r * H + 1, width: 6, height: H - 2, borderRadius: 3, backgroundColor: '#8a5a2a', borderWidth: 1, borderColor: '#4a2a0a' }} />);
-      if (bit & 2) l.push(<View key={`a${r}-${c}`} pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: (r + 1) * H - 3, width: H - 2, height: 6, borderRadius: 3, backgroundColor: '#8a5a2a', borderWidth: 1, borderColor: '#4a2a0a' }} />);
+      if (bit & 1) l.push(<View key={`s${r}-${c}`} pointerEvents="none" style={{ position: 'absolute', left: (c + 1) * H - 4, top: r * H + 1, width: 8, height: H - 2, borderRadius: 4, backgroundColor: '#d9984f', borderWidth: 1.5, borderColor: '#8a5424' }} />);
+      if (bit & 2) l.push(<View key={`a${r}-${c}`} pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: (r + 1) * H - 4, width: H - 2, height: 8, borderRadius: 4, backgroundColor: '#d9984f', borderWidth: 1.5, borderColor: '#8a5424' }} />);
     })
   );
   return <>{l}</>;
@@ -1032,7 +1033,7 @@ export function PortalIsareti({ portallar, H }) {
         pp.map(([r, c], j) => (
           <View key={`${i}-${j}`} pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.04, top: r * H + H * 0.04, width: H * 0.92, height: H * 0.92 }}>
             <Image source={ISIN_KAPI[i % 3]} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: -H * 0.04, top: -H * 0.04, width: H, height: H }} />
-            {portallar.length > 1 ? <View style={{ position: 'absolute', left: -2, top: -2, minWidth: H * 0.32, height: H * 0.32, borderRadius: H, backgroundColor: PORTAL_RENK[i % 3], borderWidth: 1.5, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: H * 0.2, fontWeight: '900', color: '#ffffff' }}>{i + 1}</Text></View> : null}
+            {portallar.length > 1 ? <View style={{ position: 'absolute', left: -2, top: -2, minWidth: H * 0.32, height: H * 0.32, borderRadius: H, backgroundColor: PORTAL_RENK[i % 3], borderWidth: 1.5, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: H * 0.2, fontFamily: OYUN_YAZI, color: '#ffffff' }}>{i + 1}</Text></View> : null}
           </View>
         ))
       )}

@@ -12,7 +12,7 @@ import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
 import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
-import { BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIkon, IsikHatti, KazanIkon, KristalIkon, KurdeleIkon, KuruZemin, LavIkon, Ray, SagIkon, SalyangozIkon, SolIkon, TeraziCizgi, ToprakIkon, TozIkon, TozZemin, VagonIkon, PompaIkon, KelebekIkon, KapiIkon, MozaikIkon, MiknatisIkon, KayaIkon, KarincaIkon, KomurIkon, KavanozIkon, KayaZemin, MozaikZemin, KarincaYolu, SelaleSerit, AgIkon, OrumcekIkon, NotaIkon, HazineIkon, KostebekIkon, BoruIkon, AgacIkon, FirildakIkon, GunesIkon, AyIkon, NotaZemin, YuvaZemin, GunAyZemin, ZeminRozet, KartIkon, HayvanIkon, RecelIkon, FisekIkon, BalikIkon, LabutIkon, RecelZemin, YankiZemin, PistZemin, OltaSerit, KaranlikKatman, YilanIkon, KaraDelikIkon, MatruskaIkon, DevreIkon, SihirIkon, CitIkon, PrizmaIkon, KumSaatZemin, CitCizgi, PortalIsareti, DevreKablo, BilardoIkon, KopukIkon, RenkKapiIkon, BataklikIkon, TavukIkon, ZincirIkon, SaksaganIkon, MisirIkon, KelimeIkon, BatakZemin, DondurmaIkon, OkIkon, YumakIkon, SaatBombaIkon, YapbozIkon, GoktasiIkon, MumIkon, YapbozHedef } from './gorsel2';
+import { SutunBasi, KenarNesne, BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIkon, IsikHatti, KazanIkon, KristalIkon, KurdeleIkon, KuruZemin, LavIkon, Ray, SagIkon, SalyangozIkon, SolIkon, TeraziCizgi, ToprakIkon, TozIkon, TozZemin, VagonIkon, PompaIkon, KelebekIkon, KapiIkon, MozaikIkon, MiknatisIkon, KayaIkon, KarincaIkon, KomurIkon, KavanozIkon, KayaZemin, MozaikZemin, KarincaYolu, SelaleSerit, AgIkon, OrumcekIkon, NotaIkon, HazineIkon, KostebekIkon, BoruIkon, AgacIkon, FirildakIkon, GunesIkon, AyIkon, NotaZemin, YuvaZemin, GunAyZemin, ZeminRozet, KartIkon, HayvanIkon, RecelIkon, FisekIkon, BalikIkon, LabutIkon, RecelZemin, YankiZemin, PistZemin, OltaSerit, KaranlikKatman, YilanIkon, KaraDelikIkon, MatruskaIkon, DevreIkon, SihirIkon, CitIkon, PrizmaIkon, KumSaatZemin, CitCizgi, PortalIsareti, DevreKablo, BilardoIkon, KopukIkon, RenkKapiIkon, BataklikIkon, TavukIkon, ZincirIkon, SaksaganIkon, MisirIkon, KelimeIkon, BatakZemin, DondurmaIkon, OkIkon, YumakIkon, SaatBombaIkon, YapbozIkon, GoktasiIkon, MumIkon, YapbozHedef } from './gorsel2';
 
 // Bot düğmesi deneme süresince her yerde (TestFlight / Play kapalı test dahil) görünür (17 Aralık, Murat: sesleri dinlemek için).
 // MAĞAZADA HERKESE AÇILMADAN ÖNCE false yapılmalı.
@@ -2717,7 +2717,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             <Kareler H={H} delik={izgara.current.map((satir) => satir.map((id) => ((parcalar.current.get(id) || {}).tur === M.DELIK ? 'x' : '.')).join('')).join('|')} />
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-            {seviye.ayna ? <View style={{ position: 'absolute', left: H * 4 - 2, top: 0, width: 4, height: H * 8, backgroundColor: 'rgba(120,200,255,0.55)', borderRadius: 2 }} /> : null}
+            {seviye.ayna ? <View style={{ position: 'absolute', left: H * 4 - 3, top: 2, width: 6, height: H * 8 - 4, backgroundColor: '#f2fbff', borderRadius: 3, borderWidth: 1.5, borderColor: '#7cc0e6' }} /> : null}
             {seviye.terazi ? <TeraziCizgi H={H} /> : null}
             {seviye.ray != null ? <Ray satir={seviye.ray} H={H} /> : null}
             {seviye.bulutlar ? <BulutSerit sutunlar={seviye.bulutlar} H={H} /> : null}
@@ -2733,8 +2733,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {(seviye.bant || []).map(({ satir: r, yon }) => (
               <BantSerit key={`b${r}`} r={r} yon={yon} H={H} />
             ))}
-            {(seviye.sandiklar || []).map((sd, i) => (
-              <GomuluSandik key={`sd${i}`} s={sd} H={H} bulundu={M.sandikHucreleri(sd).every(([a, b]) => zemin.current[a][b] !== M.KUM)} />
+            {(seviye.sandiklar || []).filter((sd) => M.sandikHucreleri(sd).some(([a, b]) => zemin.current[a][b] !== M.KUM)).map((sd, i) => (
+              <GomuluSandik key={`sd${sd}`} s={sd} H={H} bulundu={M.sandikHucreleri(sd).every(([a, b]) => zemin.current[a][b] !== M.KUM)} />
             ))}
             {zemin.current.map((satir, r) => satir.map((k, c) => (k > 0 ? (k === M.HAZINE ? null : k === M.RECEL ? <RecelZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : k === M.YANKI1 || k === M.YANKI2 ? <YankiZemin key={`k${r}-${c}`} H={H} r={r} c={c} n={k === M.YANKI1 ? 1 : 2} /> : k === M.KUMSAAT ? <KumSaatZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : k === M.BATAK ? <BatakZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : M.okMu(k) || k === M.GOKTAS ? null : M.harfMi(k) ? null : M.citMi(k) ? null : M.notaMi(k) ? <NotaZemin key={`k${r}-${c}`} H={H} r={r} c={c} k={k - M.NOTA + 1} /> : k === M.YUVA ? <YuvaZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : k === M.GUNES || k === M.AY ? <GunAyZemin key={`k${r}-${c}`} H={H} r={r} c={c} gunes={k === M.GUNES} acik={(k === M.GUNES) === M.gunduzMu()} /> : M.kayaMi(k) ? <KayaZemin key={`k${r}-${c}`} H={H} r={r} c={c} kat={k === M.KAYA2 ? 2 : 1} /> : M.mozaikMi(k) ? <MozaikZemin key={`k${r}-${c}`} H={H} r={r} c={c} tur={k - M.MOZAIK} /> : k === M.KURU ? <KuruZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : k === M.TOZ ? <TozZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : k === M.KUM ? <KumZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : k === M.BAL ? <BalZemin key={`k${r}-${c}`} H={H} r={r} c={c} /> : M.cicekMi(k) ? <CicekZemin key={`k${r}-${c}`} H={H} tur={k - M.CICEK} r={r} c={c} /> : <KarZemin key={`k${r}-${c}`} H={H} kat={k} r={r} c={c} />) : null)))}
           </View>
@@ -2778,7 +2778,6 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               return null;
             })}
           </View>
-          {elHamle && asama === 'oyun' ? <ElGosterge a={elHamle[0]} b={elHamle[1]} H={H} /> : null}
           {vo &&
             asama === 'oyun' &&
             (karanlikEngel = seviye.karanlik ? engelIzgarasi() : null, true) &&
@@ -2798,6 +2797,16 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
                 );
               })
             )}
+        </View>
+        {/* Tahtanın kırpmadığı üst katman: sütun başları (bulut, damla, olta), kenar nesneleri ve gösteren el (tahtanın dibinde kesiliyordu) */}
+        <View pointerEvents="none" style={{ position: 'absolute', width: TAHTA, height: TAHTA }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+          {seviye.bulutlar ? <SutunBasi sutunlar={seviye.bulutlar} ad="bulut" H={H} /> : null}
+          {seviye.selale ? <SutunBasi sutunlar={seviye.selale.map((x) => x[0])} ad="damla" H={H} /> : null}
+          {seviye.oltalar ? <SutunBasi sutunlar={seviye.oltalar} ad="olta" H={H} /> : null}
+          {seviye.isik != null ? <KenarNesne ad="isikKulesi" r={seviye.isik} H={H} /> : null}
+          {seviye.ray != null ? <KenarNesne ad="istasyon" r={seviye.ray} sag H={H} /> : null}
+          {seviye.yol ? <KenarNesne ad="karincaYuvasi" r={seviye.yol[seviye.yol.length - 1][0]} sag={seviye.yol[seviye.yol.length - 1][1] > 3} H={H} /> : null}
+          {elHamle && asama === 'oyun' ? <ElGosterge a={elHamle[0]} b={elHamle[1]} H={H} /> : null}
         </View>
         </View>
         <CerceveSusu />
@@ -3260,7 +3269,7 @@ function TanitimKutusu({ tanitim, resimler }) {
   const baslik = tanitim.kisa || tanitim.baslik;
   const yeni = !!tanitim.yeni;
   return (
-    <View style={[yst.tanitim, yst.tanitimResim, { alignItems: 'center', paddingTop: yeni ? 24 : 18 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
+    <View style={[yst.tanitim, yst.tanitimResim, { alignSelf: 'center', width: '100%', alignItems: 'center', paddingTop: yeni ? 24 : 18 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
       <PanoArka tur="altin" kose={18} />
       {yeni && (
         <View style={{ position: 'absolute', top: -12, backgroundColor: '#ff3b4e', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 2, borderWidth: 3, borderColor: '#ffffff' }}>
@@ -3269,7 +3278,7 @@ function TanitimKutusu({ tanitim, resimler }) {
       )}
       {resim && (
         <Animated.View style={{ transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -6] }) }, { scale: a.interpolate({ inputRange: [0, 1], outputRange: [1, 1.06] }) }] }}>
-          {resimler.length === 1 && <View style={{ position: 'absolute', left: 6, top: 6, width: 72, height: 72, borderRadius: 36, backgroundColor: 'rgba(255,214,90,0.45)' }} />}
+          {resimler.length === 1 && <Image source={ARAYUZ_RESIM.parilti} style={{ position: 'absolute', left: -22, top: -22, width: 128, height: 128, opacity: 0.6 }} resizeMode="contain" fadeDuration={0} />}
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             {resimler.map((r, i) => (
               <React.Fragment key={i}>
@@ -3619,7 +3628,7 @@ function ZorYazisi() {
   return (
     <Animated.Text allowFontScaling={false}
       accessibilityRole="text"
-      style={[oy({ fontSize: 26, color: '#7a1fc2', textAlign: 'center', marginTop: 2, marginBottom: 4, textShadowColor: '#ffffff', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }), { transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.1] }) }] }]}
+      style={[oy({ fontSize: 26, color: '#7a1fc2', textAlign: 'center', marginTop: 10, marginBottom: 6 }), { transform: [{ scale: n.interpolate({ inputRange: [0, 1], outputRange: [1, 1.1] }) }] }]}
     >
       {t('Zor seviye!')}
     </Animated.Text>
