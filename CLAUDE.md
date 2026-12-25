@@ -457,6 +457,15 @@ görünüm paketi eklenince Android RELEASE derlemesinde emülatörde aç (R8 ya
 DENEME `gl-dene` dalında (gl-dene.js + gl-dene.yml): 16 bahçe ürünü, gölge; Android'de gece ışığı ve arka plandan dönüş de çalıştı; iPhone 17 Pro simülatöründe gündüz sahnesi çizildi (ilk karede bir kez GL hatası 1282, sonra 0).
 Yazılımsal çizim yüzünden hız ölçülemedi (Android 4 kare/sn, iPhone simülatöründe ilk kare 183 sn): GERÇEK TELEFONDA HIZ BİLİNMİYOR. Android arm64 kitaplığı 0,83 MB.
 
+## PAKETE DÖRT EKLEME DAHA (25 Aralık 2026, Murat "Evet"; paket HENÜZ BAŞLATILMADI) — hepsi YALNIZ YENİ PAKETLE gelir
+(1) iPhone OYUN MODU: infoPlist LSSupportsGameMode + GCSupportsGameMode + LSApplicationCategoryType puzzle-games (açılıp açılmayacağına iOS karar verir). (2) BİLDİRİM SESİ: assets/ses-bildirim/prism_bildirim.wav
+(yildiz_1-3 arpeji, 1,8 sn; araclar/bildirim-sesi.py), expo-notifications `sounds`; bildirim.js SES iki kanalda ve hatırlatmalarda. DİKKAT: Android'de kanal sesi kanal ilk kurulduktan sonra DEĞİŞMEZ (değişecekse yeni kanal adı).
+KALAN: sunucu duyurularında (prism-sunucu src/index.js) sound 'default' → 'prism_bildirim.wav' paketle birlikte, Murat'a sorarak (iPhone için; Android kanaldan alır). (3) SİMGELER: ios.icon light/dark/tinted (simge-koyu, simge-tek),
+Android monochromeImage simge-tema (araclar/tema-simgeleri.py). simge.png değişirse bunları da yeniden üret. (4) expo-navigation-bar: yalnız parça; ÇUBUK GİZLENMİYOR (NavigationBar.setHidden(true) ile OTA'dan açılabilir; eski
+paketlerde requireOptionalNativeModule('ExpoNavigationBar') ile koru). İlk gizlemede Android bir kez kendi "Viewing full screen" uyarısını gösterir. Karar Murat'ın.
+DENENDİ (`paket-dene` dalı): Android emülatöründe bildirim çilek simgesiyle geldi, iki kanalın sesi bizim dosya, çubuk gizlendi; iPhone paketinde üç simge, ses ve anahtarlar var. Sesin duyulması, koyu/temalı simgenin ana ekranda
+görünüşü, Oyun Modu ve iPhone bildirimi TELEFONDA DENENMEDİ.
+
 ## YENİ PAKET İÇERİĞİ (24 Aralık 2026, Murat: "sürekli paketleme yapmak zorunda kalmayalım" → liste sunuldu, "Evet"; paket HENÜZ BAŞLATILMADI)
 Mağaza paketini başlatmadan önce bu listeye bak; yerel modül / app.json değişikliği yalnız paketle gelir. Kod main'de (JS kısmı eski derlemede sessiz kalır).
 BULUNAN VE DÜZELEN: (1) iPhone imza profilinde bildirim yetkisi YOKTU (expo-notifications aps-environment yazar: paket düşerdi) → Deneme prism-ios `islem=kimlik` PUSH_NOTIFICATIONS ekledi, yeni profil 622S2BRK8N;

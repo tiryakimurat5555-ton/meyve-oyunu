@@ -26,7 +26,10 @@
         "UISupportedInterfaceOrientations~ipad": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationPortraitUpsideDown"
-        ]
+        ],
+        "LSApplicationCategoryType": "public.app-category.puzzle-games",
+        "LSSupportsGameMode": true,
+        "GCSupportsGameMode": true
       },
       "entitlements": {
         "com.apple.developer.game-center": true
@@ -34,14 +37,20 @@
       "requireFullScreen": true,
       "associatedDomains": [
         "applinks:prismorchard.com"
-      ]
+      ],
+      "icon": {
+        "light": "./assets/simge.png",
+        "dark": "./assets/simge-koyu.png",
+        "tinted": "./assets/simge-tek.png"
+      }
     },
     "android": {
       "package": "com.murat5561.prismorchard",
       "adaptiveIcon": {
         "foregroundImage": "./assets/simge-on.png",
         "backgroundImage": "./assets/simge-arka.png",
-        "backgroundColor": "#cfe3ff"
+        "backgroundColor": "#cfe3ff",
+        "monochromeImage": "./assets/simge-tema.png"
       },
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -161,7 +170,10 @@
         {
           "color": "#e0457b",
           "icon": "./assets/bildirim-simge.png",
-          "mode": "production"
+          "mode": "production",
+          "sounds": [
+            "./assets/ses-bildirim/prism_bildirim.wav"
+          ]
         }
       ]
     ],
