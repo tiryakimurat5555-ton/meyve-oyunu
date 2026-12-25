@@ -468,6 +468,12 @@ Sesler gelince: süre/düzey/tepe ölç, sesleri işle, muzik-dongu.py ile döng
 prism_orchard_sesler.zip (161 WAV) EKLENMEDİ: sesler kodla hesaplanmış sentezdi. Yanlışlıkla gönderilen commit 4e05edf aynı dakikalarda geri alındı; oyunda ESKİ SES SETİ (SES v2) duruyor. KODLA ÜRETİLMİŞ SES İSTENMİYOR.
 Yeni paket gelirse ÖNCE ölç (saf ton + gürültü, müzikte 4 kHz üstü boş, birebir tekrar eden bölümler = kodla üretilmiş) ve Murat'a söyle; onayı gelmeden oyuna KOYMA. İşleme betiği gerekirse: git show 4e05edf:araclar/sesleri-disaridan.py
 
+## STABLE AUDIO SES SETİ (25 Aralık 2026 akşam, Murat: "Full paket üretip oyuna yerleştirir misin. Oynayarak deneyeyim") — OYUNDA, MURAT DENİYOR
+152 efektin hepsi Stable Audio 3 medium ile (kredisiz). ÖVGÜ SESLERİ, MÜZİK, BİLDİRİM SESİ ESKİ (prism_bildirim adayı hazır: secilen.txt; onaylarsa pakete). BEĞENMEZSE: assets/ses + oyun/sesListesi.js bu commit'in bir öncesinden geri alınır.
+araclar/stable-audio/: liste.txt + liste-ek.txt (tarifler; ek liste aday no 11-13, 21-24), toplu.py (üretim), puan.py (CLAP uyumu + ölçü), sec.py (sıralama), secilen.txt (ad sınıf aday nota dB),
+yerlestir.py (tiz kısma, tepe sınırlama, düzey, nota: portakal Do4, çilek Mi4, elma Sol4, limon Do5, erik Sol5, üzüm Do6; zincir/yıldız pling'den). Seçilen hamlar Deneme deposu `stable-audio-ham` dalında.
+Tek ses değişecekse: yeni tarifle üret, secilen.txt satırını değiştir, `yerlestir.py <aday klasörü> secilen.txt oyun`. Uyum puanı en zayıflar: gokkusagi, yildiz_dus, ozel_olustu, kapi, sandik, gunes_dogus. TELEFONDA DENENMEDİ.
+
 ## STABLE AUDIO 3 DENEMESİ (25 Aralık 2026 15:19, Murat "Evet": yalnız dinlemesi için; oyuna KONMADI, karar bekleniyor)
 Kredisiz, bu ortamda ÇALIŞIYOR: github Stability-AI/stable-audio-3 optimized/tflite (uv venv python 3.13 + requirements), model medium + --decoder same-l (kapısız resmî depo stabilityai/stable-audio-3-optimized kendisi iner, ~3 GB).
 Ses başına ~8-10 sn. sm-sfx kısa seslerde KÖTÜ (uğultu), medium iyi. Örnek: araclar/stable-audio/ornek-uret.sh (seçilenler buzA_12, buzB_15, bombaA_15/11, takasA_15/13). Cam sesleri tiz çıkıyor: 6 kHz üstü kısılmalı.

@@ -1,0 +1,41 @@
+meyve_cilek|meyve|1.2|Single soft vibraphone note, warm mellow tone, short
+meyve_limon|meyve|1.2|Single plucked harp string, bright warm note, short
+meyve_elma|meyve|1.2|Single short electric piano note, soft Rhodes, warm
+gokkusagi|ozel|2.5|Magical spell cast, sparkling chimes and glissando, fantasy game
+ozel_olustu|ozel|2|Harp glissando rising, magical, warm
+gecersiz|ui|1|Low soft wooden knock twice, dull and quiet
+prizma|ozel|2|Crystal glass singing bowl struck gently, warm resonance
+karistir|ozel|1.5|Shuffling and rattling wooden dice in a cup
+prism_bildirim|ozel|2|Two soft vibraphone notes, gentle phone notification
+kar_eri|meyve|1.5|Footstep crunching in fresh snow
+zincir_kir|nesne|1.5|Heavy metal chain dropped on the ground
+ok_kir|meyve|1|Breaking a wooden stick, snap
+simsek|nesne|2|Thunder clap close by
+kapi|nesne|1.5|Water splash and flowing stream
+boru_akis|nesne|1.5|Water pouring and gurgling in a drain
+gunes_dogus|nesne|2|Birds singing in the morning
+ay_dogus|nesne|2|Crickets chirping at night, an owl hoots
+yildiz_dus|nesne|2|Whoosh passing by with chimes
+toz|nesne|1.5|Wind chimes ringing gently
+dondurma|nesne|1.5|Wet plop, dollop of cream dropped
+bukalemun|nesne|1.5|Rubber stretching and a cartoon free smooth whoosh
+koza_ac|nesne|1.5|Crinkling and tearing dry paper
+kelebek|nesne|1.5|Bird wings flapping quickly
+balik|nesne|1.5|Fish jumping, water splash
+hayvan_ye|nesne|1.5|Crunching and chewing an apple
+yilan_uza|nesne|1.5|Rattlesnake rattle and hiss
+tavsan|nesne|1.5|Soft poof, quick puff of air
+tavuk|nesne|1.5|Chicken clucking
+sandik|nesne|2|Wooden chest creaking open, coins jingling
+kum_saati|nesne|1.5|Sand pouring on a surface
+ampul|nesne|1.5|Light switch click and electric buzz
+terazi|nesne|1.5|Metal clink, brass objects touching
+isinlanma|nesne|1.5|Science fiction teleport sound
+terazi|nesne|1.5|Coins dropping onto a metal plate
+simsek|nesne|2|Thunder
+tavuk|nesne|1.5|Hen clucking on a farm
+isinlanma|nesne|1.5|Sci-fi whoosh with rising synth
+gokkusagi|ozel|2.5|Wind chimes with a deep cinematic boom
+meyve_limon|meyve|1.2|Pizzicato violin note, single pluck
+yildiz_dus|nesne|2|Magic wand sparkle sound effect
+kelebek|nesne|1.5|Pigeon wings flapping close

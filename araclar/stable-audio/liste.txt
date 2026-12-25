@@ -1,0 +1,154 @@
+# ad | sınıf | süre | prompt
+meyve_cilek|meyve|1|Bright crystal glass pluck with a soft juicy pop, short sparkling hit, elegant puzzle game match sound
+meyve_limon|meyve|1|Clean glass bell tap with a fresh crisp pop, short bright hit, elegant puzzle game match sound
+meyve_uzum|meyve|1|Soft round bubble pop with a small crystal chime, short smooth hit, elegant puzzle game match sound
+meyve_portakal|meyve|1|Warm juicy pop with a mellow vibraphone note, short hit, elegant puzzle game match sound
+meyve_elma|meyve|1|Crisp apple crunch pop with a light crystal chime, short hit, elegant puzzle game match sound
+meyve_erik|meyve|1|Deep soft plump pop with a low warm glass resonance, short hit, elegant puzzle game match sound
+secim|ui|0.8|Tiny soft glass tap, single short click, elegant user interface sound
+takas|ui|1|Fast smooth whoosh, short air swish, sound effect
+gecersiz|ui|1|Soft low muted double thud, gentle error notification, elegant user interface sound
+dugme|ui|0.8|Single soft polished button click with a subtle glass tone, premium app interface sound
+dugme_geri|ui|0.8|Single low soft button click, muted wooden tap, premium app interface sound
+pling|ozel|2|Single clear crystal bell note with a long clean ring, celesta, C note, dry recording
+ozel_olustu|ozel|2|Magical power up shimmer, rising crystal chimes with warm synth swell, polished game sound effect
+cizgi|ozel|1.5|Fast laser energy beam sweep with crystal sparkle, powerful whoosh, polished game sound effect
+bomba|ozel|2.5|Big cinematic impact boom with crystal glass shatter layered on top and sparkling debris, short reverb tail, game sound effect
+gokkusagi|ozel|2.5|Huge magical rainbow energy burst, shimmering crystal cascade with deep bass impact, polished game sound effect
+karistir|ozel|1.5|Swirling whoosh of many small glass marbles shuffling and spinning, game sound effect
+cekic|meyve|1.5|Heavy hammer smash impact breaking crystal, single powerful hit, game sound effect
+prizma|ozel|2|Light beam splitting through a prism, bright crystal resonance spreading outward with airy shimmer, game sound effect
+acilis|buyuk|4|Elegant game logo reveal, warm piano chord with crystal bells and a soft synth swell, C major, cinematic ident
+kazandin|buyuk|4|Triumphant elegant victory jingle, bright piano, strings and crystal bells, C major, short game win fanfare
+kaybettin|buyuk|4|Short gentle game over melody, soft piano descending phrase with warm pad, hopeful, C major
+prism_bildirim|ozel|2|Elegant phone notification, two soft crystal bell notes rising, clean and short
+buz|meyve|1.5|A thick block of ice breaks with a solid crack, followed by a soft resonant crystal chime, warm and rich, puzzle game sound effect
+kasa_vur|meyve|1|Single knock on a solid wooden crate, deep wood thud, foley
+kasa_kir|meyve|1.5|Wooden crate smashing apart, planks breaking, single impact, foley
+kar_eri|meyve|1.5|Soft crunch of fresh snow followed by gentle melting water drips, foley
+sarmasik_kes|meyve|1|Garden shears cutting a thick green vine, single snip with leaves rustle, foley
+sarmasik_yay|nesne|1.5|Vines growing quickly, creaking stems and rustling leaves, foley
+sis|nesne|1.5|Soft airy breath of wind clearing away mist, gentle whoosh
+mantar|nesne|1.5|Several soft organic pops of mushrooms sprouting, damp earthy bubbles, foley
+kafes|nesne|1.5|Metal cage door unlatching and swinging open, foley
+anahtar|nesne|1.5|Key turning in a lock with a satisfying metal click, foley
+bal_temizle|nesne|1.5|Thick sticky honey being wiped away, wet squelch, foley
+bal_yay|nesne|1.5|Thick honey slowly oozing and dripping, viscous liquid, foley
+tas_kir|nesne|1.5|Stone cracking and crumbling into rubble, single impact, foley
+kristal_kir|nesne|1.5|Crystal gem cracking open, single impact with resonant glass shards, foley
+zincir_kir|nesne|1.5|Metal chain snapping and links falling, foley
+cit_kir|meyve|1.5|Wooden fence board snapping in half, single break, foley
+ok_kir|meyve|1|Small wooden stick snapping, single dry crack, foley
+ip_kes|meyve|1|Rope being cut and snapping loose, short fibrous twang, foley
+ag_kes|meyve|1|Soft silk fabric tearing quickly, short rip, foley
+kopuk|nesne|1.5|Soap bubbles popping in quick succession, light wet pops, foley
+bataklik|nesne|1.5|Thick mud bubbling and sucking something down, deep wet gulp, foley
+yasak_renk|nesne|1.5|Low dark buzzer hit, short deep error tone, game sound effect
+su_basti|nesne|2.5|Big wave of water flooding in and splashing, deep rush, sound effect
+ruzgar|nesne|1.5|Strong gust of wind passing by quickly, smooth whoosh
+yagmur|nesne|2|Gentle rain shower on soft soil, close up, nature recording
+simsek|nesne|2|Lightning strike crack followed by deep rolling thunder
+yercekimi|nesne|1.5|Deep gravity shift, low frequency whoosh bending downward, science fiction sound effect
+kapi|nesne|1.5|Water flowing quickly through a small stone gate, splash and gush, foley
+su_yuksel|nesne|1.5|Water filling up a container, rising bubbling water, foley
+su_bosalt|nesne|1.5|Water draining down quickly with a gurgle, foley
+pompa|nesne|1.5|Old hand water pump, one mechanical squeak and a gush of water, foley
+boru_akis|nesne|1.5|Water rushing through a metal pipe, hollow resonance, foley
+lav_yay|nesne|1.5|Thick lava bubbling and flowing, deep rumble, sound effect
+lav_sogu|nesne|1.5|Hot lava cooling, steam hiss and stone cracking, sound effect
+kum|nesne|1.5|Hand brushing dry sand away, soft grainy sweep, foley
+gunes_dogus|nesne|2|Warm glowing sunrise swell, soft strings and airy choir with birds, short
+ay_dogus|nesne|2|Calm mysterious night shimmer, soft low pad with a single glass chime, short
+goktasi|nesne|2|Meteor falling from the sky and crashing into the ground, whistle and deep impact
+yildiz_dus|nesne|2|Shooting star flying past with a shimmering magical trail, sound effect
+toz|nesne|1.5|Magical fairy dust sparkle, delicate glittering chimes, short
+karadelik|nesne|1.5|Black hole sucking in matter, deep reversed whoosh, science fiction sound effect
+karadelik_kucul|nesne|1.5|Deep energy vortex collapsing and shrinking, low falling whoosh, science fiction sound effect
+yanki|nesne|2|Single deep drum hit echoing inside a large cave
+tohum_cicek|nesne|1.5|Flower blooming open, soft organic unfolding with a gentle harp glissando, magical
+cicek|nesne|1.5|Bee buzzing briefly past a flower, soft and close, nature recording
+fidan_buyu|nesne|1.5|Plant sprouting and growing fast, stretching stem creak with fresh leaf rustle, foley
+agac_meyve|nesne|1.5|Ripe fruit dropping from a tree branch, leaves rustle then a soft thud, foley
+dev_catla|nesne|1.5|Large melon cracking, deep juicy crack, foley
+dev_kir|nesne|1.5|Watermelon smashing apart, big juicy splat impact, foley
+findik|nesne|1|Hazelnut dropping and bouncing on a wooden table, foley
+misir|nesne|1.5|Popcorn popping rapidly in a pot, foley
+recel|nesne|1.5|Jam being spread on bread with a knife, soft wet smear, foley
+dondurma|nesne|1.5|Scoop of ice cream dropped into a bowl, soft creamy plop, foley
+un|nesne|1.5|Flour pouring into a cloth sack, soft powdery thump, foley
+ari_kovan|nesne|1.5|Swarm of bees flying out of a beehive, warm buzzing, nature recording
+kurbaga_ye|nesne|1.5|Frog catching food with a quick tongue snap and a gulp, foley
+kurbaga_patla|nesne|1.5|Single deep frog croak followed by a soft burst, nature recording
+yumurta|nesne|1|Egg shell cracking open, foley close up
+civciv|nesne|1.5|Small baby chick chirping twice, nature recording
+bukalemun|nesne|1.5|Smooth morphing shimmer, soft synth color change transition, short
+salyangoz_adim|nesne|1|Small slimy squish of a snail moving, soft wet foley
+salyangoz_bitis|nesne|1.5|Short elegant success chime, three rising marimba and glass notes, C major
+sincap|nesne|1.5|Squirrel chattering quickly, nature recording
+tirtil_ye|nesne|1.5|Small insect munching on a crisp leaf, crunchy nibbling, foley
+koza_ac|nesne|1.5|Dry cocoon cracking open slowly, papery rustle, foley
+kelebek|nesne|1.5|Light butterfly wings fluttering, delicate and airy, foley
+karinca|nesne|1.5|Tiny quick footsteps pattering on dry leaves, foley
+orumcek|nesne|1.5|Stretching silk thread, thin elastic tension and quick skitter, foley
+kostebek|nesne|1.5|Animal digging out of soil, dirt scattering, foley
+ayi_uyan|nesne|2|Bear waking up with a deep low growl and yawn, nature recording
+balik|nesne|1.5|Fish splashing out of water with a fishing reel click, foley
+hayvan_ye|nesne|1.5|Horse chewing a crunchy apple, foley
+hayvan_doy|nesne|1.5|Happy cow moo, short and gentle, nature recording
+yilan_uza|nesne|1.5|Snake slithering through dry grass, soft hiss, nature recording
+yilan_kisa|nesne|1.5|Rubbery whip snap with a short snake hiss, sound effect
+yilan_kac|nesne|1.5|Snake quickly slithering away through leaves, nature recording
+tavsan|nesne|1.5|Magic trick reveal, soft puff of smoke and quick hop, short
+guvercin|nesne|1.5|Dove taking off, wings flapping, nature recording
+saksagan|nesne|1.5|Magpie bird call, short chatter, nature recording
+tavuk|nesne|1.5|Chicken clucking and running away with wing flaps, nature recording
+fici_odul|nesne|1.5|Wooden barrel breaking open with a rewarding crystal chime, game sound effect
+siparis|nesne|1.5|Shop counter bell ding with a cash register drawer, clean, foley
+sandik|nesne|2|Old treasure chest opening with a creak and gold coins shimmering, foley
+saat_tik|nesne|0.8|Single deep clock tick, clean mechanical, foley
+saat_alarm|nesne|1.5|Urgent short alarm clock ring, mechanical bell, foley
+kum_saati|nesne|1.5|Hourglass being flipped over, sand trickling, foley
+saatli_bomba|nesne|1.5|Tense time bomb beeping, three quick low beeps, sound effect
+balon_yuksel|nesne|1.5|Balloon inflating with a rubber squeak, air rush, foley
+balon_uc|nesne|1.5|Balloon released and flying upward, soft airy whoosh rising
+kartopu_buyu|nesne|1.5|Rolling a snowball in fresh snow, compact crunchy, foley
+kartopu_patla|nesne|1.5|Snowball hitting a wall, soft powdery splat, foley
+fener_yan|nesne|1.5|Oil lantern igniting, warm flame whoosh, foley
+mum_yak|nesne|1.5|Match striking and lighting a candle, foley
+mum_son|nesne|1|Blowing out a candle, one soft breath, foley
+ampul|nesne|1.5|Light bulb switched on, click and warm electric hum, foley
+isik|nesne|1.5|Wide bright beam of light sweeping across, airy shimmering whoosh, sound effect
+paratoner|nesne|1.5|Electricity charging and crackling on metal, energy build up, sound effect
+istiridye_don|nesne|1.5|Shells clicking and closing, hollow clack, foley
+inci|nesne|1.5|Pearl dropping onto porcelain, single resonant bounce, foley
+domino|nesne|1.5|Row of dominoes falling one after another, foley
+labut|nesne|1.5|Bowling pins knocked down, strike, recorded close
+top_yuvarlan|nesne|1.5|Bowling ball rolling on a wooden lane, deep rumble, foley
+bilardo|nesne|1.5|Billiard balls colliding, crisp clack, foley
+terazi|nesne|1.5|Old brass balance scale tipping, light metal clink, foley
+cark|nesne|1.5|Wooden mill wheel turning with a heavy creak, foley
+panayir|nesne|2|Prize wheel spinning and clicking slower until it stops, foley
+firildak|nesne|1.5|Pinwheel spinning quickly in the wind, light paper flutter, foley
+can_cal|nesne|2|Large bronze church bell, single deep strike
+tren_ilerle|nesne|1.5|Steam train chugging two puffs, sound effect
+tren_vardi|nesne|2|Steam train whistle and brakes hissing at the station
+robot|nesne|1.5|Small robot walking, servo motors whirring, sound effect
+yumak|nesne|1.5|Soft ball of yarn rolling across a carpet, gentle fabric rustle, foley
+miknatis|nesne|1.5|Strong magnet pulling with a deep electric hum and a metal snap, sound effect
+miknatis_patla|nesne|1.5|Electromagnetic pulse burst, deep punch with metal ring, sound effect
+boya|nesne|1.5|Bucket of paint splashing onto a floor, wet splat, foley
+mozaik|nesne|1|Ceramic tile placed into position, clean click, foley
+kurdele|nesne|1.5|Satin ribbon being pulled and untied, smooth silky swish, foley
+kart_cevir|nesne|1|Playing card flipped over on a table, crisp snap, foley
+kart_cift|nesne|1.5|Elegant success chime, two harmonious glass notes, C major, short
+matruska_ac|nesne|1.5|Wooden doll twisting open, hollow wood squeak and pop, foley
+fisek|nesne|2|Firework rocket launching and bursting with crackle
+konfeti|nesne|1.5|Party popper bang with paper confetti falling, foley
+ayna_hamle|nesne|1.5|Glass resonance with a soft reversed echo, mirrored whoosh, magical sound effect
+ayna_don|nesne|1.5|Large glass mirror rotating on a metal hinge, foley
+kazan_dol|nesne|1.5|Object dropping into a bubbling cauldron, thick plop, foley
+kazan_tasma|nesne|2|Magic potion cauldron boiling over with bubbling burst and shimmer, sound effect
+hayalet|nesne|1.5|Soft ghostly airy whoosh fading in and out, ethereal
+isinlanma|nesne|1.5|Teleport, quick energy zap with a rising shimmer, science fiction sound effect
+gizli_kapi|nesne|2|Heavy stone door sliding open, deep grinding, sound effect
+renk_kapi|nesne|1.5|Magic gate unlocking, metal latch click with warm energy hum, sound effect
