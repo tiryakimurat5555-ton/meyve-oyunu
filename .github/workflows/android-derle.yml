@@ -34,7 +34,9 @@ jobs:
       - name: Firebase dosyasi (bildirimler)
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: bash araclar/firebase-al.sh
+        run: |
+          npm install --no-audit --no-fund
+          bash araclar/firebase-al.sh
 
       - name: Derle
         env:
@@ -43,7 +45,6 @@ jobs:
           GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx6g -Dorg.gradle.workers.max=2
         run: |
           set -o pipefail
-          npm install --no-audit --no-fund
           eas build --local --platform android --profile production --non-interactive --output prism-orchard.aab 2>&1 | tee derleme-kaydi.txt
           ls -la prism-orchard.aab
           # Firebase pakete girdi mi (girmediyse Android'de duyuru gelmez): uygulama kimliği kaynaklarda olmalı

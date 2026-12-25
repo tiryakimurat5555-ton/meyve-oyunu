@@ -17,10 +17,11 @@ jobs:
       - name: Firebase dosyasi
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-        run: bash araclar/firebase-al.sh
-      - name: Android projesi
         run: |
           npm install --no-audit --no-fund
+          bash araclar/firebase-al.sh
+      - name: Android projesi
+        run: |
           npx expo prebuild --platform android --no-install --clean
           test "$(jq -r '.client[0].client_info.android_client_info.package_name' android/app/google-services.json)" = com.murat5561.prismorchard
           grep -n "google-services" android/build.gradle android/app/build.gradle
