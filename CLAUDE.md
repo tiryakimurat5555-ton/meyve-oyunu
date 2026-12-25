@@ -432,6 +432,11 @@ Güncelleme telefona inmemişti: sürüm yalnız ana ekrandayken arka plana geç
 TELEFONDA DOĞRULANAN: sonuç kartında VO imleci başlığa gidiyor ve "Seviye 37 tamam! 1 yıldız. Puanın 4320." okuyor; yıldız sandığı 11→12; seri başlangıç meyveleri. DÜZELEN: sağ kenar sütununda "+100" yazısının ucu
 tahta kenarında kesiliyordu (PuanYazisi içeri çekilir); inmiş güncelleme varken daha yenisine bakılmıyordu (guncelleme.js).
 
+## PLAY ÜRETİM BAŞVURUSU (25 Aralık 2026 09:26, Murat gönderdi; İNCELENİYOR, genelde 7 gün ya da daha kısa)
+Kapalı test şartı doldu (12 kişi / 14 gün). Yanıtlar yalnız gerçek bilgilerle yazıldı: TalkBack kullanan bir arkadaşı oynadı, erişilebilirliği birlikte geliştirdiler; Vitals'ta çökme yok; yükleme 0-10.000.
+Sunucu verisi 16 Aralık akşamı başladı: daha önce oynayıp bırakan test kullanıcıları orada GÖRÜNMEZ. Sonuç gelene dek testçiler testten çıkmasın. Red gelirse: daha çok kişiye oynat, yeniden başvur.
+Onay ≠ yayın: üretime sürüm Murat onaylayınca gönderilir.
+
 ## YENİ PAKET İÇERİĞİ (24 Aralık 2026, Murat: "sürekli paketleme yapmak zorunda kalmayalım" → liste sunuldu, "Evet"; paket HENÜZ BAŞLATILMADI)
 Mağaza paketini başlatmadan önce bu listeye bak; yerel modül / app.json değişikliği yalnız paketle gelir. Kod main'de (JS kısmı eski derlemede sessiz kalır).
 BULUNAN VE DÜZELEN: (1) iPhone imza profilinde bildirim yetkisi YOKTU (expo-notifications aps-environment yazar: paket düşerdi) → Deneme prism-ios `islem=kimlik` PUSH_NOTIFICATIONS ekledi, yeni profil 622S2BRK8N;
