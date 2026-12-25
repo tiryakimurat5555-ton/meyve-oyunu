@@ -526,7 +526,7 @@ const pst = {
   ayarCizgi: { height: 1.5, backgroundColor: 'rgba(150,95,40,0.22)', marginHorizontal: 6 },
   can: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 18, paddingHorizontal: 10, paddingVertical: 3, margin: 4 },
   canResim: { backgroundColor: 'transparent', paddingHorizontal: 14, paddingVertical: 8 },
-  canSayi: oy({ position: 'absolute', fontSize: 13, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } }),
+  canSayi: oy({ position: 'absolute', fontSize: 13, fontWeight: '900', color: '#ffffff', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 }, padding: 5, margin: -5 }),
   canAlt: oy({ fontSize: 16, fontWeight: '900', color: '#5a2c0c', marginLeft: 5, minWidth: 44 }),
   canMetin: oy({ marginTop: 12, fontSize: 18, fontWeight: '800', color: '#5a2c0c', textAlign: 'center', lineHeight: 26 }),
   satir: { borderWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: '#eef2f6' },

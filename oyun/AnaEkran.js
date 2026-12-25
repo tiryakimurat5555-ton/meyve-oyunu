@@ -8,7 +8,7 @@ import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviy
 import { GOREV_SEVIYE } from './gorev';
 import { t } from './dil';
 import { cal } from './ses';
-import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge } from './gorsel';
+import { MEYVELER, Yildiz, st, oy, RESIMLI_ARAYUZ, ARAYUZ_RESIM, DugmeArka, PanoArka, YesilArka, Simge, UnlemRozet } from './gorsel';
 import Sahne, { bolumNo, geceMi } from './sahne';
 import { GucSimge, HaritaSimge, Sepet, YuvarlakZemin, BolumAdi } from './arayuz';
 import { CanGostergesi, gucSoz } from './Paneller';
@@ -160,9 +160,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             <YuvarlakZemin boy={Math.min(66, EG * 0.165)}>
               <Simge ad="album" boy={Math.min(66, EG * 0.165) * 0.74} />
               {(albumVar || albumOdul) && (
-                <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
-                  <Text style={ast.noktaYazi}>!</Text>
-                </Animated.View>
+                <UnlemRozet olcek={nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] })} />
               )}
             </YuvarlakZemin>
           </Pressable>
@@ -239,9 +237,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
         >
           {RESIMLI_ARAYUZ ? <Simge ad="sepet" boy={dugmeBoy * 0.72} /> : <Sepet boy={dugmeBoy * 0.8} />}
           {gunlukVar && (
-            <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
-              <Text style={ast.noktaYazi}>!</Text>
-            </Animated.View>
+            <UnlemRozet olcek={nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] })} />
           )}
         </AltDugme>
         {gorevAc && (
@@ -255,9 +251,7 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
           >
             {RESIMLI_ARAYUZ ? <Simge ad="gorev" boy={dugmeBoy * 0.72} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>📜</Text>}
             {gorevVar && (
-              <Animated.View style={[ast.nokta, { transform: [{ scale: nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] }) }] }]}>
-                <Text style={ast.noktaYazi}>!</Text>
-              </Animated.View>
+              <UnlemRozet olcek={nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] })} />
             )}
           </AltDugme>
         )}
@@ -306,6 +300,4 @@ const ast = {
   oynaYazi: oy({ color: '#ffffff', fontSize: 36, fontWeight: '900', textShadowColor: 'rgba(20,90,10,0.7)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   oynaAlt: oy({ color: '#fff4e0', fontSize: 16, fontWeight: '800', marginTop: -2 }),
   altYazi: oy({ marginTop: 6, fontSize: 15, fontWeight: '900', color: '#5a2c0c', textShadowColor: '#ffffff', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } }),
-  nokta: { position: 'absolute', right: -4, top: -4, width: 26, height: 26, borderRadius: 13, backgroundColor: '#ff3b4e', borderWidth: 3, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
-  noktaYazi: oy({ color: '#ffffff', fontSize: 14, fontWeight: '900', lineHeight: 16 }),
 };

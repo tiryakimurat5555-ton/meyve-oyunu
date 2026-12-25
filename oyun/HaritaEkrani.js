@@ -502,8 +502,8 @@ const hst = {
   },
   kilitli: { backgroundColor: '#dfe7ee', borderBottomColor: '#b9c6d2' },
   siradaki: { backgroundColor: '#ffcf1f', borderBottomColor: '#d49b00' },
-  no: oy({ color: '#ffffff', fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 } }),
+  no: oy({ color: '#ffffff', fontWeight: '900', textShadowColor: 'rgba(0,0,0,0.25)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 2 }, padding: 5, margin: -5 }),
   noZor: { color: '#ffffff', textShadowColor: '#3d1470', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } },
-  noResim: oy({ color: '#7a4510', fontWeight: '900', textShadowColor: 'rgba(255,255,255,0.8)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 } }),
+  noResim: oy({ color: '#7a4510', fontWeight: '900', textShadowColor: 'rgba(255,255,255,0.8)', textShadowRadius: 2, textShadowOffset: { width: 0, height: 1 }, padding: 5, margin: -5 }),
   yakinda: oy({ fontSize: 15, fontWeight: '800', color: '#8f6b48' }),
 };

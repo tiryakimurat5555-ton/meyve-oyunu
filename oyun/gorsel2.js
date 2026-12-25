@@ -253,7 +253,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <View style={{ width: b, height: b, borderRadius: b, backgroundColor: '#0c0618', borderWidth: 3, borderColor: '#9a5af0', shadowColor: '#b07aff', shadowOpacity: 0.9, shadowRadius: 6 }} />
-        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontWeight: '900', fontSize: H * 0.24, color: '#fff', textShadowColor: '#000', textShadowRadius: 3 }}>{n}</Text>
+        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontWeight: '900', fontSize: H * 0.24, color: '#fff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -262,7 +262,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: H * (0.34 + n * 0.12), lineHeight: H * (0.44 + n * 0.12) }}>🪆</Text>
-        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontWeight: '900', fontSize: H * 0.22, color: '#c8282a', textShadowColor: '#fff', textShadowRadius: 3 }}>{n}</Text>
+        <Text style={{ position: 'absolute', right: 2, bottom: 0, fontWeight: '900', fontSize: H * 0.22, color: '#c8282a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -310,7 +310,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Emoji H={H} e="💣" zemin={n <= 2 ? '#ffd0c8' : '#e8e8ee'} kenar={n <= 2 ? '#e0402a' : '#3a3a4a'} />
-        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.28, color: n <= 2 ? '#e0402a' : '#222', textShadowColor: '#fff', textShadowRadius: 3 }}>{n}</Text>
+        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.28, color: n <= 2 ? '#e0402a' : '#222', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -319,7 +319,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Emoji H={H} e="🧩" boy={0.56} />
-        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.26, color: '#2a8a4a', textShadowColor: '#fff', textShadowRadius: 3 }}>{h + 1}</Text>
+        <Text style={{ position: 'absolute', right: 1, bottom: -1, fontWeight: '900', fontSize: H * 0.26, color: '#2a8a4a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{h + 1}</Text>
       </View>
     );
   }
@@ -338,7 +338,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H * 0.9, height: H * 0.9, borderRadius: H * 0.12, backgroundColor: RENK[tur], borderWidth: 3, borderColor: '#5a3a1a', alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontSize: H * 0.3 }}>🚪</Text>
-        <Text style={{ fontWeight: '900', fontSize: H * 0.26, color: '#fff', textShadowColor: '#000', textShadowRadius: 3 }}>{n}</Text>
+        <Text style={{ fontWeight: '900', fontSize: H * 0.26, color: '#fff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text>
       </View>
     );
   }
@@ -356,7 +356,7 @@ export function YeniParca({ p, H }) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <Emoji H={H} e="🐦‍⬛" zemin="#e8eef6" kenar="#2a3a5a" />
-        {n ? <Text style={{ position: 'absolute', right: 1, bottom: 0, fontWeight: '900', fontSize: H * 0.24, color: '#e0402a', textShadowColor: '#fff', textShadowRadius: 3 }}>{n}</Text> : null}
+        {n ? <Text style={{ position: 'absolute', right: 1, bottom: 0, fontWeight: '900', fontSize: H * 0.24, color: '#e0402a', textShadowColor: '#fff', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}</Text> : null}
       </View>
     );
   }
@@ -452,7 +452,7 @@ export function YeniParca({ p, H }) {
         <View style={{ width: H * 0.82, height: H * 0.6, borderBottomLeftRadius: H * 0.4, borderBottomRightRadius: H * 0.4, borderTopLeftRadius: H * 0.08, borderTopRightRadius: H * 0.08, backgroundColor: '#6b4fa8', borderWidth: 2.5, borderColor: '#3a2a66', overflow: 'hidden', justifyContent: 'flex-end' }}>
           <View style={{ height: `${(n / 4) * 100}%`, backgroundColor: '#7cf08a' }} />
         </View>
-        <Text style={{ position: 'absolute', bottom: H * 0.12, fontSize: H * 0.24, fontWeight: '900', color: '#ffffff', textShadowColor: '#000', textShadowRadius: 3 }}>{n}/4</Text>
+        <Text style={{ position: 'absolute', bottom: H * 0.12, fontSize: H * 0.24, fontWeight: '900', color: '#ffffff', textShadowColor: '#000', textShadowRadius: 3, padding: 5, margin: -5 }}>{n}/4</Text>
         <Text style={{ position: 'absolute', top: -H * 0.04, fontSize: H * 0.26 }}>✨</Text>
       </View>
     );

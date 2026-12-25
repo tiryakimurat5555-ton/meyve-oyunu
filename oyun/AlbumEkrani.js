@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { st, oy, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
+import { st, oy, UnlemRozet, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
 import Sahne, { bolumNo } from './sahne';
 import { Cubuk, OdulSimge } from './GorevPaneli';
 import { odulMetni } from './Paneller';
@@ -21,9 +21,7 @@ const sayfaResmi = (k) => (SAYFA_KART[k] === 'm0' ? MEYVELER[0].resim : tanitimR
 
 // Yeni bulunan kartın köşesindeki kırmızı nokta (ana ekrandaki ile aynı)
 const Nokta = ({ stil }) => (
-  <View style={[ast.nokta, stil]}>
-    <Text style={ast.noktaYazi}>!</Text>
-  </View>
+  <UnlemRozet boy={24} stil={[{ right: undefined, top: undefined }, stil]} />
 );
 
 function Kart({ x, acik, son, boy, en, ac, odakRef, ara }) {
@@ -285,7 +283,7 @@ export function AlbumHaberi({ x }) {
 
 const ast = {
   doluluk: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 9 },
-  sayi: oy({ fontSize: 14, color: '#ffffff', textShadowColor: '#4a2208', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }),
+  sayi: oy({ fontSize: 14, color: '#ffffff', textShadowColor: '#4a2208', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 }, padding: 5, margin: -5 }),
   sayfaAd: oy({ fontSize: 22, color: '#5a2c0c' }),
   sayfaSayi: oy({ fontSize: 18, color: '#8f6b48' }),
   odul: { flexDirection: 'row', alignItems: 'center', minHeight: 56, paddingHorizontal: 14, paddingVertical: 6, marginTop: 6 },
@@ -295,6 +293,4 @@ const ast = {
   ad: oy({ fontSize: 14, lineHeight: 17, minHeight: 34, color: '#5a2c0c', textAlign: 'center', marginTop: 4, paddingHorizontal: 2 }),
   kutu: { alignSelf: 'stretch', paddingHorizontal: 18, paddingVertical: 14, marginTop: 10 },
   metin: oy({ fontSize: 16, lineHeight: 21, color: '#5a2c0c', textAlign: 'center' }),
-  nokta: { position: 'absolute', width: 24, height: 24, borderRadius: 12, backgroundColor: '#ff3b4e', borderWidth: 3, borderColor: '#ffffff', alignItems: 'center', justifyContent: 'center' },
-  noktaYazi: oy({ color: '#ffffff', fontSize: 13, lineHeight: 15 }),
 };

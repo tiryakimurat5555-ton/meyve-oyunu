@@ -141,7 +141,7 @@ export function SandikPaneli({ durum, acik, ac, kapat }) {
 
 const sst = {
   satir: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 8 },
-  sayi: oy({ fontSize: 14, color: '#ffffff', textShadowColor: '#4a2208', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 } }),
+  sayi: oy({ fontSize: 14, color: '#ffffff', textShadowColor: '#4a2208', textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 }, padding: 5, margin: -5 }),
   ac: oy({ fontSize: 21, color: '#5a2c0c' }),
   odul: { alignItems: 'center', paddingHorizontal: 18, paddingVertical: 12, marginTop: 12, alignSelf: 'stretch' },
   odulBaslik: oy({ fontSize: 17, color: '#5a2c0c', marginBottom: 6 }),

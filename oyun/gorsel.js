@@ -1340,7 +1340,7 @@ export function KurdeleBaslik({ yazi, zor, sayfa, okuma, acildi }) {
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 23 : 30, maxWidth: 200, textAlign: 'center', color: '#ffffff', marginTop: -28, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 11 ? 23 : 30, maxWidth: 200, textAlign: 'center', color: '#ffffff', marginTop: -28, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
@@ -2038,6 +2038,17 @@ export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', k
       </View>
       {onayli ? <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', right: -3, top: -5, width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} /> : null}
     </Pressable>
+  );
+}
+// Kırmızı "!" rozeti: iç içe iki düz daire (kenarlıklı tek daire büyüyüp küçülürken iPhone'da tırtıklı görünüyordu)
+export function UnlemRozet({ boy = 26, olcek, stil }) {
+  const ic = boy - 6;
+  return (
+    <Animated.View style={[{ position: 'absolute', right: -4, top: -4, width: boy, height: boy, borderRadius: boy / 2, backgroundColor: '#ffffff', alignItems: 'center', justifyContent: 'center' }, olcek && { transform: [{ scale: olcek }] }, stil]}>
+      <View style={{ width: ic, height: ic, borderRadius: ic / 2, backgroundColor: '#ff3b4e', alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={oy({ color: '#ffffff', fontSize: Math.round(boy * 0.54), lineHeight: Math.round(boy * 0.62) })}>!</Text>
+      </View>
+    </Animated.View>
   );
 }
 // Tahta daire düğme (ana ekran ve harita): içine simge

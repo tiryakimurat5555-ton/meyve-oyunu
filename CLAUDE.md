@@ -473,7 +473,11 @@ Giriş kartındaki 4 düzeltme (b07821b) TELEFONDA DOĞRULANDI. YENİ DÜZELENLE
 (KURAL: büyük, yumuşak geçişli resmi 256 renge indirme); "Prism Orchard" yazısı afişin altındaydı → ortada, açılış ve paylaşma resminde de; uçuşan yapraklar düz renkli kutuydu → YAPRAK_RESIM (oyun/yaprakResim.js, renk başına resim:
 sahneye yeni yaprak rengi eklenince betiği çalıştır); alt sırada sepet ötekilerden büyüktü → hepsi eşit; sandık kutudan taşıyordu; "Dolu" rozetinin sağı boştu; Oyna yazısının gölgesi kahveydi → yeşil.
 TAHTA: çerçeve düz renkli kutuydu, üstte/altta kesik çizgiler vardı → PanoArka (yst.cerceveResim); üç üst kutu eşit genişlik (en az 106); bolum05.jpg'deki iki arı silindi (birinin ayakları puan kutusunun altından çıkıyordu).
-SONUÇ KARTI: "Tekrar" düğmesine simge (assets/arayuz/tekrar.png), iki alt düğme eşit genişlik; 12 harften uzun başlık 23 px (taşlara değiyordu). Puan çubuğu 3. yıldız alınmadan en çok %90 dolar (seviye 42'de 2 yıldızken dolu görünüyordu). Gerçekçi önizleme: iPhone, SE, küçük Android, iPad. TELEFONDA DENENMEDİ.
+SONUÇ KARTI: "Tekrar" düğmesine simge (assets/arayuz/tekrar.png), iki alt düğme eşit genişlik; 11 harften uzun başlık 23 px (taşlara değiyordu). Puan çubuğu 3. yıldız alınmadan en çok %90 dolar (seviye 42'de 2 yıldızken dolu görünüyordu). Gerçekçi önizleme: iPhone, SE, küçük Android, iPad. TELEFONDA DENENMEDİ.
+
+## YILDIZ SANDIĞI KARTI GÖRÜNTÜSÜ (25 Aralık 2026 18:23, Murat, yazısız; ana ekran henüz 3fc61ff'ten önceki sürüm)
+DÜZELENLER: bulanık yazı gölgesi yazı kutusunun sağında düz kesiliyordu ("20/20", harita sayıları, taş rozetleri) → stile padding 5 + margin -5 (KURAL: textShadowRadius > 0 olan dar yazıya bunu ekle); "!" rozeti büyüyüp
+küçülürken iPhone'da tırtıklıydı → gorsel.js UnlemRozet (iç içe iki daire, kenarlık yok; bunu kullan); sandıktaki ödüllerin arası açıldı, kum saati / çizgili ile "×1" arası eşitlendi. TELEFONDA DENENMEDİ.
 
 ## SEVİYE 41 EKRAN GÖRÜNTÜSÜ (25 Aralık 2026 17:46, Murat, yazısız: giriş kartı)
 DÜZELENLER: (1) kurdele yazısı aşağıdaydı, "y" kuyruğu altın şeride değiyordu (KurdeleBaslik marginTop -28, bütün kartlar); (2) hedef / kutu sayılarında krem üstünde beyaz sert gölge saçak gibi duruyordu → gölge yok
