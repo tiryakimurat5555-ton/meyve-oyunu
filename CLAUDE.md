@@ -464,6 +464,10 @@ YENİ SES YÖNÜ (25 Aralık 12:45, Murat: "Ses efektleri müzikler falan çok �
 yetişkinlere de hitap eden hava (kristal, yumuşak piyano, sıcak synth, derin bas). İstek metni araclar/ses-istegi.py (PROMPTSUZ, Murat 12:49: yalnız oyunun tarzı + 161 seslik liste, tarifi öteki yapay zeka kendi kurar; dosya adları oyundakiyle aynı) → Murat'a "Prism Orchard ses istegi.txt" verildi.
 Sesler gelince: süre/düzey/tepe ölç, sesleri işle, muzik-dongu.py ile döngüle, OTA ile koy; prism_bildirim → assets/ses-bildirim (paketle). Kullanım hakkını sor (ticari kullanım).
 
+## REDDEDİLEN SES PAKETİ (25 Aralık 2026 14:23, Murat: "Bunları ekleme. Kod ile üretilmiş sesmiş, yeni fark ettim")
+prism_orchard_sesler.zip (161 WAV) EKLENMEDİ: sesler kodla hesaplanmış sentezdi. Yanlışlıkla gönderilen commit 4e05edf aynı dakikalarda geri alındı; oyunda ESKİ SES SETİ (SES v2) duruyor. KODLA ÜRETİLMİŞ SES İSTENMİYOR.
+Yeni paket gelirse ÖNCE ölç (saf ton + gürültü, müzikte 4 kHz üstü boş, birebir tekrar eden bölümler = kodla üretilmiş) ve Murat'a söyle; onayı gelmeden oyuna KOYMA. İşleme betiği gerekirse: git show 4e05edf:araclar/sesleri-disaridan.py
+
 ## PAKETE DÖRT EKLEME DAHA (25 Aralık 2026, Murat "Evet"; paket HENÜZ BAŞLATILMADI) — hepsi YALNIZ YENİ PAKETLE gelir
 (1) iPhone OYUN MODU: infoPlist LSSupportsGameMode + GCSupportsGameMode + LSApplicationCategoryType puzzle-games (açılıp açılmayacağına iOS karar verir). (2) BİLDİRİM SESİ: assets/ses-bildirim/prism_bildirim.wav
 (yildiz_1-3 arpeji, 1,8 sn; araclar/bildirim-sesi.py), expo-notifications `sounds`; bildirim.js SES iki kanalda ve hatırlatmalarda. DİKKAT: Android'de kanal sesi kanal ilk kurulduktan sonra DEĞİŞMEZ (değişecekse yeni kanal adı).
