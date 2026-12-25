@@ -1,4 +1,4 @@
-// araclar/stable-audio/yerlestir.py tarafından üretildi; elle değiştirme.
+// araclar/ses-elevenlabs/yerlestir.py tarafından üretildi; elle değiştirme.
 export const SES_DOSYALARI = {
   acilis: require('../assets/ses/acilis.wav'),
   ag_kes: require('../assets/ses/ag_kes.wav'),

@@ -492,7 +492,15 @@ DÜZELENLER: (1) 146 taş/nesne resmi 256 renge kaba indirilmiş, leke lekeydi �
 (5) kartlar: "Zor seviye!" kurdeleye değiyordu, tanıtım kutusu hep aynı genişlik, resmin arkasında düz daire yerine parıltı; Kupalar ve Dil boşlukları; Günlük ödülde simgeler rafa değiyordu; kilitli düğmeler saydam yerine soluk simge; sınırsız canda kristal kalp.
 iPhone, SE, küçük Android (de), iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
 
-## STABLE AUDIO SES SETİ (25 Aralık 2026 akşam, Murat: "Full paket üretip oyuna yerleştirir misin. Oynayarak deneyeyim") — OYUNDA, MURAT DENİYOR
+## ELEVENLABS SES SETİ v4 (26 Aralık 2026, Murat: "Elevenlabs kredimiz var onunla üretelim tüm ses setimizi. Prontları güzel ayarla, çocuksu sesler istemiyorum. Ses kaliteleri yüksek olsun") — GÜNCEL SET BU
+Efektlerin hepsi, 6 övgü sesi (eleven_v4, ses DellaRayne 7H4vk4UjjbKDZiGTgH8K), menü + oyun müziği (eleven_music_v2_5, ikisi de Do majör, 84 ve 100 BPM) ve bildirim sesi yeni. Akış OPvWzslTID11QZAbDUyW.
+araclar/ses-elevenlabs/: tarifler.txt (bütün promptlar), secilen.txt (ad sınıf aday nota), kimlikler.txt (üretim kimlikleri), yerlestir.py (işleme + oyuna yazma), muzik.py (döngü: menu_2 84 10.0 128, oyun_2 100 22.8 144).
+Ham adaylar Deneme prism-gorsel adaylar/el4_<ad>_<no>.png (= mp3). Tek ses değişecekse: üret, indir, wav'a çevir, secilen.txt satırını değiştir, `yerlestir.py <wav klasörü> secilen.txt oyun`.
+MEYVELER: kristal ton (Do4 Mi4 Sol4 Do5 Sol5 Do6) + o meyvenin gerçek sulu patlaması. Zincir / yıldız pling'den bir oktav aşağıda (Do5'ten). TELEFON HOPARLÖRÜ: 300 Hz altı duyulmaz; yerlestir.py hoparlor() dengeler (KURAL: yeni kalın sesi
+350 Hz üstü düzeyiyle ölç). DERS: promptta "warm / muted / soft / low" sözleri sesi kısık ve boğuk yapıyor; kısa, somut foley tarifi + "close-mic, loud" iyi. Liste düğümü oturumu durumda yalnız 20 üretimin adresini verir: listeyi 20'de tut,
+aynı anda en çok 5 düğüm çalıştır (429). Ölçerek seçildi (CLAP uyumu, tizlik, düzey, vuruş gecikmesi), KULAKLA DİNLENMEDİ. Beğenilmezse bu commit'in öncesi Stable Audio seti. Bildirim sesi yalnız yeni paketle gelir. TELEFONDA DENENMEDİ.
+
+## STABLE AUDIO SES SETİ (25 Aralık 2026 akşam, Murat: "Full paket üretip oyuna yerleştirir misin. Oynayarak deneyeyim") — ESKİDİ, yerine ELEVENLABS SES SETİ v4 geçti
 152 efektin hepsi Stable Audio 3 medium ile (kredisiz). ÖVGÜ SESLERİ, MÜZİK, BİLDİRİM SESİ ESKİ (prism_bildirim adayı hazır: secilen.txt; onaylarsa pakete). BEĞENMEZSE: assets/ses + oyun/sesListesi.js bu commit'in bir öncesinden geri alınır.
 araclar/stable-audio/: liste.txt + liste-ek.txt (tarifler; ek liste aday no 11-13, 21-24), toplu.py (üretim), puan.py (CLAP uyumu + ölçü), sec.py (sıralama), secilen.txt (ad sınıf aday nota dB),
 yerlestir.py (tiz kısma, tepe sınırlama, düzey, nota: portakal Do4, çilek Mi4, elma Sol4, limon Do5, erik Sol5, üzüm Do6; zincir/yıldız pling'den). Seçilen hamlar Deneme deposu `stable-audio-ham` dalında.

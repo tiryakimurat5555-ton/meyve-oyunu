@@ -1,0 +1,228 @@
+# ElevenLabs ses seti v4 (26 Aralık 2026) tarifleri: ad|sınıf|0|tarif. Akış OPvWzslTID11QZAbDUyW. Adaylar 1-4 ilk tur, 21-26 ikinci tur.
+secim|ui|0|Soft tap of a fingertip on a thick crystal glass, single, dry, close-mic, refined
+takas|ui|0|Quick silky air swish of a smooth object sliding past, short, soft, clean
+gecersiz|ui|0|Low muted double knock on dark felt-covered wood, subdued, dry
+dugme|ui|0|Refined tactile button press, soft solid click with a faint warm glass tone, premium interface
+dugme_geri|ui|0|Low soft tactile button release, muted dark click, premium interface
+saat_tik|nesne|0|Single deep tick of a luxury mechanical clock in a wooden case, close-mic
+meyve_cilek|meyve|0|Thick crystal glass struck once with a juicy bursting pop, rich and satisfying, warm low body, studio quality
+meyve_limon|meyve|0|Fresh citrus burst with a clear crystal glass strike, single hit, clean and full, studio quality
+meyve_uzum|meyve|0|Tight cluster of wet bubble pops with a deep crystal resonance, single quick hit, smooth, studio quality
+meyve_portakal|meyve|0|Juicy fruit burst with a warm low crystal bowl tone, single full hit, rounded, studio quality
+meyve_elma|meyve|0|Crisp apple bite crack with a clean crystal glass tone, single hit, satisfying, studio quality
+meyve_erik|meyve|0|Deep plump fruit burst with a low resonant glass tone, single heavy hit, velvety, studio quality
+cekic|meyve|0|Heavy steel hammer striking stone, single powerful impact with deep low end, dry
+kasa_vur|meyve|0|Single firm knock on a heavy oak crate, deep wooden thud, close-mic
+sarmasik_kes|meyve|0|Sharp garden shears cutting a thick vine, one clean snip, close-mic foley
+ok_kir|meyve|0|Thick wooden stick snapping in half, one solid dry crack, close-mic foley
+ip_kes|meyve|0|Taut rope cut through and snapping loose, short fibrous snap, close-mic foley
+ag_kes|meyve|0|Silk fabric tearing in one quick pull, soft rip, close-mic foley
+findik|nesne|0|Hazelnut dropping on a solid oak table, one knock and a small bounce, close-mic foley
+yumurta|nesne|0|Egg shell cracking open, delicate and detailed, close-mic foley
+salyangoz_adim|nesne|0|Soft wet sliding of a snail on a leaf, subtle, close-mic foley
+mum_son|nesne|0|One gentle breath blowing out a candle, close-mic
+mozaik|nesne|0|Heavy ceramic tile set into place, one clean solid click, close-mic foley
+kart_cevir|nesne|0|Playing card flipped onto a felt table, crisp paper snap, close-mic foley
+cit_kir|meyve|0|Thick wooden plank breaking, one deep splintering crack, close-mic foley
+tas_kir|nesne|0|Thick stone block cracking apart, heavy fracture with small rubble, close-mic foley
+buz|meyve|0|Thick ice breaking, solid deep crack followed by a few heavy crystal shards settling, close-mic
+kasa_kir|meyve|0|Heavy wooden crate smashing apart, planks splintering, single deep impact, foley
+kar_eri|meyve|0|Packed snow crunching once then melting water trickling, close-mic nature recording
+sarmasik_yay|nesne|0|Vines growing and stretching, creaking stems and dense leaves rustling, foley
+sis|nesne|0|Slow airy breath of wind clearing mist, soft low whoosh, spacious
+mantar|nesne|0|Mushrooms pushing through damp soil, deep organic soft pops, close-mic foley
+kafes|nesne|0|Iron cage door unlatching and swinging open, solid metal, close-mic foley
+anahtar|nesne|0|Heavy key turning in an antique lock, deep satisfying bolt click, close-mic foley
+bal_temizle|nesne|0|Thick honey pulled away from a surface, sticky and smooth, close-mic foley
+bal_yay|nesne|0|Thick honey slowly spreading and dripping, dense viscous liquid, close-mic foley
+kristal_kir|nesne|0|Large crystal gem fracturing, one solid impact with rich resonant glass fragments
+zincir_kir|nesne|0|Heavy iron chain breaking and dropping, solid links falling, close-mic foley
+kopuk|nesne|0|Soap foam bubbles bursting in quick succession, soft fizz, close-mic foley
+bataklik|nesne|0|Thick mud swallowing an object, deep wet gulp and slow bubble, foley
+yasak_renk|nesne|0|Dark low synth pulse falling in pitch, short restrained warning, cinematic
+ruzgar|nesne|0|Smooth gust of wind sweeping past from left to right, full bodied whoosh
+yercekimi|nesne|0|Deep gravity shift, heavy sub bass whoosh bending downward, science fiction film
+kapi|nesne|0|Stream of water gushing through a stone channel, close-mic nature recording
+su_yuksel|nesne|0|Water level rising in a deep basin, full bubbling flow, foley
+su_bosalt|nesne|0|Water draining away fast with a deep gurgle, foley
+pompa|nesne|0|Old cast iron hand water pump, one stroke and a gush of water, foley
+boru_akis|nesne|0|Water rushing through a wide metal pipe, hollow deep resonance, foley
+lav_yay|nesne|0|Molten lava flowing slowly, deep heavy bubbling rumble, cinematic
+lav_sogu|nesne|0|Hot lava hardening, long steam hiss and stone cracking, cinematic
+kum|nesne|0|Hand sweeping dry sand off stone, soft grainy brush, close-mic foley
+toz|nesne|0|Fine glass dust falling through the air, soft airy shimmer, delicate and smooth
+karadelik|nesne|0|Black hole pulling matter in, deep reversed suction whoosh with sub bass, science fiction film
+karadelik_kucul|nesne|0|Energy vortex collapsing inward, low falling whoosh ending in a soft thump, science fiction film
+tohum_cicek|nesne|0|Flower opening, soft petals unfolding with one elegant harp glissando
+cicek|nesne|0|Bee flying past close and landing, natural warm buzz, nature recording
+fidan_buyu|nesne|0|Young tree growing fast, wood fibres stretching and fresh leaves rustling, foley
+agac_meyve|nesne|0|Ripe fruit falling from a branch, leaves rustle then a solid thud on soil, foley
+dev_catla|nesne|0|Large watermelon cracking under pressure, deep wet crack, close-mic foley
+dev_kir|nesne|0|Large watermelon smashed open, heavy juicy impact, close-mic foley
+misir|nesne|0|Popcorn bursting in a heavy pot, dense quick pops, close-mic foley
+recel|nesne|0|Thick jam spread with a knife, smooth wet glide, close-mic foley
+dondurma|nesne|0|Dense scoop of ice cream dropped into a bowl, soft heavy plop, close-mic foley
+un|nesne|0|Flour pouring into a cloth sack, soft heavy powdery thump, foley
+ari_kovan|nesne|0|Swarm of bees leaving a hive, warm natural buzzing passing by, nature recording
+kurbaga_ye|nesne|0|Bullfrog snapping up prey, quick tongue snap and deep gulp, nature recording
+kurbaga_patla|nesne|0|Single deep bullfrog croak, full and resonant, nature recording
+civciv|nesne|0|Real newborn chick, two soft gentle peeps, close nature recording
+bukalemun|nesne|0|Smooth morphing tone sliding between two colours of warm synth, liquid and elegant
+salyangoz_bitis|nesne|0|Two warm felt piano notes rising with soft crystal resonance, C major, understated success
+sincap|nesne|0|Real red squirrel chattering briefly in a forest, nature recording
+tirtil_ye|nesne|0|Insect chewing a crisp green leaf, detailed macro nature recording
+koza_ac|nesne|0|Dry silk cocoon splitting open, papery rustle, macro foley
+kelebek|nesne|0|Large butterfly wings beating close to the microphone, soft air flutter, foley
+karinca|nesne|0|Many tiny insect footsteps moving over dry leaves, detailed macro foley
+orumcek|nesne|0|Silk thread stretched tight and drawn out, tense fine creak, macro foley
+kostebek|nesne|0|Mole digging up through soil, earth and small stones scattering, foley
+balik|nesne|0|Large fish leaping out of a lake, one clean splash, nature recording
+hayvan_ye|nesne|0|Horse chewing a crunchy apple, close-mic nature recording
+hayvan_doy|nesne|0|Cow giving one short calm low moo, distant pasture, nature recording
+yilan_uza|nesne|0|Large snake sliding through dry grass with a low hiss, nature recording
+yilan_kisa|nesne|0|Short snake hiss with a quick recoil through leaves, nature recording
+yilan_kac|nesne|0|Snake slipping away fast through dry leaves, nature recording
+tavsan|nesne|0|Stage magic reveal, soft velvet puff of smoke with a low airy bloom
+guvercin|nesne|0|Dove taking off, strong soft wing beats moving away, nature recording
+saksagan|nesne|0|Real magpie calling once, short rattle, forest nature recording
+tavuk|nesne|0|Real hen clucking and hurrying away with wing beats, farm nature recording
+fici_odul|nesne|0|Oak barrel bursting open, deep wooden crack followed by a warm crystal tone
+siparis|nesne|0|Elegant hotel reception bell struck once, warm and soft, close-mic
+saat_alarm|nesne|0|Mechanical alarm bell ringing briefly inside a wooden case, muted, urgent
+kum_saati|nesne|0|Hourglass turned over on a table, fine sand starting to run, close-mic foley
+saatli_bomba|nesne|0|Three tense low pulses of a ticking bomb, dark and muted, cinematic
+balon_yuksel|nesne|0|Balloon being inflated with one steady breath, stretching rubber, close-mic foley
+balon_uc|nesne|0|Hot air balloon burner flame, one soft roar lifting upward
+kartopu_buyu|nesne|0|Large snowball rolling over fresh snow, dense compact crunch, foley
+kartopu_patla|nesne|0|Snowball bursting against a wall, heavy powdery impact, foley
+fener_yan|nesne|0|Oil lantern igniting, soft warm flame whoosh, close-mic foley
+mum_yak|nesne|0|Match struck and candle wick catching fire, detailed close-mic foley
+ampul|nesne|0|Vintage light switch clicking on with a warm electric hum, close-mic foley
+isik|nesne|0|Wide beam of light sweeping past, smooth airy synth whoosh with warm low end
+paratoner|nesne|0|Electric charge building on a metal rod, controlled crackle and low hum
+istiridye_don|nesne|0|Large seashells closing together, hollow solid clack, close-mic foley
+inci|nesne|0|Pearl dropped on fine porcelain, one resonant tap and a small roll, close-mic foley
+domino|nesne|0|Row of heavy domino tiles falling one after another, solid clacks, foley
+labut|nesne|0|Bowling strike, ball hitting all pins, full impact in a bowling alley, recording
+top_yuvarlan|nesne|0|Bowling ball rolling down a polished wooden lane, deep smooth rumble, recording
+bilardo|nesne|0|Billiard balls colliding, two solid clacks, close-mic recording
+terazi|nesne|0|Antique brass balance scale settling, soft metal movement and light clink, foley
+cark|nesne|0|Large wooden watermill wheel turning, slow heavy creak, foley
+firildak|nesne|0|Paper pinwheel spinning fast in the wind, soft rapid flutter, foley
+tren_ilerle|nesne|0|Steam locomotive, two heavy slow chuffs, close recording
+robot|nesne|0|Precision robot taking a step, smooth servo motors and a solid metal footfall, film sound
+yumak|nesne|0|Ball of wool rolling across a carpet, soft muffled fabric, foley
+miknatis|nesne|0|Powerful electromagnet pulling, deep rising hum ending in a heavy metal clamp
+miknatis_patla|nesne|0|Electromagnetic pulse burst, deep punch with a ringing metal tail, science fiction film
+boya|nesne|0|Bucket of thick paint thrown on a floor, heavy wet splash, foley
+kurdele|nesne|0|Satin ribbon pulled loose, long smooth silky slide, close-mic foley
+kart_cift|nesne|0|Two soft grand piano notes together with a clean crystal glass tone, C major, short
+matruska_ac|nesne|0|Wooden nesting doll twisted open, tight wood friction and hollow pop, close-mic foley
+konfeti|nesne|0|Confetti cannon blast with paper drifting down, full punchy pop, recording
+ayna_hamle|nesne|0|Reversed glass resonance swelling into a clean crystal strike, mirrored, spacious
+ayna_don|nesne|0|Heavy framed mirror turning on a metal hinge, slow solid movement, foley
+kazan_dol|nesne|0|Heavy object dropped into a boiling iron cauldron, thick deep plop, foley
+hayalet|nesne|0|Ethereal breath passing through a large hall, soft low airy whoosh, mysterious
+isinlanma|nesne|0|Short teleport, tight energy whoosh inward and out with deep bass, science fiction film
+renk_kapi|nesne|0|Magic gate unlocking, heavy latch release with warm resonant energy, film sound
+karistir|ozel|0|Multiple smooth crystal marbles swirling around in a wooden bowl, close-mic
+cizgi|ozel|0|Powerful beam of energy sweeping across, bright crystal edge over a deep bass whoosh, polished
+pling|ozel|0|Single note C5 on a felt grand piano layered with a clear crystal bell, long clean ring, no background
+ozel_olustu|ozel|0|Elegant magical transformation, warm synth swell opening into rich crystal resonance, polished film sound
+prizma|ozel|0|Crystal singing bowl struck once while light spreads outward, wide airy resonance, warm low body
+prism_bildirim|ozel|0|Refined phone notification, two soft felt piano and glass notes rising, C major, clean
+su_basti|nesne|0|Large wave flooding a room, deep rushing water and heavy splash, cinematic
+yagmur|nesne|0|Gentle steady rain on garden soil and leaves, close nature recording
+simsek|nesne|0|Lightning crack followed by deep rolling thunder, powerful, nature recording
+gunes_dogus|nesne|0|Warm orchestral string swell like first light, soft and wide, C major, short
+ay_dogus|nesne|0|Quiet night ambience swell, deep soft pad with one low glass tone, calm
+goktasi|nesne|0|Meteor rushing down and hitting the ground, deep roar and heavy impact, cinematic
+yildiz_dus|nesne|0|Shooting star passing overhead, smooth long whoosh with a fine crystal tail, wide stereo
+yanki|nesne|0|One deep drum hit echoing through a vast cave, long dark reverberation
+ayi_uyan|nesne|0|Large bear waking with a deep low growl and slow breath, nature recording
+sandik|nesne|0|Old treasure chest opening, heavy lid creak then gold coins shifting, foley
+panayir|nesne|0|Large wooden prize wheel clicking slower until it stops, foley
+can_cal|nesne|0|Large bronze cathedral bell struck once, deep and full, distant
+tren_vardi|nesne|0|Steam locomotive arriving, long brake hiss and one soft low whistle, station recording
+fisek|nesne|0|Firework launching and bursting high in the sky, deep boom and crackle, recording
+kazan_tasma|nesne|0|Cauldron boiling over, deep bubbling surge with a warm magical bloom, film sound
+gizli_kapi|nesne|0|Massive stone door grinding open, deep heavy slide, cinematic
+bomba|ozel|0|Large cinematic explosion with thick crystal glass bursting, deep punchy bass, short tail
+gokkusagi|ozel|0|Huge wave of radiant energy, deep bass impact opening into a sweeping crystal cascade, cinematic, polished
+acilis|buyuk|0|Elegant logo sound, warm grand piano chord with crystal resonance and a deep soft synth swell, C major, cinematic, no voice
+kazandin|buyuk|0|Uplifting victory cue, confident grand piano and strings rising to a bright full C major chord, modern film style, no voice
+kaybettin|buyuk|0|Reflective short cue, soft felt piano falling phrase resolving gently over warm strings, hopeful, C major, no voice
+# İKİNCİ TUR (aday no 21+)
+ton_alt|meyve|0|Low crystal singing glass struck once with a soft mallet, deep warm bell tone, single clean note, loud and close, studio quality
+ton_orta|meyve|0|Crystal glass struck once with a soft mallet, clear warm bell tone, single clean note, loud and close, studio quality
+ton_ust|meyve|0|Small crystal goblet struck once, delicate pure bell tone, single clean note, loud and close, studio quality
+ez_cilek|meyve|0|Ripe strawberry squashed with a juicy pop, one short wet burst, close-mic foley, loud
+ez_limon|meyve|0|Lemon squeezed hard, one quick juicy squirt, close-mic foley, loud
+ez_uzum|meyve|0|Cluster of grapes bursting, three very fast juicy pops, close-mic foley, loud
+ez_portakal|meyve|0|Orange torn open, one thick juicy peel rip, close-mic foley, loud
+ez_elma|meyve|0|One crisp bite into a fresh apple, close-mic foley, loud
+ez_erik|meyve|0|Ripe plum bursting, one deep heavy juicy splat, close-mic foley, loud
+secim|ui|0|One soft fingertip tap on a wooden table, short warm tock, close-mic, loud
+secim|ui|0|One clean tap on a crystal wine glass, short and warm, close-mic, loud
+dugme|ui|0|Premium camera shutter button half press, one soft solid click, close-mic, loud
+buz|meyve|0|Block of ice cracking apart, one deep loud crack, close-mic
+kar_eri|meyve|0|Boot stepping once into deep snow, dense packed crunch, close-mic, loud
+mantar|nesne|0|Hand digging into wet soil, one organic squelching pull, close-mic foley, loud
+bal_temizle|nesne|0|Sticky honey stretched and snapping off a spoon, wet and thick, close-mic foley, loud
+bal_yay|nesne|0|Thick syrup pouring slowly into a bowl, dense low blobs, close-mic foley, loud
+kristal_kir|nesne|0|Large crystal vase shattering on stone, one heavy impact, rich glass, film sound
+zincir_kir|nesne|0|Heavy metal chain dropped on a stone floor, close-mic foley, loud
+kopuk|nesne|0|Several large bubbles popping one after another underwater, round and full, close-mic, loud
+su_yuksel|nesne|0|Water pouring steadily into a large tub, full and deep, foley, loud
+su_bosalt|nesne|0|Bathtub drain gurgling loudly as the last water leaves, foley
+pompa|nesne|0|Hand water pump handle squeaking once and water gushing into a bucket, foley, loud
+toz|nesne|0|Handful of small glass beads poured onto velvet, soft and dense, close-mic, loud
+cicek|nesne|0|Bumblebee buzzing past the microphone, low warm hum, nature recording, loud
+misir|nesne|0|Popcorn kernels popping rapidly in a metal pot with a lid, foley, loud
+recel|nesne|0|Wet splat of thick jam dropped on a plate, close-mic foley, loud
+dondurma|nesne|0|Scoop of ice cream landing in a ceramic bowl, one soft heavy plop, close-mic, loud
+un|nesne|0|Bag of flour dropped on a table, one soft deep thud with powder puff, foley, loud
+kurbaga_patla|nesne|0|Large bullfrog croaking once, deep and resonant, close, loud
+civciv|nesne|0|Baby chick chirping twice, close farm recording, loud
+bukalemun|nesne|0|Deep synth tone gliding smoothly upward, warm analog filter sweep, one short movement, loud
+salyangoz_bitis|nesne|0|Two piano notes rising, C then G, warm grand piano, short positive confirmation, loud
+sincap|nesne|0|Squirrel chattering, short burst, close forest recording
+karinca|nesne|0|Small insects crawling and rustling over dry leaves, macro recording, loud
+kostebek|nesne|0|Shovel digging into earth once, dirt and small stones falling, foley, loud
+yilan_uza|nesne|0|Snake slithering across sand and dry leaves, close-mic, loud
+yilan_kisa|nesne|0|Single sharp snake hiss, close-mic, loud
+tavuk|nesne|0|Hen clucking twice, close farm recording, loud
+siparis|nesne|0|Hotel desk bell pressed once, warm mellow ring, close-mic
+saat_alarm|nesne|0|Old twin bell alarm clock ringing briefly, muffled under a pillow
+kum_saati|nesne|0|Sand poured from a hand onto paper, smooth steady stream, close-mic foley, loud
+paratoner|nesne|0|Electric arc crackling with a low power hum, short surge, film sound, loud
+domino|nesne|0|Wooden domino tiles toppling in a fast row, clacking, close-mic foley, loud
+terazi|nesne|0|Metal balance scale tipping with a soft clank of brass weights, foley, loud
+cark|nesne|0|Wooden cart wheel creaking slowly through one turn, foley, loud
+robot|nesne|0|Robot arm servo motor moving and stopping, precise mechanical whirr, loud
+miknatis|nesne|0|Low electric hum rising and a heavy metal clank as a magnet locks on, film sound
+kurdele|nesne|0|Silk scarf pulled quickly through a hand, smooth fabric whoosh, close-mic foley, loud
+kart_cift|nesne|0|Warm piano chord with a gentle crystal bell on top, C major, one short hit, loud
+ayna_don|nesne|0|Rusty iron door hinge turning slowly, one low creak, foley, loud
+renk_kapi|nesne|0|Heavy vault door unlocking, deep bolt clunk and low resonance, film sound, loud
+karistir|ozel|0|Glass marbles rolling and clacking together in a wooden bowl, close-mic, loud
+prizma|ozel|0|Tibetan singing bowl struck once, warm deep resonance, close-mic, loud
+gunes_dogus|nesne|0|Short warm string section swell, hopeful sunrise, C major, film score, loud
+ay_dogus|nesne|0|Short calm night pad with a deep cello note, film score, loud
+sandik|nesne|0|Wooden treasure chest creaking open and gold coins sliding, film sound
+can_cal|nesne|0|Large church bell struck once, deep and full, close, loud
+tren_vardi|nesne|0|Steam train stopping with a long release of steam, station recording, loud
+yagmur|nesne|0|Heavy rain falling on leaves, close nature recording, loud
+boru_akis|nesne|0|Large water pipe opening with a strong rush of water, foley, loud
+kapi|nesne|0|River stream flowing fast over stones, close nature recording, loud
+# SON TUR (aday no 31+)
+yasak_renk|nesne|0|Low buzzer denied sound, two soft muted synth notes, elegant interface, medium pitch, loud
+dondurma|nesne|0|Spoon pushing a scoop of ice cream into a cup, creamy soft squish, close-mic foley, loud
+ruzgar|nesne|0|Gust of wind rushing through trees, airy, close nature recording, loud
+top_yuvarlan|nesne|0|Rolling a heavy bowling ball on a wooden lane, close-mic, loud
+toz|nesne|0|Warm crystal shimmer, soft sparkling glass tones falling, smooth and mellow, C major, loud
+yercekimi|nesne|0|Smooth sci-fi whoosh turning over, airy midrange sweep left to right, film sound, loud
+tavsan|nesne|0|Magician smoke puff, one quick soft airy burst with a warm shimmer, loud
+siparis|nesne|0|Shop counter bell struck once, warm medium brass tone, close-mic, loud
+kafes|nesne|0|Metal cage latch clicking open and small iron door swinging, close-mic foley, loud
+saatli_bomba|nesne|0|Three quick electronic bomb timer beeps, mellow and serious, medium pitch, film sound, loud
