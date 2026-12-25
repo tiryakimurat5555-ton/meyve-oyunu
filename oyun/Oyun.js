@@ -3123,7 +3123,7 @@ function BasSecici({ guc, secim, dokun, takildi, yukleniyor }) {
           >
             <View style={[{ transform: [{ scale: secili ? 1.1 : 1 }] }, !sayi && !reklamli && !reklamla && { opacity: 0.45 }]}>
               <GucDaire boy={62}>
-                <BaslangicSimge ozel={ozel} boy={40} />
+                <View style={{ marginTop: -6 }}><BaslangicSimge ozel={ozel} boy={40} /></View>
               </GucDaire>
               {secili && <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', right: -6, top: -6, width: 26, height: 26 }} resizeMode="contain" fadeDuration={0} />}
               {yukleniyor && reklamla ? (
@@ -3258,7 +3258,7 @@ function TanitimKutusu({ tanitim, resimler }) {
   const baslik = tanitim.kisa || tanitim.baslik;
   const yeni = !!tanitim.yeni;
   return (
-    <View style={[yst.tanitim, yst.tanitimResim, { alignItems: 'center', paddingTop: 18 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
+    <View style={[yst.tanitim, yst.tanitimResim, { alignItems: 'center', paddingTop: yeni ? 24 : 18 }]} accessible accessibilityLabel={`${tanitim.baslik}. ${tanitim.metin}`}>
       <PanoArka tur="altin" kose={18} />
       {yeni && (
         <View style={{ position: 'absolute', top: -12, backgroundColor: '#ff3b4e', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 2, borderWidth: 3, borderColor: '#ffffff' }}>
@@ -3588,7 +3588,7 @@ const yst = {
   seviyeBaslik: oy({ fontSize: 24, fontWeight: '900', color: '#ffffff', textShadowColor: '#7a3a0c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2.5 } }),
   geceYazi: { color: '#ffffff', textShadowColor: '#1c2559', textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 } },
   hedefKutu: { minWidth: 110, paddingHorizontal: 10 }, // boy: st.kutuResim minHeight (puan kutusuyla aynı)
-  hedefSayi: oy({ fontSize: 16, fontWeight: '900', color: '#5a2c0c', textShadowColor: 'rgba(255,255,255,0.9)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1.5 } }),
+  hedefSayi: oy({ fontSize: 16, fontWeight: '900', color: '#5a2c0c' }),
   cubuk: { width: 86, height: 8, borderRadius: 4, backgroundColor: '#e6edf3', marginTop: 4, overflow: 'hidden' },
   cubukDolu: { height: 8, borderRadius: 4 },
   kartHedef: oy({ fontSize: 19, fontWeight: '800', color: '#5a2c0c', marginTop: 10, textAlign: 'center' }),

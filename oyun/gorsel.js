@@ -1340,7 +1340,7 @@ export function KurdeleBaslik({ yazi, zor, sayfa, okuma, acildi }) {
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
-      <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -10, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
+      <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 12 ? 25 : 30, maxWidth: 230, textAlign: 'center', color: '#ffffff', marginTop: -28, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>
   );
 }
@@ -1746,7 +1746,7 @@ export const st = StyleSheet.create({
   kutuResim: { minHeight: 92, justifyContent: 'center', backgroundColor: 'transparent', borderRadius: 0, shadowOpacity: 0, elevation: 0, paddingVertical: 10, paddingHorizontal: 16 },
   kutuBuyukResim: { borderWidth: 0, paddingVertical: 13 },
   kutuBaslik: oy({ fontSize: 14, fontWeight: '800', color: '#9a5820', letterSpacing: 0.5 }),
-  kutuDeger: oy({ fontSize: 26, fontWeight: '900', color: '#5a2c0c', textShadowColor: 'rgba(255,255,255,0.9)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 1.5 } }),
+  kutuDeger: oy({ fontSize: 26, fontWeight: '900', color: '#5a2c0c' }),
   cerceve: {
     padding: 6,
     borderRadius: 18,

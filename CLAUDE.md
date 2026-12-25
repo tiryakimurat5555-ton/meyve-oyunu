@@ -468,6 +468,10 @@ Sesler gelince: süre/düzey/tepe ölç, sesleri işle, muzik-dongu.py ile döng
 prism_orchard_sesler.zip (161 WAV) EKLENMEDİ: sesler kodla hesaplanmış sentezdi. Yanlışlıkla gönderilen commit 4e05edf aynı dakikalarda geri alındı; oyunda ESKİ SES SETİ (SES v2) duruyor. KODLA ÜRETİLMİŞ SES İSTENMİYOR.
 Yeni paket gelirse ÖNCE ölç (saf ton + gürültü, müzikte 4 kHz üstü boş, birebir tekrar eden bölümler = kodla üretilmiş) ve Murat'a söyle; onayı gelmeden oyuna KOYMA. İşleme betiği gerekirse: git show 4e05edf:araclar/sesleri-disaridan.py
 
+## SEVİYE 41 EKRAN GÖRÜNTÜSÜ (25 Aralık 2026 17:46, Murat, yazısız: giriş kartı)
+DÜZELENLER: (1) kurdele yazısı aşağıdaydı, "y" kuyruğu altın şeride değiyordu (KurdeleBaslik marginTop -28, bütün kartlar); (2) hedef / kutu sayılarında krem üstünde beyaz sert gölge saçak gibi duruyordu → gölge yok
+(KURAL: krem zeminde sayıya beyaz gölge verme); (3) başlangıç güçlendiricisi simgesi dairede 3 nokta aşağıdaydı; (4) YENİ! rozeti tohumun yapraklarına değiyordu (paddingTop 24). Gerçekçi önizleme: iPhone tr + SE de. TELEFONDA DENENMEDİ.
+
 ## STABLE AUDIO SES SETİ (25 Aralık 2026 akşam, Murat: "Full paket üretip oyuna yerleştirir misin. Oynayarak deneyeyim") — OYUNDA, MURAT DENİYOR
 152 efektin hepsi Stable Audio 3 medium ile (kredisiz). ÖVGÜ SESLERİ, MÜZİK, BİLDİRİM SESİ ESKİ (prism_bildirim adayı hazır: secilen.txt; onaylarsa pakete). BEĞENMEZSE: assets/ses + oyun/sesListesi.js bu commit'in bir öncesinden geri alınır.
 araclar/stable-audio/: liste.txt + liste-ek.txt (tarifler; ek liste aday no 11-13, 21-24), toplu.py (üretim), puan.py (CLAP uyumu + ölçü), sec.py (sıralama), secilen.txt (ad sınıf aday nota dB),
