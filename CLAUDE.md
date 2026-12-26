@@ -459,6 +459,12 @@ görünüm paketi eklenince Android RELEASE derlemesinde emülatörde aç (R8 ya
 DENEME `gl-dene` dalında (gl-dene.js + gl-dene.yml): 16 bahçe ürünü, gölge; Android'de gece ışığı ve arka plandan dönüş de çalıştı; iPhone 17 Pro simülatöründe gündüz sahnesi çizildi (ilk karede bir kez GL hatası 1282, sonra 0).
 Yazılımsal çizim yüzünden hız ölçülemedi (Android 4 kare/sn, iPhone simülatöründe ilk kare 183 sn): GERÇEK TELEFONDA HIZ BİLİNMİYOR. Android arm64 kitaplığı 0,83 MB.
 
+## YENİ PAKET HAZIR (26 Aralık 2026 gece, Murat "Evet": bildirim sesi onaylı, iPhone + Android paketi derlensin, iPhone TestFlight'a) — aşağıdaki PAKET BEKLİYOR / HENÜZ BAŞLATILMADI notları ESKİ
+iOS 1.0.0 (7) VALID, TestFlight iç testte (ios-derle 51998500822; Apple uyarısı: Nisan 2027'den sonra Xcode 27 / iOS 27 SDK şart). Android: android-4 sürümü (prism-orchard.aab, Firebase pakette, AD_ID izni var) PLAY'E YÜKLENMEDİ:
+önce Murat Play Console'da "Reklamlar: Evet" + "Reklam kimliği" beyanı. Sonra play-islem yukle, kanal alpha.
+SIRA: Murat iPhone'da birkaç gün dener → düzeltmeler (JS ise OTA) → gizlilik etiketi (Murat) + öteki formlar → Bot düğmesi gizlenir → Murat onaylayınca Apple incelemesi. expo-web-browser iki sürüm yükleniyordu → overrides.
+GRUP E-POSTASI (test çağrısı) metni hazır, Murat henüz ONAYLAMADI (26 Aralık 22:36). Grup 21 üye; adresler bu depoya YAZILMAZ.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.
