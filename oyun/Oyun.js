@@ -6,8 +6,8 @@ import { AlbumHaberi } from './AlbumEkrani';
 import { SANDIK_YILDIZ } from './yildizSandigi';
 import { canGerekli } from './can';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
-import { sakinMi, useSusDongu } from './sakin';
+import { AccessibilityInfo, ActivityIndicator, Animated, AppState, Easing, Image, PanResponder, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { sakinMi, useSusDongu, useDonusSayisi } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
@@ -2765,11 +2765,16 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {(seviye.kapilar || []).map((k, i) => (
               <KapiIsareti key={`kp${i}`} k={k} i={i} H={H} />
             ))}
-            {seviye.karanlik ? (() => { const en = engelIzgarasi(); return en.map((s2, r) => s2.map((_, c) => (M.karanlikMi(en, r, c) ? <KaranlikKatman key={`kr${r}-${c}`} H={H} r={r} c={c} /> : (() => { const k = (y, x) => y >= 0 && y < 8 && x >= 0 && x < 8 && M.karanlikMi(en, y, x); const [u, a, l, g] = [k(r - 1, c), k(r + 1, c), k(r, c - 1), k(r, c + 1)]; return u || a || l || g ? <KaranlikKenar key={`kn${r}-${c}`} H={H} r={r} c={c} ust={u} alt={a} sol={l} sag={g} /> : null; })()))); })() : null}
+            {seviye.karanlik ? (() => { const en = engelIzgarasi(); return en.map((s2, r) => s2.map((_, c) => (M.karanlikMi(en, r, c) ? <KaranlikKatman key={`kr${r}-${c}`} H={H} r={r} c={c} /> : (() => { const k = (y, x) => y >= 0 && y < 8 && x >= 0 && x < 8 && M.karanlikMi(en, y, x); const [u, a, l, g] = [k(r - 1, c), k(r + 1, c), k(r, c - 1), k(r, c + 1)]; const kose = [[u, l, r - 1, c - 1, 'top', 'left'], [u, g, r - 1, c + 1, 'top', 'right'], [a, l, r + 1, c - 1, 'bottom', 'left'], [a, g, r + 1, c + 1, 'bottom', 'right']].filter(([m, n, y, x]) => !m && !n && k(y, x)).map((z) => z.slice(4)); return u || a || l || g || kose.length ? <KaranlikKenar key={`kn${r}-${c}`} H={H} r={r} c={c} ust={u} alt={a} sol={l} sag={g} kose={kose} /> : null; })()))); })() : null}
             {seviye.citler ? <CitCizgi zemin={zemin.current} H={H} /> : null}
             {seviye.portallar ? <PortalIsareti portallar={seviye.portallar} H={H} /> : null}
             {zemin.current.map((satir, r) => satir.map((k, c) => (M.okMu(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} ok={k - M.OKZ} /> : k === M.GOKTAS ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim="tnKuyruklu" /> : k === M.KUMSAAT ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={ARAYUZ_RESIM.hamle3} /> : M.harfMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={kelime()[k - M.HARF] || ''} renk={k === M.enKucukHarf(zemin.current) ? '#e0402a' : '#3a6ac8'} /> : M.notaMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={String(k - M.NOTA + 1)} renk="#7a5ad8" /> : k === M.GUNES || k === M.AY ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={k === M.GUNES ? 'gunes' : 'ay'} soluk={(k === M.GUNES) !== M.gunduzMu()} /> : null)))}
-            {zemin.current.map((satir, r) => satir.map((k, c) => (k > 0 && k !== M.KURU && k !== M.TOZ && k < M.KAYA1 ? (k === M.KUM ? <KumUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : k === M.BAL ? <BalUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : M.cicekMi(k) ? <CicekUst key={`u${r}-${c}`} H={H} tur={k - M.CICEK} r={r} c={c} /> : <KarUst key={`u${r}-${c}`} H={H} kat={k} r={r} c={c} />) : null)))}
+            {(() => {
+              // Karanlık karelerde kar / kum yığını boş kareyi parlak çerçeveletiyordu: orada yalnız hafifçe seçilir
+              const en = seviye.karanlik ? engelIzgarasi() : null;
+              const sonuk = (r, c, o) => (en && M.karanlikMi(en, r, c) ? <View key={`u${r}-${c}`} pointerEvents="none" style={[TAM, { opacity: 0.16 }]}>{o}</View> : o);
+              return zemin.current.map((satir, r) => satir.map((k, c) => (k > 0 && k !== M.KURU && k !== M.TOZ && k < M.KAYA1 ? sonuk(r, c, k === M.KUM ? <KumUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : k === M.BAL ? <BalUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : M.cicekMi(k) ? <CicekUst key={`u${r}-${c}`} H={H} tur={k - M.CICEK} r={r} c={c} /> : <KarUst key={`u${r}-${c}`} H={H} kat={k} r={r} c={c} />) : null)));
+            })()}
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
             <EfektOnYukle />
@@ -3056,6 +3061,43 @@ function KoseSusu({ sag }) {
     </View>
   );
 }
+// Delik: kabartma ahşap; dört köşesi komşu deliklere göre seçilir, yan yana delikler tek parça olur (araclar/tahta-parcalari.py)
+const DELIK_RESIM = {
+  kose_su: require('../assets/zemin/delik_kose_su.webp'),
+  kose_sg: require('../assets/zemin/delik_kose_sg.webp'),
+  kose_au: require('../assets/zemin/delik_kose_au.webp'),
+  kose_ag: require('../assets/zemin/delik_kose_ag.webp'),
+  yatay_su: require('../assets/zemin/delik_yatay_su.webp'),
+  yatay_sg: require('../assets/zemin/delik_yatay_sg.webp'),
+  yatay_au: require('../assets/zemin/delik_yatay_au.webp'),
+  yatay_ag: require('../assets/zemin/delik_yatay_ag.webp'),
+  dikey_su: require('../assets/zemin/delik_dikey_su.webp'),
+  dikey_sg: require('../assets/zemin/delik_dikey_sg.webp'),
+  dikey_au: require('../assets/zemin/delik_dikey_au.webp'),
+  dikey_ag: require('../assets/zemin/delik_dikey_ag.webp'),
+  ic_su: require('../assets/zemin/delik_ic_su.webp'),
+  ic_sg: require('../assets/zemin/delik_ic_sg.webp'),
+  ic_au: require('../assets/zemin/delik_ic_au.webp'),
+  ic_ag: require('../assets/zemin/delik_ic_ag.webp'),
+  dolu_su: require('../assets/zemin/delik_dolu_su.webp'),
+  dolu_sg: require('../assets/zemin/delik_dolu_sg.webp'),
+  dolu_au: require('../assets/zemin/delik_dolu_au.webp'),
+  dolu_ag: require('../assets/zemin/delik_dolu_ag.webp'),
+};
+const DELIK_KOSE = [['su', -1, -1], ['sg', -1, 1], ['au', 1, -1], ['ag', 1, 1]];
+function DelikKare({ H, r, c, var_ }) {
+  const y = H / 2 + StyleSheet.hairlineWidth;
+  return (
+    <View style={{ position: 'absolute', left: c * H, top: r * H, width: H, height: H }}>
+      {DELIK_KOSE.map(([k, dy, dx]) => {
+        const u = var_(r + dy, c);
+        const s = var_(r, c + dx);
+        const ad = u && s ? (var_(r + dy, c + dx) ? 'dolu' : 'ic') : u ? 'dikey' : s ? 'yatay' : 'kose';
+        return <Image key={k} source={DELIK_RESIM[ad + '_' + k]} resizeMode="stretch" fadeDuration={0} style={{ position: 'absolute', left: dx < 0 ? 0 : H / 2, top: dy < 0 ? 0 : H / 2, width: y, height: y }} />;
+      })}
+    </View>
+  );
+}
 // Tahtanın kareleri: yalnız ölçü ya da delikler değişince yeniden çizilir
 const Kareler = React.memo(function Kareler({ H, delik }) {
   return (
@@ -3063,10 +3105,7 @@ const Kareler = React.memo(function Kareler({ H, delik }) {
     {delik.split('|').map((satir, r) =>
       [...satir].map((k, c) => k === 'x' ? (
         // Delik: tahta orada yok; çerçevenin ahşabı görünür (komşu delikler birleşip tahtaya şekil verir)
-        <View key={`z${r}-${c}`} style={{ position: 'absolute', left: c * H - 0.5, top: r * H - 0.5, width: H + 1, height: H + 1, backgroundColor: '#c88442' }}>
-          <View style={{ position: 'absolute', left: 0, right: 0, top: H * 0.33, height: 1.5, backgroundColor: 'rgba(140,80,30,0.35)' }} />
-          <View style={{ position: 'absolute', left: 0, right: 0, top: H * 0.7, height: 1.5, backgroundColor: 'rgba(140,80,30,0.3)' }} />
-        </View>
+        <DelikKare key={`z${r}-${c}`} H={H} r={r} c={c} var_={(y, x) => (delik.split('|')[y] || '')[x] === 'x'} />
       ) : (
         <View
           key={`z${r}-${c}`}
@@ -3199,6 +3238,7 @@ function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress,
 function ElGosterge({ a, b, H }) {
   const ilerle = useRef(new Animated.Value(0)).current;
   const parla = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     // Web denemesi: animasyon döngüsü taklitte yok; sabit bir kare gösterilir
     if (typeof globalThis.__denemeElKare === 'number') {
@@ -3224,7 +3264,7 @@ function ElGosterge({ a, b, H }) {
     d.start();
     p.start();
     return () => { d.stop(); p.stop(); };
-  }, [a[0], a[1], b[0], b[1]]);
+  }, [a[0], a[1], b[0], b[1], donus]);
   const el = H * 1.5;
   // Parmak ucu hücre ortasına gelsin: resimde parmak ucu üst ortanın biraz solunda
   const x0 = a[1] * H + H / 2 - el * 0.355, y0 = a[0] * H + H / 2 - el * 0.05;
@@ -3348,14 +3388,15 @@ function HedefKutusu({ seviye, toplanan, puan, okuma, kutuRef }) {
   }
   const kalan = (n, k) => Math.max(0, n - (toplanan[k] || 0));
   const adet = Object.keys(h).filter((k) => k !== 'topla').length + Object.keys(h.topla || {}).length;
-  const IK = RESIMLI_ARAYUZ ? (adet <= 1 ? 40 : adet === 2 ? 32 : adet === 3 ? 25 : 19) : 24;
+  const SIP = h.siparis ? 6 : 0; // siparişte sayının altına "1/4" sırası girer: simge o kadar küçülür
+  const IK = RESIMLI_ARAYUZ ? -SIP + (adet <= 1 ? 40 : adet === 2 ? 32 : adet === 3 ? 25 : 19) : 24;
   // 4+ hedef tek sırada ekranın yanlarından taşıyordu (22 Aralık 2026): küçük simgeyle iki sıra
   const ikiSira = RESIMLI_ARAYUZ && adet >= 4;
   const sayiStil = RESIMLI_ARAYUZ && adet <= 2 ? { fontSize: 20 } : ikiSira ? KUCUK_SAYI : null;
   return (
     <View ref={kutuRef} style={[st.kutu, yst.hedefKutu, RESIMLI_ARAYUZ && st.kutuResim, adet >= 3 && { paddingHorizontal: 11 }, ikiSira && { paddingVertical: 8 }]} accessible accessibilityLabel={etiket}>
         {RESIMLI_ARAYUZ && <PanoArka />}
-            <View style={[{ flexDirection: 'row', alignItems: 'flex-end' }, ikiSira && { flexWrap: 'wrap', justifyContent: 'center', marginTop: 0, width: Math.ceil(adet / 2) * 33 }]}>
+            <View style={[{ flexDirection: 'row', alignItems: 'flex-end' }, SIP ? { marginBottom: 8 } : null, ikiSira && { flexWrap: 'wrap', justifyContent: 'center', marginTop: 0, width: Math.ceil(adet / 2) * 33 }]}>
         {h.buz ? (
           <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
             <BuzIkon boy={IK} />
@@ -3397,7 +3438,7 @@ function HedefKutusu({ seviye, toplanan, puan, okuma, kutuRef }) {
               <View style={{ alignItems: 'center', marginHorizontal: 3 }}>
                 {s ? <SiparisSimge s={s} boy={IK} /> : RESIMLI_ARAYUZ ? <Image source={ARAYUZ_RESIM.sepet} style={{ width: IK, height: IK }} resizeMode="contain" fadeDuration={0} /> : <Text style={{ fontSize: 20 }}>🧺</Text>}
                 <HedefSayi stil={[yst.hedefSayi, sayiStil, !s && { color: '#2f9e2a' }]} deger={s ? Math.max(0, s.n - (toplanan.siparisAdim || 0)) : '✓'} />
-                <Text style={oy({ position: 'absolute', left: -10, right: -10, bottom: -10, textAlign: 'center', fontSize: 11, color: '#8f6b48' })}>{Math.min(yapilan + 1, h.siparis)}/{h.siparis}</Text>
+                <Text style={oy({ position: 'absolute', left: -10, right: -10, bottom: -8, textAlign: 'center', fontSize: 11, lineHeight: 12, color: '#8f6b48' })}>{Math.min(yapilan + 1, h.siparis)}/{h.siparis}</Text>
               </View>
             );
           })()
@@ -3626,6 +3667,7 @@ const yst = {
 // Zor seviye: giriş kartında mor kurdelenin altında nabız atan yazı (20 Aralık 2026)
 function ZorYazisi() {
   const n = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     const d = Animated.loop(Animated.sequence([
       Animated.timing(n, { toValue: 1, duration: 650, useNativeDriver: true }),
@@ -3633,7 +3675,7 @@ function ZorYazisi() {
     ]));
     d.start();
     return () => d.stop();
-  }, []);
+  }, [donus]);
   return (
     <Animated.Text allowFontScaling={false}
       accessibilityRole="text"

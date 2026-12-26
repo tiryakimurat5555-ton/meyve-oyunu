@@ -2,6 +2,7 @@
 // Gören oyuncu için: büyük bulut resmi, kısa açıklama, Apple'ın kendi düğmesi ve Google'ın beyaz "G" düğmesi. VO aynı öğeleri okur.
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, View } from 'react-native';
+import { useDonusSayisi } from './sakin';
 import { Text } from './Yazi';
 import { yetimsiz, GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM } from './gorsel';
 import { cal } from './ses';
@@ -62,6 +63,7 @@ function AppleDugme({ onPress, mesgul }) {
 // Bulutun hafif süzülmesi
 function SuzulenBulut() {
   const t = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     const d = Animated.loop(
       Animated.sequence([
@@ -71,7 +73,7 @@ function SuzulenBulut() {
     );
     d.start();
     return () => d.stop();
-  }, []);
+  }, [donus]);
   return (
     <Animated.View accessible={false} style={{ marginTop: 6, transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, -6] }) }] }}>
       <Image source={ARAYUZ_RESIM.bulut} style={{ width: 120, height: 84 }} resizeMode="contain" fadeDuration={0} />

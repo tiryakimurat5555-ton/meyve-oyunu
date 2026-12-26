@@ -2,6 +2,7 @@
 // Karta dokununca büyük resmi ve açıklaması açılır; bulunmamış kart gölge gibi soluk durur, hangi seviyede açılacağı yazar.
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { useDonusSayisi } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SolmaKenar, yetimsiz, st, oy, UnlemRozet, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
@@ -29,6 +30,7 @@ function Kart({ x, acik, yeni, boy, en, ac, odakRef, ara }) {
   const { ad } = kartYazisi(x);
   const kaynak = kartResmi(x);
   const zipla = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     if (!yeni) return;
     const d = Animated.loop(Animated.sequence([
@@ -38,7 +40,7 @@ function Kart({ x, acik, yeni, boy, en, ac, odakRef, ara }) {
     ]));
     d.start();
     return () => d.stop();
-  }, [yeni]);
+  }, [yeni, donus]);
   return (
     <Pressable
       ref={odakRef}
@@ -66,6 +68,7 @@ function KartPaneli({ x, sayi, kapat }) {
   const { ad, metin } = kartYazisi(x);
   const boy = EY < 700 ? 112 : 150;
   const a = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     const d = Animated.loop(Animated.sequence([
       Animated.timing(a, { toValue: 1, duration: 800, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
@@ -73,7 +76,7 @@ function KartPaneli({ x, sayi, kapat }) {
     ]));
     d.start();
     return () => d.stop();
-  }, []);
+  }, [donus]);
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart baslik={ad}>

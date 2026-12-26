@@ -3,6 +3,7 @@
 // Gören oyuncu için: sarılan kristal meyveler, büyük kod, yeşil şeker düğme. VO aynı öğeleri okur.
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { useDonusSayisi } from './sakin';
 import { Text, TextInput } from './Yazi';
 import { yetimsiz, GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM, RESIMLI_ARAYUZ, PanoArka } from './gorsel';
 import { cal } from './ses';
@@ -17,6 +18,7 @@ const duyur = (m) => {
 
 function Suzulen({ kaynak, boy }) {
   const a = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     const d = Animated.loop(Animated.sequence([
       Animated.timing(a, { toValue: 1, duration: 1400, useNativeDriver: true }),
@@ -24,7 +26,7 @@ function Suzulen({ kaynak, boy }) {
     ]));
     d.start();
     return () => d.stop();
-  }, []);
+  }, [donus]);
   return (
     <Animated.View accessible={false} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden
       style={{ marginTop: 4, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -6] }) }, { scale: a.interpolate({ inputRange: [0, 1], outputRange: [1, 1.04] }) }] }}>

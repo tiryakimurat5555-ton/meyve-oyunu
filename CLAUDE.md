@@ -493,6 +493,13 @@ DÜZELENLER: (1) elin gösterdiği iki meyve buzlu gibi soluktu: yarı saydam ze
 araclar/secim-cercevesi.py; ortası tam saydam), seçilen meyvenin halkası da bu. KURAL: tahtanın üstündeki çerçeveye yarı saydam zemin + shadow verme. (2) tahtanın üst kenarında soluk düz bant: eski kodla çizilen çerçevenin
 parlak şeridi (CerceveSusu) resimli çerçevenin üstünde kalmıştı, altta da koyu şerit → resimlide çizilmez. (3) Kazanma serisinde bomba simgesi çileğe yakındı. iPhone, SE, 640'lık Android, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
 
+## DÖRDÜNCÜ TARAMA (26 Aralık 2026 akşam, Murat: "Sen yine oyunu tarar mısın yapabildiğin en iyi şekilde"; öncesinde "Çok yoruldum, psikolojik olarak": raporları KISA ve sakin tut, kusur sayma)
+Bütün menüler (iPhone tr, SE es) + 150 seviyenin tahtası (110 bahçenin hepsi + çiftler); kodda iPhone'a özgü gölge hatası da arandı (kalmamış). DÜZELENLER: sipariş seviyelerinde "1/4" sırası kutunun çerçevesine biniyordu;
+şekilli tahtaların delikleri düz kahverengi kutuydu → kabartma ahşap, komşu delikler birleşir (DelikKare); ışık yolu kareleri, renkli kapı ve prizma zemini, nota ve mozaik hedef simgeleri yeniden (hepsi araclar/tahta-parcalari.py,
+kredisiz); karanlık karelerde kar çerçeveleri parlıyordu → soluk; karanlığın köşesindeki çentik; sarı rozet sayısı krem üstünde okunmuyordu → kahve; kalan süs döngüleri de oyuna dönünce yeniden kurulur
+(useDonusSayisi bağımlılığı; yeni döngüde useSusDongu). DERS: yeni eklenen kodda içe aktarılmamış ad önizlemede yakalandı; değişen her mekaniğin seviyesini önizlemede AÇMADAN yayınlama.
+iPhone, SE, 640'lık Android (de), iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
+
 ## ALBÜM / GÖREV / GÜNLÜK ÖDÜL / AYARLAR / DAVET VİDEOSU (26 Aralık 2026 14:47, Murat, 168 sn, yazısız) — YENİ SÜRÜM (b280208)
 TELEFONDA DOĞRULANAN: ana ekran, albüm ve kartı, görev ödülü alma, günlük ödül (2. gün), Ayarlar, Dil, davet kartı, paylaşma penceresi, WhatsApp'ta mesaj + resimli prismorchard.com önizlemesi; süsler hareketli. Seviye oynanmadı: yeni PATLAMA
 EFEKTLERİNİN AKICILIĞI HÂLÂ GÖRÜLMEDİ. DÜZELENLER: albüm listesi üstte ve altta düz kesiliyordu → SolmaKenar (gorsel.js; yeni kaydırılan listede bunu kullan); bakılan kartın "!" işareti hemen kalkar; günlük ödül notunda "1 artı 3 hamle" →

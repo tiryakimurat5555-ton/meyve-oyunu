@@ -1,6 +1,7 @@
 // Günlük ödül sayfası: rafta 7 hasır sepet (7. gün hazine sandığı). Bugünün sepeti parlar; "Aç" ile ödül fırlar.
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
+import { useDonusSayisi } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'react-native';
@@ -43,6 +44,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
 
   // Bugünün sepeti zıplar
   const zipla = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     if (acildi) return;
     const d = Animated.loop(
@@ -54,7 +56,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
     );
     d.start();
     return () => d.stop();
-  }, [acildi]);
+  }, [acildi, donus]);
 
   const yarin = GUNLUK_ODUL[durum.gun % 7];
   const yarinMetni = durum.gun === 7 ? t('Tebrikler! Yarın yeni hafta 1. günle başlıyor.') : t('Yarın gel: {n}. gün, {odul}', { n: durum.gun + 1, odul: odulMetni(yarin) });

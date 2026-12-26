@@ -11,6 +11,10 @@ export const RESIMLI_NESNE = true;
 
 // ---------- Zemin katmanları resimli (16 Aralık 2026, sayfa p1 + z2) ----------
 export const ZEMIN_RESIM = {
+  isikKare: require('../assets/zemin/isik_kare.webp'),
+  kabartma: require('../assets/zemin/kabartma.webp'),
+  notaSimge: require('../assets/zemin/nota_simge.webp'),
+  mozaikSimge: require('../assets/zemin/mozaik_simge.webp'),
   citYatay: require('../assets/zemin/cit_yatay.png'),
   citDikey: require('../assets/zemin/cit_dikey.png'),
   su: require('../assets/zemin/su.png'),
@@ -218,7 +222,7 @@ function RenkHalka({ H, tur, boy = 0.96 }) {
 function Rozet({ H, yazi, renk = '#5a2c0c', zemin = '#fff6dc' }) {
   return (
     <View style={{ position: 'absolute', right: H * 0.02, bottom: H * 0.02, minWidth: H * 0.34, height: H * 0.34, paddingHorizontal: 3, borderRadius: H, backgroundColor: zemin, borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontFamily: OYUN_YAZI, fontSize: H * 0.22, lineHeight: H * 0.28, color: renk }}>{yazi}</Text>
+      <Text style={{ fontFamily: OYUN_YAZI, fontSize: H * 0.22, lineHeight: H * 0.28, color: renk === RENK[1] ? '#8a5a00' : renk }}>{yazi}</Text>
     </View>
   );
 }
@@ -515,6 +519,7 @@ function resimliParca(p, H, e) {
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
         <View style={{ position: 'absolute', left: H * 0.05, top: H * 0.05, width: H * 0.9, height: H * 0.9, borderRadius: H * 0.22, backgroundColor: '#7d6aa6' }} />
+        <Image source={ZEMIN_RESIM.kabartma} style={{ position: 'absolute', left: H * 0.05, top: H * 0.05, width: H * 0.9, height: H * 0.9 }} resizeMode="stretch" fadeDuration={0} />
         <Image source={NESNE_RESIM.prizma} style={{ position: 'absolute', top: -H * 0.04, width: H * 0.92, height: H * 0.72 }} resizeMode="contain" fadeDuration={0} />
         <View style={{ position: 'absolute', bottom: H * 0.06, flexDirection: 'row', flexWrap: 'wrap', width: H * 0.66, justifyContent: 'center' }}>
           {RENK.map((r, i) => (
@@ -654,7 +659,8 @@ function resimliParca(p, H, e) {
     const [tur, n] = ikili();
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
-        <View style={{ position: 'absolute', width: H * 0.9, height: H * 0.9, borderRadius: H * 0.2, backgroundColor: RENK[tur], opacity: 0.9 }} />
+        <View style={{ position: 'absolute', width: H * 0.9, height: H * 0.9, borderRadius: H * 0.22, backgroundColor: RENK[tur], opacity: 0.9 }} />
+        <Image source={ZEMIN_RESIM.kabartma} style={{ position: 'absolute', left: H * 0.05, top: H * 0.05, width: H * 0.9, height: H * 0.9 }} resizeMode="stretch" fadeDuration={0} />
         <Nesne H={H} ad="kapi" boy={0.78} />
         <Rozet H={H} yazi={n} renk={RENK[tur]} />
       </View>
@@ -887,6 +893,7 @@ export function BulutSerit({ sutunlar, H }) {
 
 // Işık kulesinin ışın yolu (hücre listesi)
 export function IsikHatti({ yol, H }) {
+  if (RESIMLI_NESNE) return yol.map(([r, c], i) => <Image key={i} source={ZEMIN_RESIM.isikKare} resizeMode="stretch" fadeDuration={0} style={{ position: 'absolute', left: c * H + 1, top: r * H + 1, width: H - 2, height: H - 2 }} />);
   return yol.map(([r, c], i) => (
     <View key={i} pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: H - 3, height: H - 3, borderRadius: H * 0.22, backgroundColor: 'rgba(255,226,70,0.16)', borderWidth: 3, borderColor: 'rgba(255,196,0,0.85)' }} />
   ));
@@ -1044,15 +1051,20 @@ export function KaranlikKatman({ H, r, c }) {
 }
 // Aydınlık karenin karanlığa bakan kenarı: gölge yumuşakça solar (karanlık bıçakla kesilmiş gibi bitiyordu)
 const GECE_SOLMA = [0.78, 0.58, 0.4, 0.25, 0.14, 0.06];
-export function KaranlikKenar({ H, r, c, ust, alt, sol, sag }) {
+export function KaranlikKenar({ H, r, c, ust, alt, sol, sag, kose = [] }) {
   const e = H * 0.045;
+  // Yalnız çaprazı karanlık olan köşe: iki komşunun solan kenarı arasında parlak bir çentik kalıyordu
+  const k = ([y, x], i, o) => [
+    <View key={`k${y}${x}${i}a`} style={{ position: 'absolute', [y]: i * e, [x]: 0, width: (i + 1) * e, height: e, backgroundColor: `rgba(${GECE_RENK},${o})` }} />,
+    i ? <View key={`k${y}${x}${i}b`} style={{ position: 'absolute', [y]: 0, [x]: i * e, width: e, height: i * e, backgroundColor: `rgba(${GECE_RENK},${o})` }} /> : null,
+  ];
   const s = (yon, i, o) => {
     const boy = yon === 'top' || yon === 'bottom' ? { left: 0, right: 0, height: e } : { top: 0, bottom: 0, width: e };
     return <View key={yon + i} style={{ position: 'absolute', ...boy, [yon]: i * e, backgroundColor: `rgba(${GECE_RENK},${o})` }} />;
   };
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H, top: r * H, width: H, height: H }}>
-      {GECE_SOLMA.map((o, i) => [ust && s('top', i, o), alt && s('bottom', i, o), sol && s('left', i, o), sag && s('right', i, o)])}
+      {GECE_SOLMA.map((o, i) => [ust && s('top', i, o), alt && s('bottom', i, o), sol && s('left', i, o), sag && s('right', i, o), kose.map((q) => k(q, i, o))])}
     </View>
   );
 }
@@ -1142,6 +1154,7 @@ function koyuZemin(I, renk = '#7d6aa6') {
   return function KoyuIkon({ boy = 26 }) {
     return (
       <View style={{ width: boy, height: boy, borderRadius: boy * 0.24, backgroundColor: renk, alignItems: 'center', justifyContent: 'center' }}>
+        <Image source={ZEMIN_RESIM.kabartma} style={{ position: 'absolute', left: 0, top: 0, width: boy, height: boy }} resizeMode="stretch" fadeDuration={0} />
         <I boy={boy * 0.9} />
       </View>
     );
@@ -1173,7 +1186,7 @@ export const SagIkon = ik('➡️', { kaynak: OK_RESIM, donus: '180deg' });
 export const PompaIkon = ik('🚰', 'pompa');
 export const KelebekIkon = ik('🦋', 'kelebek');
 export const KapiIkon = ik('🚪', 'kapi');
-export const MozaikIkon = ik('🟥', 'z:mozaik');
+export const MozaikIkon = ik('🟥', 'z:mozaikSimge');
 export const MiknatisIkon = ik('🧲', 'miknatis');
 export const KayaIkon = ik('🪨', 'tasBlok');
 export const KarincaIkon = ik('🐜', 'karinca');
@@ -1181,7 +1194,7 @@ export const KomurIkon = ik('⚫', 'komur');
 export const KavanozIkon = ik('🍯', 'kavanoz');
 export const AgIkon = koyuZemin(ik('🕸️', 'ag'));
 export const OrumcekIkon = ik('🕷️', 'orumcek');
-export const NotaIkon = ik('🎵', 'z:nota');
+export const NotaIkon = ik('🎵', 'z:notaSimge');
 export const HazineIkon = ik('💰', 'sandikAltin');
 export const KostebekIkon = ik('🐹', 'kostebek');
 export const BoruIkon = ik('🚿', 'boru');

@@ -1,7 +1,7 @@
 // Ana ekran: logo, büyük Oyna düğmesi ve altta yuvarlak düğmeler (Harita, Günlük ödül, Arkadaş daveti, Ayarlar).
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, View, useWindowDimensions } from 'react-native';
-import { useSusDongu } from './sakin';
+import { useSusDongu, useDonusSayisi } from './sakin';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { seviyeAl, seviyeSayisi, bolumBul, sahneSirasi, bolumAdi } from './seviyeKaynagi';
@@ -22,6 +22,7 @@ const GUC_SEVIYE = 5;
 // Logonun üstündeki meyveler sırayla hafifçe zıplar
 function ZiplayanMeyve({ m, i, boy }) {
   const a = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     const d = Animated.loop(
       Animated.sequence([
@@ -33,7 +34,7 @@ function ZiplayanMeyve({ m, i, boy }) {
     );
     d.start();
     return () => d.stop();
-  }, []);
+  }, [donus]);
   return (
     <Animated.View style={{ marginHorizontal: 1, transform: [{ translateY: a.interpolate({ inputRange: [0, 1], outputRange: [0, -boy * 0.3] }) }] }}>
       <Image source={m.resim} style={{ width: boy, height: boy }} resizeMode="contain" />

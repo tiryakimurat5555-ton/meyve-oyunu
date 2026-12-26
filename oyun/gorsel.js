@@ -2,7 +2,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
-import { useDonus, useSusDongu } from './sakin';
+import { useDonus, useSusDongu, useDonusSayisi } from './sakin';
 import { Text } from './Yazi';
 
 // Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
@@ -1515,6 +1515,7 @@ export function AltinCerceve({ r, c, H, opacity = 1 }) {
 }
 export function SeciliHalka({ r, c, H }) {
   const a = useRef(new Animated.Value(0)).current;
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     const d = Animated.loop(
       Animated.sequence([
@@ -1524,7 +1525,7 @@ export function SeciliHalka({ r, c, H }) {
     );
     d.start();
     return () => d.stop();
-  }, []);
+  }, [donus]);
   return <AltinCerceve r={r} c={c} H={H} opacity={a.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] })} />;
 }
 
@@ -1686,6 +1687,7 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk, children }) {
   }, [deger]);
   const atis = useRef(new Animated.Value(0)).current;
   const boy = useMemo(() => Animated.add(olcek, Animated.multiply(atis, 0.05)), []);
+  const donus = useDonusSayisi(); // arka plandan dönünce döngü yeniden kurulur (iPhone)
   useEffect(() => {
     if (!vurgu) return;
     const d = Animated.loop(
@@ -1701,7 +1703,7 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk, children }) {
       d.stop();
       atis.setValue(0);
     };
-  }, [vurgu]);
+  }, [vurgu, donus]);
   return (
     <Animated.View
       style={[st.kutu, buyuk && st.kutuBuyuk, RESIMLI_ARAYUZ && st.kutuResim, RESIMLI_ARAYUZ && buyuk && st.kutuBuyukResim, { transform: [{ scale: boy }] }]}
