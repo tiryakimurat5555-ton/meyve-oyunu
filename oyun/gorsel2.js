@@ -11,6 +11,12 @@ export const RESIMLI_NESNE = true;
 
 // ---------- Zemin katmanları resimli (16 Aralık 2026, sayfa p1 + z2) ----------
 export const ZEMIN_RESIM = {
+  citYatay: require('../assets/zemin/cit_yatay.png'),
+  citDikey: require('../assets/zemin/cit_dikey.png'),
+  su: require('../assets/zemin/su.png'),
+  toprak: require('../assets/zemin/toprak.png'),
+  ray: require('../assets/zemin/ray.png'),
+  yanki: require('../assets/zemin/yanki.png'),
   bal: require('../assets/zemin/bal.png'),
   kum: require('../assets/zemin/kum.png'),
   kuru: require('../assets/zemin/kuru.png'),
@@ -125,7 +131,16 @@ export const NESNE_RESIM = {
   hy5: require('../assets/nesne/hy5.png'),
   ist0: require('../assets/nesne/ist0.png'),
   ist1: require('../assets/nesne/ist1.png'),
+  halka0: require('../assets/nesne/halka0.png'),
+  halka1: require('../assets/nesne/halka1.png'),
+  halka2: require('../assets/nesne/halka2.png'),
+  halka3: require('../assets/nesne/halka3.png'),
+  halka4: require('../assets/nesne/halka4.png'),
+  halka5: require('../assets/nesne/halka5.png'),
   kafes: require('../assets/nesne/kafes.png'),
+  kafesUst: require('../assets/nesne/kafes_ust.png'),
+  saatBos: require('../assets/nesne/saat_bos.png'),
+  saatAcil: require('../assets/nesne/saat_acil.png'),
   kapi: require('../assets/nesne/kapi.png'),
   karadelik: require('../assets/nesne/karadelik.png'),
   karinca: require('../assets/nesne/karinca.png'),
@@ -196,9 +211,13 @@ function Nesne({ H, ad, boy = 0.92, stil }) {
 export function SutunBasi({ sutunlar, H, ad }) {
   return sutunlar.map((c) => <Image key={c} source={NESNE_RESIM[ad]} resizeMode="contain" fadeDuration={0} style={{ position: 'absolute', left: c * H + H * 0.17, top: -H * 0.46, width: H * 0.66, height: H * 0.66 }} />);
 }
+// Cam halka: nesnenin hangi meyveyi istediğini rengiyle söyler (önceden düz çizgi daireydi)
+function RenkHalka({ H, tur, boy = 0.96 }) {
+  return <Image source={NESNE_RESIM['halka' + tur] || NESNE_RESIM.halka0} style={{ position: 'absolute', width: H * boy, height: H * boy }} resizeMode="contain" fadeDuration={0} />;
+}
 function Rozet({ H, yazi, renk = '#5a2c0c', zemin = '#fff6dc' }) {
   return (
-    <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.34, height: H * 0.34, paddingHorizontal: 3, borderRadius: H, backgroundColor: zemin, borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ position: 'absolute', right: H * 0.02, bottom: H * 0.02, minWidth: H * 0.34, height: H * 0.34, paddingHorizontal: 3, borderRadius: H, backgroundColor: zemin, borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
       <Text style={{ fontFamily: OYUN_YAZI, fontSize: H * 0.22, lineHeight: H * 0.28, color: renk }}>{yazi}</Text>
     </View>
   );
@@ -645,8 +664,8 @@ function resimliParca(p, H, e) {
     const [tur, n] = ikili();
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
-        <View style={{ position: 'absolute', width: H * 0.88, height: H * 0.88, borderRadius: H, borderWidth: 3, borderColor: RENK[tur], backgroundColor: 'rgba(255,255,255,0.35)' }} />
-        <Nesne H={H} ad="miknatis" boy={0.78} />
+        <RenkHalka H={H} tur={tur} />
+        <Nesne H={H} ad="miknatis" boy={0.66} />
         <Rozet H={H} yazi={`${n}/5`} renk={RENK[tur]} />
       </View>
     );
@@ -666,8 +685,8 @@ function resimliParca(p, H, e) {
     const [tur, n] = ikili();
     return (
       <View style={{ width: H, height: H, alignItems: 'center', justifyContent: 'center' }}>
-        <View style={{ position: 'absolute', width: H * 0.9, height: H * 0.9, borderRadius: H, borderWidth: 3, borderColor: RENK[tur], backgroundColor: 'rgba(255,246,224,0.6)' }} />
-        <Nesne H={H} ad={'hy' + tur} boy={0.8} />
+        <RenkHalka H={H} tur={tur} />
+        <Nesne H={H} ad={'hy' + tur} boy={0.7} />
         <Rozet H={H} yazi={`${n}/2`} renk={RENK[tur]} />
       </View>
     );
@@ -696,8 +715,10 @@ export function EkKatman({ p, H }) {
   const e = p.ek || '';
   if (RESIMLI_NESNE) {
     if (e === 'kpk') return <Ortu H={H} ad="kopuk" boy={1.02} />;
-    if (e.startsWith('zn')) return <Ortu H={H} ad="zincir" boy={1.1} />;
+    // İki zincir, meyvenin yüzü arada açık kalsın (tek zincir gözlerin üstünden geçiyordu)
+    if (e.startsWith('zn')) return <>{[-0.3, 0.3].map((y) => <Ortu key={y} H={H} ad="zincir" boy={1.1} yer={{ left: -H * 0.05, top: H * (y - 0.05) }} />)}</>;
     if (e.startsWith('kd')) return <Ortu H={H} ad="kurdele" boy={0.46} yer={{ right: -H * 0.04, top: -H * 0.04 }} />;
+    if (e === 'su') return <View pointerEvents="none" style={TAM2}><Image source={ZEMIN_RESIM.su} style={{ width: H, height: H, opacity: 0.45 }} resizeMode="stretch" fadeDuration={0} /></View>;
     if (e === 'lav') return <Ortu H={H} ad="lavKare" boy={0.98} opak={0.8} />;
     if (e === 'tas') return <Ortu H={H} ad="tasBlok" boy={0.98} />;
     if (e === 'ag') return <Ortu H={H} ad="ag" boy={1.04} opak={0.92} />;
@@ -877,6 +898,12 @@ export function KenarNesne({ ad, r, sag, H }) {
 
 // Tren rayı (vagonların gittiği satır) ve istasyon
 export function Ray({ satir, H }) {
+  if (RESIMLI_NESNE)
+    return (
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: satir * H + H * 0.6, width: H * 8, height: H * 0.4, flexDirection: 'row' }}>
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Image key={i} source={ZEMIN_RESIM.ray} style={{ width: H + 0.5, marginRight: -0.5, height: H * 0.4 }} resizeMode="stretch" fadeDuration={0} />)}
+      </View>
+    );
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: satir * H + H * 0.78, width: H * 8, height: H * 0.16 }}>
       {Array.from({ length: 24 }, (_, i) => <View key={i} style={{ position: 'absolute', left: (i + 0.5) * (H / 3) - 2.5, top: -2, width: 5, height: H * 0.16 + 4, borderRadius: 2, backgroundColor: '#9a6a3a' }} />)}
@@ -912,6 +939,7 @@ export function MozaikZemin({ H, r, c, tur }) {
 }
 // Karınca yolu (hücre listesi; son hücre yuva) ve şelale sütunları
 export function KarincaYolu({ yol, H }) {
+  if (RESIMLI_NESNE) return <>{yol.map(([r, c], i) => <ZeminResim key={i} H={H} r={r} c={c} ad="toprak" opak={0.8} />)}</>;
   return (
     <>
       {yol.map(([r, c], i) => (
@@ -924,7 +952,8 @@ export function SelaleSerit({ selale, H }) {
   return (
     <>
       {selale.map(([c, tur]) => (
-        <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + 3, top: 0, width: H - 6, height: H * 8, borderRadius: H * 0.2, backgroundColor: 'rgba(120,200,255,0.32)', borderLeftWidth: 3, borderRightWidth: 3, borderColor: RENK[tur] }}>
+        <View key={c} pointerEvents="none" style={{ position: 'absolute', left: c * H + 3, top: 0, width: H - 6, height: H * 8, borderRadius: H * 0.2, backgroundColor: 'rgba(120,200,255,0.32)', borderLeftWidth: 3, borderRightWidth: 3, borderColor: RENK[tur], overflow: 'hidden' }}>
+          {RESIMLI_NESNE && [0, 1, 2, 3, 4, 5, 6, 7].map((i) => <Image key={i} source={ZEMIN_RESIM.su} style={{ position: 'absolute', left: -H * 0.12, top: i * H - H * 0.1, width: H * 1.2, height: H * 1.2, opacity: 0.5 }} resizeMode="stretch" fadeDuration={0} />)}
         </View>
       ))}
     </>
@@ -982,6 +1011,12 @@ export function RecelZemin({ H, r, c }) {
   return <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1.5, top: r * H + 1.5, width: b, height: b, borderRadius: H * 0.24, backgroundColor: 'rgba(214,40,90,0.5)', borderWidth: 2, borderColor: '#b01850' }} />;
 }
 export function YankiZemin({ H, r, c, n }) {
+  if (RESIMLI_NESNE)
+    return (
+      <ZeminResim H={H} r={r} c={c} ad="yanki" opak={n >= 2 ? 0.75 : 1}>
+        <Text style={{ position: 'absolute', right: H * 0.04, top: 0, fontSize: H * 0.24, fontFamily: OYUN_YAZI, color: '#2a78b8' }}>{n}</Text>
+      </ZeminResim>
+    );
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + H * 0.06, top: r * H + H * 0.06, width: H * 0.88, height: H * 0.88, borderRadius: H, borderWidth: n >= 2 ? 2 : 4, borderColor: 'rgba(120,80,220,0.85)', alignItems: 'center', justifyContent: 'center' }}>
       <Text style={{ position: 'absolute', right: 0, top: -2, fontSize: H * 0.2, fontFamily: OYUN_YAZI, color: '#5a3ab8' }}>{n}</Text>
@@ -1003,8 +1038,23 @@ export function OltaSerit({ sutunlar, H }) {
     </>
   );
 }
+const GECE_RENK = '20,24,62';
 export function KaranlikKatman({ H, r, c }) {
-  return <View pointerEvents="none" style={{ position: 'absolute', left: c * H, top: r * H, width: H, height: H, backgroundColor: 'rgba(8,10,30,0.95)' }} />;
+  return <View pointerEvents="none" style={{ position: 'absolute', left: c * H, top: r * H, width: H, height: H, backgroundColor: `rgba(${GECE_RENK},0.95)` }} />;
+}
+// Aydınlık karenin karanlığa bakan kenarı: gölge yumuşakça solar (karanlık bıçakla kesilmiş gibi bitiyordu)
+const GECE_SOLMA = [0.78, 0.58, 0.4, 0.25, 0.14, 0.06];
+export function KaranlikKenar({ H, r, c, ust, alt, sol, sag }) {
+  const e = H * 0.045;
+  const s = (yon, i, o) => {
+    const boy = yon === 'top' || yon === 'bottom' ? { left: 0, right: 0, height: e } : { top: 0, bottom: 0, width: e };
+    return <View key={yon + i} style={{ position: 'absolute', ...boy, [yon]: i * e, backgroundColor: `rgba(${GECE_RENK},${o})` }} />;
+  };
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: c * H, top: r * H, width: H, height: H }}>
+      {GECE_SOLMA.map((o, i) => [ust && s('top', i, o), alt && s('bottom', i, o), sol && s('left', i, o), sag && s('right', i, o)])}
+    </View>
+  );
 }
 
 // Kum saati karesi, çitler, ışınlanma kapıları, elektrik kabloları
@@ -1018,8 +1068,8 @@ export function CitCizgi({ zemin, H }) {
     s.forEach((z, c) => {
       if (!(z > 90 && z <= 93)) return;
       const bit = z - 90;
-      if (bit & 1) l.push(<View key={`s${r}-${c}`} pointerEvents="none" style={{ position: 'absolute', left: (c + 1) * H - 4, top: r * H + 1, width: 8, height: H - 2, borderRadius: 4, backgroundColor: '#d9984f', borderWidth: 1.5, borderColor: '#8a5424' }} />);
-      if (bit & 2) l.push(<View key={`a${r}-${c}`} pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: (r + 1) * H - 4, width: H - 2, height: 8, borderRadius: 4, backgroundColor: '#d9984f', borderWidth: 1.5, borderColor: '#8a5424' }} />);
+      if (bit & 1) l.push(<Image key={`s${r}-${c}`} source={ZEMIN_RESIM.citDikey} style={{ position: 'absolute', left: (c + 1) * H - 4.5, top: r * H + 1, width: 9, height: H - 2 }} resizeMode="stretch" fadeDuration={0} />);
+      if (bit & 2) l.push(<Image key={`a${r}-${c}`} source={ZEMIN_RESIM.citYatay} style={{ position: 'absolute', left: c * H + 1, top: (r + 1) * H - 4.5, width: H - 2, height: 9 }} resizeMode="stretch" fadeDuration={0} />);
     })
   );
   return <>{l}</>;
@@ -1168,11 +1218,7 @@ export const SaksaganIkon = ik('🐦‍⬛', 'saksagan');
 export const MisirIkon = ik('🌽', 'misir');
 export function KelimeIkon({ boy = 26 }) {
   if (!RESIMLI_NESNE) return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>🔤</Text>;
-  return (
-    <View style={{ width: boy, height: boy, borderRadius: boy * 0.22, backgroundColor: '#fff4d6', borderWidth: 2, borderColor: '#c88442', alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontFamily: 'PrismBahce', fontSize: boy * 0.42, color: '#7a3a0c' }}>ABC</Text>
-    </View>
-  );
+  return <Image source={NESNE_RESIM.alKelime} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />;
 }
 export const DondurmaIkon = ik('🍦', 'dondurma0');
 export const OkIkon = ik('➡️', { kaynak: OK_RESIM, donus: '180deg' });

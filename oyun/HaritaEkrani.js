@@ -273,7 +273,8 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
   return (
     <View style={st.perde} accessibilityViewIsModal>
       <GirisKart baslik={t('Diyar seç')}>
-        <ScrollView ref={kayma} style={{ maxHeight: listeY, alignSelf: 'stretch', marginTop: 28 }}>
+        <View style={{ alignSelf: 'stretch', marginTop: 28 }}>
+        <ScrollView ref={kayma} style={{ maxHeight: listeY, alignSelf: 'stretch' }}>
           {diyarlar.map((d, i) => {
             const durum = diyarDurumu(d, ilerleme.acik);
             const yildiz = diyarYildizi(d, ilerleme.yildiz);
@@ -324,12 +325,20 @@ function DiyarSecici({ diyarlar, di, ilerleme, sec, kapat }) {
             );
           })}
         </ScrollView>
+        {/* Listenin altı bıçakla kesilmiş gibi duruyordu: kart rengine doğru solar */}
+        {RESIMLI_ARAYUZ && diyarlar.length * SATIR_Y > listeY && (
+          <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }}>
+            {SOLMA.map((o, i) => <View key={i} style={{ height: 3, backgroundColor: `rgba(252,236,210,${o})` }} />)}
+          </View>
+        )}
+        </View>
         <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} />
       </GirisKart>
     </View>
   );
 }
 
+const SOLMA = Array.from({ length: 12 }, (_, i) => Math.round(((i + 1) / 12) ** 1.3 * 100) / 100);
 function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk }) {
   const [g1, g2] = gokRenk(bt.bi);
   const gece = geceMi(bt.bi);
@@ -338,14 +347,15 @@ function Bant({ bt, genislik, EG, tas, ilerleme, siradaki, sec, ustRenk }) {
   for (let i = 0; i < bt.yerler.length - 1; i++) {
     const a = bt.yerler[i];
     const b = bt.yerler[i + 1];
-    for (const t of [0.3, 0.5, 0.7]) noktalar.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, acik: b.no <= ilerleme.acik });
+    // Alt alta gelen taşlarda yol kopuk görünüyordu: noktalar yıldızlarla taş arasına denk gelsin
+    for (const t of a.x === b.x ? [0.36, 0.5, 0.64] : [0.3, 0.5, 0.7]) noktalar.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, acik: b.no <= ilerleme.acik });
   }
   // Taşın kendisi ve altındaki yıldız sırasıyla çakışan noktalar çizilmez
   const bos = (n) =>
     bt.yerler.every((p) => {
       const dx = n.x - p.x, dy = n.y - p.y;
       if (dx * dx + dy * dy < (tas * 0.66) ** 2) return false;
-      if (Math.abs(dx) < tas * 0.62 && dy > tas * 0.3 && dy < tas * 0.5 + 26) return false;
+      if (p.no <= ilerleme.acik && Math.abs(dx) < tas * 0.62 && dy > tas * 0.3 && dy < tas * 0.5 + 26) return false;
       return true;
     });
   for (let k = noktalar.length - 1; k >= 0; k--) if (!bos(noktalar[k])) noktalar.splice(k, 1);

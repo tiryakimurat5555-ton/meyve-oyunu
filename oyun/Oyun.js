@@ -12,7 +12,7 @@ import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as M from './mantik';
 import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
-import { SutunBasi, KenarNesne, BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIkon, IsikHatti, KazanIkon, KristalIkon, KurdeleIkon, KuruZemin, LavIkon, Ray, SagIkon, SalyangozIkon, SolIkon, TeraziCizgi, ToprakIkon, TozIkon, TozZemin, VagonIkon, PompaIkon, KelebekIkon, KapiIkon, MozaikIkon, MiknatisIkon, KayaIkon, KarincaIkon, KomurIkon, KavanozIkon, KayaZemin, MozaikZemin, KarincaYolu, SelaleSerit, AgIkon, OrumcekIkon, NotaIkon, HazineIkon, KostebekIkon, BoruIkon, AgacIkon, FirildakIkon, GunesIkon, AyIkon, NotaZemin, YuvaZemin, GunAyZemin, ZeminRozet, KartIkon, HayvanIkon, RecelIkon, FisekIkon, BalikIkon, LabutIkon, RecelZemin, YankiZemin, PistZemin, OltaSerit, KaranlikKatman, YilanIkon, KaraDelikIkon, MatruskaIkon, DevreIkon, SihirIkon, CitIkon, PrizmaIkon, KumSaatZemin, CitCizgi, PortalIsareti, DevreKablo, BilardoIkon, KopukIkon, RenkKapiIkon, BataklikIkon, TavukIkon, ZincirIkon, SaksaganIkon, MisirIkon, KelimeIkon, BatakZemin, DondurmaIkon, OkIkon, YumakIkon, SaatBombaIkon, YapbozIkon, GoktasiIkon, MumIkon, YapbozHedef } from './gorsel2';
+import { SutunBasi, KenarNesne, BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIkon, IsikHatti, KazanIkon, KristalIkon, KurdeleIkon, KuruZemin, LavIkon, Ray, SagIkon, SalyangozIkon, SolIkon, TeraziCizgi, ToprakIkon, TozIkon, TozZemin, VagonIkon, PompaIkon, KelebekIkon, KapiIkon, MozaikIkon, MiknatisIkon, KayaIkon, KarincaIkon, KomurIkon, KavanozIkon, KayaZemin, MozaikZemin, KarincaYolu, SelaleSerit, AgIkon, OrumcekIkon, NotaIkon, HazineIkon, KostebekIkon, BoruIkon, AgacIkon, FirildakIkon, GunesIkon, AyIkon, NotaZemin, YuvaZemin, GunAyZemin, ZeminRozet, KartIkon, HayvanIkon, RecelIkon, FisekIkon, BalikIkon, LabutIkon, RecelZemin, YankiZemin, PistZemin, OltaSerit, KaranlikKatman, KaranlikKenar, YilanIkon, KaraDelikIkon, MatruskaIkon, DevreIkon, SihirIkon, CitIkon, PrizmaIkon, KumSaatZemin, CitCizgi, PortalIsareti, DevreKablo, BilardoIkon, KopukIkon, RenkKapiIkon, BataklikIkon, TavukIkon, ZincirIkon, SaksaganIkon, MisirIkon, KelimeIkon, BatakZemin, DondurmaIkon, OkIkon, YumakIkon, SaatBombaIkon, YapbozIkon, GoktasiIkon, MumIkon, YapbozHedef } from './gorsel2';
 
 // Bot düğmesi deneme süresince her yerde (TestFlight / Play kapalı test dahil) görünür (17 Aralık, Murat: sesleri dinlemek için).
 // MAĞAZADA HERKESE AÇILMADAN ÖNCE false yapılmalı.
@@ -2663,7 +2663,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         {RESIMLI_ARAYUZ ? (
           <Pressable accessibilityRole="button" accessibilityLabel={t('Duraklat')} onPress={() => { cal('dugme'); setDurakli(true); }} hitSlop={10} style={({ pressed }) => [yst.duraklatDugme, pressed && { transform: [{ scale: 0.92 }] }]}>
             <Image source={ARAYUZ_RESIM.tahtaDaire} style={{ position: 'absolute', left: 0, top: 0, width: 52, height: 52 }} resizeMode="contain" fadeDuration={0} />
-            <Image source={ARAYUZ_RESIM.duraklat} style={{ position: 'absolute', left: 14, top: 14, width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} />
+            <Image source={ARAYUZ_RESIM.duraklat} style={{ position: 'absolute', left: 15.5, top: 15.5, width: 21, height: 21 }} resizeMode="contain" fadeDuration={0} />
           </Pressable>
         ) : (
           <Pressable accessibilityRole="button" accessibilityLabel={`${t('Geri')}, ${ilkKucuk(geriAd)}`} onPress={geri} hitSlop={10} style={({ pressed }) => [yst.geri, pressed && { opacity: 0.6 }]}>
@@ -2756,10 +2756,10 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {(seviye.kapilar || []).map((k, i) => (
               <KapiIsareti key={`kp${i}`} k={k} i={i} H={H} />
             ))}
-            {seviye.karanlik ? (() => { const en = engelIzgarasi(); return en.map((s2, r) => s2.map((_, c) => (M.karanlikMi(en, r, c) ? <KaranlikKatman key={`kr${r}-${c}`} H={H} r={r} c={c} /> : null))); })() : null}
+            {seviye.karanlik ? (() => { const en = engelIzgarasi(); return en.map((s2, r) => s2.map((_, c) => (M.karanlikMi(en, r, c) ? <KaranlikKatman key={`kr${r}-${c}`} H={H} r={r} c={c} /> : (() => { const k = (y, x) => y >= 0 && y < 8 && x >= 0 && x < 8 && M.karanlikMi(en, y, x); const [u, a, l, g] = [k(r - 1, c), k(r + 1, c), k(r, c - 1), k(r, c + 1)]; return u || a || l || g ? <KaranlikKenar key={`kn${r}-${c}`} H={H} r={r} c={c} ust={u} alt={a} sol={l} sag={g} /> : null; })()))); })() : null}
             {seviye.citler ? <CitCizgi zemin={zemin.current} H={H} /> : null}
             {seviye.portallar ? <PortalIsareti portallar={seviye.portallar} H={H} /> : null}
-            {zemin.current.map((satir, r) => satir.map((k, c) => (M.okMu(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} ok={k - M.OKZ} /> : k === M.GOKTAS ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim="tnKuyruklu" /> : k === M.KUMSAAT ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={ARAYUZ_RESIM.hamle3} /> : M.harfMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={kelime()[k - M.HARF] || ''} renk={k === M.enKucukHarf(zemin.current) ? '#e0402a' : '#3a6ac8'} /> : M.notaMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={`♪${k - M.NOTA + 1}`} renk="#7a5ad8" /> : k === M.GUNES || k === M.AY ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={k === M.GUNES ? 'gunes' : 'ay'} soluk={(k === M.GUNES) !== M.gunduzMu()} /> : null)))}
+            {zemin.current.map((satir, r) => satir.map((k, c) => (M.okMu(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} ok={k - M.OKZ} /> : k === M.GOKTAS ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim="tnKuyruklu" /> : k === M.KUMSAAT ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={ARAYUZ_RESIM.hamle3} /> : M.harfMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={kelime()[k - M.HARF] || ''} renk={k === M.enKucukHarf(zemin.current) ? '#e0402a' : '#3a6ac8'} /> : M.notaMi(k) ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} yazi={String(k - M.NOTA + 1)} renk="#7a5ad8" /> : k === M.GUNES || k === M.AY ? <ZeminRozet key={`zr${r}-${c}`} H={H} r={r} c={c} resim={k === M.GUNES ? 'gunes' : 'ay'} soluk={(k === M.GUNES) !== M.gunduzMu()} /> : null)))}
             {zemin.current.map((satir, r) => satir.map((k, c) => (k > 0 && k !== M.KURU && k !== M.TOZ && k < M.KAYA1 ? (k === M.KUM ? <KumUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : k === M.BAL ? <BalUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : M.cicekMi(k) ? <CicekUst key={`u${r}-${c}`} H={H} tur={k - M.CICEK} r={r} c={c} /> : <KarUst key={`u${r}-${c}`} H={H} kat={k} r={r} c={c} />) : null)))}
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -3303,7 +3303,7 @@ function TanitimKutusu({ tanitim, resimler }) {
 }
 
 // Hedef sayısı; hedef tamamlanınca (değer '✓') görenlerin oyunlarındaki gibi yeşil onay rozeti resmi
-const KUCUK_SAYI = { fontSize: 14 };
+const KUCUK_SAYI = { fontSize: 13 };
 function HedefSayi({ stil, deger }) {
   // Sayı ile onay işareti aynı yükseklikte: hedef tamamlanınca kutu ve yanındaki sayı kıpırdamaz
   const d = Array.isArray(stil) ? stil : [stil];
@@ -3339,7 +3339,7 @@ function HedefKutusu({ seviye, toplanan, puan, okuma, kutuRef }) {
   }
   const kalan = (n, k) => Math.max(0, n - (toplanan[k] || 0));
   const adet = Object.keys(h).filter((k) => k !== 'topla').length + Object.keys(h.topla || {}).length;
-  const IK = RESIMLI_ARAYUZ ? (adet <= 1 ? 40 : adet === 2 ? 32 : adet === 3 ? 25 : 22) : 24;
+  const IK = RESIMLI_ARAYUZ ? (adet <= 1 ? 40 : adet === 2 ? 32 : adet === 3 ? 25 : 19) : 24;
   // 4+ hedef tek sırada ekranın yanlarından taşıyordu (22 Aralık 2026): küçük simgeyle iki sıra
   const ikiSira = RESIMLI_ARAYUZ && adet >= 4;
   const sayiStil = RESIMLI_ARAYUZ && adet <= 2 ? { fontSize: 20 } : ikiSira ? KUCUK_SAYI : null;

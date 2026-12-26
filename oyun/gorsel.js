@@ -714,7 +714,7 @@ function KurbagaKod({ H, n = 0 }) {
         <View style={{ position: 'absolute', left: b * 0.12, top: b * 0.34, width: b * 0.12, height: b * 0.07, borderRadius: b, backgroundColor: 'rgba(255,130,150,0.6)' }} />
         <View style={{ position: 'absolute', right: b * 0.12, top: b * 0.34, width: b * 0.12, height: b * 0.07, borderRadius: b, backgroundColor: 'rgba(255,130,150,0.6)' }} />
       </View>
-      <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.36, height: H * 0.26, borderRadius: H, backgroundColor: '#ffffff', borderWidth: 1.5, borderColor: '#2f8a28', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 2 }}>
+      <View style={{ position: 'absolute', right: H * 0.05, bottom: H * 0.05, minWidth: H * 0.36, height: H * 0.26, borderRadius: H, backgroundColor: '#ffffff', borderWidth: 1.5, borderColor: '#2f8a28', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 2 }}>
         <Text style={{ fontSize: H * 0.17, lineHeight: H * 0.22, fontFamily: OYUN_YAZI, color: '#2f8a28' }}>{n}/{KURBAGA_DOY}</Text>
       </View>
     </View>
@@ -1009,7 +1009,7 @@ export function CicekZemin({ H, tur, r, c }) {
   const b = H - 1;
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 0.5, top: r * H + 0.5, width: b, height: b, borderRadius: H * 0.22, overflow: 'hidden', backgroundColor: '#fff6d6', alignItems: 'center', justifyContent: 'center' }}>
-      <Image source={CICEK_RESIM[tur] || CICEK_RESIM[0]} style={{ width: b * 1.16, height: b * 1.16 }} resizeMode="contain" fadeDuration={0} />
+      <Image source={CICEK_RESIM[tur] || CICEK_RESIM[0]} style={{ width: b * 0.99, height: b * 0.99 }} resizeMode="contain" fadeDuration={0} />
     </View>
   );
 }
@@ -1144,12 +1144,15 @@ export function KapiIsareti({ k, i, H }) {
 // ---------- Saat (Saat Kulesi) ----------
 // Meyvenin sağ üst köşesinde kalan hamleyi gösteren saat rozeti; 3 ve altında kırmızı
 export function SaatRozet({ H, n }) {
-  const b = H * 0.42;
+  // Resimli çalar saat, sayı kadranın tam ortasında (kadran resmin %47,2 / %60,2'sinde)
+  const b = H * 0.56;
   const acil = n <= 3;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', right: H * 0.01, top: H * 0.01, width: b, height: b, borderRadius: b, backgroundColor: acil ? '#ff4d4d' : '#fff6dc', borderWidth: 2, borderColor: acil ? '#a10f0f' : '#a8652c', alignItems: 'center', justifyContent: 'center' }}>
-      <View style={{ position: 'absolute', top: -b * 0.16, width: b * 0.3, height: b * 0.2, borderRadius: 2, backgroundColor: acil ? '#a10f0f' : '#5b6b7a' }} />
-      <Text style={{ fontSize: b * 0.56, lineHeight: b * 0.7, fontFamily: OYUN_YAZI, color: acil ? '#ffffff' : '#5a2c0c' }}>{n}</Text>
+    <View pointerEvents="none" style={{ position: 'absolute', right: -H * 0.05, top: -H * 0.05, width: b, height: b }}>
+      <Image source={acil ? NESNE_RESIM.saatAcil : NESNE_RESIM.saatBos} style={{ width: b, height: b }} resizeMode="contain" fadeDuration={0} />
+      <View style={{ position: 'absolute', left: b * 0.222, top: b * 0.385, width: b * 0.5, height: b * 0.5, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: b * 0.36, lineHeight: b * 0.42, textAlign: 'center', fontFamily: OYUN_YAZI, color: acil ? '#ffffff' : '#5a2c0c' }}>{n}</Text>
+      </View>
     </View>
   );
 }
@@ -1636,6 +1639,7 @@ export function PuanYazisi({ e, H, bitti }) {
   );
 }
 
+const KONTUR = [[0, 5], [3, 0], [-3, 0], [0, -3], [2.2, 2.2], [-2.2, 2.2], [2.2, -2.2], [-2.2, -2.2]];
 export function Ovgu({ metin, bitti }) {
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -1647,19 +1651,18 @@ export function Ovgu({ metin, bitti }) {
   }, []);
   return (
     <View style={st.ovguKap} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <Animated.Text allowFontScaling={false}
-        numberOfLines={1}
+      <Animated.View
         style={[
-          st.ovgu,
-          metin.length > 10 && { fontSize: 38 },
           {
             opacity: t.interpolate({ inputRange: [0, 0.3, 1, 2], outputRange: [0, 1, 1, 0] }),
             transform: [{ scale: t.interpolate({ inputRange: [0, 1, 2], outputRange: [0.3, 1, 1.3] }) }, { rotate: '-6deg' }],
           },
         ]}
       >
-        {metin}
-      </Animated.Text>
+        {/* Koyu kontur: sarı yazı limon ve portakalların üstünde kayboluyordu (sekiz yöne kaydırılmış kopyalar) */}
+        {KONTUR.map(([x, y], i) => <Text key={i} numberOfLines={1} style={[st.ovgu, metin.length > 10 && { fontSize: 38 }, st.ovguKontur, i > 0 && { position: 'absolute', left: 0, right: 0, top: 0 }, { transform: [{ translateX: x }, { translateY: y }] }]}>{metin}</Text>)}
+        <Text numberOfLines={1} style={[st.ovgu, metin.length > 10 && { fontSize: 38 }, { position: 'absolute', left: 0, right: 0, top: 0, textShadowRadius: 0, textShadowOffset: { width: 0, height: 0 }, textShadowColor: 'transparent' }]}>{metin}</Text>
+      </Animated.View>
     </View>
   );
 }
@@ -1674,7 +1677,7 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk, children }) {
     onceki.current = deger;
     if (bas === deger) return;
     Animated.sequence([
-      Animated.timing(olcek, { toValue: 1.12, duration: 90, useNativeDriver: true }),
+      Animated.timing(olcek, { toValue: 1.06, duration: 90, useNativeDriver: true }),
       Animated.spring(olcek, { toValue: 1, speed: 20, bounciness: 12, useNativeDriver: true }),
     ]).start();
     if (deger < bas) {
@@ -1691,7 +1694,7 @@ export function Kutu({ baslik, deger, etiket, vurgu, buyuk, children }) {
     return () => clearInterval(id);
   }, [deger]);
   const atis = useRef(new Animated.Value(0)).current;
-  const boy = useMemo(() => Animated.add(olcek, Animated.multiply(atis, 0.08)), []);
+  const boy = useMemo(() => Animated.add(olcek, Animated.multiply(atis, 0.05)), []);
   useEffect(() => {
     if (!vurgu) return;
     const d = Animated.loop(
@@ -1780,6 +1783,7 @@ export const st = StyleSheet.create({
     textShadowOffset: { width: 0, height: 0 },
   },
   ovguKap: { ...TAM, alignItems: 'center', justifyContent: 'center' },
+  ovguKontur: { color: '#8a3207', textShadowRadius: 0, textShadowOffset: { width: 0, height: 0 }, textShadowColor: 'transparent' },
   ovgu: {
     fontSize: 50,
     fontFamily: OYUN_YAZI,
@@ -2097,6 +2101,9 @@ export const PanoArka = React.memo(function PanoArka({ tur = 'krem', kose = 18, 
   );
   return (
     <View pointerEvents="none" style={[TAM, { flexDirection: 'column' }]}>
+      {/* Astar: kutu büyüyüp küçülürken (zıplama, basma, küçülen kart) dokuz parçanın arasından arka plan ince çizgi çizgi görünüyordu */}
+      <View style={{ position: 'absolute', left: kose * 0.17, right: kose * 0.17, top: kose * 0.17, bottom: kose * 0.17, borderRadius: kose * 0.45, backgroundColor: tur === 'altin' ? '#fbcf55' : '#da9350' }} />
+      <View style={{ position: 'absolute', left: kose * 0.48, right: kose * 0.48, top: kose * 0.48, bottom: kose * 0.48, borderRadius: kose * 0.2, backgroundColor: '#fcecd2' }} />
       {satir(p.tl, p.t, p.tr, kose)}
       {satir(p.l, p.c, p.r, undefined)}
       {satir(p.bl, p.b, p.br, kose)}
@@ -2107,6 +2114,7 @@ export const PanoArka = React.memo(function PanoArka({ tur = 'krem', kose = 18, 
 export function DugmeArka({ uc = 20 }) {
   return (
     <View pointerEvents="none" style={[TAM, { flexDirection: 'row' }]}>
+      <View style={{ position: 'absolute', left: uc * 0.6, right: uc * 0.6, top: '9%', bottom: '14%', backgroundColor: '#c9813f' }} />
       <Image {...P9(ARAYUZ_RESIM.dugmeSol)} style={{ width: uc, height: '100%' }} />
       <Image {...P9(ARAYUZ_RESIM.dugmeOrta)} style={{ flex: 1, height: '100%', marginHorizontal: -BINDIR }} />
       <Image {...P9(ARAYUZ_RESIM.dugmeSag)} style={{ width: uc, height: '100%' }} />
@@ -2175,7 +2183,7 @@ function NRikon(ad) {
 }
 function SayiRozeti({ H, yazi, renk }) {
   return (
-    <View style={{ position: 'absolute', right: 0, bottom: 0, minWidth: H * 0.36, height: Math.max(H * 0.3, H * 0.25 + 5), paddingHorizontal: 3, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
+    <View style={{ position: 'absolute', right: H * 0.05, bottom: H * 0.05, minWidth: H * 0.36, height: Math.max(H * 0.3, H * 0.25 + 5), paddingHorizontal: 3, borderRadius: H, backgroundColor: '#fff6dc', borderWidth: 2, borderColor: renk, alignItems: 'center', justifyContent: 'center' }}>
       <Text style={{ flexShrink: 0, fontFamily: OYUN_YAZI, fontSize: H * 0.19, lineHeight: H * 0.25, color: renk }}>{yazi}</Text>
     </View>
   );
@@ -2197,15 +2205,15 @@ export const SaatIkon = ikonSec('saat', SaatIkonKod);
 export function MantarKatman({ H }) {
   return RESIMLI_NESNE ? (
     <View pointerEvents="none" style={TAM}>
-      <Image source={NESNE_RESIM.mantar} style={{ position: 'absolute', left: -H * 0.04, bottom: -H * 0.04, width: H * 0.5, height: H * 0.5 }} resizeMode="contain" fadeDuration={0} />
-      <Image source={NESNE_RESIM.mantar} style={{ position: 'absolute', right: -H * 0.02, top: -H * 0.02, width: H * 0.36, height: H * 0.36 }} resizeMode="contain" fadeDuration={0} />
+      <Image source={NESNE_RESIM.mantar} style={{ position: 'absolute', left: H * 0.03, bottom: H * 0.02, width: H * 0.46, height: H * 0.46 }} resizeMode="contain" fadeDuration={0} />
+      <Image source={NESNE_RESIM.mantar} style={{ position: 'absolute', right: H * 0.03, top: H * 0.03, width: H * 0.36, height: H * 0.36 }} resizeMode="contain" fadeDuration={0} />
     </View>
   ) : (
     <MantarKatmanKod H={H} />
   );
 }
 export function KafesKatman({ H }) {
-  return RESIMLI_NESNE ? <NRortu H={H} ad="kafes" boy={1.04} /> : <KafesKatmanKod H={H} />;
+  return RESIMLI_NESNE ? <NRortu H={H} ad="kafesUst" boy={1.04} /> : <KafesKatmanKod H={H} />;
 }
 export function SarmasikKatman({ H }) {
   return RESIMLI_NESNE ? <NRortu H={H} ad="sarmasik" boy={1.06} /> : <SarmasikKatmanKod H={H} />;

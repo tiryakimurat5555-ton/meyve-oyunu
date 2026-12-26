@@ -329,7 +329,7 @@ function DilPaneli({ secili, sec, kapat }) {
       <View style={{ marginTop: 40 }}>
         <GirisKart>
           {RESIMLI_ARAYUZ ? <KurdeleBaslik yazi={t('Dil')} /> : <Text style={st.kartBaslik} accessibilityRole="header">{t('Dil')}</Text>}
-          <View style={[pst.ayarKutu, { paddingTop: 10, paddingBottom: 2 }]}>
+          <View style={[pst.ayarKutu, { marginTop: 14, paddingTop: 10, paddingBottom: 2 }]}>
             {satirlar.map((d, i) => {
               const on = d.kod === secili;
               return (
@@ -470,7 +470,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       <View style={{ marginTop: sik ? 46 : 40 }}>
         <GirisKart stil={sik && { paddingVertical: 22 }}>
           <KurdeleBaslik yazi={t('Ayarlar')} />
-          <View style={[pst.ayarKutu, sik && { paddingVertical: 0 }]}>
+          <View style={[pst.ayarKutu, sik ? { marginTop: 12, paddingVertical: 0 } : { marginTop: 14 }]}>
             <AyarSatiri sik={sik} simge="muzik" ad={t('Müzik')} kapali={muzik <= 0}>
               <Surgu ad={t('Müzik')} deger={muzik} canli={muzikDuzeyi} degistir={(x) => degistir({ muzikDuzey: x })} />
             </AyarSatiri>

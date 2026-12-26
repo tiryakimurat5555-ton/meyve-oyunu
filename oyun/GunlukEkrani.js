@@ -38,6 +38,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
     if (i > a + 1) setOlcek((o) => Math.max(0.55, o * (a - 4) / i));
   };
   const sepetBoy = tahmin * olcek;
+  const kisa = EY < 660; // 640'lık Android: en alttaki raf kesiliyordu, aralar sıkışır
   const gunIdx = durum.gun - 1;
 
   // Bugünün sepeti zıplar
@@ -91,15 +92,20 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
     const etiket = `${t('{n}. gün', { n: i + 1 })}, ${d === 'bugun' ? t('bugün, açılmadı') : d === 'alindi' ? t('alındı') : t('henüz gelmedi')}, ${odulMetni(o)}`;
     const Ciz = sandik ? Sandik : Sepet;
     const boy = sandik ? sepetBoy * 1.3 : sepetBoy;
-    const ic = <Ciz boy={boy} acik={d === 'alindi'} parlak={d === 'bugun'} />;
+    // Onay rozeti sepete bağlı: kısa ekranda sepet küçülünce rozet sepetten uzakta kalıyordu
+    const ic = (
+      <View>
+        <Ciz boy={boy} acik={d === 'alindi'} parlak={d === 'bugun'} />
+        {d === 'alindi' && RESIMLI_ARAYUZ && (
+          <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', width: boy * 0.48, height: boy * 0.48, right: -boy * 0.06, bottom: 0 }} resizeMode="contain" fadeDuration={0} />
+        )}
+      </View>
+    );
     return (
       <View style={{ alignItems: 'center', marginHorizontal: 7 }} accessible accessibilityLabel={etiket}>
         <Text style={[gst.gunNo, d === 'bugun' && gst.gunBugun, gece && { color: '#ffffff' }, { marginBottom: boy * 0.1 }]} numberOfLines={1}>{t('{n}. gün', { n: i + 1 })}</Text>
         {d === 'bugun' ? <Animated.View style={{ transform: [{ translateY: zipla.interpolate({ inputRange: [0, 1], outputRange: [0, -10] }) }] }}>{ic}</Animated.View> : ic}
-        {d === 'alindi' && RESIMLI_ARAYUZ && (
-          <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', width: boy * 0.48, height: boy * 0.48, right: -boy * 0.06, bottom: 22 }} resizeMode="contain" fadeDuration={0} />
-        )}
-        <View style={[gst.odul, d === 'alindi' && { opacity: 0.5 }]}>
+        <View style={[gst.odul, kisa && { marginBottom: 1 }, d === 'alindi' && { opacity: 0.5 }]}>
           {Object.entries(o).map(([ad, n]) => (
             <View key={ad} style={{ flexDirection: 'row', alignItems: 'center', marginHorizontal: 3 }}>
               <GucSimge ad={ad} boy={18} />
@@ -145,10 +151,10 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           ))}
         </View>
 
-        <View style={[gst.dolap, RESIMLI_ARAYUZ && gst.resimliKutu, { width: genislik }]}>
+        <View style={[gst.dolap, RESIMLI_ARAYUZ && gst.resimliKutu, { width: genislik, paddingTop: EY >= 740 ? 20 : kisa ? 10 : 12 }]}>
           {RESIMLI_ARAYUZ && <PanoArka kose={36} />}
           {[[0, 1, 2], [3, 4, 5]].map((sira, s) => (
-            <View key={s} style={{ alignItems: 'center', marginBottom: 10 }}>
+            <View key={s} style={{ alignItems: 'center', marginBottom: kisa ? -2 : 10 }}>
               <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
                 {sira.map((i) => (
                   <GunKutusu key={i} i={i} />

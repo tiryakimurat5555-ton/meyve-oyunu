@@ -488,6 +488,16 @@ DÜZELENLER (araclar/cizgili-tazele.py, asıl sayfalardan, kredisiz): çizgili �
 alt rafın sağ ucu 1-2 nokta aşağı kayıktı → sağ uç = sol ucun aynası, orta = sol ucun son sütunu; kutu ve çubuk kenarlarında minik koyu noktalar (parça bindirmesi 1 noktaydı) → BINDIR = hairlineWidth (KURAL: 9 / 3 parçalı
 resimlerde bunu kullan); tahta çerçevesinin iç kenarını düz renk kapatıyordu → yarı saydam; köşe çiçeğinin yaprağı hedef kutusuna değiyordu → küçüldü, indi; kar zemini köşeleri yuvarlak kesilir. iPhone, SE, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
 
+## İKİNCİ TOPLU GÖRSEL TARAMA (26 Aralık 2026 sabah, Murat: "Tekrar tara tüm oyunu. Görsel eksiklikleri tespit et")
+Bu kez önce BÜTÜN RESİM DOSYALARI tek tek büyütüldü (geçen tarama yalnız ekranlara bakmıştı), sonra menüler + 97 seviye tahtası (elle bölümlerin hemen hepsi).
+DÜZELENLER: (1) 19 leke leke resim asıl sayfadan (araclar/renk-tazele2.py: SIFT ile bulur, saydamlığı korur), uyuyan ayının kesik kulağı, pikselli altı renkli çiçek + ışınlanma kapıları (cicek-tazele.py).
+(2) kodla çizilmiş düz şeyler resim oldu: tahtayı basan su, tren rayı, karınca yolu, yankı halkası, çit (su-ray.py), arı, dil küresi, yasak / yankı tanıtımı, mıknatıs + hayvan halkası halka0-5 (parlak-simgeler.py),
+saatli meyvenin rozeti artık çalar saat (kafes-saat.py). ElevenLabs 2 sayfa, 604 kredi (parlak_1, su_ray_1; Deneme adaylar).
+(3) yüzü kapatanlar: kafes çubukları yarı saydam (kafes_ust), zincir ikiye ayrıldı (üst / alt), çiçek zemini kareye sığar, mantar komşu kareye taşmaz. (4) karanlık bölümde kenar yumuşak solar (KaranlikKenar).
+(5) kutu büyüyüp küçülürken dokuz parçanın arasında ince çizgi → PanoArka ve DugmeArka'da astar. (6) övgü yazısına koyu kontur. (7) harita: alt alta taşlarda yol kopuktu; Diyar seç listesinin altı solar.
+(8) Ayarlar / Dil / Günlük görevler kutusu kurdeleye değiyordu; Günlük ödülde onay rozeti sepete bağlı; 640'lık Android'de alt raf kesikti. (9) bolum18 / bolum26'da üst kutulardan yarım çıkan arı ve kelebekler silindi (sahne-temizle.py).
+iPhone, SE, 640'lık Android (de), iPad önizlemesi temiz. YENİ RESİM EKLENİNCE dosyayı da büyütüp bak. TELEFONDA DENENMEDİ.
+
 ## TOPLU GÖRSEL TARAMA (25 Aralık 2026 gece, Murat: "Biz sürekli görsel hatalarıyla mı uğraşacağız" → "Başla")
 Bütün menü ve kartlar + 85 seviyenin tahtası telefon çözünürlüğünde (OLCEK=3) büyütülerek tarandı. BUNDAN SONRA: yeni ekran/mekanik eklenince tur.cjs'yi OLCEK=3 ile çalıştır, görüntüyü ikiye bölüp GÖZLE bak; Murat'tan ekran ekran görüntü bekleme.
 DÜZELENLER: (1) 146 taş/nesne resmi 256 renge kaba indirilmiş, leke lekeydi → araclar/renk-tazele.py asıl sayfalardan yeniden (6 meyve tam renk, ötekiler titremeli; ~27 resim eşleşmedi, eskisi kaldı: tn_*, limon_satir/sutun, bulut, ayi…).
