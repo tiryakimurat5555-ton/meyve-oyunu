@@ -488,6 +488,11 @@ DÜZELENLER (araclar/cizgili-tazele.py, asıl sayfalardan, kredisiz): çizgili �
 alt rafın sağ ucu 1-2 nokta aşağı kayıktı → sağ uç = sol ucun aynası, orta = sol ucun son sütunu; kutu ve çubuk kenarlarında minik koyu noktalar (parça bindirmesi 1 noktaydı) → BINDIR = hairlineWidth (KURAL: 9 / 3 parçalı
 resimlerde bunu kullan); tahta çerçevesinin iç kenarını düz renk kapatıyordu → yarı saydam; köşe çiçeğinin yaprağı hedef kutusuna değiyordu → küçüldü, indi; kar zemini köşeleri yuvarlak kesilir. iPhone, SE, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
 
+## SEVİYE 51 GÖRÜNTÜLERİ (26 Aralık 2026 18:51, Murat, yazısız: giriş kartı + tahta)
+DÜZELENLER: (1) elin gösterdiği iki meyve buzlu gibi soluktu: yarı saydam zeminli View'e verilen gölgeyi iPhone çerçevenin içine de çiziyor (önizlemede GÖRÜNMEZ) → AltinCerceve (gorsel.js; assets/efekt/secim.webp,
+araclar/secim-cercevesi.py; ortası tam saydam), seçilen meyvenin halkası da bu. KURAL: tahtanın üstündeki çerçeveye yarı saydam zemin + shadow verme. (2) tahtanın üst kenarında soluk düz bant: eski kodla çizilen çerçevenin
+parlak şeridi (CerceveSusu) resimli çerçevenin üstünde kalmıştı, altta da koyu şerit → resimlide çizilmez. (3) Kazanma serisinde bomba simgesi çileğe yakındı. iPhone, SE, 640'lık Android, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
+
 ## ALBÜM / GÖREV / GÜNLÜK ÖDÜL / AYARLAR / DAVET VİDEOSU (26 Aralık 2026 14:47, Murat, 168 sn, yazısız) — YENİ SÜRÜM (b280208)
 TELEFONDA DOĞRULANAN: ana ekran, albüm ve kartı, görev ödülü alma, günlük ödül (2. gün), Ayarlar, Dil, davet kartı, paylaşma penceresi, WhatsApp'ta mesaj + resimli prismorchard.com önizlemesi; süsler hareketli. Seviye oynanmadı: yeni PATLAMA
 EFEKTLERİNİN AKICILIĞI HÂLÂ GÖRÜLMEDİ. DÜZELENLER: albüm listesi üstte ve altta düz kesiliyordu → SolmaKenar (gorsel.js; yeni kaydırılan listede bunu kullan); bakılan kartın "!" işareti hemen kalkar; günlük ödül notunda "1 artı 3 hamle" →

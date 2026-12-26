@@ -94,6 +94,7 @@ import {
   EfektOnYukle,
   yetimsiz,
   SeciliHalka,
+  AltinCerceve,
   TAM,
   Yildiz,
   st,
@@ -3079,8 +3080,9 @@ const Kareler = React.memo(function Kareler({ H, delik }) {
 const CerceveSusu = React.memo(function CerceveSusu() {
   return (
     <View style={[TAM, { overflow: 'visible' }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
-      <View style={{ position: 'absolute', left: 16, right: 16, top: 1.5, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.55)' }} />
-      <View style={{ position: 'absolute', left: 16, right: 16, bottom: 1.5, height: 2, borderRadius: 2, backgroundColor: 'rgba(60,30,0,0.25)' }} />
+      {/* Parlak ve koyu şerit yalnız kodla çizilen eski çerçevede: resimli çerçevenin üstünde soluk, düz bir bant gibi duruyordu */}
+      {!RESIMLI_ARAYUZ && <View style={{ position: 'absolute', left: 16, right: 16, top: 1.5, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.55)' }} />}
+      {!RESIMLI_ARAYUZ && <View style={{ position: 'absolute', left: 16, right: 16, bottom: 1.5, height: 2, borderRadius: 2, backgroundColor: 'rgba(60,30,0,0.25)' }} />}
       <KoseSusu />
       <KoseSusu sag />
     </View>
@@ -3113,7 +3115,7 @@ function SeriCubugu({ seri, zor }) {
       <Text style={yst.seriYazi} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Kazanma serisi')}</Text>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         {basamak.map((o, i) => (
-          <View key={i} style={{ marginHorizontal: 2 }}>
+          <View key={i} style={{ marginHorizontal: 2, marginLeft: o === 'bomba' ? 8 : 2 }}>
             <BaslangicSimge ozel={o} boy={34} soluk={i >= n || (o === 'bomba' && zor)} />
           </View>
         ))}
@@ -3231,10 +3233,7 @@ function ElGosterge({ a, b, H }) {
   const ty = ilerle.interpolate({ inputRange: [0, 1, 2, 3], outputRange: [y0 + H * 0.45, y0, y1, y1 + H * 0.2] });
   const op = ilerle.interpolate({ inputRange: [0, 0.6, 2.4, 3], outputRange: [0, 1, 1, 0] });
   const sc = ilerle.interpolate({ inputRange: [0, 1, 1.15, 2, 2.2, 3], outputRange: [1.1, 1, 0.9, 0.9, 1, 1] });
-  const halka = (r, c, k) => (
-    <Animated.View key={k} style={{ position: 'absolute', left: c * H + 2, top: r * H + 2, width: H - 4, height: H - 4, borderRadius: H * 0.22, borderWidth: 4, borderColor: '#ffc928',
-      backgroundColor: 'rgba(255,255,255,0.12)', shadowColor: '#fff3a0', shadowOpacity: 1, shadowRadius: 8, shadowOffset: { width: 0, height: 0 }, opacity: parla.interpolate({ inputRange: [0, 1], outputRange: [0.45, 1] }) }} />
-  );
+  const halka = (r, c, k) => <AltinCerceve key={k} r={r} c={c} H={H} opacity={parla.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] })} />;
   return (
     <View style={[TAM, { zIndex: 50, elevation: 50 }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {halka(a[0], a[1], 'a')}

@@ -236,7 +236,7 @@ const YILDIZ_ISIK = require('../assets/efekt/yildiz.webp');
 export function EfektOnYukle() {
   return (
     <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: 1, height: 1, opacity: 0, overflow: 'hidden' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      {[PARLAMA, YILDIZ_ISIK, ...EFEKT.flatMap((e) => [e.isin, e.halka, e.damla])].map((r, i) => <Image key={i} source={r} fadeDuration={0} style={{ position: 'absolute', width: 1, height: 1 }} />)}
+      {[SECIM, PARLAMA, YILDIZ_ISIK, ...EFEKT.flatMap((e) => [e.isin, e.halka, e.damla])].map((r, i) => <Image key={i} source={r} fadeDuration={0} style={{ position: 'absolute', width: 1, height: 1 }} />)}
     </View>
   );
 }
@@ -1502,6 +1502,17 @@ function ParcaCizim({ p, H }) {
   );
 }
 
+// Seçilen / gösterilen meyvenin altın çerçevesi: ortası tam saydam resim. (Yarı saydam zeminli View'e gölge verince iPhone gölgeyi
+// çerçevenin İÇİNE de çiziyordu: gösterilen meyve buzlu gibi soluyordu, 26 Aralık seviye 51.)
+const SECIM = require('../assets/efekt/secim.webp');
+export function AltinCerceve({ r, c, H, opacity = 1 }) {
+  const b = (H - 1) / 0.797; // çerçevenin dış kenarı resmin %79,7'si, gerisi parıltı
+  return (
+    <Animated.View pointerEvents="none" style={{ position: 'absolute', left: c * H + H / 2 - b / 2, top: r * H + H / 2 - b / 2, width: b, height: b, opacity }}>
+      <Image source={SECIM} style={{ width: b, height: b }} resizeMode="stretch" fadeDuration={0} />
+    </Animated.View>
+  );
+}
 export function SeciliHalka({ r, c, H }) {
   const a = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -1514,24 +1525,7 @@ export function SeciliHalka({ r, c, H }) {
     d.start();
     return () => d.stop();
   }, []);
-  return (
-    <Animated.View
-      pointerEvents="none"
-      style={{
-        position: 'absolute',
-        left: c * H + 1,
-        top: r * H + 1,
-        width: H - 2,
-        height: H - 2,
-        borderRadius: H * 0.24,
-        borderWidth: 3,
-        borderColor: '#ffb800',
-        backgroundColor: 'rgba(255,214,0,0.28)',
-        opacity: a.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] }),
-        transform: [{ scale: a.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.04] }) }],
-      }}
-    />
-  );
+  return <AltinCerceve r={r} c={c} H={H} opacity={a.interpolate({ inputRange: [0, 1], outputRange: [0.7, 1] })} />;
 }
 
 // Patlama: beyaz ışık patlaması, genişleyen halka, koyu kenarlı meyve suyu damlaları (önce fırlar, sonra düşer), yıldız pırıltıları
