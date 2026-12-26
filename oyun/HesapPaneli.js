@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, View } from 'react-native';
 import { Text } from './Yazi';
-import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM } from './gorsel';
+import { yetimsiz, GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM } from './gorsel';
 import { cal } from './ses';
 import { t } from './dil';
 import {
@@ -160,7 +160,7 @@ export function HesapPaneli({ ilerleme, birlesikGeldi, kapat }) {
         <SuzulenBulut />
         {!durum ? (
           <>
-            <Text style={hst.metin}>{t('Hesabını bağla, ilerlemen kaybolmasın. Telefonun değişse de kaldığın yerden devam et.')}</Text>
+            <Text style={hst.metin}>{yetimsiz(t('Hesabını bağla, ilerlemen kaybolmasın. Telefonun değişse de kaldığın yerden devam et.'))}</Text>
             {APPLE_VAR && <AppleDugme onPress={appleIle} mesgul={mesgul} />}
             {GOOGLE_VAR && <GoogleDugme jetonGeldi={(j) => bagla('google', j)} hataOldu={hataGoster} mesgul={mesgul} />}
           </>

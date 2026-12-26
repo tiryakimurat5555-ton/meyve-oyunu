@@ -488,6 +488,13 @@ DÜZELENLER (araclar/cizgili-tazele.py, asıl sayfalardan, kredisiz): çizgili �
 alt rafın sağ ucu 1-2 nokta aşağı kayıktı → sağ uç = sol ucun aynası, orta = sol ucun son sütunu; kutu ve çubuk kenarlarında minik koyu noktalar (parça bindirmesi 1 noktaydı) → BINDIR = hairlineWidth (KURAL: 9 / 3 parçalı
 resimlerde bunu kullan); tahta çerçevesinin iç kenarını düz renk kapatıyordu → yarı saydam; köşe çiçeğinin yaprağı hedef kutusuna değiyordu → küçüldü, indi; kar zemini köşeleri yuvarlak kesilir. iPhone, SE, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
 
+## ÜÇÜNCÜ TARAMA: YÜKSEK ÇÖZÜNÜRLÜK + PATLAMA EFEKTLERİ (26 Aralık 2026, Murat: "Baştan sona tekrar yüksek çözünürlükle incele")
+Menü ve kartlar neredeyse gerçek boyda, 66 giriş kartı, 24 yeni tahta (çift bölümleri dahil), 32 arka plan, 14 harita teması, ağır çekimde özel meyve birleşimleri.
+DÜZELENLER: (1) EFEKTLER düz çizimdi → assets/efekt (araclar/efekt-resimleri.py; 9 renk × ışın, halka, damla + parlama, yildiz), gorsel.js EFEKT / efektTakimi(hex → en yakın renk): Isin (patlayan meyveden iki yana açılır),
+Dalga, GokkusagiIsinlari, Donusum, Patlama. YENİ EFEKT bunları kullansın. EfektOnYukle resimleri tahta açılırken yükler. (2) "+100" yazısı soluktu → beyaz + meyvenin koyu renginde kontur; birleşim puanı alanın ortasında ve büyük.
+(3) siparişteki çizgili meyve simgesi krem kutuda görünmüyordu → çizgili çilek. (4) son satırda tek sözcük kalmasın: yetimsiz(metin). (5) arka plan: kırmızı muz ve yeşil ördekler sarı, bolum15 ve bolum18'de yarım görünen kuş /
+kelebek silindi (araclar/sahne-renk.py, bir kez çalışır). DENEME: node araclar/gercek/efekt.cjs <çıktı> [gc,gm,gg,bb,cb,cc,uc] (10 kat ağır çekim kareler). TELEFONDA DENENMEDİ (özellikle büyük patlamada akıcılığa bak).
+
 ## İKİNCİ TOPLU GÖRSEL TARAMA (26 Aralık 2026 sabah, Murat: "Tekrar tara tüm oyunu. Görsel eksiklikleri tespit et")
 Bu kez önce BÜTÜN RESİM DOSYALARI tek tek büyütüldü (geçen tarama yalnız ekranlara bakmıştı), sonra menüler + 97 seviye tahtası (elle bölümlerin hemen hepsi).
 DÜZELENLER: (1) 19 leke leke resim asıl sayfadan (araclar/renk-tazele2.py: SIFT ile bulur, saydamlığı korur), uyuyan ayının kesik kulağı, pikselli altı renkli çiçek + ışınlanma kapıları (cicek-tazele.py).

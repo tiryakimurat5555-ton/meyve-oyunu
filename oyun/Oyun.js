@@ -91,6 +91,8 @@ import {
   parcaImza,
   Patlama,
   PuanYazisi,
+  EfektOnYukle,
+  yetimsiz,
   SeciliHalka,
   TAM,
   Yildiz,
@@ -436,8 +438,13 @@ function siparisAdi(s, n) {
 }
 function SiparisSimge({ s, boy }) {
   if (s.ozel && RESIMLI_ARAYUZ) {
-    const r = { cizgili: OZEL_RESIM.cizgili, bomba: OZEL_RESIM.halka, gokkusagi: OZEL_RESIM.gokkusagi }[s.ozel];
-    return <Image source={r} style={{ width: boy, height: s.ozel === 'cizgili' ? boy * 0.5 : boy }} resizeMode="contain" fadeDuration={0} />;
+    const r = { cizgili: MEYVELER[0].satir, bomba: OZEL_RESIM.halka, gokkusagi: OZEL_RESIM.gokkusagi }[s.ozel];
+    return (
+      <View style={{ width: boy, height: boy, alignItems: 'center', justifyContent: 'center' }}>
+        {s.ozel === 'bomba' && <Image source={MEYVELER[3].resim} style={{ position: 'absolute', width: boy * 0.72, height: boy * 0.72 }} resizeMode="contain" fadeDuration={0} />}
+        <Image source={r} style={{ width: boy, height: boy }} resizeMode="contain" fadeDuration={0} />
+      </View>
+    );
   }
   if (s.ozel) return <Text style={{ fontSize: boy * 0.8, lineHeight: boy, width: boy, textAlign: 'center' }}>{OZEL_SIPARIS[s.ozel].simge}</Text>;
   return <Image source={MEYVELER[s.tur].resim} style={{ width: boy, height: boy }} resizeMode="contain" />;
@@ -1190,8 +1197,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       if (ozelTemiz) {
         const k = ozelTemiz * M.OZEL_HUCRE_PUANI * Math.max(1, zincir);
         kazanc += k;
-        const ilk = adim.tetiklenen[0] ? adim.tetiklenen[0].hucre : adim.hucreler[0];
-        puanYazilari.push({ tip: 'puan', x: ilk[1], y: ilk[0], metin: '+' + k, renk: '#ff7a3d' });
+        // Özel meyve yoksa (birleşim) alanın ortası: köşede kalıyordu
+        const ilk = adim.tetiklenen[0] ? adim.tetiklenen[0].hucre : [0, 1].map((i) => adim.hucreler.reduce((a, h) => a + h[i], 0) / adim.hucreler.length);
+        puanYazilari.push({ tip: 'puan', x: ilk[1], y: ilk[0], metin: '+' + k, renk: '#ff7a3d', buyuk: true });
       }
       toplam += kazanc;
 
@@ -2763,6 +2771,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {zemin.current.map((satir, r) => satir.map((k, c) => (k > 0 && k !== M.KURU && k !== M.TOZ && k < M.KAYA1 ? (k === M.KUM ? <KumUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : k === M.BAL ? <BalUst key={`u${r}-${c}`} H={H} r={r} c={c} /> : M.cicekMi(k) ? <CicekUst key={`u${r}-${c}`} H={H} tur={k - M.CICEK} r={r} c={c} /> : <KarUst key={`u${r}-${c}`} H={H} kat={k} r={r} c={c} />) : null)))}
           </View>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+            <EfektOnYukle />
             {efektler.map((e) => {
               if (e.tip === 'patlama') return <Patlama key={e.id} e={e} H={H} bitti={efektKaldir} />;
               if (e.tip === 'puan') return <PuanYazisi key={e.id} e={e} H={H} bitti={efektKaldir} />;
@@ -3297,7 +3306,7 @@ function TanitimKutusu({ tanitim, resimler }) {
         </Animated.View>
       )}
       <Text style={oy({ fontSize: 19, color: '#7a3a0c', textAlign: 'center', marginTop: resim ? 2 : 0 })}>{baslik}</Text>
-      {tanitim.yeniler && kisaEkran ? null : <Text style={yst.tanitimMetin}>{tanitim.ozet || ilkCumle(tanitim.metin)}</Text>}
+      {tanitim.yeniler && kisaEkran ? null : <Text style={yst.tanitimMetin}>{yetimsiz(tanitim.ozet || ilkCumle(tanitim.metin))}</Text>}
     </View>
   );
 }

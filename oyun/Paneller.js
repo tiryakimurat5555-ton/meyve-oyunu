@@ -4,7 +4,7 @@ import { ActivityIndicator, Image, Linking, PanResponder, Pressable, View, useWi
 import { Text } from './Yazi';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
-import { GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik, kartGenislik } from './gorsel';
+import { yetimsiz, GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik, kartGenislik } from './gorsel';
 export { KurdeleBaslik };
 import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
@@ -370,7 +370,7 @@ export function KupaPaneli({ kapat }) {
           <Image source={ARAYUZ_RESIM.kupa} style={{ width: 92, height: 92, marginHorizontal: 8 }} resizeMode="contain" fadeDuration={0} />
           <Image source={ARAYUZ_RESIM.siralama} style={{ width: 104, height: 104, marginHorizontal: 8 }} resizeMode="contain" fadeDuration={0} />
         </View>
-        <Text style={pst.canMetin}>{t('Rozetlerini topla, dünyadaki oyuncularla yarış.')}</Text>
+        <Text style={pst.canMetin}>{yetimsiz(t('Rozetlerini topla, dünyadaki oyuncularla yarış.'))}</Text>
         <SekerDugme etiket={t('Başarımlar')} yazi={t('Başarımlar')} simge="kupa" onPress={() => { cal('dugme'); basarimlariGoster(); }} />
         <SekerDugme etiket={t('Sıralamalar: en yüksek seviye, toplam yıldız, haftalık puan')} yazi={t('Sıralamalar')} simge="siralama" onPress={() => { cal('dugme'); siralamalariGoster(); }} />
         <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={!RESIMLI_ARAYUZ && { backgroundColor: '#8aa0b4', borderBottomColor: '#6a8094' }} />

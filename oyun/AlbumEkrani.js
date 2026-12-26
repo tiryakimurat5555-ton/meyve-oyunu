@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { st, oy, UnlemRozet, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
+import { yetimsiz, st, oy, UnlemRozet, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
 import Sahne, { bolumNo } from './sahne';
 import { Cubuk, OdulSimge } from './GorevPaneli';
 import { odulMetni } from './Paneller';
@@ -86,7 +86,7 @@ function KartPaneli({ x, sayi, kapat }) {
         </View>
         <View style={ast.kutu} accessible accessibilityLabel={metin}>
           <PanoArka tur="altin" kose={18} />
-          <Text style={ast.metin}>{metin}</Text>
+          <Text style={ast.metin}>{yetimsiz(metin)}</Text>
         </View>
         {sayi > 0 && <Text style={[st.kartAlt, { marginTop: 8 }]}>{t('{n} tane patlattın', { n: sayi })}</Text>}
         {x.seviye > 3 && <Text style={[st.kartAlt, { marginTop: 8 }]}>{t('İlk görünüş: seviye {n}', { n: x.seviye })}</Text>}

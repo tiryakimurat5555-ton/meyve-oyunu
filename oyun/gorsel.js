@@ -218,6 +218,44 @@ function GokkusagiKureKod({ H }) {
   );
 }
 
+// Efekt resimleri (araclar/efekt-resimleri.py): renk başına ışın, halka ve damla. Efektin rengi (hex) en yakın takıma bağlanır.
+const EFEKT = [
+  { rgb: [255, 59, 78], koyu: '#8f0f24', isin: require('../assets/efekt/isin_cilek.webp'), halka: require('../assets/efekt/halka_cilek.webp'), damla: require('../assets/efekt/damla_cilek.webp') },
+  { rgb: [255, 210, 31], koyu: '#8a5a00', isin: require('../assets/efekt/isin_limon.webp'), halka: require('../assets/efekt/halka_limon.webp'), damla: require('../assets/efekt/damla_limon.webp') },
+  { rgb: [162, 77, 255], koyu: '#4a1590', isin: require('../assets/efekt/isin_uzum.webp'), halka: require('../assets/efekt/halka_uzum.webp'), damla: require('../assets/efekt/damla_uzum.webp') },
+  { rgb: [255, 138, 31], koyu: '#93400a', isin: require('../assets/efekt/isin_portakal.webp'), halka: require('../assets/efekt/halka_portakal.webp'), damla: require('../assets/efekt/damla_portakal.webp') },
+  { rgb: [126, 211, 33], koyu: '#2f6409', isin: require('../assets/efekt/isin_elma.webp'), halka: require('../assets/efekt/halka_elma.webp'), damla: require('../assets/efekt/damla_elma.webp') },
+  { rgb: [66, 99, 235], koyu: '#16256f', isin: require('../assets/efekt/isin_erik.webp'), halka: require('../assets/efekt/halka_erik.webp'), damla: require('../assets/efekt/damla_erik.webp') },
+  { rgb: [90, 176, 255], koyu: '#0f4f8f', isin: require('../assets/efekt/isin_mavi.webp'), halka: require('../assets/efekt/halka_mavi.webp'), damla: require('../assets/efekt/damla_mavi.webp') },
+  { rgb: [255, 138, 216], koyu: '#9c1f76', isin: require('../assets/efekt/isin_pembe.webp'), halka: require('../assets/efekt/halka_pembe.webp'), damla: require('../assets/efekt/damla_pembe.webp') },
+  { rgb: [168, 105, 46], koyu: '#5a3210', isin: require('../assets/efekt/isin_kahve.webp'), halka: require('../assets/efekt/halka_kahve.webp'), damla: require('../assets/efekt/damla_kahve.webp') },
+];
+const PARLAMA = require('../assets/efekt/parlama.webp');
+const YILDIZ_ISIK = require('../assets/efekt/yildiz.webp');
+// İlk patlamada resim gecikmesin: tahta kurulurken görünmeden yüklenir
+export function EfektOnYukle() {
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width: 1, height: 1, opacity: 0, overflow: 'hidden' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {[PARLAMA, YILDIZ_ISIK, ...EFEKT.flatMap((e) => [e.isin, e.halka, e.damla])].map((r, i) => <Image key={i} source={r} fadeDuration={0} style={{ position: 'absolute', width: 1, height: 1 }} />)}
+    </View>
+  );
+}
+const efektBellek = {};
+function efektTakimi(renk) {
+  if (efektBellek[renk]) return efektBellek[renk];
+  const m = /^#([0-9a-f]{6})$/i.exec(renk || '');
+  if (!m) return EFEKT[1];
+  const n = parseInt(m[1], 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255];
+  let en = EFEKT[1];
+  let d = 1e9;
+  for (const e of EFEKT) {
+    const u = (e.rgb[0] - c[0]) ** 2 + (e.rgb[1] - c[1]) ** 2 + (e.rgb[2] - c[2]) ** 2;
+    if (u < d) { d = u; en = e; }
+  }
+  return (efektBellek[renk] = en);
+}
+
 // ---------- Özel parça efektleri ----------
 // Işın: satır ya da sütun boyunca parlayan çizgi (ortadan iki yana açılır)
 export function Isin({ e, H, N, bitti }) {
@@ -227,23 +265,27 @@ export function Isin({ e, H, N, bitti }) {
   }, []);
   const yatay = e.yon === 'satir';
   const boy = H * N;
-  const kalin = H * 0.62;
-  const kutu = yatay ? { left: 0, top: e.r * H + H / 2 - kalin / 2, width: boy, height: kalin } : { top: 0, left: e.c * H + H / 2 - kalin / 2, height: boy, width: kalin };
+  const kalin = H * 1.15;
+  // Işın patlayan meyveden iki yana açılır (tahtanın ortasından değil)
+  const kay = ((yatay ? e.c : e.r) + 0.5) * H - boy / 2;
   const ac = t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0.05, 1, 1] });
+  const kayma = t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [kay * 0.95, 0, 0] });
+  const ince = t.interpolate({ inputRange: [0, 0.35, 1], outputRange: [0.7, 1.1, 0.55] });
   return (
-    <Animated.View
+    <Animated.Image
+      source={efektTakimi(e.renk).isin}
+      resizeMode="stretch"
+      fadeDuration={0}
       style={{
         position: 'absolute',
-        ...kutu,
-        alignItems: 'center',
-        justifyContent: 'center',
+        left: yatay ? 0 : (e.c + 0.5) * H - boy / 2,
+        top: yatay ? (e.r + 0.5) * H - kalin / 2 : (boy - kalin) / 2,
+        width: boy,
+        height: kalin,
         opacity: t.interpolate({ inputRange: [0, 0.5, 1], outputRange: [1, 1, 0] }),
-        transform: [yatay ? { scaleX: ac } : { scaleY: ac }],
+        transform: yatay ? [{ translateX: kayma }, { scaleX: ac }, { scaleY: ince }] : [{ translateY: kayma }, { rotate: '90deg' }, { scaleX: ac }, { scaleY: ince }],
       }}
-    >
-      <View style={{ position: 'absolute', ...(yatay ? { width: '100%', height: '100%' } : { width: '100%', height: '100%' }), borderRadius: kalin, backgroundColor: e.renk, opacity: 0.55 }} />
-      <View style={{ position: 'absolute', ...(yatay ? { width: '100%', height: '38%' } : { width: '38%', height: '100%' }), borderRadius: kalin, backgroundColor: '#ffffff' }} />
-    </Animated.View>
+    />
   );
 }
 
@@ -253,33 +295,12 @@ export function Dalga({ e, H, bitti }) {
   useEffect(() => {
     Animated.timing(t, { toValue: 1, duration: 600, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start(() => bitti(e.id));
   }, []);
-  const b = H * (e.yaricap * 2 + 1);
-  const cx = e.c * H + H / 2;
-  const cy = e.r * H + H / 2;
-  const daire = { position: 'absolute', left: cx - b / 2, top: cy - b / 2, width: b, height: b, borderRadius: b / 2 };
+  const b = H * (e.yaricap * 2 + 1) * 1.12;
+  const kutu = { position: 'absolute', left: (e.c + 0.5) * H - b / 2, top: (e.r + 0.5) * H - b / 2, width: b, height: b };
   return (
     <>
-      <Animated.View
-        style={[
-          daire,
-          {
-            backgroundColor: '#fff7d6',
-            opacity: t.interpolate({ inputRange: [0, 0.15, 0.6], outputRange: [0.9, 0.75, 0], extrapolate: 'clamp' }),
-            transform: [{ scale: t.interpolate({ inputRange: [0, 0.4], outputRange: [0.2, 1], extrapolate: 'clamp' }) }],
-          },
-        ]}
-      />
-      <Animated.View
-        style={[
-          daire,
-          {
-            borderWidth: 6,
-            borderColor: e.renk || '#ffb800',
-            opacity: t.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
-            transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.2, 1.25] }) }],
-          },
-        ]}
-      />
+      <Animated.Image source={PARLAMA} fadeDuration={0} style={[kutu, { opacity: t.interpolate({ inputRange: [0, 0.35, 0.8], outputRange: [1, 0.9, 0], extrapolate: 'clamp' }), transform: [{ scale: t.interpolate({ inputRange: [0, 0.5], outputRange: [0.35, 1.25], extrapolate: 'clamp' }) }] }]} />
+      <Animated.Image source={efektTakimi(e.renk || '#ff8a1f').halka} fadeDuration={0} style={[kutu, { opacity: t.interpolate({ inputRange: [0, 0.55, 1], outputRange: [1, 1, 0] }), transform: [{ scale: t.interpolate({ inputRange: [0, 1], outputRange: [0.25, 1.2] }) }] }]} />
     </>
   );
 }
@@ -300,20 +321,19 @@ export function GokkusagiIsinlari({ e, H, bitti }) {
         const uz = Math.hypot(x1 - x0, y1 - y0);
         if (uz < 1) return null;
         const aci = Math.atan2(y1 - y0, x1 - x0);
-        const kalin = H * 0.12;
+        const kalin = H * 0.5;
         return (
-          <Animated.View
+          <Animated.Image
             key={i}
+            source={EFEKT[i % 6].isin}
+            resizeMode="stretch"
+            fadeDuration={0}
             style={{
               position: 'absolute',
               left: (x0 + x1) / 2 - uz / 2,
               top: (y0 + y1) / 2 - kalin / 2,
               width: uz,
               height: kalin,
-              borderRadius: kalin,
-              backgroundColor: MEYVELER[i % 6].renk,
-              borderWidth: 1,
-              borderColor: '#ffffff',
               opacity: t.interpolate({ inputRange: [0, 0.2, 0.7, 1], outputRange: [0, 1, 1, 0] }),
               transform: [{ rotate: aci + 'rad' }, { scaleX: t.interpolate({ inputRange: [0, 0.35], outputRange: [0, 1], extrapolate: 'clamp' }) }],
             }}
@@ -345,9 +365,7 @@ export function Donusum({ e, H, bitti }) {
         transform: [{ rotate: t.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '90deg'] }) }, { scale: t.interpolate({ inputRange: [0, 0.3, 1], outputRange: [0.3, 1.1, 0.8] }) }],
       }}
     >
-      <View style={{ position: 'absolute', width: b, height: b * 0.12, borderRadius: b, backgroundColor: '#ffffff' }} />
-      <View style={{ position: 'absolute', width: b * 0.12, height: b, borderRadius: b, backgroundColor: '#ffffff' }} />
-      <View style={{ position: 'absolute', width: b * 0.4, height: b * 0.4, borderRadius: b, backgroundColor: 'rgba(255,240,150,0.9)' }} />
+      <Image source={YILDIZ_ISIK} fadeDuration={0} style={{ width: b * 1.25, height: b * 1.25 }} />
     </Animated.View>
   );
 }
@@ -1513,7 +1531,7 @@ export function SeciliHalka({ r, c, H }) {
 const DAMLALAR = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324].map((aci, i) => ({
   aci: aci + ((i * 17) % 20),
   uzak: 0.85 + ((i * 37) % 10) / 16,
-  boy: 0.2 + ((i * 53) % 7) / 60,
+  boy: 0.17 + ((i * 53) % 7) / 34,
 }));
 const PIRILTILAR = [15, 105, 195, 285].map((aci, i) => ({ aci, uzak: 0.5 + (i % 2) * 0.25 }));
 export function Patlama({ e, H, bitti }) {
@@ -1523,94 +1541,65 @@ export function Patlama({ e, H, bitti }) {
   }, []);
   const cx = e.x * H + H / 2;
   const cy = e.y * H + H / 2;
+  const takim = efektTakimi(e.renk);
   const sondur = t.interpolate({ inputRange: [0, 0.6, 1], outputRange: [1, 1, 0] });
-  const daire = (boy) => ({ position: 'absolute', left: cx - boy / 2, top: cy - boy / 2, width: boy, height: boy, borderRadius: boy / 2 });
+  const kutu = (boy) => ({ position: 'absolute', left: cx - boy / 2, top: cy - boy / 2, width: boy, height: boy });
   return (
     <>
-      {/* Beyaz ışık patlaması */}
-      <Animated.View
-        style={[
-          daire(H * 1.05),
-          {
-            backgroundColor: '#ffffff',
-            opacity: t.interpolate({ inputRange: [0, 0.08, 0.35], outputRange: [0.95, 0.9, 0], extrapolate: 'clamp' }),
-            transform: [{ scale: t.interpolate({ inputRange: [0, 0.35], outputRange: [0.55, 1.25], extrapolate: 'clamp' }) }],
-          },
-        ]}
-      />
-      {/* Halka */}
-      <Animated.View
-        style={[
-          daire(H),
-          {
-            borderWidth: 4,
-            borderColor: '#ffffff',
-            opacity: t.interpolate({ inputRange: [0, 0.6], outputRange: [1, 0], extrapolate: 'clamp' }),
-            transform: [{ scale: t.interpolate({ inputRange: [0, 0.6], outputRange: [0.5, 2.0], extrapolate: 'clamp' }) }],
-          },
-        ]}
-      />
+      {/* Sıcak ışık patlaması */}
+      <Animated.Image source={PARLAMA} fadeDuration={0} style={[kutu(H * 1.7), { opacity: t.interpolate({ inputRange: [0, 0.12, 0.5], outputRange: [1, 1, 0], extrapolate: 'clamp' }), transform: [{ scale: t.interpolate({ inputRange: [0, 0.35], outputRange: [0.5, 1.2], extrapolate: 'clamp' }) }] }]} />
+      {/* Meyvenin renginde halka */}
+      <Animated.Image source={takim.halka} fadeDuration={0} style={[kutu(H * 1.2), { opacity: t.interpolate({ inputRange: [0, 0.3, 0.75], outputRange: [1, 0.85, 0], extrapolate: 'clamp' }), transform: [{ scale: t.interpolate({ inputRange: [0, 0.75], outputRange: [0.35, 1.6], extrapolate: 'clamp' }) }] }]} />
+      {/* Meyve suyu damlaları: önce dışarı fırlar, sonra yerçekimiyle düşer */}
       {DAMLALAR.map((d) => {
         const rad = (d.aci * Math.PI) / 180;
-        const b = H * d.boy;
-        const ux = Math.cos(rad) * H * d.uzak;
         const uy = Math.sin(rad) * H * d.uzak;
         return (
-          <Animated.View
+          <Animated.Image
             key={d.aci}
+            source={takim.damla}
+            fadeDuration={0}
             style={[
-              daire(b),
+              kutu(H * d.boy),
               {
-                backgroundColor: e.renk,
-                borderWidth: 1.5,
-                borderColor: e.koyu || 'rgba(0,0,0,0.25)',
                 opacity: sondur,
                 transform: [
-                  { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, ux] }) },
-                  // Önce dışarı fırlar, sonra yerçekimiyle aşağı düşer
+                  { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, Math.cos(rad) * H * d.uzak] }) },
                   { translateY: t.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, uy, uy + H * 0.55] }) },
                   { scale: t.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0.5, 1.15, 0.55] }) },
                 ],
               },
             ]}
-          >
-            <View style={{ position: 'absolute', left: b * 0.18, top: b * 0.14, width: b * 0.34, height: b * 0.34, borderRadius: b, backgroundColor: 'rgba(255,255,255,0.9)' }} />
-          </Animated.View>
+          />
         );
       })}
       {PIRILTILAR.map((p) => {
         const rad = (p.aci * Math.PI) / 180;
-        const b = H * 0.5;
         return (
-          <Animated.View
+          <Animated.Image
             key={'p' + p.aci}
-            style={{
-              position: 'absolute',
-              left: cx - b / 2,
-              top: cy - b / 2,
-              width: b,
-              height: b,
-              alignItems: 'center',
-              justifyContent: 'center',
-              opacity: t.interpolate({ inputRange: [0, 0.1, 0.55, 1], outputRange: [0, 1, 1, 0] }),
-              transform: [
-                { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, Math.cos(rad) * H * p.uzak] }) },
-                { translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, Math.sin(rad) * H * p.uzak] }) },
-                { rotate: t.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '120deg'] }) },
-                { scale: t.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0.3, 1, 0.2] }) },
-              ],
-            }}
-          >
-            <View style={{ position: 'absolute', width: b, height: b * 0.14, borderRadius: b, backgroundColor: '#ffffff' }} />
-            <View style={{ position: 'absolute', width: b * 0.14, height: b, borderRadius: b, backgroundColor: '#ffffff' }} />
-            <View style={{ position: 'absolute', width: b * 0.34, height: b * 0.34, borderRadius: b, backgroundColor: '#fff6b0' }} />
-          </Animated.View>
+            source={YILDIZ_ISIK}
+            fadeDuration={0}
+            style={[
+              kutu(H * 0.62),
+              {
+                opacity: t.interpolate({ inputRange: [0, 0.1, 0.55, 1], outputRange: [0, 1, 1, 0] }),
+                transform: [
+                  { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, Math.cos(rad) * H * p.uzak] }) },
+                  { translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, Math.sin(rad) * H * p.uzak] }) },
+                  { rotate: t.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '120deg'] }) },
+                  { scale: t.interpolate({ inputRange: [0, 0.25, 1], outputRange: [0.3, 1, 0.2] }) },
+                ],
+              },
+            ]}
+          />
         );
       })}
     </>
   );
 }
 
+const PUAN_KONTUR = [[0, 3], [2, 1], [-2, 1], [0, -1.8], [1.6, -1.2], [-1.6, -1.2]];
 export function PuanYazisi({ e, H, bitti }) {
   const t = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -1619,23 +1608,24 @@ export function PuanYazisi({ e, H, bitti }) {
   // Kenar sütunda yazının ucu tahtanın dışında kesiliyordu (24 Aralık 2026, telefon videosu): içeri çekilir
   const tasma = Math.max(0, e.metin.length * 0.17 - 0.45);
   const x = Math.min(7 - tasma, Math.max(tasma, e.x));
+  const boy = Math.max(17, H * (e.buyuk ? 0.6 : 0.46));
+  const koyu = efektTakimi(e.renk).koyu;
+  const yazi = [st.puanYazi, { width: H * 2.6, fontSize: boy }];
   return (
-    <Animated.Text allowFontScaling={false}
-      style={[
-        st.puanYazi,
-        {
-          left: x * H - H * 0.5,
-          top: e.y * H + H * 0.1,
-          width: H * 2,
-          fontSize: Math.max(16, H * 0.42),
-          color: e.renk,
-          opacity: t.interpolate({ inputRange: [0, 0.7, 1], outputRange: [1, 1, 0] }),
-          transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, -H * 0.9] }) }, { scale: t.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0.5, 1.15, 1] }) }],
-        },
-      ]}
+    <Animated.View
+      style={{
+        position: 'absolute',
+        left: x * H - H * 0.8,
+        top: e.y * H + H * 0.1,
+        width: H * 2.6,
+        opacity: t.interpolate({ inputRange: [0, 0.7, 1], outputRange: [1, 1, 0] }),
+        transform: [{ translateY: t.interpolate({ inputRange: [0, 1], outputRange: [0, -H * 0.9] }) }, { scale: t.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0.5, 1.15, 1] }) }],
+      }}
     >
-      {e.metin}
-    </Animated.Text>
+      {/* Beyaz sayı + meyvenin koyu renginde kontur: meyvelerin üstünde de okunur */}
+      {PUAN_KONTUR.map(([kx, ky], i) => <Text key={i} style={[yazi, { position: 'absolute', left: 0, top: 0, color: koyu, transform: [{ translateX: kx }, { translateY: ky }] }]}>{e.metin}</Text>)}
+      <Text style={[yazi, { color: '#ffffff' }]}>{e.metin}</Text>
+    </Animated.View>
   );
 }
 
@@ -1774,13 +1764,9 @@ export const st = StyleSheet.create({
   dugmeBuyuk: { marginTop: 18, paddingVertical: 16, paddingHorizontal: 40 },
   dugmeYazi: oy({ color: '#ffffff', fontSize: 18, fontWeight: '900', textShadowColor: 'rgba(120,50,0,0.55)', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } }),
   puanYazi: {
-    position: 'absolute',
     textAlign: 'center',
     fontFamily: OYUN_YAZI,
     fontWeight: 'normal',
-    textShadowColor: '#ffffff',
-    textShadowRadius: 4,
-    textShadowOffset: { width: 0, height: 0 },
   },
   ovguKap: { ...TAM, alignItems: 'center', justifyContent: 'center' },
   ovguKontur: { color: '#8a3207', textShadowRadius: 0, textShadowOffset: { width: 0, height: 0 }, textShadowColor: 'transparent' },
@@ -2361,4 +2347,9 @@ export function GokkusagiKure({ H }) {
       <Image source={OZEL_RESIM.gokkusagi} fadeDuration={0} resizeMode="contain" style={{ width: b, height: b }} />
     </Animated.View>
   );
+}
+
+// Son satırda tek kısa sözcük kalmasın ("... dünyadaki oyuncularla / yarış."): son iki sözcük bölünmez boşlukla bağlanır
+export function yetimsiz(metin) {
+  return typeof metin === 'string' && metin.length > 24 ? metin.replace(/ (\S{1,10}) (\S{1,4})$/, '\u00a0$1\u00a0$2').replace(/ (\S{1,10})$/, '\u00a0$1') : metin;
 }
