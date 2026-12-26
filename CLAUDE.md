@@ -482,6 +482,10 @@ listelenene dek Google reklamı göstermez; yayından sonra inceleme sürerken d
 (REKLAM_BIRIM / REKLAM_ODULLU boş = deneme birimi; Apple'a başvurmadan önce gerçek kimliklere dön). AÇIK KARAR: yayının ilk günlerinde reklam dolmazsa oyuncu +5'i alamıyor (bedava verilsin mi).
 DENEME NOTU: araclar/web-deneme/odullu-dene.cjs seviyede beyaz kalıyor (eski taklitte eksik bileşen, bu değişiklikten önce de); tahta için araclar/gercek kullan.
 
+## TEKRAR DENE → DOĞRUDAN OYUN (27 Aralık 2026 00:27, Murat, seviye 51 videosu: "Tekrar dene dedikten sonra tekrar tanıtım kartı gelmemeli. Direkt oyuna geçmeliyiz.")
+Tekrar dene (kaybedince) ve Tekrar (kazanınca) giriş kartını atlar: App ekran.hemen {secim} → Oyun `hemen`; 380 ms sonra basla(). El ile gösterme de yinelenmez. Başlangıç güçlendiricileri (BasSecici, takılana reklamla olan da) bu yüzden kaybetme
+kartına taşındı, seçim yeni denemeye geçer. Can bittiyse can kartından sonra da kart çıkmaz. Ana ekran / haritadan girince kart eskisi gibi. Deneme: tur.cjs `oyun` (kayip_secili, tekrar_tahta). TELEFONDA DENENMEDİ.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.

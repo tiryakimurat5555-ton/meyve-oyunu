@@ -522,17 +522,18 @@ export default function App() {
       devam();
     });
   };
-  const oyna = (no, nereden) => reklamliGec(() => oynaAsil(no, nereden));
-  const oynaAsil = (no, nereden) => {
+  // hemen: { secim } → giriş kartı atlanır, seviye doğrudan başlar (Tekrar dene; 27 Aralık 2026, Murat)
+  const oyna = (no, nereden, hemen = null) => reklamliGec(() => oynaAsil(no, nereden, hemen));
+  const oynaAsil = (no, nereden, hemen = null) => {
     if (canGerekli(no) && ilerleme && !oynanabilir(ilerleme.can)) {
-      setCanYok({ no, nereden: nereden || ekran.nereden || (ekran.ad === 'harita' ? 'harita' : 'ana') });
+      setCanYok({ no, nereden: nereden || ekran.nereden || (ekran.ad === 'harita' ? 'harita' : 'ana'), hemen });
       cal('gecersiz', 0.7);
       // Bildirim izni ilk kez burada sorulur ("canların dolunca haber verelim")
       if (ayar.bildirim !== false) setTimeout(() => izinIste(), 1200);
       return;
     }
     setCanYok(null);
-    setEkran((e) => ({ ad: 'oyun', no, deneme: Date.now(), nereden: nereden || e.nereden || 'ana' }));
+    setEkran((e) => ({ ad: 'oyun', no, deneme: Date.now(), nereden: nereden || e.nereden || 'ana', hemen }));
   };
   // Emülatör denemesi: prismorchard://seviye/245, prismorchard://ekran/harita|gunluk|ana|ayarlar|hesap
   const denemeRef = useRef(null);
@@ -768,7 +769,7 @@ export default function App() {
   const surenSv = useRef({});
   let icerik = <View style={st.kok} />;
   const canKarti = canYok && ilerleme && (
-    <CanYokPaneli can={ilerleme.can} oyna={tikla(() => oyna(canYok.no, canYok.nereden))} kapat={tikla(() => setCanYok(null), 'dugme_geri')} canKazan={() => kaydet((o) => ({ ...o, can: canEkle(o.can, 1) }))} />
+    <CanYokPaneli can={ilerleme.can} oyna={tikla(() => oyna(canYok.no, canYok.nereden, canYok.hemen))} kapat={tikla(() => setCanYok(null), 'dugme_geri')} canKazan={() => kaydet((o) => ({ ...o, can: canEkle(o.can, 1) }))} />
   );
   const ayarlar = ayarAcik && (hesapAcik ? (
     <HesapPaneli ilerleme={ilerleme} birlesikGeldi={bulutUygula} kapat={tikla(() => setHesapAcik(false), 'dugme_geri')} />
@@ -829,10 +830,10 @@ export default function App() {
           seviyedenCik();
           oyna(Math.min(seviyeSayisi(), seviye.no + 1));
         })}
-        tekrar={tikla(() => {
+        tekrar={tikla((secim) => {
           puanAdayi.current = null;
           seviyedenCik();
-          oyna(seviye.no);
+          oyna(seviye.no, undefined, { secim: secim || {} });
         })}
         bot={bot}
         botDegistir={tikla((v) => {
@@ -853,6 +854,7 @@ export default function App() {
         basAcik={seviye.no >= BAS_SEVIYE && ilerleme.acik >= BAS_SEVIYE}
         takildi={ilerleme.takildi === seviye.no}
         devam={ekran.devam || null}
+        hemen={ekran.hemen || null}
         yarimKaydet={yarimKaydet}
       />
     );

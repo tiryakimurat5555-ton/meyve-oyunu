@@ -580,7 +580,7 @@ function kalanMetni(seviye, toplanan, puan) {
   return l.join(', ');
 }
 
-export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca: gucHarcaDis, bolumOdulVar = false, geriAd = t('Ana ekran'), geriSimge = 'ev', basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null, sandik = null }) {
+export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki, tekrar, bot = false, botDegistir, guc = {}, gucHarca: gucHarcaDis, bolumOdulVar = false, geriAd = t('Ana ekran'), geriSimge = 'ev', basladi, denemeIstek, seri = null, basAcik = false, takildi = false, devam = null, yarimKaydet, cikisKaybi = null, geriTusu = null, sandik = null, hemen = null }) {
   let karanlikEngel = null;
   // Giriş kartındaki tanıtım: yeni mekanik (TANITIM) ya da seviyenin kendi tanıtımı (çift / şenlik bölümünün ilk seviyesi)
   const tanitim = tanitimAl(seviye);
@@ -650,7 +650,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const ipucuParcalar = useRef([]);
   // El ile gösterme (21 Aralık 2026): yeni mekaniğin ilk seviyesinde (ve ilk 3 seviyede), ilk kez oynanıyorsa ilk hamleyi bir el gösterir
   const [elHamle, setElHamle] = useState(null);
-  const elGosterilecek = useRef(!enIyi && !devam && (seviye.no <= 3 || !!tanitimAl(seviye)));
+  const elGosterilecek = useRef(!enIyi && !devam && !hemen && (seviye.no <= 3 || !!tanitimAl(seviye)));
   const HRef = useRef(H);
   HRef.current = H;
   // Bot (otomatik oyun): ekran görüntüsü ve deneme için. Açıkken her hamleden sonra kısa bekleyip en iyi hamleyi yapar.
@@ -806,7 +806,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   };
 
   // Seviye öncesi güçlendirici seçimi: { basCizgili: true, reklam: { basCizgili: true } }
-  const [basSecim, setBasSecim] = useState({});
+  const [basSecim, setBasSecim] = useState((hemen && hemen.secim) || {});
   const [basReklam, setBasReklam] = useState(null); // null | 'yukle' | hata metni
   const basDokun = async (ad) => {
     if (basSecim[ad]) {
@@ -983,6 +983,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         if (!basSecim.reklam || !basSecim.reklam[ad]) gucHarca && gucHarca(ad);
         liste.push(ozel);
       }
+    // Seçim harcandı; kaybetme kartında bir sonraki deneme için yeniden seçilir
+    setBasSecim({});
+    setBasReklam(null);
     setAsama('oyun');
     cal('karistir', 0.6);
     const sozler = [];
@@ -1000,6 +1003,14 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       setTimeout(() => setBaslangicOkuma(null), 6000);
     }
   };
+  // Tekrar dene: giriş kartı yok, sahne belirince meyveler düşer
+  const baslaRef = useRef(basla);
+  baslaRef.current = basla;
+  useEffect(() => {
+    if (!hemen) return;
+    const z = setTimeout(() => asamaRef.current === 'giris' && baslaRef.current(), 380);
+    return () => clearTimeout(z);
+  }, []);
   // Başlangıç özel meyveleri tahtaya parlayarak konur (şenlikteki dönüşüm gibi)
   const baslangicUygula = async (liste) => {
     await bekle(250);
@@ -2871,7 +2882,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
         </View>
       )}
 
-      {asama === 'giris' && (
+      {asama === 'giris' && !hemen && (
         <View style={st.perde} accessibilityViewIsModal>
           <Pressable accessibilityRole="button" accessibilityLabel={`${t('Geri')}, ${ilkKucuk(geriAd)}`} onPress={geri} hitSlop={10} style={({ pressed }) => [{ position: 'absolute', left: 12, top: ek.top + 4, zIndex: 3 }, pressed && { transform: [{ scale: 0.92 }] }]}>
             <TahtaDaire boy={52}>
@@ -3028,15 +3039,17 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             {sonuc.basarili && sonrakiVar ? (
               <SekerDugme etiket={t('Sonraki seviye')} yazi={t('Sonraki seviye')} simge="oynat" onPress={sonraki} />
             ) : null}
-            {!sonuc.basarili && RESIMLI_ARAYUZ ? <SekerDugme etiket={t('Tekrar dene')} yazi={t('Tekrar dene')} onPress={tekrar} /> : null}
+            {!sonuc.basarili && basAcik && RESIMLI_ARAYUZ ? <View style={{ marginTop: 12, marginBottom: -4 }}><BasSecici guc={guc} secim={basSecim} dokun={basDokun} takildi={takildi && odulluVarMi()} yukleniyor={basReklam === 'yukle'} /></View> : null}
+            {!sonuc.basarili && basReklam && basReklam !== 'yukle' ? <Text style={st.kartUyari}>{basReklam}</Text> : null}
+            {!sonuc.basarili && RESIMLI_ARAYUZ ? <SekerDugme etiket={t('Tekrar dene')} yazi={t('Tekrar dene')} onPress={() => tekrar(basSecim)} /> : null}
             {RESIMLI_ARAYUZ ? (
               <View style={{ flexDirection: 'row' }}>
-                {sonuc.basarili && <SekerDugme tur="tahta" kucuk etiket={t('Tekrar oyna')} yazi={t('Tekrar')} simge="tekrar" onPress={tekrar} stil={{ marginHorizontal: 4, minWidth: 0, paddingHorizontal: 14, width: Math.min(156, (kartGenislik(EG) - 52) / 2 - 8) }} />}
+                {sonuc.basarili && <SekerDugme tur="tahta" kucuk etiket={t('Tekrar oyna')} yazi={t('Tekrar')} simge="tekrar" onPress={() => tekrar()} stil={{ marginHorizontal: 4, minWidth: 0, paddingHorizontal: 14, width: Math.min(156, (kartGenislik(EG) - 52) / 2 - 8) }} />}
                 <SekerDugme tur="tahta" kucuk etiket={geriAd} yazi={geriAd} simge={geriSimge} onPress={geri} stil={sonuc.basarili ? { marginHorizontal: 4, minWidth: 0, paddingHorizontal: 14, width: Math.min(156, (kartGenislik(EG) - 52) / 2 - 8) } : { marginHorizontal: 5 }} />
               </View>
             ) : (
               <View style={{ flexDirection: 'row', marginTop: 12 }}>
-                <Pressable accessibilityRole="button" accessibilityLabel={sonuc.basarili ? t('Tekrar oyna') : t('Tekrar dene')} onPress={tekrar} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
+                <Pressable accessibilityRole="button" accessibilityLabel={sonuc.basarili ? t('Tekrar oyna') : t('Tekrar dene')} onPress={() => tekrar()} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
                   <Text style={yst.ikinciYazi}>{sonuc.basarili ? t('Tekrar oyna') : t('Tekrar dene')}</Text>
                 </Pressable>
                 <Pressable accessibilityRole="button" accessibilityLabel={geriAd} onPress={geri} style={({ pressed }) => [yst.ikinciDugme, pressed && { opacity: 0.7 }]}>
