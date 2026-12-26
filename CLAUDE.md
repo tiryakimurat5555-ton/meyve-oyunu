@@ -483,6 +483,11 @@ küçülürken iPhone'da tırtıklıydı → gorsel.js UnlemRozet (iç içe iki 
 DÜZELENLER: (1) kurdele yazısı aşağıdaydı, "y" kuyruğu altın şeride değiyordu (KurdeleBaslik marginTop -28, bütün kartlar); (2) hedef / kutu sayılarında krem üstünde beyaz sert gölge saçak gibi duruyordu → gölge yok
 (KURAL: krem zeminde sayıya beyaz gölge verme); (3) başlangıç güçlendiricisi simgesi dairede 3 nokta aşağıdaydı; (4) YENİ! rozeti tohumun yapraklarına değiyordu (paddingTop 24). Gerçekçi önizleme: iPhone tr + SE de. TELEFONDA DENENMEDİ.
 
+## SEVİYE 45 GÖRÜNTÜSÜ (26 Aralık 2026 07:25, Murat, yazısız; tahta)
+DÜZELENLER (araclar/cizgili-tazele.py, asıl sayfalardan, kredisiz): çizgili üzümde (yatay) şerit yalnız yüzün çevresindeydi, çizgili limonlar renk bantlı ve yaprağı kesikti, dikey çizgili erikte orta şerit yoktu → dördü yeni;
+alt rafın sağ ucu 1-2 nokta aşağı kayıktı → sağ uç = sol ucun aynası, orta = sol ucun son sütunu; kutu ve çubuk kenarlarında minik koyu noktalar (parça bindirmesi 1 noktaydı) → BINDIR = hairlineWidth (KURAL: 9 / 3 parçalı
+resimlerde bunu kullan); tahta çerçevesinin iç kenarını düz renk kapatıyordu → yarı saydam; köşe çiçeğinin yaprağı hedef kutusuna değiyordu → küçüldü, indi; kar zemini köşeleri yuvarlak kesilir. iPhone, SE, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
+
 ## TOPLU GÖRSEL TARAMA (25 Aralık 2026 gece, Murat: "Biz sürekli görsel hatalarıyla mı uğraşacağız" → "Başla")
 Bütün menü ve kartlar + 85 seviyenin tahtası telefon çözünürlüğünde (OLCEK=3) büyütülerek tarandı. BUNDAN SONRA: yeni ekran/mekanik eklenince tur.cjs'yi OLCEK=3 ile çalıştır, görüntüyü ikiye bölüp GÖZLE bak; Murat'tan ekran ekran görüntü bekleme.
 DÜZELENLER: (1) 146 taş/nesne resmi 256 renge kaba indirilmiş, leke lekeydi → araclar/renk-tazele.py asıl sayfalardan yeniden (6 meyve tam renk, ötekiler titremeli; ~27 resim eşleşmedi, eskisi kaldı: tn_*, limon_satir/sutun, bulut, ayi…).

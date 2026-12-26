@@ -2711,7 +2711,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 
       <Animated.View style={[yst.cerceve, RESIMLI_ARAYUZ && yst.cerceveResim, { width: TAHTA + 18, height: TAHTA + 18, transform: [{ translateX: sarsinti }] }]}>
         {RESIMLI_ARAYUZ && <PanoArka kose={25} />}
-        <View style={[yst.cerceveIc, RESIMLI_ARAYUZ && { backgroundColor: '#f3dfb6', borderRadius: 9 }]}>
+        <View style={[yst.cerceveIc, RESIMLI_ARAYUZ && { backgroundColor: 'rgba(226,186,112,0.32)', borderRadius: 9 }]}>
         <View style={{ width: TAHTA, height: TAHTA, overflow: 'hidden', borderRadius: 12, backgroundColor: 'rgba(255,236,200,0.28)' }} {...(vo ? {} : pan.panHandlers)}>
           <View style={TAM} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
             <Kareler H={H} delik={izgara.current.map((satir) => satir.map((id) => ((parcalar.current.get(id) || {}).tur === M.DELIK ? 'x' : '.')).join('')).join('|')} />
@@ -3039,9 +3039,9 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
 // Köşe süsü: sarmaşık yaprağı + kristal çiçek (resim). Tahta ekran kenarına dayandığı için süs İÇERİDE durur, kenarda kesilmesin.
 function KoseSusu({ sag }) {
   return (
-    <View style={[{ position: 'absolute', top: -17, width: 44, height: 30 }, sag ? { right: 1, transform: [{ scaleX: -1 }] } : { left: 1 }]}>
-      <Image source={ARAYUZ_RESIM.koseYaprak} style={{ position: 'absolute', left: 17, top: 1, width: 25, height: 25, transform: [{ rotate: '62deg' }] }} resizeMode="contain" fadeDuration={0} />
-      <Image source={ARAYUZ_RESIM.koseCicek} style={{ position: 'absolute', left: 0, top: 0, width: 28, height: 28 }} resizeMode="contain" fadeDuration={0} />
+    <View style={[{ position: 'absolute', top: -13, width: 38, height: 26 }, sag ? { right: 1, transform: [{ scaleX: -1 }] } : { left: 1 }]}>
+      <Image source={ARAYUZ_RESIM.koseYaprak} style={{ position: 'absolute', left: 15, top: 1, width: 21, height: 21, transform: [{ rotate: '62deg' }] }} resizeMode="contain" fadeDuration={0} />
+      <Image source={ARAYUZ_RESIM.koseCicek} style={{ position: 'absolute', left: 0, top: 0, width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} />
     </View>
   );
 }

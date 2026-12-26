@@ -1895,8 +1895,8 @@ export const KarZemin = React.memo(function KarZemin({ H, kat, r, c }) {
   const b = H - 2;
   const iki = kat >= 2;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: r * H + 1, width: b, height: b, alignItems: 'center', justifyContent: 'center' }}>
-      <TasResmi kaynak={TAS_RESIM.kar} boy={b * 1.04} />
+    <View pointerEvents="none" style={{ position: 'absolute', left: c * H + 1, top: r * H + 1, width: b, height: b, borderRadius: H * 0.24, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
+      <TasResmi kaynak={TAS_RESIM.kar} boy={b * 1.12} />
       {iki && <View style={{ ...TAM, borderRadius: H * 0.24, borderWidth: 3.5, borderColor: 'rgba(110,180,235,0.9)' }} />}
     </View>
   );
@@ -2081,15 +2081,17 @@ export function SayiRozet({ yazi, tur = 'krem' }) {
 }
 const P9 = (k) => ({ source: k, resizeMode: 'stretch', fadeDuration: 0 });
 // Kutunun arkasını dolduran çerçeve (köşeler sabit, kenarlar ve orta uzar)
+// Komşu parçaların bindirmesi TEK ekran pikseli: 1 nokta (3 piksel) bindirince yarı saydam dış kenar iki kat koyulaşıp çerçevede minik koyu noktalar bırakıyordu
+const BINDIR = StyleSheet.hairlineWidth;
 export const PanoArka = React.memo(function PanoArka({ tur = 'krem', kose = 18, hazir }) {
   const say = useRef(0);
   const p = PANO[tur] || PANO.krem;
   // Parçalar 1 px üst üste biner: büyütme animasyonundan sonra aralarında ince koyu çizgi (dikiş) görünüyordu
   const yukle = () => { if (++say.current === 9 && hazir) hazir(); };
   const satir = (a, b, c, boy) => (
-    <View style={boy == null ? { flexDirection: 'row', flex: 1, minHeight: 0, marginVertical: -1 } : { flexDirection: 'row', height: boy }}>
+    <View style={boy == null ? { flexDirection: 'row', flex: 1, minHeight: 0, marginVertical: -BINDIR } : { flexDirection: 'row', height: boy }}>
       <Image {...P9(a)} onLoad={yukle} style={{ width: kose, height: '100%' }} />
-      <Image {...P9(b)} onLoad={yukle} style={{ flex: 1, height: '100%', marginHorizontal: -1 }} />
+      <Image {...P9(b)} onLoad={yukle} style={{ flex: 1, height: '100%', marginHorizontal: -BINDIR }} />
       <Image {...P9(c)} onLoad={yukle} style={{ width: kose, height: '100%' }} />
     </View>
   );
@@ -2106,7 +2108,7 @@ export function DugmeArka({ uc = 20 }) {
   return (
     <View pointerEvents="none" style={[TAM, { flexDirection: 'row' }]}>
       <Image {...P9(ARAYUZ_RESIM.dugmeSol)} style={{ width: uc, height: '100%' }} />
-      <Image {...P9(ARAYUZ_RESIM.dugmeOrta)} style={{ flex: 1, height: '100%', marginHorizontal: -1 }} />
+      <Image {...P9(ARAYUZ_RESIM.dugmeOrta)} style={{ flex: 1, height: '100%', marginHorizontal: -BINDIR }} />
       <Image {...P9(ARAYUZ_RESIM.dugmeSag)} style={{ width: uc, height: '100%' }} />
     </View>
   );
@@ -2118,7 +2120,7 @@ export function Hap3({ parca, w, h, oranUc }) {
   return (
     <View pointerEvents="none" style={{ flexDirection: 'row', width: w, height: h }}>
       <Image {...P9(parca[0])} style={{ width: uc, height: h }} />
-      <Image {...P9(parca[1])} style={{ width: Math.max(0, w - 2 * uc) + 2, height: h, marginHorizontal: -1 }} />
+      <Image {...P9(parca[1])} style={{ width: Math.max(0, w - 2 * uc) + 2 * BINDIR, height: h, marginHorizontal: -BINDIR }} />
       <Image {...P9(parca[2])} style={{ width: uc, height: h }} />
     </View>
   );
