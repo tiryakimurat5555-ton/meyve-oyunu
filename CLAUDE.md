@@ -471,6 +471,11 @@ terazi (tn_terazi) zincir araları ve gezegen (tn_uzay) halkasının içi de bey
 henüz yayında değil; aynı durumu başka geliştiriciler de yazıyor: puan hatasız gidiyor ama görünmüyor. KESİN NEDEN BİLİNMİYOR). basarim.js skorlariBildir: puanlar artık 50 başarımdan ÖNCE, üçü birlikte gider; Sıralamalar'a basınca
 yeniden gönderilir (en çok 3 sn bekler); Apple reddederse nedeni sunucu hata listesine düşer ("siralama <k>: …"; ozet.json hatalar). Haftalık tablo 28 Aralık'ta başlar. TELEFONDA DENENMEDİ.
 
+## iPHONE ÇÖKMESİ (26 Aralık 2026 ~23:45, Murat: ekran görüntüsünü yüklemek için çıktı, dönünce çökme raporu geldi, Paylaş'a bastı) — NEDEN KANITLANMADI
+En olası neden: b2ca336 güncellemesi 23:37'de çıkmıştı; oyun ana ekrandayken arka plana geçince guncelleme.js Updates.reloadAsync ile kendini yeniden başlatıyordu (sunucudaki son sürüm 01a2b412 = b2ca336).
+KALDIRILDI: reloadAsync hiç çağrılmaz, inen sürüm yalnız sonraki soğuk açılışta gelir (aşağıdaki eski "arka plana geçince yüklenir" notları GEÇERSİZ). KURAL: çalışan oyunda reloadAsync kullanma.
+RAPOR OKUMA: Deneme prism-ios `islem=cokme` (araclar/prism_cokme.mjs; tam günlük iş kaydında). 27 Aralık 00:05'te Apple'da henüz rapor yoktu: yeniden bak. Yerel çökmeler sunucudaki hata listesine DÜŞMEZ.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.

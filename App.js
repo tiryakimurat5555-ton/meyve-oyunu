@@ -160,9 +160,7 @@ export default function App() {
 
   // Güncelleme yalnız ana ekrandayken arka planda yüklenir: seviye ortasında, haritada ya da günlük ödülde
   // uygulamadan çıkıp dönen oyuncu kaldığı yerde devam eder (20 Aralık 2026, Murat: geri dönünce ana ekrana atıyordu)
-  const ekranAdRef = useRef('ana');
-  ekranAdRef.current = ekran.ad;
-  useEffect(() => guncellemeyiIzle(() => ekranAdRef.current === 'ana'), []);
+  useEffect(() => guncellemeyiIzle(), []);
   // Arka plan müziği: seviyede oyun müziği, öteki ekranlarda menü müziği
   useEffect(() => muzik(ekran.ad === 'oyun' ? 'oyun' : 'menu'), [ekran.ad]);
   // Sunucu (16 Aralık 2026): seviye istatistikleri ve hata günlüğü; bot oyunları sayılmaz
