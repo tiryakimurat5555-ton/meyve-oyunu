@@ -99,7 +99,7 @@ export function GorevPaneli({ durum, acik, al, sandikAl, kapat }) {
     const metin = t(gorevMetni(g), { n: g.n });
     const etiket = `${metin}, ${n} / ${g.n}, ${durum.alindi[i] ? t('ödül alındı') : tamam ? t('görev tamamlandı') : t('ödül: {odul}', { odul: odulMetni(odul) })}`;
     return (
-      <View key={i} style={[gst.satir, kisa ? { paddingVertical: 7 } : i === 0 && { marginTop: 14 }]}>
+      <View key={i} style={[gst.satir, kisa ? { paddingVertical: 7 } : i === 0 && { marginTop: 19 }]}>
         {RESIMLI_ARAYUZ && <PanoArka kose={14} tur={tamam && !durum.alindi[i] ? 'altin' : 'krem'} />}
         <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }} accessible accessibilityLabel={etiket}>
           <GorevSimge k={g.k} boy={kisa ? 36 : 44} />

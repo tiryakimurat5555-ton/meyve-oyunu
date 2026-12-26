@@ -1310,6 +1310,13 @@ export function Yildiz({ dolu, boy = 22, renk = '#ffc21a' }) {
   return <Text style={{ fontSize: boy, color: dolu ? renk : '#d3dbe3', lineHeight: boy * 1.15, textShadowColor: dolu ? '#c26a00' : 'transparent', textShadowRadius: 1, textShadowOffset: { width: 1, height: 1 } }}>★</Text>;
 }
 
+// Kaydırılan listenin kenarı bıçakla kesilmiş gibi durmasın: krem kart rengine doğru solar (yer: 'alt' | 'ust')
+const SOLMA = Array.from({ length: 12 }, (_, i) => Math.round(((i + 1) / 12) ** 1.3 * 100) / 100);
+export const SolmaKenar = ({ yer = 'alt', adim = 2 }) => (
+  <View pointerEvents="none" style={[{ position: 'absolute', left: 0, right: 0 }, yer === 'alt' ? { bottom: 0 } : { top: 0, transform: [{ rotate: '180deg' }] }]}>
+    {SOLMA.map((o, i) => <View key={i} style={{ height: adim, backgroundColor: `rgba(252,234,206,${o})` }} />)}
+  </View>
+);
 // Yeni ekran kısa bir solmayla gelir: resimler hazır olmadan yalnız yazılar görünmesin (altında aynı sahne durur: App SahneAlti)
 export function Beliren({ children, bekle = 130 }) {
   const a = useRef(new Animated.Value(0)).current;
@@ -2350,6 +2357,7 @@ export function GokkusagiKure({ H }) {
 }
 
 // Son satırda tek kısa sözcük kalmasın ("... dünyadaki oyuncularla / yarış."): son iki sözcük bölünmez boşlukla bağlanır
+// Sayı ile birimi de ayrılmaz: "2 saat" satır sonunda "2 / saat" diye bölünüyordu
 export function yetimsiz(metin) {
-  return typeof metin === 'string' && metin.length > 24 ? metin.replace(/ (\S{1,10}) (\S{1,4})$/, '\u00a0$1\u00a0$2').replace(/ (\S{1,10})$/, '\u00a0$1') : metin;
+  return typeof metin === 'string' && metin.length > 24 ? metin.replace(/(^|\s)(\d+) (?=\S)/g, '$1$2\u00a0').replace(/ (\S{1,10}) (\S{1,4})$/, '\u00a0$1\u00a0$2').replace(/ (\S{1,10})$/, '\u00a0$1') : metin;
 }

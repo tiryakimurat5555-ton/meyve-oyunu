@@ -4,7 +4,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from './Yazi';
-import { GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM, RESIMLI_ARAYUZ, PanoArka } from './gorsel';
+import { yetimsiz, GirisKart, st, oy, SekerDugme, ARAYUZ_RESIM, RESIMLI_ARAYUZ, PanoArka } from './gorsel';
 import { cal } from './ses';
 import { t } from './dil';
 import { DAVET_SEVIYE, davetBagla, davetDinle, davetHataMetni, davetPaylas, davetYenile, kodAyikla } from './davet';
@@ -95,7 +95,7 @@ export function DavetPaneli({ ilerleme, odulGeldi, kapat }) {
       <ScrollView style={{ alignSelf: 'stretch', flex: 1 }} contentContainerStyle={{ flexGrow: 1, flexShrink: 0, justifyContent: 'center', alignItems: 'center', paddingVertical: 12 }} keyboardShouldPersistTaps="handled">
             <GirisKart baslik={t('Arkadaşını davet et')}>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={ARAYUZ_RESIM.davetDostlar} boy={sik ? 64 : 112} />}
-        <Text style={[dst.metin, sik && { fontSize: 15, lineHeight: 20 }]}>{t('Arkadaşın senin bağlantınla oyunu indirip {n}. seviyeyi geçince ikiniz de 2 saat sınırsız can kazanırsınız.', { n: DAVET_SEVIYE })}</Text>
+        <Text style={[dst.metin, sik && { fontSize: 15, lineHeight: 20 }]}>{yetimsiz(t('Arkadaşın senin bağlantınla oyunu indirip {n}. seviyeyi geçince ikiniz de 2 saat sınırsız can kazanırsınız.', { n: DAVET_SEVIYE }))}</Text>
         {kod ? (
           <>
             <View style={dst.kodKutu} accessible accessibilityLabel={t('Davet kodun: {kod}', { kod: kodSoz })}>

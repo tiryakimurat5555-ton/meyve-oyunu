@@ -58,6 +58,8 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
 
   const yarin = GUNLUK_ODUL[durum.gun % 7];
   const yarinMetni = durum.gun === 7 ? t('Tebrikler! Yarın yeni hafta 1. günle başlıyor.') : t('Yarın gel: {n}. gün, {odul}', { n: durum.gun + 1, odul: odulMetni(yarin) });
+  // Ekranda "+3 Hamle" yazar; "artı 3 hamle" yalnız ekran okuyucu içindir
+  const yarinYazi = durum.gun === 7 || !yarin.hamle3 ? yarinMetni : yarinMetni.replace(t('{n} artı 3 hamle', { n: yarin.hamle3 }), t('+{n} Hamle', { n: 3 }) + (yarin.hamle3 > 1 ? ` ×${yarin.hamle3}` : ''));
 
   const ac = () => {
     if (acildi) return;
@@ -175,7 +177,7 @@ export default function GunlukEkrani({ durum, guc, siradaki, al, geri }) {
           <View style={[gst.not, RESIMLI_ARAYUZ && gst.resimliKutu]} accessible accessibilityLabel={(durum.alinabilir ? '' : t('Bugünün ödülü alındı.') + ' ') + yarinMetni}>
             {RESIMLI_ARAYUZ && <PanoArka kose={18} />}
             {!durum.alinabilir && <Text style={gst.notYazi}>{t('Bugünün ödülü alındı.')}</Text>}
-            <Text style={gst.notYazi}>{yarinMetni}</Text>
+            <Text style={gst.notYazi}>{yarinYazi}</Text>
           </View>
         ) : (
           <SekerDugme etiket={t('Aç, {n}. günün sepeti', { n: durum.gun })} yazi={t('Aç')} onPress={ac} stil={[{ marginTop: 8 }, RESIMLI_ARAYUZ ? { width: 260 } : gst.ac]} />
@@ -216,7 +218,7 @@ const gst = {
   sayacYazi: oy({ fontSize: 19, fontWeight: '900', color: '#5a2c0c', marginLeft: 4 }),
   dolap: { backgroundColor: 'rgba(255,248,232,0.82)', borderRadius: 24, borderWidth: 3, borderColor: '#e0b070', paddingTop: 12, paddingBottom: 8, alignItems: 'center' },
   gunNo: oy({ fontSize: 14, lineHeight: 20, paddingBottom: 2, fontWeight: '900', color: '#8f6b48' }),
-  gunBugun: oy({ color: '#e67e00', fontSize: 16, lineHeight: 22 }),
+  gunBugun: oy({ color: '#e67e00', fontSize: 16 }),
   odul: { flexDirection: 'row', alignItems: 'center', marginTop: 0, marginBottom: 6, minHeight: 22 },
   carpi: oy({ fontSize: 13, fontWeight: '900', color: '#5a2c0c', marginLeft: 2 }),
   tik: oy({ marginLeft: 3, fontSize: 15, fontWeight: '900', color: '#2fae4f' }),

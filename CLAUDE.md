@@ -488,6 +488,12 @@ DÜZELENLER (araclar/cizgili-tazele.py, asıl sayfalardan, kredisiz): çizgili �
 alt rafın sağ ucu 1-2 nokta aşağı kayıktı → sağ uç = sol ucun aynası, orta = sol ucun son sütunu; kutu ve çubuk kenarlarında minik koyu noktalar (parça bindirmesi 1 noktaydı) → BINDIR = hairlineWidth (KURAL: 9 / 3 parçalı
 resimlerde bunu kullan); tahta çerçevesinin iç kenarını düz renk kapatıyordu → yarı saydam; köşe çiçeğinin yaprağı hedef kutusuna değiyordu → küçüldü, indi; kar zemini köşeleri yuvarlak kesilir. iPhone, SE, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
 
+## ALBÜM / GÖREV / GÜNLÜK ÖDÜL / AYARLAR / DAVET VİDEOSU (26 Aralık 2026 14:47, Murat, 168 sn, yazısız) — YENİ SÜRÜM (b280208)
+TELEFONDA DOĞRULANAN: ana ekran, albüm ve kartı, görev ödülü alma, günlük ödül (2. gün), Ayarlar, Dil, davet kartı, paylaşma penceresi, WhatsApp'ta mesaj + resimli prismorchard.com önizlemesi; süsler hareketli. Seviye oynanmadı: yeni PATLAMA
+EFEKTLERİNİN AKICILIĞI HÂLÂ GÖRÜLMEDİ. DÜZELENLER: albüm listesi üstte ve altta düz kesiliyordu → SolmaKenar (gorsel.js; yeni kaydırılan listede bunu kullan); bakılan kartın "!" işareti hemen kalkar; günlük ödül notunda "1 artı 3 hamle" →
+"+3 Hamle" (sözle yazılan biçim yalnız VO'da); ödül alınınca raflar 2 nokta yukarı kayıyordu; davet yazısı "2 / saat" diye bölünüyordu → yetimsiz() sayı ile birimi ayırmaz; Ayarlar / Dil / Günlük görevler kutusu kurdeleye fazla yakındı.
+Deneme: araclar/gercek/album-dene.cjs. TELEFONDA DENENMEDİ.
+
 ## SEVİYE 47-48 VİDEOLARI (26 Aralık 2026 14:32 ve 14:37, Murat, yazısız) — İKİSİ DE 3752903'TEN ÖNCEKİ SÜRÜM (düz ışın, beyaz halka, kontursuz "+100"; yeni sürüm hâlâ telefona inmemiş)
 BULUNAN: 47. seviyede kelebek ve yapraklar tam başlangıç yerinde donmuştu (sarı yaprak Hamle kutusunun altında yarım duruyordu); 48'de uçuyorlardı. Büyük olasılıkla iPhone arka planda sürekli yerel döngüyü bırakıyor (KANITLANMADI) →
 sakin.js useDonusSayisi: oyuna her dönüşte (AppState active) useSusDongu ve useDonguDeger (sahne.js useDongu + useDonus) yeniden kurulur, kaldığı yerden sürer. KURAL: sürekli süs döngüsünü çıplak Animated.loop ile kurma.

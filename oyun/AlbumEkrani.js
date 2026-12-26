@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Text } from './Yazi';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { yetimsiz, st, oy, UnlemRozet, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
+import { SolmaKenar, yetimsiz, st, oy, UnlemRozet, TAM, MEYVELER, ARAYUZ_RESIM, GirisKart, GucDaire, KurdeleBaslik, PanoArka, SekerDugme, Simge, TahtaDaire, okuyucuOdak, siraliDuyur } from './gorsel';
 import Sahne, { bolumNo } from './sahne';
 import { Cubuk, OdulSimge } from './GorevPaneli';
 import { odulMetni } from './Paneller';
@@ -24,9 +24,8 @@ const Nokta = ({ stil }) => (
   <UnlemRozet boy={24} stil={[{ right: undefined, top: undefined }, stil]} />
 );
 
-function Kart({ x, acik, son, boy, en, ac, odakRef, ara }) {
+function Kart({ x, acik, yeni, boy, en, ac, odakRef, ara }) {
   const var_ = bulundu(x, acik);
-  const yeni = yeniMi(x, acik, son);
   const { ad } = kartYazisi(x);
   const kaynak = kartResmi(x);
   const zipla = useRef(new Animated.Value(0)).current;
@@ -129,7 +128,10 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
   const { width: EG, height: EY } = useWindowDimensions();
   const sahne = sahneSirasi(seviyeAl(siradaki), bolumNo); // ana ekranla aynı sahne
   // Ödülü bekleyen ya da yeni kartı olan ilk sayfa açılır; yoksa meyveler
-  const isaretli = (s) => odulHazir(s, acik, alinan) || s.kartlar.some((x) => yeniMi(x, acik, son));
+  // Bakılan kartın "!" işareti hemen kalkar (26 Aralık videosu: kart açılıp kapandıktan sonra da duruyordu)
+  const [gorulen, setGorulen] = useState({});
+  const yeniKart = (x) => yeniMi(x, acik, son) && !gorulen[x.k];
+  const isaretli = (s) => odulHazir(s, acik, alinan) || s.kartlar.some(yeniKart);
   const [sira, setSira] = useState(() => Math.max(0, ALBUM.findIndex(isaretli)));
   const [bakilan, setBakilan] = useState(null);
   const [sayilar, setSayilar] = useState([]);
@@ -153,7 +155,7 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
   const notZ = useRef(null);
   useEffect(() => () => clearTimeout(notZ.current), []);
   const kartAc = (x) => {
-    if (bulundu(x, acik)) { cal('dugme'); setBakilan(x); return; }
+    if (bulundu(x, acik)) { cal('dugme'); setBakilan(x); setGorulen((g) => (g[x.k] ? g : { ...g, [x.k]: true })); return; }
     const m = t('Seviye {n} geçilince açılır', { n: x.seviye });
     setNot(m);
     cal('gecersiz', 0.7);
@@ -169,6 +171,10 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
   // Üç sıralık sayfa (Meyveler) kaydırmadan sığsın: az taşıyorsa kartlar biraz küçülür (telefonda son sıranın adı şeridin altında kesiliyordu).
   // Uzun sayfalarda yarım görünen sıra kalır, kaydırılacağını gösterir.
   const [listeB, setListeB] = useState(0);
+  const [icerikB, setIcerikB] = useState(0);
+  const [kayma, setKayma] = useState({ ust: false, alt: true }); // yukarıda / aşağıda gizli kart var mı
+  const kaydi = (y) => setKayma((k) => { const ust = y > 3, alt = y + listeB < icerikB - 3; return k.ust === ust && k.alt === alt ? k : { ust, alt }; });
+  useEffect(() => { kaydi(0); }, [sira, listeB, icerikB]);
   const tamBoy = Math.min(92, en - 18);
   const sigan = Math.floor((listeB - 14) / 3) - 38 - 6;
   const kucult = listeB > 0 && Math.ceil(sayfa.kartlar.length / sutun) === 3 && sigan < tamBoy + 6 && sigan >= 72;
@@ -229,13 +235,17 @@ export default function AlbumEkrani({ acik, son, alinan, odulAl, siradaki, geri,
             <Text style={ast.sayfaAd}>{t(sayfa.ad)}</Text>
             <Text style={ast.sayfaSayi}>{sayfa.kartlar.filter((x) => bulundu(x, acik)).length}/{sayfa.kartlar.length}</Text>
           </View>
-          <ScrollView ref={kaydirma} onLayout={(e) => setListeB(e.nativeEvent.layout.height)} style={{ flex: 1, minHeight: 0 }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 6 }}>
+          <View style={{ flex: 1, minHeight: 0 }}>
+          <ScrollView ref={kaydirma} onScroll={(e) => kaydi(e.nativeEvent.contentOffset.y)} scrollEventThrottle={32} onContentSizeChange={(w, h) => setIcerikB(h)} onLayout={(e) => setListeB(e.nativeEvent.layout.height)} style={{ flex: 1, minHeight: 0 }} contentContainerStyle={{ paddingTop: 8, paddingBottom: 6 }}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: en * sutun, alignSelf: 'center' }}>
               {sayfa.kartlar.map((x) => (
-                <Kart key={x.k} x={x} acik={acik} son={son} boy={boy} en={en} ara={kucult ? 6 : 12} ac={kartAc} odakRef={(o) => { kartRef.current[x.k] = o; }} />
+                <Kart key={x.k} x={x} acik={acik} yeni={yeniKart(x)} boy={boy} en={en} ara={kucult ? 6 : 12} ac={kartAc} odakRef={(o) => { kartRef.current[x.k] = o; }} />
               ))}
             </View>
           </ScrollView>
+          {kayma.ust && <SolmaKenar yer="ust" />}
+          {kayma.alt && icerikB > listeB + 3 && <SolmaKenar />}
+          </View>
           <SayfaOdulu sayfa={sayfa} acik={acik} alinan={alinan} al={odulAl} />
         </View>
       </View>
