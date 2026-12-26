@@ -465,6 +465,10 @@ iOS 1.0.0 (7) VALID, TestFlight iç testte (ios-derle 51998500822; Apple uyarıs
 SIRA: Murat iPhone'da birkaç gün dener → düzeltmeler (JS ise OTA) → gizlilik etiketi (Murat) + öteki formlar → Bot düğmesi gizlenir → Murat onaylayınca Apple incelemesi. expo-web-browser iki sürüm yükleniyordu → overrides.
 GRUP E-POSTASI (test çağrısı) metni hazır, Murat henüz ONAYLAMADI (26 Aralık 22:36). Grup 21 üye; adresler bu depoya YAZILMAZ.
 
+## KUPALAR KARTI GÖRÜNTÜSÜ (26 Aralık 2026 23:32, Murat, yazısız) — YENİ PAKET (7) TELEFONDA
+TELEFONDA DOĞRULANAN: Kupalar kartı açılıyor, Game Center başarım bildirimi Türkçe ve rozetiyle geldi ("Dolu Sepet, 50. seviyeyi geç."). DÜZELENLER (araclar/kupa-resimleri.py): kupanın kulp araları beyazdı, resim 160 px / 256 renkti;
+terazi (tn_terazi) zincir araları ve gezegen (tn_uzay) halkasının içi de beyazdı. KURAL: beyaz zeminden kesilen resimde kapalı boşluklara (kulp, halka, zincir arası) bak. Sıralamalar ekranı TELEFONDA GÖRÜLMEDİ.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.
