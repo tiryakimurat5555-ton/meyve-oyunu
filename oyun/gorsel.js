@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AccessibilityInfo, Animated, Easing, Image, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useDonus, useSusDongu, useDonusSayisi } from './sakin';
+import { StatusBar } from 'expo-status-bar';
 import { Text } from './Yazi';
 
 // Oyunun yazı tipi (16 Aralık 2026, Murat: yazılar oyun temasına uygun olsun).
@@ -1367,6 +1368,8 @@ export function KurdeleBaslik({ yazi, zor, sayfa, okuma, acildi }) {
   }, [acildi]);
   return (
     <View style={[{ height: 64, marginTop: -54, marginBottom: 2, width: 300, alignSelf: 'center', alignItems: 'center', justifyContent: 'center' }, sayfa && { marginTop: 0, marginBottom: 0, transform: [{ scale: 0.8 }] }]}>
+      {/* Kart açıkken arka plan kararır: saat ve pil beyaz olsun (27 Aralık 2026; siyah kalınca okunmuyordu) */}
+      {!sayfa && acildi !== false && <StatusBar style="light" />}
       <Image source={zor ? ARAYUZ_RESIM.kurdeleZor : ARAYUZ_RESIM.kurdele} style={{ position: 'absolute', width: 300, height: 100, top: -18 }} resizeMode="contain" fadeDuration={0} />
       <Text ref={baslikRef} accessibilityRole="header" accessibilityLabel={okuma || undefined} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.55} style={oy({ fontSize: yazi.length > 16 ? 21 : yazi.length > 11 ? 23 : 30, maxWidth: 200, textAlign: 'center', color: '#ffffff', marginTop: -28, textShadowColor: zor ? '#3d1470' : '#8a1d3c', textShadowRadius: 0, textShadowOffset: { width: 0, height: 2 } })}>{yazi}</Text>
     </View>

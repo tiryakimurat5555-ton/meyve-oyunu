@@ -476,6 +476,12 @@ En olası neden: b2ca336 güncellemesi 23:37'de çıkmıştı; oyun ana ekranday
 KALDIRILDI: reloadAsync hiç çağrılmaz, inen sürüm yalnız sonraki soğuk açılışta gelir (aşağıdaki eski "arka plana geçince yüklenir" notları GEÇERSİZ). KURAL: çalışan oyunda reloadAsync kullanma.
 RAPOR OKUMA: Deneme prism-ios `islem=cokme` (araclar/prism_cokme.mjs; tam günlük iş kaydında). 27 Aralık 00:05'te Apple'da henüz rapor yoktu: yeniden bak. Yerel çökmeler sunucudaki hata listesine DÜŞMEZ.
 
+## "HAMLELER BİTTİ" KARTI + REKLAM (27 Aralık 2026 00:07, Murat, yazısız: seviye 51, "Şu an reklam yok")
+Kart telefonda düzgün. DÜZELEN: kart açıkken saat / pil siyah kalıyordu → KurdeleBaslik kart başlığında <StatusBar style="light">. REKLAM GELMEMESİ BEKLENEN: Google yardım sayfası (admob/answer/9469204): iOS uygulaması App Store'da
+listelenene dek Google reklamı göstermez; yayından sonra inceleme sürerken de sınırlı gelir. reklam.js reklamHatasi: neden sunucu hata listesine ("reklam <tür>: …"). SORULDU (yanıt bekleniyor): yayına dek Google DENEME reklamı
+(REKLAM_BIRIM / REKLAM_ODULLU boş = deneme birimi; Apple'a başvurmadan önce gerçek kimliklere dön). AÇIK KARAR: yayının ilk günlerinde reklam dolmazsa oyuncu +5'i alamıyor (bedava verilsin mi).
+DENEME NOTU: araclar/web-deneme/odullu-dene.cjs seviyede beyaz kalıyor (eski taklitte eksik bileşen, bu değişiklikten önce de); tahta için araclar/gercek kullan.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.

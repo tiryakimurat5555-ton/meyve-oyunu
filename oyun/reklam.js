@@ -6,6 +6,7 @@ import { Platform, TurboModuleRegistry, NativeModules } from 'react-native';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import { muzikDuraklat } from './ses';
 import { K } from './dil';
+import { hataBildir } from './sunucu';
 import { REKLAM_BIRIM, REKLAM_ODULLU } from './reklamAyarlari';
 
 export const REKLAM_ARALIK = 10;
@@ -33,6 +34,14 @@ try {
 
 export function reklamVarMi() {
   return !!mod && !rusya;
+}
+
+// Reklam gelmezse Google'ın nedeni sunucudaki hata listesinde görünsün (tür başına oturumda bir kez): "reklam hamle: ...no-fill"
+const bildirilen = {};
+function reklamHatasi(tur, e) {
+  if (bildirilen[tur]) return;
+  bildirilen[tur] = true;
+  hataBildir('reklam ' + tur + ': ' + String((e && (e.message || e.code)) || 'neden yok').slice(0, 200));
 }
 
 let hazirSoz = null;
@@ -120,7 +129,8 @@ function yukle() {
       k.yuklendi = true;
       k.bekleyen.splice(0).forEach((f) => f(true));
     });
-    k.reklam.addAdEventListener(AdEventType.ERROR, () => {
+    k.reklam.addAdEventListener(AdEventType.ERROR, (e) => {
+      reklamHatasi('gecis', e);
       k.hata = true;
       k.bekleyen.splice(0).forEach((f) => f(false));
     });
@@ -219,7 +229,8 @@ function odulluYukle(tur) {
     k.reklam.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => {
       k.odul = true;
     });
-    k.reklam.addAdEventListener(AdEventType.ERROR, () => {
+    k.reklam.addAdEventListener(AdEventType.ERROR, (e) => {
+      reklamHatasi(tur, e);
       k.hata = true;
       bitir(false);
     });
