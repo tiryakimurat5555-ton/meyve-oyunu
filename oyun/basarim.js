@@ -8,6 +8,7 @@ import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import { GOOGLE_BASARIM, GOOGLE_SIRALAMA } from './basarimKimlik';
+import { hataBildir } from './sunucu';
 
 const KAYIT = 'meyve-basarim-v1';
 
@@ -140,6 +141,7 @@ async function girisYap() {
   return girisVar;
 }
 
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 let bekleyen = null;
 let sonIlerleme = null;
 // İlerleme değişince (App) ya da sayaç artınca çağrılır: artan başarımları platforma bildirir (art arda çağrılarda bir kez, 1,5 sn sonra).
@@ -150,9 +152,44 @@ export function basarimlariGuncelle(ilerleme) {
   bekleyen = setTimeout(() => bildir(sonIlerleme), 1500);
 }
 
+// Sıralama tabloları: yalnız artınca gönderilir (haftalık puan hafta değişince sıfırdan). hepsi: ekran açılırken değer aynı olsa da
+// yeniden gönderilir (platform en iyisini tutar; önceki gönderim boşa gitmiş olabilir). Üçü birlikte gider, biri takılsa öbürü beklemez.
+async function skorlariBildir(ilerleme, hepsi) {
+  if (!SIRALAMA_VAR) return;
+  const d = degerler(ilerleme);
+  const hafta = haftaAnahtari();
+  const degerTablo = { seviye: d.seviye || 0, yildiz: d.yildiz || 0, hafta: sayac.haftaAnahtar === hafta ? sayac.haftaPuan || 0 : 0 };
+  let degisti = false;
+  await Promise.all(
+    SIRALAMALAR.map(async (k) => {
+      const id = siraKimlik(k);
+      const v = degerTablo[k];
+      if (!id || !(v > 0)) return;
+      const anahtar = 'lb:' + id + (k === 'hafta' ? ':' + hafta : '');
+      if (!hepsi && v <= (bildirilen[anahtar] || 0)) return;
+      try {
+        await yerel.skor(id, Math.floor(v));
+        if (k === 'hafta') for (const a of Object.keys(bildirilen)) if (a.startsWith('lb:' + id + ':') && a !== anahtar) delete bildirilen[a];
+        bildirilen[anahtar] = v;
+        degisti = true;
+      } catch (e) {
+        // Nedeni sunucudaki hata listesinde görünsün (tablo başına oturumda bir kez)
+        if (!skorHatasi[k]) {
+          skorHatasi[k] = true;
+          hataBildir('siralama ' + k + ': ' + String((e && e.message) || e).slice(0, 160));
+        }
+      }
+    })
+  );
+  if (degisti) yaz();
+}
+const skorHatasi = {};
+
 async function bildir(ilerleme) {
   await yukle();
   if (!BASARIM_VAR || !(await girisYap())) return;
+  // Önce sıralama: 50 başarım tek tek gittiği için sonda kalınca geç ulaşıyordu (26 Aralık 2026)
+  await Promise.race([skorlariBildir(ilerleme, false), bekle(8000)]);
   const d = degerler(ilerleme);
   let degisti = false;
   for (const b of BASARIMLAR) {
@@ -168,24 +205,6 @@ async function bildir(ilerleme) {
       degisti = true;
     } catch {
       // ağ yok ya da giriş düştü: sonraki güncellemede yeniden denenir
-    }
-  }
-  // Sıralama tabloları: yalnız artınca gönderilir (haftalık puan hafta değişince sıfırdan)
-  if (SIRALAMA_VAR) {
-    const hafta = haftaAnahtari();
-    const degerTablo = { seviye: d.seviye || 0, yildiz: d.yildiz || 0, hafta: sayac.haftaAnahtar === hafta ? sayac.haftaPuan || 0 : 0 };
-    for (const k of SIRALAMALAR) {
-      const id = siraKimlik(k);
-      const v = degerTablo[k];
-      if (!id || !(v > 0)) continue;
-      const anahtar = 'lb:' + id + (k === 'hafta' ? ':' + hafta : '');
-      if (v <= (bildirilen[anahtar] || 0)) continue;
-      try {
-        await yerel.skor(id, Math.floor(v));
-        if (k === 'hafta') for (const a of Object.keys(bildirilen)) if (a.startsWith('lb:' + id + ':') && a !== anahtar) delete bildirilen[a];
-        bildirilen[anahtar] = v;
-        degisti = true;
-      } catch {}
     }
   }
   if (degisti) yaz();
@@ -221,7 +240,12 @@ export async function sayacEkle(ekler) {
 export async function siralamalariGoster() {
   if (!yerel || !yerel.siralama) return false;
   girisDenendi = false;
-  await girisYap();
+  // Giriş yeni tamamlandıysa bekleyen puanlar önce gitsin; ağ yavaşsa ekran en çok 3 sn bekler
+  if (await girisYap()) {
+    await yukle();
+    await Promise.race([skorlariBildir(sonIlerleme, true), bekle(3000)]);
+    basarimlariGuncelle(null);
+  }
   try {
     await yerel.siralama();
     return true;
@@ -234,7 +258,7 @@ export async function siralamalariGoster() {
 export async function basarimlariGoster() {
   if (!yerel) return false;
   girisDenendi = false;
-  await girisYap();
+  if (await girisYap()) basarimlariGuncelle(null);
   try {
     await yerel.goster();
     return true;

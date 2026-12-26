@@ -467,7 +467,9 @@ GRUP E-POSTASI (test çağrısı) metni hazır, Murat henüz ONAYLAMADI (26 Aral
 
 ## KUPALAR KARTI GÖRÜNTÜSÜ (26 Aralık 2026 23:32, Murat, yazısız) — YENİ PAKET (7) TELEFONDA
 TELEFONDA DOĞRULANAN: Kupalar kartı açılıyor, Game Center başarım bildirimi Türkçe ve rozetiyle geldi ("Dolu Sepet, 50. seviyeyi geç."). DÜZELENLER (araclar/kupa-resimleri.py): kupanın kulp araları beyazdı, resim 160 px / 256 renkti;
-terazi (tn_terazi) zincir araları ve gezegen (tn_uzay) halkasının içi de beyazdı. KURAL: beyaz zeminden kesilen resimde kapalı boşluklara (kulp, halka, zincir arası) bak. Sıralamalar ekranı TELEFONDA GÖRÜLMEDİ.
+terazi (tn_terazi) zincir araları ve gezegen (tn_uzay) halkasının içi de beyazdı. KURAL: beyaz zeminden kesilen resimde kapalı boşluklara (kulp, halka, zincir arası) bak. 23:44: SIRALAMALAR ekranı açıldı, üç tablo Türkçe adı ve resmiyle; ama hepsinde kum saati + "Sıralama yok" (tablolar Apple'da
+henüz yayında değil; aynı durumu başka geliştiriciler de yazıyor: puan hatasız gidiyor ama görünmüyor. KESİN NEDEN BİLİNMİYOR). basarim.js skorlariBildir: puanlar artık 50 başarımdan ÖNCE, üçü birlikte gider; Sıralamalar'a basınca
+yeniden gönderilir (en çok 3 sn bekler); Apple reddederse nedeni sunucu hata listesine düşer ("siralama <k>: …"; ozet.json hatalar). Haftalık tablo 28 Aralık'ta başlar. TELEFONDA DENENMEDİ.
 
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
