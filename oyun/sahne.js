@@ -5,7 +5,7 @@
 import { YAPRAK_RESIM } from './yaprakResim';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Image, View } from 'react-native';
-import { useSakin } from './sakin';
+import { useDonguDeger, useSakin } from './sakin';
 
 // Resimli bölüm arka planları (16 Aralık 2026: 32 temel sahnenin hepsi; türetilen sahneler (tret) tabanının resmini kullanır). Resim varsa gök, güneş, bulut ve tepeler çizilmez;
 // uçuşan taç yaprakları / kelebekler resmin üstünde kalır.
@@ -819,12 +819,7 @@ function karis(a, b, t) {
 // 0'dan 1'e sürekli dönen değer (hareket kapalıysa durur)
 function useDongu(sure, hareket) {
   const v = useRef(new Animated.Value(0)).current;
-  useEffect(() => {
-    if (!hareket) return undefined;
-    const a = Animated.loop(Animated.timing(v, { toValue: 1, duration: sure, easing: Easing.linear, useNativeDriver: true }));
-    a.start();
-    return () => a.stop();
-  }, [hareket, sure]);
+  useDonguDeger(v, sure, Easing.linear, hareket);
   return v;
 }
 

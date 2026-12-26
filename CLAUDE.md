@@ -488,6 +488,11 @@ DÜZELENLER (araclar/cizgili-tazele.py, asıl sayfalardan, kredisiz): çizgili �
 alt rafın sağ ucu 1-2 nokta aşağı kayıktı → sağ uç = sol ucun aynası, orta = sol ucun son sütunu; kutu ve çubuk kenarlarında minik koyu noktalar (parça bindirmesi 1 noktaydı) → BINDIR = hairlineWidth (KURAL: 9 / 3 parçalı
 resimlerde bunu kullan); tahta çerçevesinin iç kenarını düz renk kapatıyordu → yarı saydam; köşe çiçeğinin yaprağı hedef kutusuna değiyordu → küçüldü, indi; kar zemini köşeleri yuvarlak kesilir. iPhone, SE, iPad önizlemesi temiz. TELEFONDA DENENMEDİ.
 
+## SEVİYE 47-48 VİDEOLARI (26 Aralık 2026 14:32 ve 14:37, Murat, yazısız) — İKİSİ DE 3752903'TEN ÖNCEKİ SÜRÜM (düz ışın, beyaz halka, kontursuz "+100"; yeni sürüm hâlâ telefona inmemiş)
+BULUNAN: 47. seviyede kelebek ve yapraklar tam başlangıç yerinde donmuştu (sarı yaprak Hamle kutusunun altında yarım duruyordu); 48'de uçuyorlardı. Büyük olasılıkla iPhone arka planda sürekli yerel döngüyü bırakıyor (KANITLANMADI) →
+sakin.js useDonusSayisi: oyuna her dönüşte (AppState active) useSusDongu ve useDonguDeger (sahne.js useDongu + useDonus) yeniden kurulur, kaldığı yerden sürer. KURAL: sürekli süs döngüsünü çıplak Animated.loop ile kurma.
+Ayrıca: biten güçlendirici saydamdı (bahçe görünüyordu) → daire dolu, simge soluk; puan yazıları ışınların altındaydı → en üstte çizilir; damlalar ilk anda dikey yığılıyordu. Deneme araclar/gercek/donus-dene.cjs. TELEFONDA DENENMEDİ.
+
 ## ÜÇÜNCÜ TARAMA: YÜKSEK ÇÖZÜNÜRLÜK + PATLAMA EFEKTLERİ (26 Aralık 2026, Murat: "Baştan sona tekrar yüksek çözünürlükle incele")
 Menü ve kartlar neredeyse gerçek boyda, 66 giriş kartı, 24 yeni tahta (çift bölümleri dahil), 32 arka plan, 14 harita teması, ağır çekimde özel meyve birleşimleri.
 DÜZELENLER: (1) EFEKTLER düz çizimdi → assets/efekt (araclar/efekt-resimleri.py; 9 renk × ışın, halka, damla + parlama, yildiz), gorsel.js EFEKT / efektTakimi(hex → en yakın renk): Isin (patlayan meyveden iki yana açılır),

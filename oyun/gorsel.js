@@ -1564,7 +1564,7 @@ export function Patlama({ e, H, bitti }) {
               {
                 opacity: sondur,
                 transform: [
-                  { translateX: t.interpolate({ inputRange: [0, 1], outputRange: [0, Math.cos(rad) * H * d.uzak] }) },
+                  { translateX: t.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, Math.cos(rad) * H * d.uzak * 0.85, Math.cos(rad) * H * d.uzak] }) },
                   { translateY: t.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, uy, uy + H * 0.55] }) },
                   { scale: t.interpolate({ inputRange: [0, 0.15, 1], outputRange: [0.5, 1.15, 0.55] }) },
                 ],

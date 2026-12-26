@@ -2774,7 +2774,6 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
             <EfektOnYukle />
             {efektler.map((e) => {
               if (e.tip === 'patlama') return <Patlama key={e.id} e={e} H={H} bitti={efektKaldir} />;
-              if (e.tip === 'puan') return <PuanYazisi key={e.id} e={e} H={H} bitti={efektKaldir} />;
               if (e.tip === 'isin') return <Isin key={e.id} e={e} H={H} N={N} bitti={efektKaldir} />;
               if (e.tip === 'dalga') return <Dalga key={e.id} e={e} H={H} bitti={efektKaldir} />;
               if (e.tip === 'gokkusagi') return <GokkusagiIsinlari key={e.id} e={e} H={H} bitti={efektKaldir} />;
@@ -2786,6 +2785,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
               if (e.tip === 'cicek') return <CicekAcma key={e.id} e={e} H={H} bitti={efektKaldir} />;
               return null;
             })}
+            {/* Puanlar en üstte: ışınların altında kalıyordu */}
+            {efektler.map((e) => (e.tip === 'puan' ? <PuanYazisi key={e.id} e={e} H={H} bitti={efektKaldir} /> : null))}
           </View>
           {vo &&
             asama === 'oyun' &&
@@ -3170,10 +3171,10 @@ function GucDugmesi({ ad, simge, simgeYazi, yazi, sayi, secili, etiket, onPress,
       hitSlop={6}
       style={({ pressed }) => [{ alignItems: 'center', marginHorizontal: 7 }, pressed && { transform: [{ scale: 0.92 }] }]}
     >
-      <View style={[yst.gucDaire, resim && yst.gucDaireResim, secili && yst.gucSecili, secili && resim && yst.gucSeciliResim, bos && { opacity: 0.5 }]}>
+      <View style={[yst.gucDaire, resim && yst.gucDaireResim, secili && yst.gucSecili, secili && resim && yst.gucSeciliResim, bos && !resim && { opacity: 0.5 }]}>
         {resim && <View style={{ position: 'absolute', left: -4, top: -4 }}><GucDaire boy={62} /></View>}
         {resim ? (
-          <Image source={resim} style={{ position: 'absolute', left: 7, top: 7, width: 40, height: 40 }} resizeMode="contain" fadeDuration={0} />
+          <Image source={resim} style={{ position: 'absolute', left: 7, top: 7, width: 40, height: 40, opacity: bos ? 0.35 : 1 }} resizeMode="contain" fadeDuration={0} />
         ) : simgeYazi ? (
           <Text style={yst.gucSimgeYazi}>{simgeYazi}</Text>
         ) : (

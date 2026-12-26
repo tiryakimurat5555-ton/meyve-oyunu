@@ -422,7 +422,9 @@ const StyleSheet = {
 };
 
 const PanResponder = { create: (cfg) => ({ panHandlers: { __pan: cfg } }) };
-const AppState = { addEventListener: () => ({ remove() {} }) };
+const APP_DINLER = new Set();
+const AppState = { currentState: 'active', addEventListener: (ad, f) => { if (ad === 'change') APP_DINLER.add(f); return { remove() { APP_DINLER.delete(f); } }; } };
+globalThis.__appDurum = (a) => APP_DINLER.forEach((f) => f(a)); // deneme: oyuna dönüş ('active')
 // window.__platform = 'android' ile Android denenir
 const Platform = { OS: (typeof window !== 'undefined' && window.__platform) || 'ios', select: (o) => (o[Platform.OS] !== undefined ? o[Platform.OS] : o.default) };
 function TextInput(p) {
