@@ -499,6 +499,12 @@ basvuru-hazirla yeniden → Murat'a son onay sorusu → submitted:true (betikte 
 12:15: Murat gizlilik etiketini YAYINLADI, oyun sürümü inceleme taslağına girdi (54 öge). APPLE İNCELEMESİNE GÖNDERİLDİ (12:33, Murat 12:32 "Gönder"): 1.0.0 (8), WAITING_FOR_REVIEW.
 Durum: prism-ios `islem=basvuru-durum`. Onaylansa da kendiliğinden yayınlanmaz (MANUAL): Murat "yayınla" deyince. İnceleme sürerken OTA ile büyük değişiklik gönderme (inceleyen de alır). Ret gelirse nedenini oku, düzelt, yeniden göndermeden sor.
 
+## APP STORE'DA YAYINA ÇIKINCA YAPILACAK (27 Aralık 2026 13:19, Murat: "Unutma") — MURAT "yayınla" DEYİNCE BU LİSTEYİ KENDİN AÇ, O SORMADAN HATIRLAT
+1. AdMob (https://apps.admob.com): iPhone uygulamasını (~6939126941) App Store sayfasına bağla (6847753353); bağlanmadan Google incelemez, reklam sınırlı gelir (inceleme genelde 2-3 gün).
+2. app-ads.txt denetimi (prismorchard.com/app-ads.txt hazır). 3. AB izin mesajı: "Yayınla" 20 Aralık'ta soluktu, yeniden dene. 4. Murat kendi gerçek reklamlarına DOKUNMASIN.
+5. Android: aynı bağlama, Play'de herkese açılınca (kapalı testteki uygulama bağlanamaz). Adım adım, bağlantı vererek anlat.
+AÇIK SORU (13:15): sunucuya çevrimiçi sayısı (son 10 dk) + Murat'a özel istatistik sayfası önerildi, yanıt yok.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.
