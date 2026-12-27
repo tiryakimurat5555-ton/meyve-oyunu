@@ -496,6 +496,8 @@ YAPILDI (27 Aralık 12:00): iOS 1.0.0 (8) TestFlight'ta ve App Store sürümüne
 adresleri dolu. `islem=basvuru-hazirla`: inceleme TASLAĞINDA 50 başarım + 3 sıralama var; oyun sürümü "cannot be reviewed" ile eklenemedi (büyük olasılıkla gizlilik etiketi boş). SIRA: Murat etiketi yayınlar + yapı 8'i dener →
 basvuru-hazirla yeniden → Murat'a son onay sorusu → submitted:true (betikte bilerek yok).
 
+12:15: Murat gizlilik etiketini YAYINLADI, oyun sürümü inceleme taslağına girdi (54 öge). HENÜZ GÖNDERİLMEDİ; son onay soruldu.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.
