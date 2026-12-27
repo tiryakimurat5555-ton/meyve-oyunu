@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSUserTrackingUsageDescription": "Tu permiso nos deja mostrarte anuncios acordes con tus intereses. Prism Orchard sigue siendo gratis de todos modos."
+    "NSUserTrackingUsageDescription": "Tu permiso nos deja mostrarte anuncios acordes con tus intereses. Prism Orchard sigue siendo gratis de todos modos.",
+    "NSPhotoLibraryAddUsageDescription": "Si eliges \"Guardar imagen\" al compartir, la imagen de tu resultado se añade a Fotos."
   }
 }

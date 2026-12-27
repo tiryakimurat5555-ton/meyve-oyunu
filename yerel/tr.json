@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSUserTrackingUsageDescription": "İzin verirsen sana ilgini çekecek reklamlar gösterebiliriz. Prism Orchard her durumda ücretsiz kalır."
+    "NSUserTrackingUsageDescription": "İzin verirsen sana ilgini çekecek reklamlar gösterebiliriz. Prism Orchard her durumda ücretsiz kalır.",
+    "NSPhotoLibraryAddUsageDescription": "Paylaş ekranında \"Resmi Kaydet\"i seçersen sonuç resmin Fotoğraflar'a eklenir."
   }
 }

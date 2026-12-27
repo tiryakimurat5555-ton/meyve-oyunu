@@ -23,6 +23,7 @@
           "fr"
         ],
         "CFBundleAllowMixedLocalizations": true,
+        "NSPhotoLibraryAddUsageDescription": "If you choose \"Save Image\" when sharing, your result picture is added to Photos.",
         "UISupportedInterfaceOrientations~ipad": [
           "UIInterfaceOrientationPortrait",
           "UIInterfaceOrientationPortraitUpsideDown"

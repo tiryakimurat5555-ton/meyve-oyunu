@@ -134,7 +134,8 @@ export function CanYokPaneli({ can, oyna, kapat, canKazan }) {
     if (durum === 'yukle') return;
     setDurum('yukle');
     const s = await odulluGoster('can');
-    if (s === 'kazanildi') {
+    // Reklam gelmediyse can yine verilir (27 Aralık 2026)
+    if (s === 'kazanildi' || s === 'yok') {
       setDurum(null);
       cal('ozel_olustu');
       canKazan();

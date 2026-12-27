@@ -10,6 +10,7 @@ import { requireOptionalNativeModule } from 'expo-modules-core';
 import { kurulumKimligi, SUNUCU_ADRES } from './sunucu';
 import { kayitTemizle } from './kayitBirlestir';
 import { GOOGLE_ANDROID_ISTEMCI, GOOGLE_IOS_ISTEMCI } from './girisAyarlari';
+import { sahipJetonu } from './sahip';
 import { t, K } from './dil';
 
 const HESAP_KAYIT = 'meyve-hesap-v1';
@@ -161,7 +162,7 @@ export function useGoogleJetonu(jetonGeldi, hataOldu) {
 // Dönüş: { kayit (birleşik), yeni (hesapta önceden kayıt yoktu), bulut ({acik, yildiz} | null) }
 export async function hesapBagla(saglayici, jeton, ilerleme) {
   const v = await istek('/hesap/bagla', { i: kurulumKimligi(), s: saglayici, j: jeton, kayit: kayitTemizle(ilerleme) });
-  await durumYaz({ o: v.o, saglayici, son: Date.now() });
+  await durumYaz({ o: v.o, saglayici, son: Date.now(), ...(sahipJetonu(jeton) ? { sahip: true } : {}) });
   return { kayit: v.kayit, yeni: !!v.yeni, bulut: v.bulut };
 }
 

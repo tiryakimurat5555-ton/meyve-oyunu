@@ -26,7 +26,7 @@ var olan bir ekranla (ana ekran, Ayarlar, seviye giriş kartı) YAN YANA karşı
 - YAZI: oy() ile PrismBahce; gövde kahve #5a2c0c, kurdele üstü beyaz + pembe gölge, yeşil düğme beyaz + yeşil gölge. Başlık iki satıra bölünmesin (numberOfLines 1 + küçülme).
 - YERLEŞİM: kartlar ortalı; kısa ekranda (iPhone SE, EY<700) ScrollView + küçük resim; tablet/iPad'de yeşil düğme SekerDugme'nin onLayout ölçüsüyle (YesilArka'ya dokunma).
 - VO: görsel kural VO için bozulmaz; etiket/gruplama üstüne eklenir (TASARIM İLKESİ).
-BİLİNEN FARKLILIKLAR (giderilince sil): "Bot: Kapalı/Açık" beyaz hap (yalnız geliştirme, herkese açık yayında gizlenecek).
+BİLİNEN FARKLILIKLAR (giderilince sil): "Bot: Kapalı/Açık" beyaz hap (yalnız Murat'ın hesabında görünür).
 
 ## YOL HARİTASI (29 Kasım 2026, Murat; sıra değişmez, Murat "başla" demeden bir sonraki adıma geçme)
 1. SEVİYELER: ÇİFT BÖLÜMLERİ BİTTİ (15 Aralık gece): 1280 bölüm, 12.800 seviye, 128 diyar (111-1280 çift/şenlik; kalite kurallarına uyan çiftler tükendi). Sonrası ancak yeni mekanikli elle bölümlerle. Bekleyen kararlar: karışık bölüm kuralı gevşesin mi
@@ -486,9 +486,12 @@ DENEME NOTU: araclar/web-deneme/odullu-dene.cjs seviyede beyaz kalıyor (eski ta
 Tekrar dene (kaybedince) ve Tekrar (kazanınca) giriş kartını atlar: App ekran.hemen {secim} → Oyun `hemen`; 380 ms sonra basla(). El ile gösterme de yinelenmez. Başlangıç güçlendiricileri (BasSecici, takılana reklamla olan da) bu yüzden kaybetme
 kartına taşındı, seçim yeni denemeye geçer. Can bittiyse can kartından sonra da kart çıkmaz. Ana ekran / haritadan girince kart eskisi gibi. Deneme: tur.cjs `oyun` (kayip_secili, tekrar_tahta). TELEFONDA DENENMEDİ.
 
-## APP STORE BAŞVURU DURUMU (27 Aralık 2026 10:51, Murat: "Oyunumuzu app store a göndersek diyorum") — plan sunuldu, YANIT BEKLENİYOR
-Deneme prism-ios `islem=basvuru-durum` (prism_basvuru.mjs, yalnız okur): fiyat, ülkeler, yaş beyanı, içerik hakkı, inceleme iletişimi, yapı BOŞ. YAPI 7 BAŞVURUYA UYGUN DEĞİL: paketin içindeki ilk sürümde Bot düğmesi görünür ve
-eski reloadAsync var (OTA ancak ikinci açılışta gelir) → Bot gizlenip yeni paket şart. ÖNERİLEN: reklam gelmediğinde +5 hamle / +1 can ücretsiz verilsin; deneme reklamı KONMASIN (başvuru gerçek reklam kimlikleriyle). Murat: gizlilik etiketi.
+## APP STORE BAŞVURUSU (27 Aralık 2026 10:51 Murat: "Oyunumuzu app store a göndersek diyorum"; 10:58: "Bot düğmesi sadece bende aktif olsa… Paketlemeden önce iyice kontrol et")
+BOT YALNIZ MURAT'TA: oyun/sahip.js (bulut kaydı tiryakimurat5555@gmail.com'lu Apple / Google hesabına bağlanınca durum.sahip, ya da davet kodu 7G23BH); App botVar → botDegistir null ise Oyun'da düğme ve yeri yok. Deneme paketi / web'de var
+(web'de gizlemek: globalThis.__denemeBotsuz). İnceleme notunda Apple'a yazılır. REKLAM GELMEZSE ('yok') +5 hamle ve +1 can ÜCRETSİZ; internet yoksa ya da reklam erken kapatılırsa verilmez. Başvuru GERÇEK reklam kimlikleriyle, deneme reklamı YOK.
+PAKET DENETİMİNDE BULUNAN: paylaşma penceresindeki "Resmi Kaydet" için NSPhotoLibraryAddUsageDescription YOKTU (iPhone'da izin yazısı yoksa uygulama kapanır) → app.json + yerel/*.json 6 dil; YALNIZ YENİ PAKETLE (yapı 7'de "Resmi Kaydet"e basma).
+Yapı 7 içindeki ilk sürümde Bot + reloadAsync var: başvuruya uygun değil. Apple'ın yapı 7 e-postası yalnız Xcode 27 uyarısı (Nisan 2027).
+Deneme prism-ios `islem=basvuru-durum` okur, `islem=basvuru-yaz` boş alanları doldurur (İNCELEMEYE GÖNDERMEZ). GÖNDERMEDEN ÖNCE MURAT'A SOR. Yayın elle (releaseType MANUAL). Murat: gizlilik etiketi.
 
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse

@@ -1,5 +1,6 @@
 {
   "ios": {
-    "NSUserTrackingUsageDescription": "Ton autorisation nous permet d’afficher des publicités adaptées à tes centres d’intérêt. Prism Orchard reste gratuit dans tous les cas."
+    "NSUserTrackingUsageDescription": "Ton autorisation nous permet d’afficher des publicités adaptées à tes centres d’intérêt. Prism Orchard reste gratuit dans tous les cas.",
+    "NSPhotoLibraryAddUsageDescription": "Si vous choisissez \"Enregistrer l'image\" lors du partage, l'image de votre résultat est ajoutée à Photos."
   }
 }

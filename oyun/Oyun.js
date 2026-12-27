@@ -14,9 +14,7 @@ import * as M from './mantik';
 import { NESNE_RESIM, ZEMIN_RESIM } from './gorsel2';
 import { SutunBasi, KenarNesne, BoyaIkon, BulutSerit, CanIkon, DevIkon, DevMeyve, FindikIkon, HayaletIkon, IsikHatti, KazanIkon, KristalIkon, KurdeleIkon, KuruZemin, LavIkon, Ray, SagIkon, SalyangozIkon, SolIkon, TeraziCizgi, ToprakIkon, TozIkon, TozZemin, VagonIkon, PompaIkon, KelebekIkon, KapiIkon, MozaikIkon, MiknatisIkon, KayaIkon, KarincaIkon, KomurIkon, KavanozIkon, KayaZemin, MozaikZemin, KarincaYolu, SelaleSerit, AgIkon, OrumcekIkon, NotaIkon, HazineIkon, KostebekIkon, BoruIkon, AgacIkon, FirildakIkon, GunesIkon, AyIkon, NotaZemin, YuvaZemin, GunAyZemin, ZeminRozet, KartIkon, HayvanIkon, RecelIkon, FisekIkon, BalikIkon, LabutIkon, RecelZemin, YankiZemin, PistZemin, OltaSerit, KaranlikKatman, KaranlikKenar, YilanIkon, KaraDelikIkon, MatruskaIkon, DevreIkon, SihirIkon, CitIkon, PrizmaIkon, KumSaatZemin, CitCizgi, PortalIsareti, DevreKablo, BilardoIkon, KopukIkon, RenkKapiIkon, BataklikIkon, TavukIkon, ZincirIkon, SaksaganIkon, MisirIkon, KelimeIkon, BatakZemin, DondurmaIkon, OkIkon, YumakIkon, SaatBombaIkon, YapbozIkon, GoktasiIkon, MumIkon, YapbozHedef } from './gorsel2';
 
-// Bot düğmesi deneme süresince her yerde (TestFlight / Play kapalı test dahil) görünür (17 Aralık, Murat: sesleri dinlemek için).
-// MAĞAZADA HERKESE AÇILMADAN ÖNCE false yapılmalı.
-const BOT_GORUNUR = process.env.EXPO_PUBLIC_MAGAZA !== '1';
+// Bot düğmesi yalnız `botDegistir` verilince görünür: App.js botVar (yalnız Murat'ın hesabı; oyun/sahip.js)
 import Sahne, { bolumNo, geceMi, sahneResmi } from './sahne';
 import { Raf } from './arayuz';
 import { sahneSirasi, tanitimAl } from './seviyeKaynagi';
@@ -593,7 +591,7 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   // Üst kutular + bot düğmesi + güçlendirici rafı sığsın: kısa ekranda (iPhone SE, 640'lık Android) raf ve sayıları ekranın altında kalıyordu (24 Aralık 2026)
-  const kalanBoy = EY - ek.top - ek.bottom - (EY < 720 ? 198 : 220) - (BOT_GORUNUR ? 32 : 0) - (seviye.no >= GUC_SEVIYE ? 78 : 0);
+  const kalanBoy = EY - ek.top - ek.bottom - (EY < 720 ? 198 : 220) - (botDegistir ? 32 : 0) - (seviye.no >= GUC_SEVIYE ? 78 : 0);
   const TAHTA = Math.floor(Math.max(240, Math.min(EG - 20, EY * 0.58, 560, kalanBoy)));
   const H = TAHTA / M.SUTUN;
 
@@ -1922,7 +1920,8 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
     duyur(t('Reklam yükleniyor'));
     const s = await odulluGoster('hamle');
     if (asamaRef.current !== 'teklif') return;
-    if (s === 'kazanildi') {
+    // Reklam gelmediyse (yayının ilk günleri, dolmayan reklam) oyuncu eli boş kalmaz: ücretsiz (27 Aralık 2026)
+    if (s === 'kazanildi' || s === 'yok') {
       setOdulDurum(null);
       return ekHamleAl();
     }
@@ -2847,11 +2846,11 @@ export default function Oyun({ seviye, enIyi, sonrakiVar, bitince, geri, sonraki
       </Animated.View>
 
       {/* Bot (otomatik oyun) düğmesi: tahtanın altında (sağ üst köşede Expo Go'nun dişli düğmesi duruyor) */}
-      {BOT_GORUNUR && (<Pressable
+      {!!botDegistir && (<Pressable
         accessibilityRole="switch"
         accessibilityLabel={t('Otomatik oyun')}
         accessibilityState={{ checked: !!bot }}
-        onPress={() => botDegistir && botDegistir(!bot)}
+        onPress={() => botDegistir(!bot)}
         hitSlop={10}
         style={({ pressed }) => [yst.geri, yst.bot, bot && yst.botAcik, { marginTop: 2, paddingVertical: 5 }, pressed && { opacity: 0.6 }]}
       >

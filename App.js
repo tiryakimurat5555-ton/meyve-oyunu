@@ -33,8 +33,9 @@ import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPanel
 import { HesapPaneli } from './oyun/HesapPaneli';
 import { DavetPaneli, DavetBilgiKarti } from './oyun/DavetPaneli';
 import { reklamGoster, reklamIzinleri, reklamOnYukle, reklamSeviyesi } from './oyun/reklam';
-import { DAVET_SEVIYE, davetBagla, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
+import { DAVET_SEVIYE, davetBagla, davetDinle, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
 import { esitle, hesapDinle, hesapYukle } from './oyun/hesap';
+import { sahipMi } from './oyun/sahip';
 import { kayitBirlestir, kayitTemizle, sandikSayisi } from './oyun/kayitBirlestir';
 import { vitrinTahtasi } from './oyun/vitrin';
 import AlbumEkrani from './oyun/AlbumEkrani';
@@ -277,6 +278,10 @@ export default function App() {
   const [hesapAcik, setHesapAcik] = useState(false);
   const bulutZaman = useRef(null);
   useEffect(() => hesapDinle(setHesap), []);
+  // Bot düğmesi yalnız Murat'ta (hesap ya da davet kodu); deneme paketi ve tarayıcı denemesinde de var, mağaza görüntülerinde yok
+  const [davetBen, setDavetBen] = useState(null);
+  useEffect(() => davetDinle(setDavetBen), []);
+  const botVar = process.env.EXPO_PUBLIC_MAGAZA !== '1' && (globalThis.__denemeBotsuz ? false : DENEME || typeof document !== 'undefined' || sahipMi(hesap, davetBen));
   // Sunucudan gelen (birleşik) kaydı telefondakiyle birleştirip yazar; bir şey değişmediyse dokunmaz
   const bulutUygula = (gelen) => {
     if (!gelen) return;
@@ -836,7 +841,7 @@ export default function App() {
           oyna(seviye.no, undefined, { secim: secim || {} });
         })}
         bot={bot}
-        botDegistir={tikla((v) => {
+        botDegistir={!botVar ? null : tikla((v) => {
           // Bot bir kez açıldıysa seviye bot oyunu sayılır (bitmeden kapatılsa da)
           if (v && surenSeviye.current) surenSeviye.current.bot = true;
           setBot(v);
