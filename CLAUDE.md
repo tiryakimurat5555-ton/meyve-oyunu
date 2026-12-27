@@ -486,6 +486,10 @@ DENEME NOTU: araclar/web-deneme/odullu-dene.cjs seviyede beyaz kalıyor (eski ta
 Tekrar dene (kaybedince) ve Tekrar (kazanınca) giriş kartını atlar: App ekran.hemen {secim} → Oyun `hemen`; 380 ms sonra basla(). El ile gösterme de yinelenmez. Başlangıç güçlendiricileri (BasSecici, takılana reklamla olan da) bu yüzden kaybetme
 kartına taşındı, seçim yeni denemeye geçer. Can bittiyse can kartından sonra da kart çıkmaz. Ana ekran / haritadan girince kart eskisi gibi. Deneme: tur.cjs `oyun` (kayip_secili, tekrar_tahta). TELEFONDA DENENMEDİ.
 
+## APP STORE BAŞVURU DURUMU (27 Aralık 2026 10:51, Murat: "Oyunumuzu app store a göndersek diyorum") — plan sunuldu, YANIT BEKLENİYOR
+Deneme prism-ios `islem=basvuru-durum` (prism_basvuru.mjs, yalnız okur): fiyat, ülkeler, yaş beyanı, içerik hakkı, inceleme iletişimi, yapı BOŞ. YAPI 7 BAŞVURUYA UYGUN DEĞİL: paketin içindeki ilk sürümde Bot düğmesi görünür ve
+eski reloadAsync var (OTA ancak ikinci açılışta gelir) → Bot gizlenip yeni paket şart. ÖNERİLEN: reklam gelmediğinde +5 hamle / +1 can ücretsiz verilsin; deneme reklamı KONMASIN (başvuru gerçek reklam kimlikleriyle). Murat: gizlilik etiketi.
+
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
 araclar/bildirim-sesi.py yeni setten yeniden üretilir. Ses güncellemesi henüz "başla" denmiş bir iş DEĞİL.
