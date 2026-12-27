@@ -492,6 +492,9 @@ BOT YALNIZ MURAT'TA: oyun/sahip.js (bulut kaydı tiryakimurat5555@gmail.com'lu A
 PAKET DENETİMİNDE BULUNAN: paylaşma penceresindeki "Resmi Kaydet" için NSPhotoLibraryAddUsageDescription YOKTU (iPhone'da izin yazısı yoksa uygulama kapanır) → app.json + yerel/*.json 6 dil; YALNIZ YENİ PAKETLE (yapı 7'de "Resmi Kaydet"e basma).
 Yapı 7 içindeki ilk sürümde Bot + reloadAsync var: başvuruya uygun değil. Apple'ın yapı 7 e-postası yalnız Xcode 27 uyarısı (Nisan 2027).
 Deneme prism-ios `islem=basvuru-durum` okur, `islem=basvuru-yaz` boş alanları doldurur (İNCELEMEYE GÖNDERMEZ). GÖNDERMEDEN ÖNCE MURAT'A SOR. Yayın elle (releaseType MANUAL). Murat: gizlilik etiketi.
+YAPILDI (27 Aralık 12:00): iOS 1.0.0 (8) TestFlight'ta ve App Store sürümüne bağlı; Android android-5 (Bot düzeltmeli; android-4 yerine BUNU yükle). Fiyat ücretsiz, 174 ülke (Çin hariç), yaş 4+, içerik hakkı, inceleme iletişimi + not, prismorchard.com
+adresleri dolu. `islem=basvuru-hazirla`: inceleme TASLAĞINDA 50 başarım + 3 sıralama var; oyun sürümü "cannot be reviewed" ile eklenemedi (büyük olasılıkla gizlilik etiketi boş). SIRA: Murat etiketi yayınlar + yapı 8'i dener →
+basvuru-hazirla yeniden → Murat'a son onay sorusu → submitted:true (betikte bilerek yok).
 
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse
