@@ -499,6 +499,11 @@ basvuru-hazirla yeniden → Murat'a son onay sorusu → submitted:true (betikte 
 12:15: Murat gizlilik etiketini YAYINLADI, oyun sürümü inceleme taslağına girdi (54 öge). APPLE İNCELEMESİNE GÖNDERİLDİ (12:33, Murat 12:32 "Gönder"): 1.0.0 (8), WAITING_FOR_REVIEW.
 Durum: prism-ios `islem=basvuru-durum`. Onaylansa da kendiliğinden yayınlanmaz (MANUAL): Murat "yayınla" deyince. İnceleme sürerken OTA ile büyük değişiklik gönderme (inceleyen de alır). Ret gelirse nedenini oku, düzelt, yeniden göndermeden sor.
 
+## SİTE prismorchard.com (27 Aralık 2026, Murat: "Hazırla yayınla. Tasarımı özgün yap, klasik yapayzeka tasarımına benzemesin") — CANLI
+Kaynak Deneme deposu prism-sunucu dalı prism-sunucu/sayfa/ (metin.json 6 dil, sayfa.css, sayfa.js, gorseller.py, uret.py); `python3 uret.py` site/ altına index (en), tr, es, pt, de, fr yazar; dala gönderim yayınlar.
+Sayfa yukarıdan bakılan tek bir bahçe haritası: yol boyunca gerçek bölüm tahtaları, kaydırdıkça taştan taşa zıplayan çilek, en üstte oynanabilir 6x6 tahta (dokunma, fare, klavye, ekran okuyucu etiketleri). Mağaza yerinde "Yakında".
+OYUN MAĞAZADA AÇILINCA: uret.py MAGAZA'ya bağlantıları yaz (App Store https://apps.apple.com/app/id6847753353; Play id=com.murat5561.prismorchard), üret, gönder. Gerçek telefonda ve VoiceOver ile DENENMEDİ.
+
 ## APP STORE'DA YAYINA ÇIKINCA YAPILACAK (27 Aralık 2026 13:19, Murat: "Unutma") — MURAT "yayınla" DEYİNCE BU LİSTEYİ KENDİN AÇ, O SORMADAN HATIRLAT
 1. AdMob (https://apps.admob.com): iPhone uygulamasını (~6939126941) App Store sayfasına bağla (6847753353); bağlanmadan Google incelemez, reklam sınırlı gelir (inceleme genelde 2-3 gün).
 2. app-ads.txt denetimi (prismorchard.com/app-ads.txt hazır). 3. AB izin mesajı: "Yayınla" 20 Aralık'ta soluktu, yeniden dene. 4. Murat kendi gerçek reklamlarına DOKUNMASIN.
