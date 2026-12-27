@@ -331,6 +331,8 @@ export default function App() {
     const dk = oduller.reduce((a, o) => a + (Number(o.dk) || 0), 0);
     if (dk > 0) kaydet((o) => odulVer(o, { sinirsiz: dk }));
     const davet = oduller.filter((o) => o.neden === 'davet').length;
+    const hediye = oduller.filter((o) => o.neden === 'hediye').reduce((a, o) => a + (o.dk || 0), 0);
+    if (hediye) davetBilgiEkle({ tur: 'hediye', dk: hediye });
     if (oduller.some((o) => o.neden === 'davetli')) davetBilgiEkle({ tur: 'davetli' });
     if (davet) davetBilgiEkle({ tur: 'davet', n: davet });
   };
@@ -779,7 +781,7 @@ export default function App() {
   const ayarlar = ayarAcik && (hesapAcik ? (
     <HesapPaneli ilerleme={ilerleme} birlesikGeldi={bulutUygula} kapat={tikla(() => setHesapAcik(false), 'dugme_geri')} />
   ) : (
-    <AyarlarPaneli ayar={ayar} degistir={ayarDegistir} hesap={hesap} hesapAc={tikla(() => setHesapAcik(true))} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />
+    <AyarlarPaneli ayar={ayar} degistir={ayarDegistir} hesap={hesap} hesapAc={tikla(() => setHesapAcik(true))} yonetim={sahipMi(hesap, davetBen) || !!globalThis.__denemeYonetim} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />
   ));
   if (ilerleme && yaziHazir && ekran.ad === 'ana')
     icerik = (

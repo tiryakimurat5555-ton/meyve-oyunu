@@ -1,11 +1,12 @@
 // Ayarlar paneli (ekranın üstünde kart) ve günlük ödül tablosu. Günlük ödül sayfası GunlukEkrani.js'te.
 import React, { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Image, Linking, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Image, Linking, PanResponder, Pressable, View, useWindowDimensions } from 'react-native';
 import { Text } from './Yazi';
 import * as Updates from 'expo-updates';
 import UYGULAMA from '../app.json';
 import { yetimsiz, GirisKart, st, oy, SekerDugme, RESIMLI_ARAYUZ, ARAYUZ_RESIM, TahtaDaire, Hap3, PanoArka, KurdeleBaslik, kartGenislik } from './gorsel';
 export { KurdeleBaslik };
+import { yonetimPaneliAc } from './yonetim';
 import { cal, muzikDuzeyi, sesDuzeyi } from './ses';
 import { GucSimge } from './arayuz';
 import { CAN_EN_COK, canDurumu, canSoz, sureSoz, sureYazi } from './can';
@@ -380,7 +381,8 @@ export function KupaPaneli({ kapat }) {
   );
 }
 
-export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
+export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc, yonetim }) {
+  const [yonetimDurum, setYonetimDurum] = useState(null); // null | 'aciliyor' | hata metni
   const [dilAcik, setDilAcik] = useState(false);
   const [kupaAcik, setKupaAcik] = useState(false);
   // Avrupa gibi yerlerde Google'ın izin formunu yeniden açma düğmesi zorunlu
@@ -418,10 +420,19 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
       stil={{ minWidth: 140, marginTop: 0 }}
     />
   );
+  // Yalnız Murat'ta (App.js yonetim)
+  const yonetimAc = async () => {
+    if (yonetimDurum === 'aciliyor') return;
+    cal('dugme');
+    setYonetimDurum('aciliyor');
+    const h = await yonetimPaneliAc();
+    setYonetimDurum(h || null);
+    if (h) AccessibilityInfo.announceForAccessibility(h);
+  };
   // Alttaki tahta düğmeler hep aynı boyda, ikişerli dizilir
   const altDugme = { width: altG, minWidth: altG, height: sik ? 48 : 54, paddingHorizontal: 12, marginHorizontal: 4, marginTop: sik ? 5 : 9 };
   // Sayı tekse ilk düğme satırı tek başına doldurur (altta yalnız kalan düğme olmasın)
-  const tekMi = (2 + (HESAP_VAR && hesapAc ? 1 : 0) + (BASARIM_VAR ? 1 : 0) + (gizlilikGerekli ? 1 : 0)) % 2 === 1;
+  const tekMi = (2 + (HESAP_VAR && hesapAc ? 1 : 0) + (BASARIM_VAR ? 1 : 0) + (gizlilikGerekli ? 1 : 0) + (yonetim ? 1 : 0)) % 2 === 1;
   const genisDugme = { ...altDugme, width: altG * 2 + 8, minWidth: altG * 2 + 8 };
   // Bulut kaydı (17 Aralık 2026): yalnızca Apple/Google girişi olan derlemede görünür
   const bulutDugme = HESAP_VAR && hesapAc ? (
@@ -511,7 +522,11 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc }) {
             {gizlilikGerekli && (
               <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Reklam gizlilik seçenekleri')} yazi={t('Reklam izinleri')} onPress={() => { cal('dugme'); gizlilikSecenekleriAc(); }} stil={altDugme} />
             )}
+            {yonetim && (
+              <SekerDugme tur="tahta" kucuk simge="disli" etiket={t('Yönetim paneli')} yazi={t('Yönetim')} onPress={yonetimAc} stil={altDugme} />
+            )}
           </View>
+          {!!yonetimDurum && yonetimDurum !== 'aciliyor' && <Text style={st.kartUyari}>{yonetimDurum}</Text>}
           <SekerDugme tur="tahta" etiket={t('Kapat')} yazi={t('Kapat')} onPress={kapat} stil={sik && { marginTop: 10 }} />
           <Text style={[pst.surum, sik && { marginTop: 6 }]} accessibilityLabel={surum}>{surum}</Text>
         </GirisKart>

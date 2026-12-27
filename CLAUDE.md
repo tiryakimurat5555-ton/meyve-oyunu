@@ -504,11 +504,17 @@ Kaynak Deneme deposu prism-sunucu dalı prism-sunucu/sayfa/ (metin.json 6 dil, s
 Sayfa yukarıdan bakılan tek bir bahçe haritası: yol boyunca gerçek bölüm tahtaları, kaydırdıkça taştan taşa zıplayan çilek, en üstte oynanabilir 6x6 tahta (dokunma, fare, klavye, ekran okuyucu etiketleri). Mağaza yerinde "Yakında".
 OYUN MAĞAZADA AÇILINCA: uret.py MAGAZA'ya bağlantıları yaz (App Store https://apps.apple.com/app/id6847753353; Play id=com.murat5561.prismorchard), üret, gönder. Gerçek telefonda ve VoiceOver ile DENENMEDİ.
 
+## YÖNETİM PANELİ (27 Aralık 2026 13:57, Murat: "Bana özel panel yapar mısın tıpkı galaktik oyunumuzda olduğu gibi")
+Ayarlar > "Yönetim" düğmesi yalnız sahipte (sahipMi; web denemesi globalThis.__denemeYonetim) → oyun/yonetim.js POST /panel/bilet {i, o} → uygulama içi tarayıcıda https://prismorchard.com/panel#BİLET (tek kullanımlık, 3 dk) → 12 saatlik
+oturum. YETKİYİ SUNUCU DENETLER (prism-sunucu src/panelVeri.js: hesap e-posta özeti ya da 7G23BH kodunun kurulumu). Sayfa src/panel.js (ters eğik çizgi, ters tırnak, dolar-süslü YOK; metinler textContent ile, hata metinleri güvenilmez).
+Sekmeler: Genel (çevrimiçi = son 10 dk), Oyuncular (sıra numarası; kurulum kimliği sayfaya gitmez), Seviyeler, Hatalar, İstatistik, Duyuru (ben / Türkçe / hepsi), Hediye (sınırsız can 30 dk - 1 gün). Duyuru ve hediyede önce kişi sayısı,
+sonra onay; aynı işlem iki kez uygulanmaz. Hediye davet ödülü yolundan gelir (odul neden 'hediye' → "Hediyen var" kartı). Yeni tablolar oyuncu_gun (günlük oynayan, geri dönenler), panel_islem, panel_anahtar. SURUM 6.
+Yerel deneme: `npx wrangler dev` + örnek veri. TELEFONDA DENENMEDİ.
+
 ## APP STORE'DA YAYINA ÇIKINCA YAPILACAK (27 Aralık 2026 13:19, Murat: "Unutma") — MURAT "yayınla" DEYİNCE BU LİSTEYİ KENDİN AÇ, O SORMADAN HATIRLAT
 1. AdMob (https://apps.admob.com): iPhone uygulamasını (~6939126941) App Store sayfasına bağla (6847753353); bağlanmadan Google incelemez, reklam sınırlı gelir (inceleme genelde 2-3 gün).
 2. app-ads.txt denetimi (prismorchard.com/app-ads.txt hazır). 3. AB izin mesajı: "Yayınla" 20 Aralık'ta soluktu, yeniden dene. 4. Murat kendi gerçek reklamlarına DOKUNMASIN.
 5. Android: aynı bağlama, Play'de herkese açılınca (kapalı testteki uygulama bağlanamaz). Adım adım, bağlantı vererek anlat.
-AÇIK SORU (13:15): sunucuya çevrimiçi sayısı (son 10 dk) + Murat'a özel istatistik sayfası önerildi, yanıt yok.
 
 ## PAKET BEKLİYOR: SES EFEKTLERİ GÜNCELLENEBİLİR (25 Aralık 2026 12:43, Murat: "Paket başlatma çünkü tüm ses efektlerini güncelleyebiliriz, haliyle bildirim sesimiz de değişebilir")
 Yeni paket, seslere karar verilip bildirim sesi kesinleşene dek BAŞLATILMAZ (sonra da Murat'ın açık onayıyla). Oyun içi sesler OTA ile değişir; pakete bağlı tek ses bildirim sesi (assets/ses-bildirim). Sesler değişirse

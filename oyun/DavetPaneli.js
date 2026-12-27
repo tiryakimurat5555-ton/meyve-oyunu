@@ -163,16 +163,17 @@ export function DavetBilgiKarti({ bilgi, kapat }) {
       ? t('{k} arkadaşın {n}. seviyeyi geçti! Toplam {s} saat sınırsız can kazandın.', { k: bilgi.n, n: DAVET_SEVIYE, s: bilgi.n * 2 })
       : t('Arkadaşın {n}. seviyeyi geçti! İkiniz de 2 saat sınırsız can kazandınız.', { n: DAVET_SEVIYE }))
     : bilgi.tur === 'davetli' ? t('{n}. seviyeyi geçtin! Davet ödülün geldi: 2 saat sınırsız can. Arkadaşın da aynı ödülü kazandı.', { n: DAVET_SEVIYE })
+    : bilgi.tur === 'hediye' ? (bilgi.dk >= 60 && bilgi.dk % 60 === 0 ? t('Sana bir hediyemiz var: {n} saat sınırsız can!', { n: bilgi.dk / 60 }) : t('Sana bir hediyemiz var: {n} dakika sınırsız can!', { n: bilgi.dk }))
     : bilgi.metin || '';
-  const odul = bilgi.tur === 'davet' || bilgi.tur === 'davetli';
+  const odul = bilgi.tur === 'davet' || bilgi.tur === 'davetli' || bilgi.tur === 'hediye';
   useEffect(() => {
     cal(odul ? 'yildiz_3' : bilgi.tur === 'hata' ? 'gecersiz' : 'yildiz_2');
   }, []);
   return (
     <View style={st.perde} accessibilityViewIsModal>
-            <GirisKart baslik={odul ? t('Davet ödülü') : t('Arkadaş daveti')}>
+            <GirisKart baslik={bilgi.tur === 'hediye' ? t('Hediyen var') : odul ? t('Davet ödülü') : t('Arkadaş daveti')}>
         {RESIMLI_ARAYUZ && <Suzulen kaynak={odul ? ARAYUZ_RESIM.kalpSonsuz : bilgi.tur === 'hata' ? ARAYUZ_RESIM.davetZarf : ARAYUZ_RESIM.davetDostlar} boy={odul ? 120 : 104} />}
-        <Text style={dst.metin}>{metin}</Text>
+        <Text style={dst.metin}>{yetimsiz(metin)}</Text>
         <SekerDugme etiket={t('Tamam')} yazi={t('Tamam')} onPress={kapat} />
       </GirisKart>
     </View>
