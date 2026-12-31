@@ -100,6 +100,7 @@ export async function sunucuKur() {
 // Kurulum kimliği (bulut kaydı bağlanırken de gönderilir); henüz yüklenmediyse null
 export const kurulumKimligi = () => kimlik;
 export const SUNUCU_ADRES = ADRES;
+export const surumBilgisi = surum;
 
 // Olay ekle; seviye sonu olayları hemen gönderilir
 export function olay(o, hemen = false) {

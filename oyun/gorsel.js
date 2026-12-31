@@ -2009,7 +2009,7 @@ export function YesilArka({ g, y }) {
   return <Image source={ARAYUZ_RESIM.yesilHap} resizeMode="stretch" fadeDuration={0} style={[TAM, { width: '100%', height: '100%' }]} />;
 }
 // Kartlardaki düğme: 'yesil' asıl iş (Başla, Sonraki, Oyna), 'tahta' ikincil (Kapat, Vazgeç, Tekrar, geri). Yazı kodda.
-export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', kucuk, stil, onayli }) {
+export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', kucuk, stil, onayli, rozet }) {
   const yesil = tur === 'yesil';
   const [olcu, setOlcu] = useState(null);
   const H = kucuk ? 54 : yesil ? 76 : 60;
@@ -2034,6 +2034,7 @@ export function SekerDugme({ etiket, onPress, yazi, alt, simge, tur = 'yesil', k
         {alt ? <Text style={oy({ color: '#f2ffe0', fontSize: 13, marginTop: -2 })}>{alt}</Text> : null}
       </View>
       {onayli ? <Image source={ARAYUZ_RESIM.onay} style={{ position: 'absolute', right: -3, top: -5, width: 24, height: 24 }} resizeMode="contain" fadeDuration={0} /> : null}
+      {rozet && <UnlemRozet boy={24} stil={{ right: 0, top: -5 }} />}
     </Pressable>
   );
 }

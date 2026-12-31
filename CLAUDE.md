@@ -511,6 +511,11 @@ Sekmeler: Genel (çevrimiçi = son 10 dk), Oyuncular (sıra numarası; kurulum k
 sonra onay; aynı işlem iki kez uygulanmaz. Hediye davet ödülü yolundan gelir (odul neden 'hediye' → "Hediyen var" kartı). Yeni tablolar oyuncu_gun (günlük oynayan, geri dönenler), panel_islem, panel_anahtar. SURUM 6.
 Yerel deneme: `npx wrangler dev` + örnek veri. TELEFONDA DENENMEDİ.
 
+## OYUN İÇİ DESTEK MESAJI (31 Aralık 2026 22:47, Murat: "Hazırla") — HAZIR, YAYINLANMADI (`destek` dalı; sunucu Deneme `prism-destek` dalı)
+Ayarlar > Destek artık e-posta yerine oyun/DestekPaneli.js (konuşma, yazma alanı, Gönder, Mesajları sil); oyun/destek.js. Okunmamış yanıt davet durumuyla gelir (v.destek) → Ayarlar düğmesinde ve Destek'te "!". Sunucu src/destek.js (SURUM 7):
+/destek/liste, /gonder (saatte 6, günde 20; k anahtarıyla iki kez yazılmaz), /sil; 12 ay saklanır; yeni mesajda yalnız Murat'a bildirim, yanıtta oyuncuya bildirim. Panelde "Mesajlar" sekmesi (yanıtla, yanıt gerekmiyor, sil). okuma özetinde yalnız destek.bekleyen.
+YAYINLARKEN: prism-destek → prism-sunucu dalına, destek → main; Play veri güvenliği (Deneme prism dalı CSV'de "Other in-app messages" hazır: play-islem veriGuvenligi); Murat ASC gizlilik etiketine Customer Support ekler (API yok). Klavye açıkken görünüş TELEFONDA DENENMEDİ.
+
 ## APP STORE'DA YAYINA ÇIKINCA YAPILACAK (27 Aralık 2026 13:19, Murat: "Unutma") — MURAT "yayınla" DEYİNCE BU LİSTEYİ KENDİN AÇ, O SORMADAN HATIRLAT
 1. AdMob (https://apps.admob.com): iPhone uygulamasını (~6939126941) App Store sayfasına bağla (6847753353); bağlanmadan Google incelemez, reklam sınırlı gelir (inceleme genelde 2-3 gün).
 2. app-ads.txt denetimi (prismorchard.com/app-ads.txt hazır). 3. AB izin mesajı: "Yayınla" 20 Aralık'ta soluktu, yeniden dene. 4. Murat kendi gerçek reklamlarına DOKUNMASIN.

@@ -8,6 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 import { kurulumKimligi, SUNUCU_ADRES } from './sunucu';
 import { dilKodu, t } from './dil';
+import { destekYeni } from './destek';
 import { resimPaylas } from './SonucResmi';
 
 const KAYIT = 'meyve-davet-v1';
@@ -79,6 +80,7 @@ export async function davetYenile() {
     durum = { kod: v.kod, adres: v.adres, davetEdilen: v.davetEdilen || 0, kazanilan: v.kazanilan || 0, bagli: v.bagli || null };
     AsyncStorage.setItem(KAYIT, JSON.stringify(durum)).catch(() => {});
     bildir();
+    destekYeni(v.destek); // okunmamış destek yanıtı
     return Array.isArray(v.oduller) ? v.oduller : [];
   } catch {
     return [];

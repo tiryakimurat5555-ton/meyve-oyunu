@@ -186,7 +186,6 @@ function Anahtar({ ad, acik, degistir, simge }) {
 }
 
 const GIZLILIK_ADRES = 'https://prismorchard.com/gizlilik';
-const DESTEK_ADRES = 'mailto:tiryakimurat5555@gmail.com?subject=' + encodeURIComponent('Prism Orchard');
 
 // Görenlerin oyunlarındaki gibi yuvarlak simge düğmesi: kapalıyken simge soluk ve üstünde kırmızı çizgi.
 // Ekran okuyucu için anahtar (switch): "Ses efektleri, açık".
@@ -381,7 +380,7 @@ export function KupaPaneli({ kapat }) {
   );
 }
 
-export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc, yonetim }) {
+export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc, destekAc, destekVar, yonetim }) {
   const [yonetimDurum, setYonetimDurum] = useState(null); // null | 'aciliyor' | hata metni
   const [dilAcik, setDilAcik] = useState(false);
   const [kupaAcik, setKupaAcik] = useState(false);
@@ -492,7 +491,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc, yonetim }
             </AyarSatiri>
             <View style={pst.ayarCizgi} />
             <AyarSatiri sik={sik} simge="titresim" ad={t('Titreşim')} kapali={!ayar.titresim}>
-              <View style={{ width: 150, alignItems: 'flex-end' }}>
+              <View style={{ width: 100, alignItems: 'flex-end' }}>
                 <ResimliAnahtar ad={t('Titreşim')} acik={!!ayar.titresim} degistir={(v) => degistir({ titresim: v })} />
               </View>
             </AyarSatiri>
@@ -517,7 +516,7 @@ export function AyarlarPaneli({ ayar, degistir, kapat, hesap, hesapAc, yonetim }
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignSelf: 'stretch', marginTop: sik ? 2 : 5 }}>
             {bulutDugme}
             {basarimDugme}
-            <SekerDugme tur="tahta" kucuk simge="destek" etiket={t('Destek, e-posta gönder')} yazi={t('Destek')} onPress={() => { cal('dugme'); Linking.openURL(DESTEK_ADRES).catch(() => {}); }} stil={altDugme} />
+            <SekerDugme tur="tahta" kucuk simge="destek" etiket={destekVar ? t('Destek, yeni yanıt var') : t('Destek')} yazi={t('Destek')} onPress={destekAc} stil={altDugme} rozet={destekVar} />
             <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Gizlilik politikası')} yazi={t('Gizlilik')} onPress={() => { cal('dugme'); Linking.openURL(GIZLILIK_ADRES).catch(() => {}); }} stil={altDugme} />
             {gizlilikGerekli && (
               <SekerDugme tur="tahta" kucuk simge="gizlilik" etiket={t('Reklam gizlilik seçenekleri')} yazi={t('Reklam izinleri')} onPress={() => { cal('dugme'); gizlilikSecenekleriAc(); }} stil={altDugme} />

@@ -31,6 +31,8 @@ import { guncellemeyiIzle } from './oyun/guncelleme';
 import { hataYakalayiciKur, olay, sunucuKur } from './oyun/sunucu';
 import { AyarlarPaneli, CanYokPaneli, DevamPaneli, GUNLUK_ODUL, InternetYokPaneli, ReklamBekleme, odulMetni } from './oyun/Paneller';
 import { HesapPaneli } from './oyun/HesapPaneli';
+import { DestekPaneli } from './oyun/DestekPaneli';
+import { destekDinle } from './oyun/destek';
 import { DavetPaneli, DavetBilgiKarti } from './oyun/DavetPaneli';
 import { reklamGoster, reklamIzinleri, reklamOnYukle, reklamSeviyesi } from './oyun/reklam';
 import { DAVET_SEVIYE, davetBagla, davetDinle, davetHataMetni, davetYenile, davetYukle, ilkAcilisKodu, kodAyikla } from './oyun/davet';
@@ -322,6 +324,9 @@ export default function App() {
 
   // ---------- Arkadaş daveti (20 Aralık 2026): kod tanıma, ödülleri alma ----------
   const [davetAcik, setDavetAcik] = useState(false);
+  const [destekAcik, setDestekAcik] = useState(false);
+  const [destekYanit, setDestekYanit] = useState(0); // okunmamış destek yanıtı
+  useEffect(() => destekDinle(setDestekYanit), []);
   // Duyuru kuyruğu: { tur: 'bagli'|'davet'|'davetli'|'hata', n?, metin? } (oyun ekranında beklenir)
   const [davetBilgileri, setDavetBilgileri] = useState([]);
   const davetBilgiEkle = (b) => setDavetBilgileri((l) => [...l, b]);
@@ -757,7 +762,7 @@ export default function App() {
   const geriRef = useRef(null);
   geriRef.current = () => {
     if (reklamKapi || acilis || !ilerleme) return !!reklamKapi;
-    const kapat = [[hesapAcik, setHesapAcik], [ayarAcik, setAyarAcik], [davetAcik, setDavetAcik], [gorevAcik, setGorevAcik], [sandikAcik, setSandikAcik]].find(([a]) => a);
+    const kapat = [[hesapAcik, setHesapAcik], [destekAcik, setDestekAcik], [ayarAcik, setAyarAcik], [davetAcik, setDavetAcik], [gorevAcik, setGorevAcik], [sandikAcik, setSandikAcik]].find(([a]) => a);
     if (canYok) setCanYok(null);
     else if (kapat && ekran.ad === 'ana') kapat[1](false);
     else if (yarim && ekran.ad === 'ana') return true;
@@ -780,8 +785,10 @@ export default function App() {
   );
   const ayarlar = ayarAcik && (hesapAcik ? (
     <HesapPaneli ilerleme={ilerleme} birlesikGeldi={bulutUygula} kapat={tikla(() => setHesapAcik(false), 'dugme_geri')} />
+  ) : destekAcik ? (
+    <DestekPaneli acik={ilerleme.acik} kapat={tikla(() => setDestekAcik(false), 'dugme_geri')} />
   ) : (
-    <AyarlarPaneli ayar={ayar} degistir={ayarDegistir} hesap={hesap} hesapAc={tikla(() => setHesapAcik(true))} yonetim={sahipMi(hesap, davetBen) || !!globalThis.__denemeYonetim} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />
+    <AyarlarPaneli ayar={ayar} degistir={ayarDegistir} hesap={hesap} hesapAc={tikla(() => setHesapAcik(true))} destekAc={tikla(() => setDestekAcik(true))} destekVar={destekYanit > 0} yonetim={sahipMi(hesap, davetBen) || !!globalThis.__denemeYonetim} kapat={tikla(() => setAyarAcik(false), 'dugme_geri')} />
   ));
   if (ilerleme && yaziHazir && ekran.ad === 'ana')
     icerik = (
@@ -792,6 +799,7 @@ export default function App() {
           haritaAc={tikla(() => setEkran({ ad: 'harita' }))}
           gunlukAc={tikla(() => setEkran({ ad: 'gunluk' }))}
           ayarlarAc={tikla(() => setAyarAcik(true))}
+          ayarVar={destekYanit > 0}
           davetAc={DENEME && process.env.EXPO_PUBLIC_MAGAZA !== '1' ? null : tikla(() => setDavetAcik(true))}
           gunlukVar={gunlukDurum().alinabilir}
           gorevAc={tikla(() => setGorevAcik(true))}

@@ -70,7 +70,7 @@ function ResimliLogo({ EG, EY }) {
   );
 }
 
-export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc, albumAc, albumVar, albumOdul }) {
+export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc, ayarVar, davetAc, gunlukVar, gorevAc, gorevVar, sandikAc, albumAc, albumVar, albumOdul }) {
   const ek = useSafeAreaInsets();
   const { width: EG, height: EY } = useWindowDimensions();
   const siradaki = Math.min(ilerleme.acik, seviyeSayisi());
@@ -261,8 +261,9 @@ export default function AnaEkran({ ilerleme, oyna, haritaAc, gunlukAc, ayarlarAc
             {RESIMLI_ARAYUZ ? <Simge ad="davetHediye" boy={dugmeBoy * 0.7} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>🎁</Text>}
           </AltDugme>
         )}
-        <AltDugme boy={dugmeBoy} yazi={t('Ayarlar')} etiket={t('Ayarlar')} onPress={ayarlarAc} gece={gece}>
+        <AltDugme boy={dugmeBoy} yazi={t('Ayarlar')} etiket={ayarVar ? t('Ayarlar, destek yanıtın var') : t('Ayarlar')} onPress={ayarlarAc} gece={gece}>
           {RESIMLI_ARAYUZ ? <Simge ad="disli" boy={dugmeBoy * 0.62} /> : <Text style={{ fontSize: dugmeBoy * 0.42 }}>⚙️</Text>}
+          {ayarVar && <UnlemRozet olcek={nokta.interpolate({ inputRange: [0, 1], outputRange: [1, 1.3] })} />}
         </AltDugme>
       </View>
     </View>
