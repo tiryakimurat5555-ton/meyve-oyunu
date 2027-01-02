@@ -5,7 +5,7 @@ Willkommen bei Prism Orchard, einem fröhlichen, bunten Match-3-Puzzlespiel voll
 Tausche benachbarte Früchte, um drei oder mehr gleiche in eine Reihe zu bringen. Erdbeeren, Zitronen, Trauben, Orangen, Äpfel und Pflaumen platzen mit sanften, funkelnden Klängen.
 
 SPEZIALFRÜCHTE
-• 4 in einer Reihe ergeben eine Streifenfrucht, die eine ganze Reihe oder Spalte räumt.
+• 4 in einer Reihe ergeben eine Streifenfrucht, die eine ganze Zeile oder Spalte räumt.
 • Eine L- oder T-Form ergibt eine Bombe.
 • 5 in einer Reihe ergeben eine Regenbogenfrucht, die alle Früchte einer Farbe räumt.
 • Kombiniere Spezialfrüchte für riesige Explosionen im Garten!
@@ -20,6 +20,8 @@ JEDEN TAG ETWAS NEUES
 • Drei neue Aufgaben am Tag und eine Schatztruhe, wenn du alle schaffst.
 • Gewinne Level in Folge, baue deine Serie aus und starte das nächste mit Spezialfrüchten.
 • Lade Freunde ein: Schafft dein Freund Level 10, bekommt ihr beide 2 Stunden unbegrenzte Leben.
+• Sammle Sterne und öffne Sternentruhen voller Booster.
+• Entdecke 109 Karten und fülle dein Früchtealbum Seite für Seite.
 
 CLOUD-SPEICHERUNG
 Wenn du möchtest, verbinde in den Einstellungen dein Apple- oder Google-Konto und spiele auf einem neuen Telefon dort weiter, wo du aufgehört hast. Zum Spielen ist keine Anmeldung nötig.
