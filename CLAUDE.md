@@ -521,7 +521,7 @@ BOT SERİYE SAYILMAZ: 2 Ocak 14:20 Murat'a anlatıldı, böyle kalıyor.
 ## TANITIM VİDEOSU v2 (2 Ocak 2027, Murat: "Yeni görünümle hazırla, patlamalı çatlamalı hareketli bir video olsun") — GÜNCEL
 magaza/video/Prism Orchard tanitim.mp4 (29,4 sn, 1080x1920, İngilizce arayüz, yanlarda bant yok). Emülatörsüz, ~5 dk: node araclar/gercek/yap.cjs /tmp/gercek + sozluk.mjs → bun araclar/magaza/video-plan.mjs > plan.json (gerçek seviyelerin
 tahtası + özel meyveler, `tohum` = düşen meyveler) → node araclar/magaza/video-cek.cjs <klasör> plan.json [ad,ad] [kare atlama: bakış] (saat elle ilerler, kare kare; oyunun çaldığı sesler zamanıyla yazılır) → python3 araclar/magaza/video_kur2.py
-<klasör> <çıkış> (kesmeler 0,6 sn'lik vuruşta, sarsıntı, kapanış). magaza-video.yml, video_kur.py, son_kart.py ESKİ. KALAN: Murat YouTube'a yükler (Herkese açık ya da Liste dışı, çocuklara özel DEĞİL, para kazanma kapalı) → magaza/play/video.txt → listeAdres (7 dil).
+<klasör> <çıkış> (kesmeler 0,6 sn'lik vuruşta, sarsıntı, kapanış). magaza-video.yml, video_kur.py, son_kart.py ESKİ. YouTube: https://www.youtube.com/watch?v=FGd6gS9hlEE (Murat yükledi, 2 Ocak 16:54) → magaza/play/video.txt → Play listeAdres (7 dil).
 
 ## OYUN İÇİ DESTEK MESAJI (31 Aralık 2026 22:47, Murat: "Hazırla") — HAZIR, YAYINLANMADI (`destek` dalı; sunucu Deneme `prism-destek` dalı)
 Ayarlar > Destek artık e-posta yerine oyun/DestekPaneli.js (konuşma, yazma alanı, Gönder, Mesajları sil); oyun/destek.js. Okunmamış yanıt davet durumuyla gelir (v.destek) → Ayarlar düğmesinde ve Destek'te "!". Sunucu src/destek.js (SURUM 7):
