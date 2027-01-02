@@ -145,6 +145,7 @@ if __name__ == '__main__':
     plan, cihaz = json.load(open(sys.argv[1])), sys.argv[2]
     W, H = CIHAZ[cihaz][:2]
     S = W / 1080
+    plan = [o for o in plan if cihaz in o.get('cihazlar', CIHAZ)]  # 'cihazlar': yalnız o ölçülerde
     for dil in sys.argv[5:] or ['en', 'tr', 'es', 'pt', 'de', 'fr']:
         for i, oge in enumerate(plan, 1):
             yap(oge, cihaz, sys.argv[3], dil, sys.argv[4], i)

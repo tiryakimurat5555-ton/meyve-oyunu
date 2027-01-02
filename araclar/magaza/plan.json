@@ -4,36 +4,36 @@
   "zemin": "pembe",
   "kaynak": {
    "telefon": {
-    "en": "patla_003",
-    "tr": "patla_003",
-    "es": "patla_003",
-    "pt": "patla_003",
-    "de": "patla_003",
-    "fr": "patla_003"
+    "en": "patla_s",
+    "tr": "patla_s",
+    "es": "patla_s",
+    "pt": "patla_s",
+    "de": "patla_s",
+    "fr": "patla_s"
    },
    "max": {
-    "en": "patla_003",
-    "tr": "patla_003",
-    "es": "patla_003",
-    "pt": "patla_003",
-    "de": "patla_003",
-    "fr": "patla_003"
+    "en": "patla_s",
+    "tr": "patla_s",
+    "es": "patla_s",
+    "pt": "patla_s",
+    "de": "patla_s",
+    "fr": "patla_s"
    },
    "tablet": {
-    "en": "patla_003",
-    "tr": "patla_003",
-    "es": "patla_003",
-    "pt": "patla_003",
-    "de": "patla_003",
-    "fr": "patla_003"
+    "en": "patla_s",
+    "tr": "patla_s",
+    "es": "patla_s",
+    "pt": "patla_s",
+    "de": "patla_s",
+    "fr": "patla_s"
    },
    "ipad": {
-    "en": "patla_003",
-    "tr": "patla_002",
-    "es": "patla_003",
-    "pt": "patla_003",
-    "de": "patla_003",
-    "fr": "patla_003"
+    "en": "patla_s",
+    "tr": "patla_s",
+    "es": "patla_s",
+    "pt": "patla_s",
+    "de": "patla_s",
+    "fr": "patla_s"
    }
   },
   "meyveler": [
@@ -76,36 +76,36 @@
   "zemin": "lila",
   "kaynak": {
    "telefon": {
-    "en": "kombo_002",
-    "tr": "kombo_002",
-    "es": "kombo_002",
-    "pt": "kombo_002",
-    "de": "kombo_002",
-    "fr": "kombo_002"
+    "en": "kombo_s",
+    "tr": "kombo_s",
+    "es": "kombo_s",
+    "pt": "kombo_s",
+    "de": "kombo_s",
+    "fr": "kombo_s"
    },
    "max": {
-    "en": "kombo_002",
-    "tr": "kombo_002",
-    "es": "kombo_002",
-    "pt": "kombo_003",
-    "de": "kombo_002",
-    "fr": "kombo_002"
+    "en": "kombo_s",
+    "tr": "kombo_s",
+    "es": "kombo_s",
+    "pt": "kombo_s",
+    "de": "kombo_s",
+    "fr": "kombo_s"
    },
    "tablet": {
-    "en": "kombo_002",
-    "tr": "kombo_002",
-    "es": "kombo_002",
-    "pt": "kombo_002",
-    "de": "kombo_002",
-    "fr": "kombo_002"
+    "en": "kombo_s",
+    "tr": "kombo_s",
+    "es": "kombo_s",
+    "pt": "kombo_s",
+    "de": "kombo_s",
+    "fr": "kombo_s"
    },
    "ipad": {
-    "en": "kombo_002",
-    "tr": "kombo_002",
-    "es": "kombo_002",
-    "pt": "kombo_002",
-    "de": "kombo_002",
-    "fr": "kombo_002"
+    "en": "kombo_s",
+    "tr": "kombo_s",
+    "es": "kombo_s",
+    "pt": "kombo_s",
+    "de": "kombo_s",
+    "fr": "kombo_s"
    }
   },
   "meyveler": [
@@ -148,36 +148,36 @@
   "zemin": "nane",
   "kaynak": {
    "telefon": {
-    "en": "harita_002",
-    "tr": "harita_002",
-    "es": "harita_002",
-    "pt": "harita_003",
-    "de": "harita_003",
-    "fr": "harita_002"
+    "en": "harita_s",
+    "tr": "harita_s",
+    "es": "harita_s",
+    "pt": "harita_s",
+    "de": "harita_s",
+    "fr": "harita_s"
    },
    "max": {
-    "en": "harita_002",
-    "tr": "harita_002",
-    "es": "harita_002",
-    "pt": "harita_002",
-    "de": "harita_002",
-    "fr": "harita_002"
+    "en": "harita_s",
+    "tr": "harita_s",
+    "es": "harita_s",
+    "pt": "harita_s",
+    "de": "harita_s",
+    "fr": "harita_s"
    },
    "tablet": {
-    "en": "harita_001",
-    "tr": "harita_002",
-    "es": "harita_002",
-    "pt": "harita_002",
-    "de": "harita_002",
-    "fr": "harita_002"
+    "en": "harita_s",
+    "tr": "harita_s",
+    "es": "harita_s",
+    "pt": "harita_s",
+    "de": "harita_s",
+    "fr": "harita_s"
    },
    "ipad": {
-    "en": "harita_001",
-    "tr": "harita_001",
-    "es": "harita_001",
-    "pt": "harita_001",
-    "de": "harita_001",
-    "fr": "harita_001"
+    "en": "harita_s",
+    "tr": "harita_s",
+    "es": "harita_s",
+    "pt": "harita_s",
+    "de": "harita_s",
+    "fr": "harita_s"
    }
   },
   "meyveler": [
@@ -223,36 +223,36 @@
   "zemin": "gece",
   "kaynak": {
    "telefon": {
-    "en": "tanitim_003",
-    "tr": "tanitim_004",
-    "es": "tanitim_004",
-    "pt": "tanitim_004",
-    "de": "tanitim_003",
-    "fr": "tanitim_003"
+    "en": "tanitim_s",
+    "tr": "tanitim_s",
+    "es": "tanitim_s",
+    "pt": "tanitim_s",
+    "de": "tanitim_s",
+    "fr": "tanitim_s"
    },
    "max": {
-    "en": "tanitim_003",
-    "tr": "tanitim_003",
-    "es": "tanitim_003",
-    "pt": "tanitim_003",
-    "de": "tanitim_003",
-    "fr": "tanitim_003"
+    "en": "tanitim_s",
+    "tr": "tanitim_s",
+    "es": "tanitim_s",
+    "pt": "tanitim_s",
+    "de": "tanitim_s",
+    "fr": "tanitim_s"
    },
    "tablet": {
-    "en": "tanitim_003",
-    "tr": "tanitim_003",
-    "es": "tanitim_003",
-    "pt": "tanitim_003",
-    "de": "tanitim_003",
-    "fr": "tanitim_003"
+    "en": "tanitim_s",
+    "tr": "tanitim_s",
+    "es": "tanitim_s",
+    "pt": "tanitim_s",
+    "de": "tanitim_s",
+    "fr": "tanitim_s"
    },
    "ipad": {
-    "en": "tanitim_003",
-    "tr": "tanitim_002",
-    "es": "tanitim_003",
-    "pt": "tanitim_002",
-    "de": "tanitim_003",
-    "fr": "tanitim_002"
+    "en": "tanitim_s",
+    "tr": "tanitim_s",
+    "es": "tanitim_s",
+    "pt": "tanitim_s",
+    "de": "tanitim_s",
+    "fr": "tanitim_s"
    }
   },
   "meyveler": [
@@ -295,36 +295,36 @@
   "zemin": "mavi",
   "kaynak": {
    "telefon": {
-    "en": "gece_009",
-    "tr": "gece_008",
-    "es": "gece_005",
-    "pt": "gece_005",
-    "de": "gece_008",
-    "fr": "gece_005"
+    "en": "gece_s",
+    "tr": "gece_s",
+    "es": "gece_s",
+    "pt": "gece_s",
+    "de": "gece_s",
+    "fr": "gece_s"
    },
    "max": {
-    "en": "gece_008",
-    "tr": "gece_009",
-    "es": "gece_009",
-    "pt": "gece_004",
-    "de": "gece_010",
-    "fr": "gece_009"
+    "en": "gece_s",
+    "tr": "gece_s",
+    "es": "gece_s",
+    "pt": "gece_s",
+    "de": "gece_s",
+    "fr": "gece_s"
    },
    "tablet": {
-    "en": "gece_008",
-    "tr": "gece_008",
-    "es": "gece_007",
-    "pt": "gece_008",
-    "de": "gece_007",
-    "fr": "gece_008"
+    "en": "gece_s",
+    "tr": "gece_s",
+    "es": "gece_s",
+    "pt": "gece_s",
+    "de": "gece_s",
+    "fr": "gece_s"
    },
    "ipad": {
-    "en": "gece_005",
-    "tr": "gece_004",
-    "es": "gece_004",
-    "pt": "gece_004",
-    "de": "gece_004",
-    "fr": "gece_004"
+    "en": "gece_s",
+    "tr": "gece_s",
+    "es": "gece_s",
+    "pt": "gece_s",
+    "de": "gece_s",
+    "fr": "gece_s"
    }
   },
   "meyveler": [
@@ -367,36 +367,36 @@
   "zemin": "altin",
   "kaynak": {
    "telefon": {
-    "en": "senlik_026",
-    "tr": "senlik_025",
-    "es": "senlik_026",
-    "pt": "senlik_026",
-    "de": "senlik_029",
-    "fr": "senlik_026"
+    "en": "senlik_s",
+    "tr": "senlik_s",
+    "es": "senlik_s",
+    "pt": "senlik_s",
+    "de": "senlik_s",
+    "fr": "senlik_s"
    },
    "max": {
-    "en": "senlik_027",
-    "tr": "senlik_021",
-    "es": "senlik_022",
-    "pt": "senlik_023",
-    "de": "senlik_023",
-    "fr": "senlik_024"
+    "en": "senlik_s",
+    "tr": "senlik_s",
+    "es": "senlik_s",
+    "pt": "senlik_s",
+    "de": "senlik_s",
+    "fr": "senlik_s"
    },
    "tablet": {
-    "en": "senlik_018",
-    "tr": "senlik_018",
-    "es": "senlik_017",
-    "pt": "senlik_019",
-    "de": "senlik_017",
-    "fr": "senlik_018"
+    "en": "senlik_s",
+    "tr": "senlik_s",
+    "es": "senlik_s",
+    "pt": "senlik_s",
+    "de": "senlik_s",
+    "fr": "senlik_s"
    },
    "ipad": {
-    "en": "senlik_013",
-    "tr": "senlik_015",
-    "es": "senlik_015",
-    "pt": "senlik_014",
-    "de": "senlik_014",
-    "fr": "senlik_014"
+    "en": "senlik_s",
+    "tr": "senlik_s",
+    "es": "senlik_s",
+    "pt": "senlik_s",
+    "de": "senlik_s",
+    "fr": "senlik_s"
    }
   },
   "meyveler": [
@@ -435,40 +435,116 @@
   }
  },
  {
+  "sahne": "album",
+  "zemin": "pembe",
+  "kaynak": {
+   "telefon": {
+    "en": "album_s",
+    "tr": "album_s",
+    "es": "album_s",
+    "pt": "album_s",
+    "de": "album_s",
+    "fr": "album_s"
+   },
+   "max": {
+    "en": "album_s",
+    "tr": "album_s",
+    "es": "album_s",
+    "pt": "album_s",
+    "de": "album_s",
+    "fr": "album_s"
+   },
+   "tablet": {
+    "en": "album_s",
+    "tr": "album_s",
+    "es": "album_s",
+    "pt": "album_s",
+    "de": "album_s",
+    "fr": "album_s"
+   },
+   "ipad": {
+    "en": "album_s",
+    "tr": "album_s",
+    "es": "album_s",
+    "pt": "album_s",
+    "de": "album_s",
+    "fr": "album_s"
+   }
+  },
+  "meyveler": [
+   [
+    "elma",
+    "sag",
+    "ust",
+    225,
+    -14
+   ],
+   [
+    "uzum",
+    "sol",
+    "alt",
+    225,
+    12
+   ]
+  ],
+  "baslik": {
+   "en": "Fill your fruit album!",
+   "tr": "Meyve albümünü doldur!",
+   "es": "¡Completa tu álbum de frutas!",
+   "pt": "Complete seu álbum de frutas!",
+   "de": "Fülle dein Früchtealbum!",
+   "fr": "Complète ton album des fruits !"
+  },
+  "yakin": {
+   "tablet": [
+    1.55,
+    0.03
+   ],
+   "ipad": [
+    1.55,
+    0.03
+   ]
+  },
+  "cihazlar": [
+   "telefon",
+   "max"
+  ]
+ },
+ {
   "sahne": "gunluk",
   "zemin": "pembe",
   "kaynak": {
    "telefon": {
-    "en": "gunluk_009",
-    "tr": "gunluk_011",
-    "es": "gunluk_012",
-    "pt": "gunluk_011",
-    "de": "gunluk_011",
-    "fr": "gunluk_012"
+    "en": "gunluk_s",
+    "tr": "gunluk_s",
+    "es": "gunluk_s",
+    "pt": "gunluk_s",
+    "de": "gunluk_s",
+    "fr": "gunluk_s"
    },
    "max": {
-    "en": "gunluk_011",
-    "tr": "gunluk_011",
-    "es": "gunluk_012",
-    "pt": "gunluk_012",
-    "de": "gunluk_013",
-    "fr": "gunluk_013"
+    "en": "gunluk_s",
+    "tr": "gunluk_s",
+    "es": "gunluk_s",
+    "pt": "gunluk_s",
+    "de": "gunluk_s",
+    "fr": "gunluk_s"
    },
    "tablet": {
-    "en": "gunluk_006",
-    "tr": "gunluk_007",
-    "es": "gunluk_007",
-    "pt": "gunluk_007",
-    "de": "gunluk_007",
-    "fr": "gunluk_007"
+    "en": "gunluk_s",
+    "tr": "gunluk_s",
+    "es": "gunluk_s",
+    "pt": "gunluk_s",
+    "de": "gunluk_s",
+    "fr": "gunluk_s"
    },
    "ipad": {
-    "en": "gunluk_003",
-    "tr": "gunluk_006",
-    "es": "gunluk_006",
-    "pt": "gunluk_006",
-    "de": "gunluk_006",
-    "fr": "gunluk_006"
+    "en": "gunluk_s",
+    "tr": "gunluk_s",
+    "es": "gunluk_s",
+    "pt": "gunluk_s",
+    "de": "gunluk_s",
+    "fr": "gunluk_s"
    }
   },
   "meyveler": [
@@ -504,43 +580,47 @@
     1.55,
     0.03
    ]
-  }
+  },
+  "cihazlar": [
+   "tablet",
+   "ipad"
+  ]
  },
  {
   "sahne": "gorev",
   "zemin": "nane",
   "kaynak": {
    "telefon": {
-    "en": "gorev_002",
-    "tr": "gorev_004",
-    "es": "gorev_004",
-    "pt": "gorev_003",
-    "de": "gorev_003",
-    "fr": "gorev_003"
+    "en": "gorev_s",
+    "tr": "gorev_s",
+    "es": "gorev_s",
+    "pt": "gorev_s",
+    "de": "gorev_s",
+    "fr": "gorev_s"
    },
    "max": {
-    "en": "gorev_003",
-    "tr": "gorev_003",
-    "es": "gorev_003",
-    "pt": "gorev_003",
-    "de": "gorev_003",
-    "fr": "gorev_003"
+    "en": "gorev_s",
+    "tr": "gorev_s",
+    "es": "gorev_s",
+    "pt": "gorev_s",
+    "de": "gorev_s",
+    "fr": "gorev_s"
    },
    "tablet": {
-    "en": "gorev_001",
-    "tr": "gorev_002",
-    "es": "gorev_002",
-    "pt": "gorev_002",
-    "de": "gorev_002",
-    "fr": "gorev_002"
+    "en": "gorev_s",
+    "tr": "gorev_s",
+    "es": "gorev_s",
+    "pt": "gorev_s",
+    "de": "gorev_s",
+    "fr": "gorev_s"
    },
    "ipad": {
-    "en": "gorev_001",
-    "tr": "gorev_001",
-    "es": "gorev_001",
-    "pt": "gorev_001",
-    "de": "gorev_001",
-    "fr": "gorev_001"
+    "en": "gorev_s",
+    "tr": "gorev_s",
+    "es": "gorev_s",
+    "pt": "gorev_s",
+    "de": "gorev_s",
+    "fr": "gorev_s"
    }
   },
   "meyveler": [

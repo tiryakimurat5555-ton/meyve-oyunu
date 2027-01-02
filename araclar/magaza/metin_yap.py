@@ -33,23 +33,40 @@ AS = { # yerel: (Play dosyası, alt başlık, anahtar sözcükler, tanıtım)
 'tr': ('tr-TR', 'Kristal meyve eşleştirme', 'eşleştirme,üçlü,bulmaca,patlatma,bahçe,bomba,gökkuşağı,seviye,zeka,rahatlatıcı,kombo,match,üzüm', 'Gülümseyen kristal meyveleri eşleştir, gökkuşağı kombolarını patlat, 128 diyarda 12.800 seviyeyi keşfet. Her gün yeni görevler ve ödüller!'),
 'es-ES': ('es-ES', 'Combina frutas de cristal', 'match,tres,puzle,rompecabezas,jardín,explotar,niveles,relajante,bomba,arcoíris,huerto,casual,combo', 'Combina frutas de cristal sonrientes, desata combos arcoíris y explora 12.800 niveles en 128 mundos llenos de color. ¡Misiones y premios nuevos cada día!'),
 'pt-BR': ('pt-BR', 'Combine frutas de cristal', 'match,três,quebra-cabeça,jardim,estourar,fases,relaxante,bomba,arco-íris,pomar,casual,combo,doce', 'Combine frutas de cristal sorridentes, solte combos arco-íris e explore 12.800 fases em 128 mundos coloridos. Missões e prêmios novos todo dia!'),
-'de-DE': ('de-DE', 'Kristallfrüchte: 3-Gewinnt', 'match,drei,puzzle,obst,garten,rätsel,tauschen,level,entspannen,bombe,regenbogen,kombo,gelegenheit', 'Kombiniere lächelnde Kristallfrüchte, zünde Regenbogen-Kombos und entdecke 12.800 Level in 128 bunten Gartenwelten. Jeden Tag neue Aufgaben und Preise!'),
+'de-DE': ('de-DE', 'Kristallfrüchte: 3-Gewinnt', 'match,drei,puzzle,obst,garten,rätsel,tauschen,level,entspannen,bombe,regenbogen,kombo,gelegenheit', 'Kombiniere lächelnde Kristallfrüchte, zünde Regenbogen-Kombos und entdecke 12.800 Level in 128 bunten Gartenwelten. Jeden Tag neue Aufgaben und Belohnungen!'),
 'fr-FR': ('fr-FR', 'Match-3 de fruits en cristal', 'trois,puzzle,jardin,éclater,niveaux,détente,bombe,arc-en-ciel,verger,casual,combo,aligner,échanger', 'Aligne des fruits de cristal souriants, déclenche des combos arc-en-ciel et explore 12 800 niveaux dans 128 mondes colorés. Quêtes et cadeaux chaque jour !'),
 }
 AS['es-MX'] = ('es-419', *AS['es-ES'][1:])
 for dil, (once, bolum, eski, yeni) in YENI.items():
     y = f'{K}/play/liste/{dil}.txt'; t = open(y).read()
-    if bolum not in t:
+    if bolum.split('\n')[1] not in t:
         assert t.count('\n' + once + '\n') == 1 and t.count(eski) == 1, dil
         t = t.replace('\n' + once + '\n', '\n' + bolum + '\n\n' + once + '\n').replace(eski, yeni)
         if dil == 'pt-BR': t = t.replace('12.800 NÍVEIS', '12.800 FASES')
         open(y, 'w').write(t)
     b = t.split('\n'); assert len(b[0]) <= 30 and len(b[1]) <= 80 and len('\n'.join(b[2:])) <= 4000, dil
+# 2 Ocak 2027: meyve albümü ve yıldız sandığı (davet satırının altına, bir kez), Almanca "Zeile"
+ALBUM = {
+'en-US': '• Collect stars to open star chests full of boosters.\n• Discover 109 cards and fill your fruit album page by page.',
+'tr-TR': '• Yıldız topla, güçlendirici dolu yıldız sandıklarını aç.\n• 109 kartı keşfet, meyve albümünü sayfa sayfa doldur.',
+'es-ES': '• Consigue estrellas y abre cofres de estrellas llenos de potenciadores.\n• Descubre 109 cartas y completa tu álbum de frutas página a página.',
+'pt-BR': '• Ganhe estrelas e abra baús de estrelas cheios de reforços.\n• Descubra 109 cartas e complete seu álbum de frutas página por página.',
+'de-DE': '• Sammle Sterne und öffne Sternentruhen voller Booster.\n• Entdecke 109 Karten und fülle dein Früchtealbum Seite für Seite.',
+'fr-FR': "• Gagne des étoiles et ouvre des coffres aux étoiles remplis de bonus.\n• Découvre 109 cartes et complète ton album des fruits page après page.",
+}
+ALBUM['es-419'] = ALBUM['es-ES']
+for dil, satir in ALBUM.items():
+    y = f'{K}/play/liste/{dil}.txt'; t = open(y).read()
+    if satir not in t:
+        son = YENI[dil][1].split('\n')[-1]; assert t.count(son) == 1, dil
+        t = t.replace(son, son + '\n' + satir)
+    t = t.replace('die eine ganze Reihe oder Spalte räumt', 'die eine ganze Zeile oder Spalte räumt')
+    open(y, 'w').write(t)
 cik = {}
 for yerel, (dosya, alt, anahtar, tanitim) in AS.items():
     a = '\n'.join(open(f'{K}/play/liste/{dosya}.txt').read().split('\n')[2:]).strip()
     assert VO[dosya][0] in a, dosya
-    a = a.replace(*VO[dosya]).replace(YENI[dosya][1], YENI[dosya][1] + '\n' + KUPA[dosya])
+    a = a.replace(*VO[dosya]).replace(ALBUM[dosya], ALBUM[dosya] + '\n' + KUPA[dosya])
     assert 'TalkBack' not in a and KUPA[dosya] in a
     assert len(alt) <= 30 and len(anahtar) <= 100 and len(tanitim) <= 170 and len(a) <= 4000, (yerel, len(alt), len(anahtar), len(tanitim))
     cik[yerel] = dict(ad='Prism Orchard', altBaslik=alt, anahtar=anahtar, tanitim=tanitim, aciklama=a)

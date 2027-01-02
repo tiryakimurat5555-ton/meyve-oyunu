@@ -17,7 +17,7 @@
    "tr": "5. seviyeyi geç.",
    "en": "Complete level 5.",
    "es": "Completa el nivel 5.",
-   "pt": "Conclua o nível 5.",
+   "pt": "Conclua a fase 5.",
    "de": "Schaffe Level 5.",
    "fr": "Termine le niveau 5."
   }
@@ -40,7 +40,7 @@
    "tr": "10. seviyeyi geç.",
    "en": "Complete level 10.",
    "es": "Completa el nivel 10.",
-   "pt": "Conclua o nível 10.",
+   "pt": "Conclua a fase 10.",
    "de": "Schaffe Level 10.",
    "fr": "Termine le niveau 10."
   }
@@ -63,7 +63,7 @@
    "tr": "25. seviyeyi geç.",
    "en": "Complete level 25.",
    "es": "Completa el nivel 25.",
-   "pt": "Conclua o nível 25.",
+   "pt": "Conclua a fase 25.",
    "de": "Schaffe Level 25.",
    "fr": "Termine le niveau 25."
   }
@@ -86,7 +86,7 @@
    "tr": "50. seviyeyi geç.",
    "en": "Complete level 50.",
    "es": "Completa el nivel 50.",
-   "pt": "Conclua o nível 50.",
+   "pt": "Conclua a fase 50.",
    "de": "Schaffe Level 50.",
    "fr": "Termine le niveau 50."
   }
@@ -109,7 +109,7 @@
    "tr": "100. seviyeyi geç.",
    "en": "Complete level 100.",
    "es": "Completa el nivel 100.",
-   "pt": "Conclua o nível 100.",
+   "pt": "Conclua a fase 100.",
    "de": "Schaffe Level 100.",
    "fr": "Termine le niveau 100."
   }
@@ -132,7 +132,7 @@
    "tr": "200. seviyeyi geç.",
    "en": "Complete level 200.",
    "es": "Completa el nivel 200.",
-   "pt": "Conclua o nível 200.",
+   "pt": "Conclua a fase 200.",
    "de": "Schaffe Level 200.",
    "fr": "Termine le niveau 200."
   }
@@ -155,7 +155,7 @@
    "tr": "300. seviyeyi geç.",
    "en": "Complete level 300.",
    "es": "Completa el nivel 300.",
-   "pt": "Conclua o nível 300.",
+   "pt": "Conclua a fase 300.",
    "de": "Schaffe Level 300.",
    "fr": "Termine le niveau 300."
   }
@@ -178,7 +178,7 @@
    "tr": "500. seviyeyi geç.",
    "en": "Complete level 500.",
    "es": "Completa el nivel 500.",
-   "pt": "Conclua o nível 500.",
+   "pt": "Conclua a fase 500.",
    "de": "Schaffe Level 500.",
    "fr": "Termine le niveau 500."
   }
@@ -193,7 +193,7 @@
    "tr": "Bin Seviye",
    "en": "A Thousand Levels",
    "es": "Mil niveles",
-   "pt": "Mil níveis",
+   "pt": "Mil fases",
    "de": "Tausend Level",
    "fr": "Mille niveaux"
   },
@@ -201,7 +201,7 @@
    "tr": "1.000. seviyeyi geç.",
    "en": "Complete level 1,000.",
    "es": "Completa el nivel 1.000.",
-   "pt": "Conclua o nível 1.000.",
+   "pt": "Conclua a fase 1.000.",
    "de": "Schaffe Level 1.000.",
    "fr": "Termine le niveau 1 000."
   }
@@ -224,7 +224,7 @@
    "tr": "2.000. seviyeyi geç.",
    "en": "Complete level 2,000.",
    "es": "Completa el nivel 2.000.",
-   "pt": "Conclua o nível 2.000.",
+   "pt": "Conclua a fase 2.000.",
    "de": "Schaffe Level 2.000.",
    "fr": "Termine le niveau 2 000."
   }
@@ -247,7 +247,7 @@
    "tr": "3.000. seviyeyi geç.",
    "en": "Complete level 3,000.",
    "es": "Completa el nivel 3.000.",
-   "pt": "Conclua o nível 3.000.",
+   "pt": "Conclua a fase 3.000.",
    "de": "Schaffe Level 3.000.",
    "fr": "Termine le niveau 3 000."
   }
@@ -270,7 +270,7 @@
    "tr": "5.000. seviyeyi geç.",
    "en": "Complete level 5,000.",
    "es": "Completa el nivel 5.000.",
-   "pt": "Conclua o nível 5.000.",
+   "pt": "Conclua a fase 5.000.",
    "de": "Schaffe Level 5.000.",
    "fr": "Termine le niveau 5 000."
   }
@@ -293,7 +293,7 @@
    "tr": "8.000. seviyeyi geç.",
    "en": "Complete level 8,000.",
    "es": "Completa el nivel 8.000.",
-   "pt": "Conclua o nível 8.000.",
+   "pt": "Conclua a fase 8.000.",
    "de": "Schaffe Level 8.000.",
    "fr": "Termine le niveau 8 000."
   }
@@ -316,7 +316,7 @@
    "tr": "12.800. seviyeyi geç.",
    "en": "Complete level 12,800.",
    "es": "Completa el nivel 12.800.",
-   "pt": "Conclua o nível 12.800.",
+   "pt": "Conclua a fase 12.800.",
    "de": "Schaffe Level 12.800.",
    "fr": "Termine le niveau 12 800."
   }
@@ -523,7 +523,7 @@
    "tr": "10 seviyeyi 3 yıldızla bitir.",
    "en": "Finish 10 levels with 3 stars.",
    "es": "Termina 10 niveles con 3 estrellas.",
-   "pt": "Termine 10 níveis com 3 estrelas.",
+   "pt": "Termine 10 fases com 3 estrelas.",
    "de": "Beende 10 Level mit 3 Sternen.",
    "fr": "Termine 10 niveaux avec 3 étoiles."
   }
@@ -546,7 +546,7 @@
    "tr": "50 seviyeyi 3 yıldızla bitir.",
    "en": "Finish 50 levels with 3 stars.",
    "es": "Termina 50 niveles con 3 estrellas.",
-   "pt": "Termine 50 níveis com 3 estrelas.",
+   "pt": "Termine 50 fases com 3 estrelas.",
    "de": "Beende 50 Level mit 3 Sternen.",
    "fr": "Termine 50 niveaux avec 3 étoiles."
   }
@@ -569,7 +569,7 @@
    "tr": "200 seviyeyi 3 yıldızla bitir.",
    "en": "Finish 200 levels with 3 stars.",
    "es": "Termina 200 niveles con 3 estrellas.",
-   "pt": "Termine 200 níveis com 3 estrelas.",
+   "pt": "Termine 200 fases com 3 estrelas.",
    "de": "Beende 200 Level mit 3 Sternen.",
    "fr": "Termine 200 niveaux avec 3 étoiles."
   }
@@ -960,7 +960,7 @@
    "tr": "10 seviyeyi Bahçe Şenliği ile bitir (kalan hamleler patlar).",
    "en": "Finish 10 levels with a Garden Party (leftover moves explode).",
    "es": "Termina 10 niveles con una Garden Party (los movimientos sobrantes explotan).",
-   "pt": "Termine 10 níveis com uma Garden Party (as jogadas restantes explodem).",
+   "pt": "Termine 10 fases com uma Garden Party (as jogadas restantes explodem).",
    "de": "Beende 10 Level mit einer Garden Party (übrige Züge explodieren).",
    "fr": "Termine 10 niveaux avec une Garden Party (les coups restants explosent)."
   }
@@ -1075,7 +1075,7 @@
    "tr": "Bir seviyeyi son hamlende kazan.",
    "en": "Win a level with your very last move.",
    "es": "Gana un nivel con tu último movimiento.",
-   "pt": "Vença um nível na última jogada.",
+   "pt": "Vença uma fase na última jogada.",
    "de": "Gewinne ein Level mit deinem allerletzten Zug.",
    "fr": "Gagne un niveau avec ton tout dernier coup."
   }
@@ -1098,7 +1098,7 @@
    "tr": "Ek hamle alıp seviyeyi kurtar.",
    "en": "Take extra moves and save the level.",
    "es": "Consigue movimientos extra y salva el nivel.",
-   "pt": "Ganhe jogadas extras e salve o nível.",
+   "pt": "Ganhe jogadas extras e salve a fase.",
    "de": "Hole dir Extrazüge und rette das Level.",
    "fr": "Obtiens des coups en plus et sauve le niveau."
   }
@@ -1121,7 +1121,7 @@
    "tr": "Gece yarısından sonra (05.00'ten önce) bir seviye kazan.",
    "en": "Win a level after midnight (before 5 a.m.).",
    "es": "Gana un nivel después de medianoche (antes de las 5).",
-   "pt": "Vença um nível depois da meia-noite (antes das 5h).",
+   "pt": "Vença uma fase depois da meia-noite (antes das 5h).",
    "de": "Gewinne ein Level nach Mitternacht (vor 5 Uhr).",
    "fr": "Gagne un niveau après minuit (avant 5 h)."
   }

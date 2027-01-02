@@ -511,6 +511,13 @@ Sekmeler: Genel (çevrimiçi = son 10 dk), Oyuncular (sıra numarası; kurulum k
 sonra onay; aynı işlem iki kez uygulanmaz. Hediye davet ödülü yolundan gelir (odul neden 'hediye' → "Hediyen var" kartı). Yeni tablolar oyuncu_gun (günlük oynayan, geri dönenler), panel_islem, panel_anahtar. SURUM 6.
 Yerel deneme: `npx wrangler dev` + örnek veri. TELEFONDA DENENMEDİ.
 
+## MAĞAZA SETİ v3 (2 Ocak 2027, Murat: "görselleri yazıları etiketleri her dilde güncel mi" → "Evet") — GÜNCEL SET BU
+`magaza-gorseller` dalı (ekran, tablet, App Store iPhone/iPad, metinler). Yeni: yeni patlama efektleri, telefon 7. görsel meyve albümü (tablette yarı boş duruyor: orada günlük ödül kaldı), açıklamalarda yıldız sandığı + 109 kartlık albüm, öne çıkan görsel.
+PLAY'E YAZILDI (site prismorchard.com). APP STORE'A YAZILMADI: inceleme sürerken sürüm kilitli → SONRAKİ SÜRÜMDE prism-ios `islem=magaza`; Game Center Portekizce "fase" metinleri de (metinler.json hazır, `islem=gc`). O zamana dek App Store'da 22 Aralık seti durur.
+ÇEKİM: `magaza-cekim` dalı (App.js tur: albüm sahnesi, 34. seviye sonucu) ile magaza-tur.yml `ref=magaza-cekim`; kare seçimi araclar/magaza/kare_sec.py (patlama tahtası bütün dillere aynı kareden), sonra cerceve.py. Denetim (yalnız okur): play-islem `magazaDenetle`, prism-ios `magaza-durum`.
+Play videosu hâlâ 18 Aralık görünümü (ayrı iş, Murat'a söylendi). main'e magaza/** gönderirken "[skip ci]" yaz: yoksa oyun güncellemesi çıkar.
+BOT SERİYE SAYILMAZ: 2 Ocak 14:20 Murat'a anlatıldı, böyle kalıyor.
+
 ## OYUN İÇİ DESTEK MESAJI (31 Aralık 2026 22:47, Murat: "Hazırla") — HAZIR, YAYINLANMADI (`destek` dalı; sunucu Deneme `prism-destek` dalı)
 Ayarlar > Destek artık e-posta yerine oyun/DestekPaneli.js (konuşma, yazma alanı, Gönder, Mesajları sil); oyun/destek.js. Okunmamış yanıt davet durumuyla gelir (v.destek) → Ayarlar düğmesinde ve Destek'te "!". Sunucu src/destek.js (SURUM 7):
 /destek/liste, /gonder (saatte 6, günde 20; k anahtarıyla iki kez yazılmaz), /sil; 12 ay saklanır; yeni mesajda yalnız Murat'a bildirim, yanıtta oyuncuya bildirim. Panelde "Mesajlar" sekmesi (yanıtla, yanıt gerekmiyor, sil). okuma özetinde yalnız destek.bekleyen.

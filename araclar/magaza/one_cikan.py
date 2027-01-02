@@ -22,9 +22,9 @@ def koy(yol, boy, x, y, aci=0, golge=True):
 koy(A('arayuz', 'parilti.png'), 520, 512, 170, golge=False)
 koy(A('arayuz', 'logo_agac.png'), 330, 512, 165)
 koy(A('arayuz', 'logo_afis.png'), 560, 512, 370)
-f = ImageFont.truetype(A('font', 'PrismBahce.ttf'), 64)
+f = ImageFont.truetype(A('font', 'PrismBahce.ttf'), 58)
 d = ImageDraw.Draw(zem); t = 'Prism Orchard'; x = (W - f.getlength(t)) / 2
-d.text((x, 292), t, font=f, fill=(255, 255, 255), stroke_width=6, stroke_fill=(90, 44, 12))
+d.text((x, 296), t, font=f, fill=(255, 255, 255), stroke_width=6, stroke_fill=(90, 44, 12))
 for ad, x, y, b, a in (('cilek', 120, 140, 150, 14), ('uzum', 215, 340, 140, -10), ('limon', 90, 400, 120, 8),
                        ('portakal', 900, 140, 150, -14), ('elma', 815, 340, 140, 10), ('erik', 940, 400, 120, -8)):
     koy(A('meyve', ad + '.png'), b, x, y, a)

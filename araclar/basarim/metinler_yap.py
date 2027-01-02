@@ -5,9 +5,9 @@ def say(n, d):
     s = f'{n:,}'
     return s if d == 'en' else s.replace(',', '\u202f' if d == 'fr' else '.')
 SABLON = {
- 'seviye': ['{n}. seviyeyi geç.', 'Complete level {n}.', 'Completa el nivel {n}.', 'Conclua o nível {n}.', 'Schaffe Level {n}.', 'Termine le niveau {n}.'],
+ 'seviye': ['{n}. seviyeyi geç.', 'Complete level {n}.', 'Completa el nivel {n}.', 'Conclua a fase {n}.', 'Schaffe Level {n}.', 'Termine le niveau {n}.'],
  'yildiz': ['Toplam {n} yıldız topla.', 'Collect {n} stars in total.', 'Consigue {n} estrellas en total.', 'Ganhe {n} estrelas no total.', 'Sammle insgesamt {n} Sterne.', 'Gagne {n} étoiles au total.'],
- 'uc': ['{n} seviyeyi 3 yıldızla bitir.', 'Finish {n} levels with 3 stars.', 'Termina {n} niveles con 3 estrellas.', 'Termine {n} níveis com 3 estrelas.', 'Beende {n} Level mit 3 Sternen.', 'Termine {n} niveaux avec 3 étoiles.'],
+ 'uc': ['{n} seviyeyi 3 yıldızla bitir.', 'Finish {n} levels with 3 stars.', 'Termina {n} niveles con 3 estrellas.', 'Termine {n} fases com 3 estrelas.', 'Beende {n} Level mit 3 Sternen.', 'Termine {n} niveaux avec 3 étoiles.'],
  'meyve': ['Toplam {n} meyve patlat.', 'Pop {n} fruits in total.', 'Explota {n} frutas en total.', 'Estoure {n} frutas no total.', 'Lass insgesamt {n} Früchte platzen.', 'Fais éclater {n} fruits au total.'],
  'cizgili': ['{n} çizgili meyve yap.', 'Make {n} striped fruits.', 'Crea {n} frutas rayadas.', 'Crie {n} frutas listradas.', 'Erschaffe {n} gestreifte Früchte.', 'Crée {n} fruits rayés.'],
  'bomba': ['{n} bomba meyve yap.', 'Make {n} bomb fruits.', 'Crea {n} frutas bomba.', 'Crie {n} frutas-bomba.', 'Erschaffe {n} Bombenfrüchte.', 'Crée {n} fruits bombes.'],
@@ -24,12 +24,12 @@ TEK = {
  'bgok': ['Gökkuşağı küresini özel bir meyveyle birleştir.', 'Swap a rainbow orb with a special fruit.', 'Combina un orbe arcoíris con una fruta especial.', 'Combine um orbe de arco-íris com uma fruta especial.', 'Kombiniere eine Regenbogenkugel mit einer Spezialfrucht.', 'Combine un orbe arc-en-ciel avec un fruit spécial.'],
  'bhepsi': ['İki gökkuşağı küresini birleştir.', 'Swap two rainbow orbs together.', 'Combina dos orbes arcoíris.', 'Combine dois orbes de arco-íris.', 'Kombiniere zwei Regenbogenkugeln.', 'Combine deux orbes arc-en-ciel.'],
  'fant': ['Tek hamlede 5 zincirleme patlama yap.', 'Set off a 5-step chain reaction in one move.', 'Logra una reacción en cadena de 5 en un movimiento.', 'Faça uma reação em cadeia de 5 em uma jogada.', 'Löse mit einem Zug eine 5-fache Kettenreaktion aus.', 'Déclenche une réaction en chaîne de 5 en un coup.'],
- 'senlik10': ['10 seviyeyi Bahçe Şenliği ile bitir (kalan hamleler patlar).', 'Finish 10 levels with a Garden Party (leftover moves explode).', 'Termina 10 niveles con una Garden Party (los movimientos sobrantes explotan).', 'Termine 10 níveis com uma Garden Party (as jogadas restantes explodem).', 'Beende 10 Level mit einer Garden Party (übrige Züge explodieren).', 'Termine 10 niveaux avec une Garden Party (les coups restants explosent).'],
+ 'senlik10': ['10 seviyeyi Bahçe Şenliği ile bitir (kalan hamleler patlar).', 'Finish 10 levels with a Garden Party (leftover moves explode).', 'Termina 10 niveles con una Garden Party (los movimientos sobrantes explotan).', 'Termine 10 fases com uma Garden Party (as jogadas restantes explodem).', 'Beende 10 Level mit einer Garden Party (übrige Züge explodieren).', 'Termine 10 niveaux avec une Garden Party (les coups restants explosent).'],
  'gun7': ['Günlük ödülü 7 gün üst üste al.', 'Claim the daily reward 7 days in a row.', 'Reclama la recompensa diaria 7 días seguidos.', 'Resgate a recompensa diária 7 dias seguidos.', 'Hole dir die tägliche Belohnung 7 Tage in Folge.', 'Récupère la récompense quotidienne 7 jours de suite.'],
  'gun30': ['Günlük ödülü toplam 30 kez al.', 'Claim the daily reward 30 times.', 'Reclama la recompensa diaria 30 veces.', 'Resgate a recompensa diária 30 vezes.', 'Hole dir die tägliche Belohnung 30-mal.', 'Récupère la récompense quotidienne 30 fois.'],
- 'sonhamle': ['Bir seviyeyi son hamlende kazan.', 'Win a level with your very last move.', 'Gana un nivel con tu último movimiento.', 'Vença um nível na última jogada.', 'Gewinne ein Level mit deinem allerletzten Zug.', 'Gagne un niveau avec ton tout dernier coup.'],
- 'ikinci': ['Ek hamle alıp seviyeyi kurtar.', 'Take extra moves and save the level.', 'Consigue movimientos extra y salva el nivel.', 'Ganhe jogadas extras e salve o nível.', 'Hole dir Extrazüge und rette das Level.', 'Obtiens des coups en plus et sauve le niveau.'],
- 'gece': ['Gece yarısından sonra (05.00\'ten önce) bir seviye kazan.', 'Win a level after midnight (before 5 a.m.).', 'Gana un nivel después de medianoche (antes de las 5).', 'Vença um nível depois da meia-noite (antes das 5h).', 'Gewinne ein Level nach Mitternacht (vor 5 Uhr).', 'Gagne un niveau après minuit (avant 5 h).'],
+ 'sonhamle': ['Bir seviyeyi son hamlende kazan.', 'Win a level with your very last move.', 'Gana un nivel con tu último movimiento.', 'Vença uma fase na última jogada.', 'Gewinne ein Level mit deinem allerletzten Zug.', 'Gagne un niveau avec ton tout dernier coup.'],
+ 'ikinci': ['Ek hamle alıp seviyeyi kurtar.', 'Take extra moves and save the level.', 'Consigue movimientos extra y salva el nivel.', 'Ganhe jogadas extras e salve a fase.', 'Hole dir Extrazüge und rette das Level.', 'Obtiens des coups en plus et sauve le niveau.'],
+ 'gece': ['Gece yarısından sonra (05.00\'ten önce) bir seviye kazan.', 'Win a level after midnight (before 5 a.m.).', 'Gana un nivel después de medianoche (antes de las 5).', 'Vença uma fase depois da meia-noite (antes das 5h).', 'Gewinne ein Level nach Mitternacht (vor 5 Uhr).', 'Gagne un niveau après minuit (avant 5 h).'],
  'bulut': ['İlerlemeni bulut kaydına bağla.', 'Link your progress to cloud save.', 'Vincula tu progreso al guardado en la nube.', 'Vincule seu progresso ao salvamento na nuvem.', 'Verknüpfe deinen Fortschritt mit dem Cloud-Speicher.', 'Lie ta progression à la sauvegarde dans le cloud.'],
 }
 AD = {
@@ -41,7 +41,7 @@ AD = {
  'sv200': ['Kürek ve Tırmık', 'Spade and Rake', 'Pala y rastrillo', 'Pá e ancinho', 'Spaten und Rechen', 'Bêche et râteau'],
  'sv300': ['Kristal Kapı', 'Crystal Gate', 'Puerta de cristal', 'Portão de cristal', 'Kristalltor', 'Portail de cristal'],
  'sv500': ['Meyve Çelengi', 'Fruit Wreath', 'Corona de frutas', 'Guirlanda de frutas', 'Früchtekranz', 'Couronne de fruits'],
- 'sv1000': ['Bin Seviye', 'A Thousand Levels', 'Mil niveles', 'Mil níveis', 'Tausend Level', 'Mille niveaux'],
+ 'sv1000': ['Bin Seviye', 'A Thousand Levels', 'Mil niveles', 'Mil fases', 'Tausend Level', 'Mille niveaux'],
  'sv2000': ['Bahçe Pusulası', 'Orchard Compass', 'Brújula del huerto', 'Bússola do pomar', 'Gartenkompass', 'Boussole du verger'],
  'sv3000': ['Prizma Yolu', 'Prism Path', 'Senda del prisma', 'Trilha do prisma', 'Prismaweg', 'Chemin du prisme'],
  'sv5000': ['Altın Ağaç', 'Golden Tree', 'Árbol dorado', 'Árvore dourada', 'Goldener Baum', 'Arbre doré'],
