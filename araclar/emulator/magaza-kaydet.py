@@ -8,7 +8,7 @@ for dil in sorted(os.listdir('ham')):
     for a in sorted(os.listdir(k)):
         if a.endswith('.png'): g[a.rsplit('_', 1)[0]].append(a)
     for ad, l in g.items():
-        durgun = ad.rstrip('z') in ('ana', 'harita', 'gunluk', 'gorev', 'tanitim')
+        durgun = ad.rstrip('z') in ('ana', 'harita', 'gunluk', 'gorev', 'album', 'tanitim')
         sec = l[-3:] if durgun else (l if len(l) <= 26 else [l[round(i * (len(l) - 1) / 25)] for i in range(26)])
         for a in l:
             y = os.path.join(k, a)

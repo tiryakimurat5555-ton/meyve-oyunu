@@ -217,7 +217,10 @@ export default function App() {
           if (process.env.EXPO_PUBLIC_MAGAZA === '1') {
             yuklenen.acik = 58;
             yuklenen.yildiz = {};
-            for (let i = 1; i < 58; i++) yuklenen.yildiz[i] = i % 7 === 3 ? 2 : 3;
+            yuklenen.enIyi = {};
+            for (let i = 1; i < 58; i++) { yuklenen.yildiz[i] = i % 7 === 3 ? 2 : 3; yuklenen.enIyi[i] = 99999; }
+            yuklenen.yildizSandik = 8; // 163 yıldız: sandık yeni açılmış
+            yuklenen.album = 58;
             yuklenen.guc = { cekic: 3, karistir: 2, hamle3: 4, basCizgili: 2, basBomba: 1 };
             yuklenen.can = { n: 5, zaman: null, sinirsiz: 0 };
             yuklenen.gunluk = { son: dun(), seri: 3 };
@@ -564,6 +567,7 @@ export default function App() {
     if (['basla', 'durakla', 'devam', 'kazan'].includes(m[2])) { setDenemeIstek((d) => ({ ad: m[2], n: ((d && d.n) || 0) + 1 })); return; }
     if (m[2] === 'bot') { setBot(true); return; }
     if (m[2] === 'botsuz') { setBot(false); return; }
+    if (m[2] === 'album') { setEkran({ ad: 'album', son: ilerleme.album }); return; }
     if (m[2] === 'paylas' && DENEME) { setDenemePaylas(true); return; }
     if (m[2] === 'gorev' && DENEME) { setEkran({ ad: 'ana' }); setGorevAcik(true); return; }
     if (m[1] === 'seviye') { globalThis.__denemeTahta = null; oyna(Number(m[2]), 'ana'); return; }
@@ -632,7 +636,7 @@ export default function App() {
         setGorev(MAGAZA_GOREV());
         git('ekran/ana'); git('dil/' + dil);
         await bekle(6);
-        for (const [ad, yol] of [['ana', 'ekran/ana'], ['harita', 'ekran/harita'], ['gunluk', 'ekran/gunluk'], ['gorev', 'ekran/gorev'], ['tanitim', 'seviye/241']]) {
+        for (const [ad, yol] of [['ana', 'ekran/ana'], ['harita', 'ekran/harita'], ['gunluk', 'ekran/gunluk'], ['gorev', 'ekran/gorev'], ['album', 'ekran/album'], ['tanitim', 'seviye/241']]) {
           if (!cek(ad)) continue;
           git(yol);
           await bekle(9);
@@ -655,7 +659,7 @@ export default function App() {
         }
         if (cek('gece')) { git('seviye/234'); await bekle(7); git('ekran/basla'); await bekle(9);
         await yaz(dil + '_gece'); await bekle(6); git('ekran/bot'); await bekle(14); git('ekran/botsuz'); await yaz('x'); }
-        if (cek('senlik')) { git('seviye/57'); await bekle(7); git('ekran/basla'); await bekle(9);
+        if (cek('senlik')) { git('seviye/34'); await bekle(7); git('ekran/basla'); await bekle(9);
         await yaz(dil + '_senlik'); git('ekran/kazan'); await bekle(50); await yaz('x'); }
       }
       await yaz('bitti');
