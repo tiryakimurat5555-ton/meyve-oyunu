@@ -515,8 +515,13 @@ Yerel deneme: `npx wrangler dev` + örnek veri. TELEFONDA DENENMEDİ.
 `magaza-gorseller` dalı (ekran, tablet, App Store iPhone/iPad, metinler). Yeni: yeni patlama efektleri, telefon 7. görsel meyve albümü (tablette yarı boş duruyor: orada günlük ödül kaldı), açıklamalarda yıldız sandığı + 109 kartlık albüm, öne çıkan görsel.
 PLAY'E YAZILDI (site prismorchard.com). APP STORE'A YAZILMADI: inceleme sürerken sürüm kilitli → SONRAKİ SÜRÜMDE prism-ios `islem=magaza`; Game Center Portekizce "fase" metinleri de (metinler.json hazır, `islem=gc`). O zamana dek App Store'da 22 Aralık seti durur.
 ÇEKİM: `magaza-cekim` dalı (App.js tur: albüm sahnesi, 34. seviye sonucu) ile magaza-tur.yml `ref=magaza-cekim`; kare seçimi araclar/magaza/kare_sec.py (patlama tahtası bütün dillere aynı kareden), sonra cerceve.py. Denetim (yalnız okur): play-islem `magazaDenetle`, prism-ios `magaza-durum`.
-Play videosu hâlâ 18 Aralık görünümü (ayrı iş, Murat'a söylendi). main'e magaza/** gönderirken "[skip ci]" yaz: yoksa oyun güncellemesi çıkar.
+main'e magaza/** gönderirken "[skip ci]" yaz: yoksa oyun güncellemesi çıkar.
 BOT SERİYE SAYILMAZ: 2 Ocak 14:20 Murat'a anlatıldı, böyle kalıyor.
+
+## TANITIM VİDEOSU v2 (2 Ocak 2027, Murat: "Yeni görünümle hazırla, patlamalı çatlamalı hareketli bir video olsun") — GÜNCEL
+magaza/video/Prism Orchard tanitim.mp4 (29,4 sn, 1080x1920, İngilizce arayüz, yanlarda bant yok). Emülatörsüz, ~5 dk: node araclar/gercek/yap.cjs /tmp/gercek + sozluk.mjs → bun araclar/magaza/video-plan.mjs > plan.json (gerçek seviyelerin
+tahtası + özel meyveler, `tohum` = düşen meyveler) → node araclar/magaza/video-cek.cjs <klasör> plan.json [ad,ad] [kare atlama: bakış] (saat elle ilerler, kare kare; oyunun çaldığı sesler zamanıyla yazılır) → python3 araclar/magaza/video_kur2.py
+<klasör> <çıkış> (kesmeler 0,6 sn'lik vuruşta, sarsıntı, kapanış). magaza-video.yml, video_kur.py, son_kart.py ESKİ. KALAN: Murat YouTube'a yükler (Herkese açık ya da Liste dışı, çocuklara özel DEĞİL, para kazanma kapalı) → magaza/play/video.txt → listeAdres (7 dil).
 
 ## OYUN İÇİ DESTEK MESAJI (31 Aralık 2026 22:47, Murat: "Hazırla") — HAZIR, YAYINLANMADI (`destek` dalı; sunucu Deneme `prism-destek` dalı)
 Ayarlar > Destek artık e-posta yerine oyun/DestekPaneli.js (konuşma, yazma alanı, Gönder, Mesajları sil); oyun/destek.js. Okunmamış yanıt davet durumuyla gelir (v.destek) → Ayarlar düğmesinde ve Destek'te "!". Sunucu src/destek.js (SURUM 7):

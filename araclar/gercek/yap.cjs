@@ -13,11 +13,13 @@ const boyut = (b) => {
 const resim = { name: 'resim', setup(d) { d.onLoad({ filter: /\.(png|jpg|webp)$/ }, (a) => {
   const b = fs.readFileSync(a.path), [w, h] = boyut(b); const ad = path.relative(KOK + '/assets', a.path).replace(/\//g, '-');
   fs.writeFileSync(C + '/' + ad, b); return { contents: `module.exports={uri:${JSON.stringify(ad)},width:${w},height:${h}}`, loader: 'js' }; }); } };
+// Sesler çalmaz; adı window.__ses varsa kaydedilir (araclar/magaza/video-cek.cjs)
+const ses = { name: 'ses', setup(d) { d.onLoad({ filter: /\.(wav|m4a|mp3)$/ }, (a) => ({ contents: `module.exports={ses:${JSON.stringify(path.basename(a.path))}}`, loader: 'js' })); } };
 const E = (x) => path.join(B, x), al = { 'react-native': E('rn.js') };
 for (const k of ['expo-audio', 'expo-haptics', 'expo-font', 'expo-updates', 'expo-status-bar', 'react-native-safe-area-context', '@react-native-async-storage/async-storage', 'expo-modules-core', 'expo-apple-authentication', 'expo-web-browser', 'expo-auth-session/providers/google', 'react-native-google-mobile-ads', 'expo-tracking-transparency', 'expo-store-review', 'react-native-view-shot']) al[k] = E('expo.js');
 const tanim = { 'process.env.NODE_ENV': '"production"' };
 for (const k of ['DENEME', 'DENEME_TUR', 'DENEME_SEVIYELER', 'MAGAZA', 'YAVAS', 'MAGAZA_TUR', 'TUR_KAT', 'TUR_SAHNE']) tanim['process.env.EXPO_PUBLIC_' + k] = '""';
-esbuild.build({ entryPoints: [E('giris.js')], bundle: true, outfile: C + '/paket.js', format: 'iife', jsx: 'transform', define: tanim, alias: al, plugins: [resim], nodePaths: [NM, B + '/node_modules'], loader: { '.js': 'jsx', '.wav': 'empty', '.m4a': 'empty', '.mp3': 'empty', '.ttf': 'empty' }, logLevel: 'error' }).then(() => {
+esbuild.build({ entryPoints: [E('giris.js')], bundle: true, outfile: C + '/paket.js', format: 'iife', jsx: 'transform', define: tanim, alias: al, plugins: [resim, ses], nodePaths: [NM, B + '/node_modules'], loader: { '.js': 'jsx', '.ttf': 'empty' }, logLevel: 'error' }).then(() => {
   fs.copyFileSync(KOK + '/assets/font/PrismBahce.ttf', C + '/PrismBahce.ttf');
   const F = []; for (const w of [400, 600, 700, 800]) for (const s of ['latin', 'latin-ext']) { fs.copyFileSync(`${B}/node_modules/@fontsource/inter/files/inter-${s}-${w}-normal.woff2`, `${C}/inter-${s}-${w}.woff2`); F.push(`@font-face{font-family:Inter;font-weight:${w};src:url(inter-${s}-${w}.woff2);unicode-range:${s === 'latin' ? 'U+0000-00FF,U+2000-206F,U+20AC,U+2122' : 'U+0100-02BA,U+1E00-1E9F'}}`); }
   fs.writeFileSync(C + '/index.html', `<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:PrismBahce;src:url(PrismBahce.ttf)}${F.join('')}html,body{margin:0;height:100%;overflow:hidden;background:#000}#kok{position:relative;width:100%;height:100%;overflow:hidden;user-select:none}*{scrollbar-width:none}</style></head><body><div id="kok"></div><script src="paket.js"></script></body></html>`);
